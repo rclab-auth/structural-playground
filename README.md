@@ -1,6 +1,6 @@
 # Concrete Playground
 
-Interactive single-page web apps for teaching the design of reinforced concrete structures to Eurocodes. Move a slider and the section, the strain and stress profiles, the internal forces and every number follow at once.
+Interactive single-page web apps for teaching the design of reinforced concrete structures to Eurocodes. Move a slider and the drawing and every number follow at once.
 
 Each app is one self-contained HTML file : no installation, no server, no internet connection. Download the file and open it in Chrome (or any modern browser).
 
@@ -8,24 +8,28 @@ Each app is one self-contained HTML file : no installation, no server, no intern
 
 | App | File | What it shows |
 |---|---|---|
-| Rectangular section under flexure | [section-flexure.html](section-flexure.html) | Design of a rectangular section in bending with or without a small axial force, at the ultimate limit state. Cross-section, side view, strain profile, stress profile and internal forces on common levels, with compression reinforcement when ξ would exceed 0.45 |
+| Rectangular section under flexure | [section-flexure.html](section-flexure.html) | Design and assessment of a rectangular section in bending with or without a small axial force, at the ultimate limit state. Cross-section, side view, strain profile, stress profile and internal forces on common levels, with compression reinforcement when ξ would exceed 0.45 |
 
 More apps will follow in the same style.
 
 ## Rectangular section under flexure
+
+Two modes, chosen with the buttons above the controls : **Design** (M and N given, reinforcement required) and **Assessment** (reinforcement and N given, moment resistance M<sub>R</sub> required).
 
 **Inputs**
 
 - Width b (20 to 40 cm) and height h (40 to 100 cm), in steps of 5 cm
 - Concrete class C12/15 to C50/60, with α<sub>cc</sub> = 0.85 or 1.00
 - Steel B500C
-- Design moment M (any sign, up to ±1000 kNm) and axial force N (tension positive, up to ±500 kN)
+- Design : moment M (any sign, up to ±1000 kNm) and axial force N (tension positive, up to ±500 kN)
+- Assessment : tension bars (2 to 8, Ø12 to Ø25), compression bars (none or up to 8) and axial force N, for positive moment
 
 **Outputs**
 
 - Drawing in five columns that share the same levels : section, side view, strains ε, stresses σ, forces F
 - Neutral axis depth x, lever arm z, ε<sub>s1</sub>, σ<sub>s1</sub> and, when needed, ε<sub>s2</sub>, σ<sub>s2</sub>
-- Required reinforcement A<sub>s1</sub> and A<sub>s2</sub>, with ρ, ρ<sub>min</sub>, A<sub>s,max</sub>
+- Design : required reinforcement A<sub>s1</sub> and A<sub>s2</sub>, with ρ, ρ<sub>min</sub>, A<sub>s,max</sub>
+- Assessment : moment resistance M<sub>R</sub>, with the steel stresses from the strain profile (the steel may not yield)
 - Dimensionless quantities μ, μ<sub>lim</sub>, ξ, ζ, ω
 - Checks (ξ ≤ 0.45, ξ ≤ 0.617, minimum and maximum reinforcement, bars in one layer) and an indicative choice of bars (Ø14 to Ø20)
 
@@ -36,6 +40,7 @@ More apps will follow in the same style.
 - Moment about the tension reinforcement : M<sub>s1</sub> = |M| - N·y<sub>s1</sub>, μ = M<sub>s1</sub> / (b·d²·f<sub>cd</sub>)
 - μ ≤ μ<sub>lim</sub> = 0.295 : ζ = 0.5 + √(0.25 - μ/2), A<sub>s1</sub> = (M<sub>s1</sub>/z + N) / f<sub>yd</sub>
 - μ > μ<sub>lim</sub> : x is kept at 0.45·d and the remaining moment is taken by compression reinforcement A<sub>s2</sub> with lever arm d - d<sub>2</sub>
+- Assessment : x from the equilibrium F<sub>c</sub> + F<sub>s2</sub> = F<sub>s1</sub> - N with σ<sub>s</sub> = E<sub>s</sub>·ε<sub>s</sub> ≤ f<sub>yd</sub>, then M<sub>R</sub> = F<sub>c</sub>·z + F<sub>s2</sub>·(d - d<sub>2</sub>) + N·y<sub>s1</sub>
 - γ<sub>c</sub> = 1.5, γ<sub>s</sub> = 1.15, E<sub>s</sub> = 200 GPa, steel without hardening, c<sub>tot</sub> = d<sub>2</sub> = 5 cm
 
 ## Common conventions

@@ -134,6 +134,34 @@
     color: var(--muted);
   }
 
+  .mode-switch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border: 1px solid var(--brick);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 10px;
+  }
+
+  .mode-switch button {
+    border: 0;
+    background: var(--panel);
+    color: var(--brick);
+    padding: 8px 0;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .mode-switch button.active {
+    background: var(--brick);
+    color: var(--on-accent);
+  }
+
+  .hidden { display: none; }
+
+  #assessGroup { grid-column: 1 / -1; }
+
   .top-right { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
 
   .theme-switch { display: flex; gap: 6px; }
@@ -183,21 +211,21 @@
     background: var(--panel);
     border: 1px solid var(--line);
     border-radius: 8px;
-    padding: 10px 14px 12px 14px;
+    padding: 12px 14px 14px 14px;
     align-self: start;
   }
 
   .controls h2 {
     font-size: 15px;
     color: var(--head);
-    margin: 12px 0 6px 0;
-    padding-bottom: 3px;
+    margin: 18px 0 8px 0;
+    padding-bottom: 4px;
     border-bottom: 1px solid var(--line);
   }
 
   .controls h2:first-child { margin-top: 2px; }
 
-  .ctl { margin: 6px 0 10px 0; }
+  .ctl { margin: 10px 0 16px 0; }
 
   .ctl-head {
     display: flex;
@@ -340,7 +368,7 @@
     display: block;
     width: 100%;
     height: auto;
-    max-height: 64vh;
+    max-height: 74vh;
   }
 
   .lower {
@@ -353,18 +381,18 @@
   .numbers {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(205px, 1fr));
-    gap: 8px;
+    gap: 12px;
   }
 
   .card {
     background: var(--panel);
     border: 1px solid var(--line);
     border-radius: 8px;
-    padding: 6px 10px 8px 10px;
+    padding: 10px 12px 12px 12px;
   }
 
   .card h3 {
-    margin: 0 0 4px 0;
+    margin: 0 0 8px 0;
     font-size: 14px;
     color: var(--head);
   }
@@ -376,7 +404,7 @@
   }
 
   .card td {
-    padding: 1px 0;
+    padding: 3px 0;
     font-size: 14px;
     vertical-align: baseline;
   }
@@ -385,13 +413,23 @@
   .card td.val { text-align: right; font-weight: 600; white-space: nowrap; }
   .card td.unit { padding-left: 5px; white-space: nowrap; width: 1%; }
 
+  .card tr.hl td {
+    background: color-mix(in srgb, var(--brick) 16%, transparent);
+    color: var(--head);
+    font-weight: 700;
+    font-size: 15px;
+  }
+
+  .card tr.hl td.sym { padding-left: 5px; border-radius: 4px 0 0 4px; }
+  .card tr.hl td.unit { padding-right: 5px; border-radius: 0 4px 4px 0; }
+
   .card.wide { grid-column: span 2; }
 
-  .bars-line { font-size: 14px; margin-top: 3px; }
+  .bars-line { font-size: 14px; margin-top: 6px; }
 
   .check {
     font-size: 14px;
-    padding: 2px 0 2px 8px;
+    padding: 4px 0 4px 8px;
     border-left: 4px solid;
     margin: 3px 0;
   }
@@ -462,6 +500,10 @@
 
 <div class="app">
   <div class="side">
+  <div class="mode-switch" id="modeButtons">
+    <button type="button" data-mode="design" data-i18n="modeDesign"></button>
+    <button type="button" data-mode="assess" data-i18n="modeAssess"></button>
+  </div>
   <aside class="controls">
     <h2 data-i18n="grpSection"></h2>
     <div class="ctl">
@@ -492,8 +534,22 @@
       <div class="ctl-hint" data-i18n="steelHint"></div>
     </div>
 
+    <div id="assessGroup">
+      <h2 data-i18n="grpReinf"></h2>
+      <div class="ctl">
+        <div class="ctl-head"><span data-i18n="bars1Label"></span><output id="bars1Out"></output></div>
+        <input type="range" id="n1Range" min="2" max="8" step="1">
+        <div class="segmented" id="dia1Buttons" style="grid-template-columns: repeat(7, minmax(0, 1fr)); margin-top: 6px"></div>
+      </div>
+      <div class="ctl">
+        <div class="ctl-head"><span data-i18n="bars2Label"></span><output id="bars2Out"></output></div>
+        <input type="range" id="n2Range" min="0" max="8" step="1">
+        <div class="segmented" id="dia2Buttons" style="grid-template-columns: repeat(7, minmax(0, 1fr)); margin-top: 6px"></div>
+      </div>
+    </div>
+
     <h2 data-i18n="grpLoading"></h2>
-    <div class="ctl">
+    <div class="ctl" id="mCtl">
       <div class="ctl-head">
         <span data-i18n="mLabel"></span>
         <span class="num-row"><input type="number" id="mBox"><span class="unit">kNm</span></span>
@@ -534,7 +590,7 @@
 const I18N = {
   el: {
     title: 'Ορθογωνική διατομή σε κάμψη',
-    subtitle: 'Β. Κ. Παπανικολάου · Εργαστήριο Κατασκευών Οπλισμένου Σκυροδέματος και Φέρουσας Τοιχοποιίας, ΑΠΘ',
+    subtitle: 'Βασίλης Κ. Παπανικολάου · Εργαστήριο Κατασκευών Οπλισμένου Σκυροδέματος και Φέρουσας Τοιχοποιίας, ΑΠΘ',
     footer: '<b>Παραδοχές</b><br>EC2, ορθογωνικό διάγραμμα τάσεων<br>λ = 0.8, η = 1.0<br>γ<sub>c</sub> = 1.5, γ<sub>s</sub> = 1.15<br>c<sub>tot</sub> = d<sub>2</sub> = 5 cm',
     grpSection: 'Διατομή',
     bLabel: 'Πλάτος b',
@@ -561,6 +617,13 @@ const I18N = {
     capForces: 'Δυνάμεις F',
     steelScale: 'χάλυβας εκτός κλίμακας',
     accLabel: 'Συντελεστής α<sub>cc</sub>',
+    modeDesign: 'Διαστασιολόγηση',
+    modeAssess: 'Αποτίμηση',
+    bars1Label: 'Εφελκυόμενος A<sub>s1</sub>',
+    bars2Label: 'Θλιβόμενος A<sub>s2</sub>',
+    barsNone: 'κανένας',
+    nmMR: 'Ροπή αντοχής',
+    msgNoEquil: 'Δεν υπάρχει ισορροπία προέχουσας κάμψης για αυτή την αξονική δύναμη.',
     msgNothing: 'Δεν υπάρχει φόρτιση : δεν υπάρχει κάτι να διαστασιολογηθεί.',
     msgNotDominant: 'M<sub>s1</sub> ≤ 0 : η κάμψη δεν είναι προέχουσα, η μέθοδος δεν εφαρμόζεται.',
     msgNoTension: 'F<sub>s1</sub> ≤ 0 : με αυτή τη μέθοδο δεν απαιτείται εφελκυόμενος οπλισμός. Η περίπτωση είναι εκτός πεδίου της προέχουσας κάμψης.',
@@ -628,7 +691,7 @@ const I18N = {
   },
   en: {
     title: 'Rectangular section under flexure',
-    subtitle: 'V. K. Papanikolaou · Laboratory of Reinforced Concrete and Masonry Structures, AUTh',
+    subtitle: 'Vassilis K. Papanikolaou · Laboratory of Reinforced Concrete and Masonry Structures, AUTh',
     footer: '<b>Assumptions</b><br>EC2, rectangular stress block<br>λ = 0.8, η = 1.0<br>γ<sub>c</sub> = 1.5, γ<sub>s</sub> = 1.15<br>c<sub>tot</sub> = d<sub>2</sub> = 5 cm',
     grpSection: 'Section',
     bLabel: 'Width b',
@@ -655,6 +718,13 @@ const I18N = {
     capForces: 'Forces F',
     steelScale: 'steel not to scale',
     accLabel: 'Coefficient α<sub>cc</sub>',
+    modeDesign: 'Design',
+    modeAssess: 'Assessment',
+    bars1Label: 'Tension A<sub>s1</sub>',
+    bars2Label: 'Compression A<sub>s2</sub>',
+    barsNone: 'none',
+    nmMR: 'Moment resistance',
+    msgNoEquil: 'No equilibrium in dominant bending for this axial force.',
     msgNothing: 'No loading : there is nothing to design.',
     msgNotDominant: 'M<sub>s1</sub> ≤ 0 : bending is not dominant, the method does not apply.',
     msgNoTension: 'F<sub>s1</sub> ≤ 0 : no tension reinforcement is required by this method. The case is outside the scope of dominant bending.',
@@ -761,7 +831,12 @@ const state = {
   M: 150,
   N: 0,
   lang: 'en',
-  theme: 'brick'
+  theme: 'brick',
+  mode: 'design',
+  n1: 3,
+  dia1: 18,
+  n2: 0,
+  dia2: 14
 };
 
 // (2) Pure solver : rectangular section, design at the ultimate limit state (no DOM access)
@@ -923,6 +998,128 @@ function solveRectDesign(input) {
   return result;
 }
 
+// Bars given by the user in the assessment : area and fit in one layer
+
+const ASSESS_DIAMETERS = [12, 14, 16, 18, 20, 22, 25];
+
+function givenBars(n, dia, bM) {
+
+  const width = n * dia + (n - 1) * Math.max(dia, 20);
+  return { n, dia, area: n * Math.PI * dia * dia / 4 / 100, fits: width <= bM * 1000 - 2 * (C_NOM_MM + LINK_MM) };
+}
+
+// Pure solver : rectangular section, assessment (moment resistance for given reinforcement and axial force)
+
+function solveRectAssess(input) {
+
+  const { b, h, fck, fctm, N, d1, d2, bars1, bars2 } = input;
+  const fcd = (input.acc || ALPHA_CC) * fck / GAMMA_C * 1000;
+  const fyd = FYK / GAMMA_S * 1000;
+  const eyd = fyd / ES_KPA * 1000;
+  const d = h - d1;
+  const ys1 = h / 2 - d1;
+  const as1 = bars1.area / 1e4;
+  const as2 = bars2 ? bars2.area / 1e4 : 0;
+  const rhoMin = Math.max(0.26 * fctm / FYK, 0.0013);
+  const asMin = rhoMin * b * d;
+  const asMax = 0.04 * b * h;
+
+  const result = {
+    sectionType: 'rect',
+    problemType: 'assess',
+    status: 'design',
+    sagging: true,
+    caseB: as2 > 0,
+    material: { fck, fcd: fcd / 1000, fctm, fyd: fyd / 1000, eyd, ecu: EPS_CU2, ec2: EPS_C2 },
+    geometry: { b, h, d, d1, d2, ys1 },
+    load: { M: NaN, N, ms1: NaN },
+    muLim: MU_LIM,
+    mu: NaN, xi: NaN, zeta: NaN, omega: as1 * fyd / (b * d * fcd),
+    x: NaN, z: NaN, phiU: NaN,
+    strain: { c: -EPS_CU2, s1: NaN, s2: NaN, tensionFibre: NaN },
+    stress: { s1: NaN, s2: NaN },
+    forces: { Fc: NaN, Fs1: NaN, Fs2: 0 },
+    mLim: NaN, dM: NaN,
+    as1: as1 * 1e4, as2: as2 * 1e4, as1Req: as1 * 1e4,
+    rho1: as1 / (b * d), rho2: as2 / (b * d), rhoMin, asMin: asMin * 1e4, asMax: asMax * 1e4,
+    bars1, bars2,
+    levels: null,
+    forceList: [],
+    messages: [],
+    checks: []
+  };
+
+  // Steel stresses from the strain profile with the concrete at -3.5 ‰ (kPa)
+
+  const clampFyd = v => Math.max(-fyd, Math.min(fyd, v));
+  const sigma1 = x => clampFyd(ES_KPA * EPS_CU2 / 1000 * (d - x) / x);
+  const sigma2 = x => clampFyd(ES_KPA * EPS_CU2 / 1000 * (x - d2) / x);
+
+  // Force equilibrium : Fc + Fs2 - Fs1 + N = 0, increasing with x
+
+  const residual = x => 0.8 * x * b * fcd + as2 * sigma2(x) - as1 * sigma1(x) + N;
+  let lo = 1e-6;
+  let hi = d;
+
+  if (residual(lo) >= 0 || residual(hi) <= 0) {
+    result.status = 'notDominant';
+    result.messages.push({ level: 'warn', key: 'msgNoEquil' });
+    return result;
+  }
+
+  for (let i = 0; i < 80; i++) {
+    const mid = (lo + hi) / 2;
+
+    if (residual(mid) > 0) hi = mid; else lo = mid;
+  }
+
+  const x = (lo + hi) / 2;
+  const z = d - 0.4 * x;
+  const fc = 0.8 * x * b * fcd;
+  const fs1 = as1 * sigma1(x);
+  const fs2 = as2 * sigma2(x);
+  const ms1 = fc * z + fs2 * (d - d2);
+  const mR = ms1 + N * ys1;
+
+  if (mR <= 1e-9) {
+    result.status = 'notDominant';
+    result.messages.push({ level: 'warn', key: 'msgNoEquil' });
+    return result;
+  }
+
+  result.load = { M: mR, N, ms1 };
+  result.mu = ms1 / (b * d * d * fcd);
+  result.xi = x / d;
+  result.zeta = z / d;
+  result.x = x;
+  result.z = z;
+  result.phiU = EPS_CU2 / 1000 / x;
+  result.strain.s1 = EPS_CU2 * (d - x) / x;
+  result.strain.s2 = as2 > 0 ? -EPS_CU2 * (x - d2) / x : NaN;
+  result.strain.tensionFibre = EPS_CU2 * (h - x) / x;
+  result.stress.s1 = sigma1(x) / 1000;
+  result.stress.s2 = as2 > 0 ? -sigma2(x) / 1000 : NaN;
+  result.forces = { Fc: fc, Fs1: fs1, Fs2: fs2 };
+  result.levels = { x, block: 0.8 * x, fc: 0.4 * x, as1: d, as2: as2 > 0 ? d2 : null };
+  result.forceList = [
+    { id: 'Fc', value: fc, depth: 0.4 * x, kind: 'concrete' },
+    { id: 'Fs1', value: fs1, depth: d, kind: 'tension' }
+  ];
+
+  if (as2 > 0) result.forceList.push({ id: 'Fs2', value: Math.abs(fs2), depth: d2, kind: fs2 >= 0 ? 'compression' : 'tension' });
+
+  const xiYield = EPS_CU2 / (EPS_CU2 + eyd);
+  const layersFit = bars1.fits && (!bars2 || bars2.fits);
+  result.checks = [
+    { key: 'chkXi45', status: result.xi <= XI_LIM + 1e-9 ? 'ok' : 'fail' },
+    { key: 'chkXi617', status: result.xi <= xiYield ? 'ok' : 'fail' },
+    { key: 'chkRhoMin', status: result.as1 >= result.asMin ? 'ok' : 'warn' },
+    { key: 'chkAsMax', status: result.as1 + result.as2 <= result.asMax ? 'ok' : 'fail' },
+    { key: layersFit ? 'chkLayer' : 'chkLayerNo', status: layersFit ? 'ok' : 'warn' }
+  ];
+  return result;
+}
+
 // Fixed ranges of the loading sliders
 
 function loadRanges() {
@@ -967,9 +1164,8 @@ function ss(base, sub) {
 // (3) Drawing of the main SVG from a generic result structure
 
 const VB_W = 1500;
-const VB_H = 566;
-const PX_PER_CM = 3.6;
-const Y_TOP = 104;
+const PX_PER_CM = 4.4;
+const Y_TOP = 86;
 const CAPTION_Y = 22;
 const COLS = {
   section: { x0: 0, x1: 375, cx: 185 },
@@ -1212,7 +1408,7 @@ function drawSideColumn(out, g, r) {
     momentArc(out, xr + 14, ym, 34, false, r.sagging);
   }
 
-  svgText(out, col.cx, g.yTop - 30, `M = ${fmt(M, 1)} kNm`, { anchor: 'middle', size: 15, bold: true });
+  svgText(out, col.cx, g.yTop - 26, `${r.problemType === 'assess' ? ss('M', 'R') : 'M'} = ${fmt(M, 1)} kNm`, { anchor: 'middle', size: 15, bold: true });
 
   if (Math.abs(N) > 1e-9) {
     const tension = N > 0;
@@ -1234,7 +1430,7 @@ function drawSideColumn(out, g, r) {
   dimVertical(out, xl + 14, g.yComp, yx);
   svgText(out, xl + 22, g.pastLevel(yx, 3), `x = ${fmt(r.x * 100, 1)} cm`, { size: 14 });
 
-  if (r.caseB) svgText(out, xl + 22, g.pastLevel(yx, 20), '(x = 0.45d)', { size: 13, cls: 'brick' });
+  if (r.caseB && r.problemType === 'design') svgText(out, xl + 22, g.pastLevel(yx, 20), '(x = 0.45d)', { size: 13, cls: 'brick' });
 }
 
 function drawStrainColumn(out, g, r) {
@@ -1306,13 +1502,13 @@ function drawStressColumn(out, g, r) {
   svgText(out, x0 - 14, g.pastLevel(yBlock, 3), `0.8x = ${fmt(r.levels.block * 100, 1)} cm`, { anchor: 'end', size: 13 });
 
   const y1 = g.lev(r.levels.as1);
-  svgLine(out, x0, y1, x0 - wSteel, y1, COLOR.steel, 7);
+  svgLine(out, x0, y1, x0 - wSteel * r.stress.s1 / r.material.fyd, y1, COLOR.steel, 7);
   svgText(out, x0 - 4, g.dir > 0 ? y1 - 9 : y1 + 21, `${ss('σ', 's1')} = ${fmt(r.stress.s1, 1)} MPa`, { anchor: 'end', cls: 'red', size: 15 });
 
   if (r.levels.as2 !== null) {
     const y2 = g.lev(r.levels.as2);
     const len = wSteel * Math.abs(r.stress.s2) / r.material.fyd;
-    svgLine(out, x0, y2, x0 + len, y2, COLOR.steel, 7);
+    svgLine(out, x0, y2, x0 + (r.stress.s2 <= 0 ? len : -len), y2, COLOR.steel, 7);
     svgText(out, x0 - 14, y2 + 5, `${ss('σ', 's2')} = ${fmt(r.stress.s2, 1)} MPa`, { anchor: 'end', cls: 'red', size: 14 });
   }
 }
@@ -1431,7 +1627,11 @@ function renderNumbers(r) {
       [hs('d', '2'), fmt(geo.d2 * 100, 1), 'cm', 'nmD2'],
       [hs('y', 's1'), fmt(geo.ys1 * 100, 1), 'cm', 'nmYs1']
     ] },
-    { title: 'grpLoad', rows: [
+    { title: 'grpLoad', rows: r.problemType === 'assess' ? [
+      ['N', fmtSigned(r.load.N, 1), 'kN', 'nmN'],
+      [hs('M', 's1'), val(r.load.ms1, 1), 'kNm', 'nmMs1'],
+      [hs('M', 'R') + ' = ' + hs('M', 's1') + ' + N·' + hs('y', 's1'), val(r.load.M, 1), 'kNm', 'nmMR', ok]
+    ] : [
       ['M', fmt(r.load.M, 1), 'kNm', 'nmM'],
       ['N', fmtSigned(r.load.N, 1), 'kN', 'nmN'],
       [hs('M', 's1') + ' = |M| - N·' + hs('y', 's1'), fmt(r.load.ms1, 1), 'kNm', 'nmMs1']
@@ -1465,13 +1665,13 @@ function renderNumbers(r) {
     ] }
   ];
 
-  const rowHtml = row => (ok && row[1] === '-') ? '' : `<tr title="${t(row[3])}"><td class="sym">${row[0]}</td><td class="val">${row[1]}</td><td class="unit">${row[2]}</td></tr>`;
+  const rowHtml = row => (ok && row[1] === '-') ? '' : `<tr${row[4] ? ' class="hl"' : ''} title="${t(row[3])}"><td class="sym">${row[0]}</td><td class="val">${row[1]}</td><td class="unit">${row[2]}</td></tr>`;
   let html = groups.map(gr => `<div class="card"><h3>${t(gr.title)}</h3><table>${gr.rows.map(rowHtml).join('')}</table></div>`).join('');
 
   // Reinforcement card with the indicative bars
 
   const reinfRows = [
-    [hs('A', 's1'), val(r.as1, 2), 'cm²', 'nmAs1'],
+    [hs('A', 's1'), val(r.as1, 2), 'cm²', 'nmAs1', ok && r.problemType === 'design'],
     [hs('A', 's2'), ok ? fmt(r.as2, 2) : '-', 'cm²', 'nmAs2'],
     [hs('ρ', '1'), val(r.rho1 * 1000, 2), '‰', 'nmRho1'],
     [hs('ρ', '2'), ok ? fmt(r.rho2 * 1000, 2) : '-', '‰', 'nmRho2'],
@@ -1481,7 +1681,7 @@ function renderNumbers(r) {
   ];
   let barsHtml = '';
 
-  if (ok) {
+  if (ok && r.problemType === 'design') {
     const barText = (bars, sym) => {
       return `<div class="bars-line">${sym} : <b>${bars.n}Ø${bars.dia} = ${fmt(bars.area, 2)} cm²</b> ≥ ${fmt(bars.required, 2)} cm²</div>`;
     };
@@ -1512,7 +1712,7 @@ function renderStatus(r) {
 
   let html = Math.abs(r.load.M) > 1e-9 ? `<span class="sense">${t(r.sagging ? 'sagging' : 'hogging')}</span>` : '';
 
-  if (isDesigned(r) && r.caseB) html += `<span class="badge">${t('badgeB')}</span>`;
+  if (isDesigned(r) && r.caseB && r.problemType === 'design') html += `<span class="badge">${t('badgeB')}</span>`;
 
   r.messages.forEach(msg => { html += `<span class="msg ${msg.level}">${t(msg.key)}</span>`; });
   return html;
@@ -1523,12 +1723,18 @@ function renderStatus(r) {
 function buildInput() {
 
   const cls = CONCRETE_CLASSES[state.classIndex];
-  return { b: state.b / 100, h: state.h / 100, fck: cls.fck, fctm: cls.fctm, acc: state.acc, M: state.M, N: state.M === 0 ? 0 : state.N, d1: D1, d2: D2 };
+  return { b: state.b / 100, h: state.h / 100, fck: cls.fck, fctm: cls.fctm, acc: state.acc, M: state.M, N: (state.mode === 'design' && state.M === 0) ? 0 : state.N, d1: D1, d2: D2 };
 }
 
 function computeAll() {
 
-  return solveRectDesign(buildInput());
+  const input = buildInput();
+
+  if (state.mode === 'design') return solveRectDesign(input);
+
+  input.bars1 = givenBars(state.n1, state.dia1, input.b);
+  input.bars2 = state.n2 > 0 ? givenBars(state.n2, state.dia2, input.b) : null;
+  return solveRectAssess(input);
 }
 
 if (typeof document !== 'undefined') {
@@ -1539,7 +1745,8 @@ if (typeof document !== 'undefined') {
     nRange: $('nRange'), nBox: $('nBox'), nMinOut: $('nMinOut'), nMaxOut: $('nMaxOut'),
     nReset: $('nReset'), nCtl: $('nCtl'), clsButtons: $('clsButtons'), accButtons: $('accButtons'),
     statusBar: $('statusBar'), drawing: $('drawing'), numbers: $('numbers'),
-    langEl: $('langEl'), langEn: $('langEn'), themeButtons: $('themeButtons')
+    langEl: $('langEl'), langEn: $('langEn'), themeButtons: $('themeButtons'), modeButtons: $('modeButtons'), assessGroup: $('assessGroup'), mCtl: $('mCtl'),
+    n1Range: $('n1Range'), n2Range: $('n2Range'), dia1Buttons: $('dia1Buttons'), dia2Buttons: $('dia2Buttons'), bars1Out: $('bars1Out'), bars2Out: $('bars2Out')
   };
   let ranges = loadRanges(state);
 
@@ -1557,7 +1764,15 @@ if (typeof document !== 'undefined') {
 
     // Without a bending moment the axial force is inactive
 
-    const noMoment = state.M === 0;
+    const assess = state.mode === 'assess';
+    Array.from(el.modeButtons.children).forEach(btn => btn.classList.toggle('active', btn.dataset.mode === state.mode));
+    el.assessGroup.classList.toggle('hidden', !assess);
+    el.mCtl.classList.toggle('hidden', assess);
+    el.bars1Out.textContent = `${state.n1}Ø${state.dia1}`;
+    el.bars2Out.textContent = state.n2 > 0 ? `${state.n2}Ø${state.dia2}` : t('barsNone');
+    Array.from(el.dia1Buttons.children).forEach(btn => btn.classList.toggle('active', +btn.dataset.dia === state.dia1));
+    Array.from(el.dia2Buttons.children).forEach(btn => btn.classList.toggle('active', +btn.dataset.dia === state.dia2));
+    const noMoment = !assess && state.M === 0;
     el.nCtl.classList.toggle('disabled', noMoment);
     el.nRange.disabled = noMoment;
     el.nBox.disabled = noMoment;
@@ -1661,6 +1876,30 @@ if (typeof document !== 'undefined') {
 
   el.langEl.addEventListener('click', () => setLanguage('el'));
   el.langEn.addEventListener('click', () => setLanguage('en'));
+
+  // Design or assessment, and the bars of the assessment
+
+  Array.from(el.modeButtons.children).forEach(btn => btn.addEventListener('click', () => { state.mode = btn.dataset.mode; update(); }));
+
+  const addDiameterButtons = (container, key) => {
+
+    ASSESS_DIAMETERS.forEach(dia => {
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = dia;
+      btn.dataset.dia = dia;
+      btn.addEventListener('click', () => { state[key] = dia; update(); });
+      container.appendChild(btn);
+    });
+  };
+
+  addDiameterButtons(el.dia1Buttons, 'dia1');
+  addDiameterButtons(el.dia2Buttons, 'dia2');
+  el.n1Range.value = state.n1;
+  el.n2Range.value = state.n2;
+  el.n1Range.addEventListener('input', () => { state.n1 = +el.n1Range.value; update(); });
+  el.n2Range.addEventListener('input', () => { state.n2 = +el.n2Range.value; update(); });
 
   // Colour theme : the drawing reads the same CSS variables, so no redraw is needed
 
