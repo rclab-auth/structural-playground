@@ -417,7 +417,6 @@
     background: color-mix(in srgb, var(--brick) 16%, transparent);
     color: var(--head);
     font-weight: 700;
-    font-size: 15px;
   }
 
   .card tr.hl td.sym { padding-left: 5px; border-radius: 4px 0 0 4px; }
@@ -1630,7 +1629,7 @@ function renderNumbers(r) {
     { title: 'grpLoad', rows: r.problemType === 'assess' ? [
       ['N', fmtSigned(r.load.N, 1), 'kN', 'nmN'],
       [hs('M', 's1'), val(r.load.ms1, 1), 'kNm', 'nmMs1'],
-      [hs('M', 'R') + ' = ' + hs('M', 's1') + ' + N·' + hs('y', 's1'), val(r.load.M, 1), 'kNm', 'nmMR', ok]
+      [hs('M', 'R'), val(r.load.M, 1), 'kNm', 'nmMR', ok]
     ] : [
       ['M', fmt(r.load.M, 1), 'kNm', 'nmM'],
       ['N', fmtSigned(r.load.N, 1), 'kN', 'nmN'],
