@@ -1,6 +1,6 @@
 # Concrete Playground
 
-Interactive single-page web apps for teaching the design of reinforced concrete structures to Eurocode 2. Move a slider and the section, the strain and stress profiles, the internal forces and every number follow at once.
+Interactive single-page web apps for teaching the design of reinforced concrete structures to Eurocodes. Move a slider and the section, the strain and stress profiles, the internal forces and every number follow at once.
 
 Each app is one self-contained HTML file : no installation, no server, no internet connection. Download the file and open it in Chrome (or any modern browser).
 
