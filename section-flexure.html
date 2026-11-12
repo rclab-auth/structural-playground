@@ -50,6 +50,7 @@
   }
 
   :root[data-theme="dark"] {
+    color-scheme: dark;
     --page: #16181c;
     --panel: #1f2227;
     --ink: #e6e9ee;
@@ -77,6 +78,7 @@
   }
 
   :root[data-theme="blueprint"] {
+    color-scheme: dark;
     --page: #0c2238;
     --panel: #0f2a44;
     --ink: #eaf4ff;
@@ -164,18 +166,18 @@
 
   .top-right { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
 
-  .theme-switch { display: flex; gap: 6px; }
+  .theme-switch { display: flex; gap: 8px; }
 
   .theme-switch button {
     width: 20px;
     height: 20px;
     padding: 0;
     border-radius: 50%;
-    border: 2px solid var(--border);
+    border: 2px solid #000000;
     cursor: pointer;
   }
 
-  .theme-switch button.active { border-color: var(--ink); }
+  .theme-switch button.active { border-color: #ffffff; outline: 2px solid #000000; outline-offset: 0; }
 
   .lang-switch {
     display: flex;
@@ -270,6 +272,8 @@
     background: var(--panel);
     color: var(--ink);
   }
+
+  input[type=number]::-webkit-inner-spin-button { margin: 0 3px 0 6px; }
 
   .num-row {
     display: flex;
