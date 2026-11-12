@@ -1404,7 +1404,7 @@ function drawSideColumn(out, g, r) {
   const N = r.load.N;
 
   if (Math.abs(M) > 1e-9) {
-    momentArc(out, xr + 14, ym, 34, false, r.sagging);
+    momentArc(out, xr + 26, ym, 34, false, r.sagging);
   }
 
   svgText(out, col.cx, g.yTop - 26, `${r.problemType === 'assess' ? ss('M', 'R') : 'M'} = ${fmt(M, 1)} kNm`, { anchor: 'middle', size: 15, bold: true });
@@ -1412,8 +1412,8 @@ function drawSideColumn(out, g, r) {
   if (Math.abs(N) > 1e-9) {
     const tension = N > 0;
     const len = 42;
-    const rightFrom = tension ? xr : xr + len;
-    const rightTo = tension ? xr + len : xr + 2;
+    const rightFrom = tension ? xr + 12 : xr + 12 + len;
+    const rightTo = tension ? xr + 12 + len : xr + 12;
     svgLine(out, rightFrom, ym, rightTo, ym, COLOR.ink, 2.2, ' marker-end="url(#ahDark)"');
     svgText(out, col.cx, g.yBot + 26, `N = ${fmtSigned(N, 1)} kN`, { anchor: 'middle', size: 15, bold: true });
   }
