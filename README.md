@@ -45,6 +45,7 @@ More apps will follow in the same style.
 - Positive moment : tension at the bottom. Negative moment : the drawing is mirrored
 - Lengths in cm, areas in cm², forces in kN, moments in kNm, stresses in MPa, strains in ‰
 - English and Greek interface (EN / GR switch at the top right)
+- Four colour themes, chosen with the round buttons at the top right : Brick, Slate, Dark and Blueprint
 
 ## Disclaimer
 

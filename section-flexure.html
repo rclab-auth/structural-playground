@@ -19,8 +19,89 @@
     --ok: #2e7d32;
     --amber: #b26a00;
     --fail: #c62828;
+    --border: #cdb9aa;
+    --guide: #b8a497;
+    --dim: #5b4d45;
+    --steel-ink: #b00000;
+    --on-accent: #ffffff;
+    --info-bg: #f3ede6;
+    --warn-bg: #fff4e0;
+    --warn-ink: #6b4000;
+    --fail-bg: #fdeaea;
+    --fail-ink: #8e1b1b;
+    --ok-ink: #1f5a23;
   }
 
+  :root[data-theme="slate"] {
+    --page: #f4f6f9;
+    --panel: #ffffff;
+    --ink: #1f2933;
+    --muted: #66727f;
+    --head: #1f3f5f;
+    --brick: #2f5d8a;
+    --concrete: #e3e8ee;
+    --comp: #c3cedb;
+    --steel: #d40000;
+    --line: #d5dde6;
+    --border: #b9c4d0;
+    --guide: #9aa7b5;
+    --dim: #4a5562;
+    --info-bg: #eaeff4;
+  }
+
+  :root[data-theme="dark"] {
+    --page: #16181c;
+    --panel: #1f2227;
+    --ink: #e6e9ee;
+    --muted: #9aa3ad;
+    --head: #9cc4ee;
+    --brick: #7fb2e5;
+    --concrete: #3a4048;
+    --comp: #56606c;
+    --steel: #ff5a4f;
+    --line: #343941;
+    --ok: #6cc070;
+    --amber: #e0a445;
+    --fail: #ff6b6b;
+    --border: #4a515b;
+    --guide: #5b636e;
+    --dim: #b3bcc6;
+    --steel-ink: #ff7a70;
+    --on-accent: #10151b;
+    --info-bg: #2a2f36;
+    --warn-bg: #3a3020;
+    --warn-ink: #f0c680;
+    --fail-bg: #3d2424;
+    --fail-ink: #ff9c9c;
+    --ok-ink: #9fd8a2;
+  }
+
+  :root[data-theme="blueprint"] {
+    --page: #0c2238;
+    --panel: #0f2a44;
+    --ink: #eaf4ff;
+    --muted: #9bb8d3;
+    --head: #bfe0ff;
+    --brick: #9fd0ff;
+    --concrete: #1d4468;
+    --comp: #2f6394;
+    --steel: #ff7b6b;
+    --line: #1f4567;
+    --ok: #7fd68a;
+    --amber: #ffc66b;
+    --fail: #ff8a8a;
+    --border: #3a638a;
+    --guide: #3f6a92;
+    --dim: #b9d3ea;
+    --steel-ink: #ff9a8c;
+    --on-accent: #0c2238;
+    --info-bg: #163656;
+    --warn-bg: #3b3a2a;
+    --warn-ink: #ffd899;
+    --fail-bg: #4a2a34;
+    --fail-ink: #ffb3b3;
+    --ok-ink: #a8e6b0;
+  }
   * { box-sizing: border-box; }
 
   html, body {
@@ -53,6 +134,21 @@
     color: var(--muted);
   }
 
+  .top-right { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+
+  .theme-switch { display: flex; gap: 6px; }
+
+  .theme-switch button {
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    cursor: pointer;
+  }
+
+  .theme-switch button.active { border-color: var(--ink); }
+
   .lang-switch {
     display: flex;
     border: 1px solid var(--brick);
@@ -73,7 +169,7 @@
 
   .lang-switch button.active {
     background: var(--brick);
-    color: #fff;
+    color: var(--on-accent);
   }
 
   .app {
@@ -139,10 +235,12 @@
     width: 92px;
     font-size: 15px;
     padding: 2px 4px;
-    border: 1px solid #cdb9aa;
+    border: 1px solid var(--border);
     border-radius: 4px;
     text-align: right;
     font-variant-numeric: tabular-nums;
+    background: var(--panel);
+    color: var(--ink);
   }
 
   .num-row {
@@ -160,8 +258,8 @@
   }
 
   .segmented button {
-    border: 1px solid #cdb9aa;
-    background: #fff;
+    border: 1px solid var(--border);
+    background: var(--panel);
     color: var(--ink);
     padding: 4px 0;
     border-radius: 4px;
@@ -173,13 +271,13 @@
   .segmented button.active {
     background: var(--brick);
     border-color: var(--brick);
-    color: #fff;
+    color: var(--on-accent);
     font-weight: 600;
   }
 
   .small-btn {
     border: 1px solid var(--brick);
-    background: #fff;
+    background: var(--panel);
     color: var(--brick);
     border-radius: 4px;
     padding: 1px 8px;
@@ -207,7 +305,7 @@
 
   .badge {
     background: var(--brick);
-    color: #fff;
+    color: var(--on-accent);
     padding: 3px 10px;
     border-radius: 12px;
     font-size: 14px;
@@ -227,9 +325,9 @@
     border-left: 4px solid;
   }
 
-  .msg.info { background: #f3ede6; border-color: var(--muted); }
-  .msg.warn { background: #fff4e0; border-color: var(--amber); color: #6b4000; }
-  .msg.fail { background: #fdeaea; border-color: var(--fail); color: #8e1b1b; }
+  .msg.info { background: var(--info-bg); border-color: var(--muted); }
+  .msg.warn { background: var(--warn-bg); border-color: var(--amber); color: var(--warn-ink); }
+  .msg.fail { background: var(--fail-bg); border-color: var(--fail); color: var(--fail-ink); }
 
   .drawing {
     background: var(--panel);
@@ -300,10 +398,10 @@
 
   .ctl.disabled { opacity: 0.4; }
 
-  .check.ok { border-color: var(--ok); color: #1f5a23; }
-  .check.warn { border-color: var(--amber); color: #6b4000; }
-  .check.fail { border-color: var(--fail); color: #8e1b1b; }
-  .check.na { border-color: #cfc3ba; color: var(--muted); }
+  .check.ok { border-color: var(--ok); color: var(--ok-ink); }
+  .check.warn { border-color: var(--amber); color: var(--warn-ink); }
+  .check.fail { border-color: var(--fail); color: var(--fail-ink); }
+  .check.na { border-color: var(--border); color: var(--muted); }
 
   .side { align-self: start; min-width: 0; }
 
@@ -319,12 +417,12 @@
   svg .lbl {
     fill: var(--ink);
     paint-order: stroke;
-    stroke: #ffffff;
+    stroke: var(--panel);
     stroke-width: 4px;
     stroke-linejoin: round;
   }
 
-  svg .lbl.red { fill: #b00000; }
+  svg .lbl.red { fill: var(--steel-ink); }
   svg .lbl.brick { fill: var(--brick); }
   svg .lbl.head { fill: var(--head); font-weight: 700; }
   svg .lbl.muted { fill: var(--muted); }
@@ -348,9 +446,17 @@
     <h1 data-i18n="title"></h1>
     <div class="subtitle" data-i18n="subtitle"></div>
   </div>
+  <div class="top-right">
+  <div class="theme-switch" id="themeButtons">
+    <button type="button" data-theme="brick" title="Brick" aria-label="Brick" style="background: #9c3b26"></button>
+    <button type="button" data-theme="slate" title="Slate" aria-label="Slate" style="background: #2f5d8a"></button>
+    <button type="button" data-theme="dark" title="Dark" aria-label="Dark" style="background: #1f2227"></button>
+    <button type="button" data-theme="blueprint" title="Blueprint" aria-label="Blueprint" style="background: #0f2a44"></button>
+  </div>
   <div class="lang-switch">
     <button type="button" id="langEn">EN</button>
     <button type="button" id="langEl">GR</button>
+  </div>
   </div>
 </header>
 
@@ -654,7 +760,8 @@ const state = {
   acc: 0.85,
   M: 150,
   N: 0,
-  lang: 'en'
+  lang: 'en',
+  theme: 'brick'
 };
 
 // (2) Pure solver : rectangular section, design at the ultimate limit state (no DOM access)
@@ -872,14 +979,14 @@ const COLS = {
   forces: { x0: 1215, x1: 1500, cx: 1357, axis: 1425 }
 };
 const COLOR = {
-  ink: '#2b2421',
-  brick: '#9c3b26',
-  head: '#6e2a1c',
-  steel: '#d40000',
-  concrete: '#f0e2d6',
-  comp: '#e3c2ab',
-  guide: '#b8a497',
-  dim: '#5b4d45'
+  ink: 'var(--ink)',
+  brick: 'var(--brick)',
+  head: 'var(--head)',
+  steel: 'var(--steel)',
+  concrete: 'var(--concrete)',
+  comp: 'var(--comp)',
+  guide: 'var(--guide)',
+  dim: 'var(--dim)'
 };
 
 // Approximate boxes of every label, kept for the overlap self check
@@ -1140,8 +1247,8 @@ function drawStrainColumn(out, g, r) {
   const xComp = x0 + EPS_CU2 * scale;
   const x1 = x0 - r.strain.s1 * scale;
   const xBot = x0 - eBot * scale;
-  svgPoly(out, [[x0, g.yComp], [xComp, g.yComp], [x0, yx]], 'rgba(156,59,38,0.18)', 'none');
-  svgPoly(out, [[x0, yx], [x1, y1], [x0, y1]], 'rgba(156,59,38,0.10)', 'none');
+  svgPoly(out, [[x0, g.yComp], [xComp, g.yComp], [x0, yx]], 'color-mix(in srgb, var(--brick) 18%, transparent)', 'none');
+  svgPoly(out, [[x0, yx], [x1, y1], [x0, y1]], 'color-mix(in srgb, var(--brick) 10%, transparent)', 'none');
   svgLine(out, x0, g.yTop - 6, x0, g.yBot + 6, COLOR.ink, 1.3);
   svgLine(out, xComp, g.yComp, x0, g.yComp, COLOR.brick, 1.5);
   svgLine(out, x0, y1, x1, y1, COLOR.brick, 1.5);
@@ -1178,7 +1285,7 @@ function drawStressColumn(out, g, r) {
   const wSteel = 70;
   const yBlock = g.lev(r.levels.block);
   const yx = g.lev(r.levels.x);
-  svgRect(out, x0, Math.min(g.yComp, yBlock), wConcrete, Math.abs(yBlock - g.yComp), 'rgba(156,59,38,0.30)', ` stroke="${COLOR.brick}" stroke-width="1.5"`);
+  svgRect(out, x0, Math.min(g.yComp, yBlock), wConcrete, Math.abs(yBlock - g.yComp), 'color-mix(in srgb, var(--brick) 30%, transparent)', ` stroke="${COLOR.brick}" stroke-width="1.5"`);
 
   // Parabola-rectangle of EC2 over the depth x, thin, for comparison
 
@@ -1432,7 +1539,7 @@ if (typeof document !== 'undefined') {
     nRange: $('nRange'), nBox: $('nBox'), nMinOut: $('nMinOut'), nMaxOut: $('nMaxOut'),
     nReset: $('nReset'), nCtl: $('nCtl'), clsButtons: $('clsButtons'), accButtons: $('accButtons'),
     statusBar: $('statusBar'), drawing: $('drawing'), numbers: $('numbers'),
-    langEl: $('langEl'), langEn: $('langEn')
+    langEl: $('langEl'), langEn: $('langEn'), themeButtons: $('themeButtons')
   };
   let ranges = loadRanges(state);
 
@@ -1554,6 +1661,35 @@ if (typeof document !== 'undefined') {
 
   el.langEl.addEventListener('click', () => setLanguage('el'));
   el.langEn.addEventListener('click', () => setLanguage('en'));
+
+  // Colour theme : the drawing reads the same CSS variables, so no redraw is needed
+
+  const THEMES = ['brick', 'slate', 'dark', 'blueprint'];
+
+  const applyTheme = () => {
+
+    document.documentElement.dataset.theme = state.theme;
+    Array.from(el.themeButtons.children).forEach(btn => btn.classList.toggle('active', btn.dataset.theme === state.theme));
+  };
+
+  Array.from(el.themeButtons.children).forEach(btn => btn.addEventListener('click', () => {
+
+    state.theme = btn.dataset.theme;
+
+    try { localStorage.setItem('concretePlayground.theme', state.theme); } catch (e) { /* storage unavailable */ }
+
+    applyTheme();
+  }));
+
+  try {
+    const savedTheme = localStorage.getItem('concretePlayground.theme');
+
+    if (THEMES.includes(savedTheme)) state.theme = savedTheme;
+  } catch (e) {
+    state.theme = 'brick';
+  }
+
+  applyTheme();
 
   try {
     const saved = localStorage.getItem('concretePlayground.lang');
