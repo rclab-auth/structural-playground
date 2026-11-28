@@ -1,16 +1,16 @@
-# Concrete Playground
+# Structural Playground
 
-Interactive single-page web apps for teaching the design of reinforced concrete structures to Eurocodes. Move a slider and the drawing and every number follow at once.
+Interactive single-page web apps for teaching structural engineering : strength of materials, reinforced concrete and other courses of the civil engineering curriculum. Move a slider and the drawing and every number follow at once.
 
 Each app is one self-contained HTML file : no installation, no server, no internet connection. Download the file and open it in Chrome (or any modern browser).
 
 ## Apps
 
-| App | File | What it shows |
-|---|---|---|
-| Rectangular section under flexure | [section-flexure.html](section-flexure.html) | Design and assessment of a rectangular section in bending with or without a small axial force, at the ultimate limit state. Cross-section, side view, strain profile, stress profile and internal forces on common levels, with compression reinforcement when ξ would exceed 0.45 |
+| Subject | App | File | What it shows |
+|---|---|---|---|
+| Reinforced concrete | Rectangular section under flexure | [section-flexure.html](section-flexure.html) | Design and assessment of a rectangular section in bending with or without a small axial force, at the ultimate limit state. Cross-section, side view, strain profile, stress profile and internal forces on common levels, with compression reinforcement when ξ would exceed 0.45 |
 
-More apps will follow in the same style.
+More apps will follow in the same style, for reinforced concrete and for other subjects such as strength of materials.
 
 ## Rectangular section under flexure
 
@@ -35,6 +35,7 @@ Two modes, chosen with the buttons above the controls : **Design** (M and N give
 
 **Method**
 
+- Eurocode 2 (EN 1992-1-1), concrete classes up to C50/60
 - Concrete fails first : ε<sub>c</sub> = -3.5 ‰ at the extreme compression fibre
 - Equivalent rectangular stress block, λ = 0.8, η = 1.0 : F<sub>c</sub> = 0.8·x·b·f<sub>cd</sub> at 0.4·x, z = d - 0.4·x
 - Moment about the tension reinforcement : M<sub>s1</sub> = |M| - N·y<sub>s1</sub>, μ = M<sub>s1</sub> / (b·d²·f<sub>cd</sub>)
@@ -45,10 +46,10 @@ Two modes, chosen with the buttons above the controls : **Design** (M and N give
 
 ## Common conventions
 
-- Eurocode 2 (EN 1992-1-1), concrete classes up to C50/60
-- Compression negative, tension positive. In the profiles tension is drawn to the left and compression to the right
-- Positive moment : tension at the bottom. Negative moment : the drawing is mirrored
-- Lengths in cm, areas in cm², forces in kN, moments in kNm, stresses in MPa, strains in ‰
+- Design apps follow the Eurocodes. Each app states its code, assumptions and method in its own section above
+- Compression negative, tension positive. In profiles tension is drawn to the left and compression to the right
+- Positive bending moment : tension at the bottom. Negative moment : the drawing is mirrored
+- Section dimensions in cm, forces in kN, moments in kNm, stresses in MPa, strains in ‰
 - English and Greek interface (EN / GR switch at the top right)
 - Four colour themes, chosen with the round buttons at the top right : Brick, Slate, Dark and Blueprint
 
