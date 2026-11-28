@@ -6,13 +6,17 @@ Each app is one self-contained HTML file : no installation, no server, no intern
 
 ## Apps
 
+Each app has its own chapter below, complete on its own : subject, inputs, outputs, method and assumptions.
+
 | Subject | App | File | What it shows |
 |---|---|---|---|
-| Reinforced concrete | Rectangular section under flexure | [section-flexure.html](section-flexure.html) | Design and assessment of a rectangular section in bending with or without a small axial force, at the ultimate limit state. Cross-section, side view, strain profile, stress profile and internal forces on common levels, with compression reinforcement when ξ would exceed 0.45 |
+| Reinforced concrete | [Rectangular section under flexure](#rectangular-section-under-flexure) | [section-flexure.html](section-flexure.html) | Design and assessment of a rectangular section in bending with or without a small axial force, at the ultimate limit state. Cross-section, side view, strain profile, stress profile and internal forces on common levels, with compression reinforcement when ξ would exceed 0.45 |
 
 More apps will follow in the same style, for reinforced concrete and for other subjects such as strength of materials.
 
 ## Rectangular section under flexure
+
+**Subject :** reinforced concrete · **File :** [section-flexure.html](section-flexure.html) · **Code :** Eurocode 2 (EN 1992-1-1)
 
 Two modes, chosen with the buttons above the controls : **Design** (M and N given, reinforcement required) and **Assessment** (reinforcement and N given, moment resistance M<sub>R</sub> required).
 
@@ -35,7 +39,7 @@ Two modes, chosen with the buttons above the controls : **Design** (M and N give
 
 **Method**
 
-- Eurocode 2 (EN 1992-1-1), concrete classes up to C50/60
+- Concrete classes up to C50/60
 - Concrete fails first : ε<sub>c</sub> = -3.5 ‰ at the extreme compression fibre
 - Equivalent rectangular stress block, λ = 0.8, η = 1.0 : F<sub>c</sub> = 0.8·x·b·f<sub>cd</sub> at 0.4·x, z = d - 0.4·x
 - Moment about the tension reinforcement : M<sub>s1</sub> = |M| - N·y<sub>s1</sub>, μ = M<sub>s1</sub> / (b·d²·f<sub>cd</sub>)
@@ -46,7 +50,7 @@ Two modes, chosen with the buttons above the controls : **Design** (M and N give
 
 ## Common conventions
 
-- Design apps follow the Eurocodes. Each app states its code, assumptions and method in its own section above
+- Design apps follow the Eurocodes. Each app states its code, assumptions and method in its own chapter
 - Compression negative, tension positive. In profiles tension is drawn to the left and compression to the right
 - Positive bending moment : tension at the bottom. Negative moment : the drawing is mirrored
 - Section dimensions in cm, forces in kN, moments in kNm, stresses in MPa, strains in ‰
@@ -57,10 +61,10 @@ Two modes, chosen with the buttons above the controls : **Design** (M and N give
 
 These apps are teaching aids. They are not design software and must not be used for the design or assessment of real structures.
 
-## Author
+## Authors
 
-Vassilis K. Papanikolaou, Associate Professor
-Laboratory of Reinforced Concrete and Masonry Structures, School of Civil Engineering, Aristotle University of Thessaloniki
+- Vassilis K. Papanikolaou, Associate Professor, Laboratory of Reinforced Concrete and Masonry Structures, School of Civil Engineering, Aristotle University of Thessaloniki
+- Aristotelis E. Charalampakis, Assistant Professor, Department of Civil Engineering, University of West Attica
 
 ## License
 
