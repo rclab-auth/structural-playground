@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="v1.2 (29/11/2026)">
+<meta name="version" content="v1.4 (29/11/2026)">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Έκκεντρη αξονική φόρτιση</title>
 <style>
@@ -319,6 +319,8 @@
 
   .panel svg { display: block; width: 100%; height: auto; touch-action: none; user-select: none; }
 
+  /* Pointer over the drawings: a cross where a drawing answers to it, the plain arrow elsewhere */
+  #diagSvg { cursor: default; }
   #secSvg { cursor: crosshair; }
   #solidSvg { cursor: grab; }
   #solidSvg.dragging { cursor: grabbing; }
@@ -473,7 +475,7 @@
       <button type="button" data-lang="ja" title="日本語" aria-label="日本語"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="3" height="2" fill="#fff"/><circle cx="1.5" cy="1" r="0.6" fill="#BC002D"/></svg></button>
     </div>
     </div>
-    <div class="build-version"><span class="build-stamp">v1.2 (29/11/2026)</span> · <span data-i18n="disclaimer"></span></div>
+    <div class="build-version"><span class="build-stamp">v1.4 (29/11/2026)</span> · <span data-i18n="disclaimer"></span></div>
   </div>
 </header>
 

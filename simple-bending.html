@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="v1.2 (29/11/2026)">
+<meta name="version" content="v1.4 (29/11/2026)">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Απλή κάμψη</title>
 <style>
@@ -303,6 +303,8 @@
 
   .panel svg { display: block; width: 100%; height: auto; touch-action: none; user-select: none; }
 
+  /* Pointer: a cross over the drawings that answer to it (the cut x, the fibre y), the plain arrow elsewhere */
+  #beamSvg { cursor: crosshair; }
   #secSvg { cursor: crosshair; }
   #solidSvg { cursor: grab; }
   #solidSvg.dragging { cursor: grabbing; }
@@ -501,7 +503,7 @@
         <button type="button" data-lang="ja" title="日本語" aria-label="日本語"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="3" height="2" fill="#fff"/><circle cx="1.5" cy="1" r="0.6" fill="#BC002D"/></svg></button>
       </div>
     </div>
-    <div class="build-version"><span class="build-stamp">v1.2 (29/11/2026)</span> · <span data-i18n="disclaimer"></span></div>
+    <div class="build-version"><span class="build-stamp">v1.4 (29/11/2026)</span> · <span data-i18n="disclaimer"></span></div>
   </div>
 </header>
 
@@ -705,7 +707,7 @@ const I18N = {
     par_D: 'Diameter <i>D</i>',
     btnFlip: 'Turn by 180°',
     yfLabel: 'Fibre <i>y</i> from the centroid',
-    secHint: 'The neutral axis passes through the centroid C. y points down. A turn by 180° about x swaps the top and the bottom fibre.',
+    secHint: 'The neutral axis passes through the centroid C. y points down. A turn by 180° about x swaps the top and the bottom fibre. In the drawing of the stresses the dashed fibre follows the pointer; a click or a drag sets the fibre y.',
     eLabel: 'Modulus of elasticity <i>E</i>',
     stLabel: 'Allowable tensile stress',
     scLabel: 'Allowable compressive stress',
@@ -765,7 +767,7 @@ const I18N = {
     fmlLaw: 'Fundamental law:',
     fmlCheck: 'Check:',
     fmlNumeric: 'In numbers:',
-    footer: '<b>Assumptions</b><br>Euler-Bernoulli, linear elastic material<br>Bending about the principal axis z (sections with principal axes y, z)<br>The y axis points down from the centroid<br>σ = M*·y/I<sub>z</sub>, with M* positive when the bottom fibre is in tension<br>M* drawn on the side of the tension (positive downwards)<br>Q positive upwards<br>Units: m, cm, kN, kNm, MPa, GPa',
+    footer: '<b>Assumptions</b><br>Euler-Bernoulli, linear elastic material<br>Bending about the principal axis z (sections with principal axes y, z)<br>The y axis points down from the centroid<br>σ = M*·y/I<sub>z</sub>, with M* positive when the bottom fibre is in tension<br>M* drawn on the side of the tension (positive downwards)<br>Q also positive downwards<br>With the US flag, M* and Q are drawn positive upwards, as in the United States<br>Units: m, cm, kN, kNm, MPa, GPa',
     disclaimer: 'Teaching aid. Not intended for the design or assessment of real structures.'
   },
   us: {
@@ -815,7 +817,7 @@ const I18N = {
     par_D: 'Diameter <i>D</i>',
     btnFlip: 'Turn by 180°',
     yfLabel: 'Fiber <i>y</i> from the centroid',
-    secHint: 'The neutral axis passes through the centroid C. y points down. A turn by 180° about x swaps the top and the bottom fiber.',
+    secHint: 'The neutral axis passes through the centroid C. y points down. A turn by 180° about x swaps the top and the bottom fiber. In the stress drawing the dashed fiber follows the pointer; a click or a drag sets the fiber y.',
     eLabel: 'Modulus of elasticity <i>E</i>',
     stLabel: 'Allowable tensile stress',
     scLabel: 'Allowable compressive stress',
@@ -875,7 +877,7 @@ const I18N = {
     fmlLaw: 'Fundamental law:',
     fmlCheck: 'Check:',
     fmlNumeric: 'In numbers:',
-    footer: '<b>Assumptions</b><br>Euler-Bernoulli, linear elastic material<br>Bending about the principal axis z (sections with principal axes y, z)<br>The y axis points down from the centroid<br>σ = M*·y/I<sub>z</sub>, with M* positive when the bottom fiber is in tension<br>M* diagram with positive moments plotted upward (American convention)<br>Q positive upward<br>Units: m, cm, kN, kNm, MPa, GPa',
+    footer: '<b>Assumptions</b><br>Euler-Bernoulli, linear elastic material<br>Bending about the principal axis z (sections with principal axes y, z)<br>The y axis points down from the centroid<br>σ = M*·y/I<sub>z</sub>, with M* positive when the bottom fiber is in tension<br>M* diagram with positive moments plotted upward (American convention)<br>Q also plotted positive upward (American convention)<br>With the British flag, M* and Q are drawn positive downward (European convention)<br>Units: m, cm, kN, kNm, MPa, GPa',
     disclaimer: 'Teaching aid. Not intended for the design or assessment of real structures.'
   },
   el: {
@@ -925,7 +927,7 @@ const I18N = {
     par_D: 'Διάμετρος <i>D</i>',
     btnFlip: 'Αναστροφή κατά 180°',
     yfLabel: 'Ίνα <i>y</i> από το κ.β.',
-    secHint: 'Η ουδέτερη γραμμή περνά από το κέντρο βάρους C. Το y μετρά προς τα κάτω. Η αναστροφή κατά 180° γύρω από τον x αλλάζει θέση στην πάνω και την κάτω ίνα.',
+    secHint: 'Η ουδέτερη γραμμή περνά από το κέντρο βάρους C. Το y μετρά προς τα κάτω. Η αναστροφή κατά 180° γύρω από τον x αλλάζει θέση στην πάνω και την κάτω ίνα. Στο σχέδιο των τάσεων η διακεκομμένη ίνα ακολουθεί τον δείκτη· ένα κλικ ή ένα σύρσιμο ορίζει την ίνα y.',
     eLabel: 'Μέτρο ελαστικότητας <i>E</i>',
     stLabel: 'Επιτρεπόμενη τάση εφελκυσμού',
     scLabel: 'Επιτρεπόμενη τάση θλίψης',
@@ -985,7 +987,7 @@ const I18N = {
     fmlLaw: 'Θεμελιώδης νόμος:',
     fmlCheck: 'Έλεγχος:',
     fmlNumeric: 'Με αριθμούς:',
-    footer: '<b>Παραδοχές</b><br>Euler-Bernoulli, γραμμικά ελαστικό υλικό<br>Κάμψη γύρω από τον κύριο άξονα z (διατομές με κύριους άξονες y, z)<br>Ο άξονας y μετρά προς τα κάτω από το κ.β.<br>σ = M*·y/I<sub>z</sub>, με M* θετική όταν εφελκύει την κάτω ίνα<br>Το M* σχεδιάζεται από την πλευρά του εφελκυσμού (θετικό προς τα κάτω)<br>Το Q θετικό προς τα πάνω<br>Μονάδες: m, cm, kN, kNm, MPa, GPa',
+    footer: '<b>Παραδοχές</b><br>Euler-Bernoulli, γραμμικά ελαστικό υλικό<br>Κάμψη γύρω από τον κύριο άξονα z (διατομές με κύριους άξονες y, z)<br>Ο άξονας y μετρά προς τα κάτω από το κ.β.<br>σ = M*·y/I<sub>z</sub>, με M* θετική όταν εφελκύει την κάτω ίνα<br>Το M* σχεδιάζεται από την πλευρά του εφελκυσμού (θετικό προς τα κάτω)<br>Το Q θετικό επίσης προς τα κάτω<br>Με την αμερικανική σημαία, τα M* και Q σχεδιάζονται θετικά προς τα πάνω, όπως στις ΗΠΑ<br>Μονάδες: m, cm, kN, kNm, MPa, GPa',
     disclaimer: 'Εκπαιδευτικό εργαλείο. Δεν συνιστάται για εκπόνηση μελετών ή έλεγχο πραγματικών κατασκευών.'
   },
   fr: {
@@ -1035,7 +1037,7 @@ const I18N = {
     par_D: 'Diamètre <i>D</i>',
     btnFlip: 'Retourner de 180°',
     yfLabel: 'Fibre <i>y</i> depuis le centre de gravité',
-    secHint: 'L’axe neutre passe par le centre de gravité C. y est dirigé vers le bas. Retourner la section de 180° autour de x échange la fibre supérieure et la fibre inférieure.',
+    secHint: 'L’axe neutre passe par le centre de gravité C. y est dirigé vers le bas. Retourner la section de 180° autour de x échange la fibre supérieure et la fibre inférieure. Dans le dessin des contraintes, la fibre en pointillé suit le pointeur ; un clic ou un glissement fixe la fibre y.',
     eLabel: 'Module d’élasticité <i>E</i>',
     stLabel: 'Contrainte admissible en traction',
     scLabel: 'Contrainte admissible en compression',
@@ -1095,7 +1097,7 @@ const I18N = {
     fmlLaw: 'Loi fondamentale :',
     fmlCheck: 'Vérification :',
     fmlNumeric: 'En chiffres :',
-    footer: '<b>Hypothèses</b><br>Euler-Bernoulli, matériau élastique linéaire<br>Flexion autour de l’axe principal z (sections à axes principaux y, z)<br>L’axe y est dirigé vers le bas depuis le centre de gravité<br>σ = M*·y/I<sub>z</sub>, avec M* positif quand la fibre inférieure est tendue<br>M* dessiné du côté de la traction (positif vers le bas)<br>Q positif vers le haut<br>Unités : m, cm, kN, kNm, MPa, GPa',
+    footer: '<b>Hypothèses</b><br>Euler-Bernoulli, matériau élastique linéaire<br>Flexion autour de l’axe principal z (sections à axes principaux y, z)<br>L’axe y est dirigé vers le bas depuis le centre de gravité<br>σ = M*·y/I<sub>z</sub>, avec M* positif quand la fibre inférieure est tendue<br>M* dessiné du côté de la traction (positif vers le bas)<br>Q positif également vers le bas<br>Avec le drapeau américain, M* et Q sont dessinés positifs vers le haut, comme aux États-Unis<br>Unités : m, cm, kN, kNm, MPa, GPa',
     disclaimer: 'Outil pédagogique. Déconseillé pour le dimensionnement ou la vérification d’ouvrages réels.'
   },
   de: {
@@ -1145,7 +1147,7 @@ const I18N = {
     par_D: 'Durchmesser <i>D</i>',
     btnFlip: 'Um 180° drehen',
     yfLabel: 'Faser <i>y</i> vom Schwerpunkt',
-    secHint: 'Die Nulllinie geht durch den Schwerpunkt C. y zeigt nach unten. Eine Drehung um 180° um x vertauscht die obere und die untere Faser.',
+    secHint: 'Die Nulllinie geht durch den Schwerpunkt C. y zeigt nach unten. Eine Drehung um 180° um x vertauscht die obere und die untere Faser. In der Spannungszeichnung folgt die gestrichelte Faser dem Zeiger; ein Klick oder Ziehen legt die Faser y fest.',
     eLabel: 'Elastizitätsmodul <i>E</i>',
     stLabel: 'Zulässige Zugspannung',
     scLabel: 'Zulässige Druckspannung',
@@ -1205,7 +1207,7 @@ const I18N = {
     fmlLaw: 'Grundgesetz:',
     fmlCheck: 'Nachweis:',
     fmlNumeric: 'Mit Zahlen:',
-    footer: '<b>Annahmen</b><br>Euler-Bernoulli, linear-elastischer Werkstoff<br>Biegung um die Hauptachse z (Querschnitte mit Hauptachsen y, z)<br>Die y-Achse zeigt vom Schwerpunkt nach unten<br>σ = M*·y/I<sub>z</sub>, mit M* positiv, wenn die untere Faser gezogen wird<br>M* auf der Zugseite gezeichnet (positiv nach unten)<br>Q positiv nach oben<br>Einheiten: m, cm, kN, kNm, MPa, GPa',
+    footer: '<b>Annahmen</b><br>Euler-Bernoulli, linear-elastischer Werkstoff<br>Biegung um die Hauptachse z (Querschnitte mit Hauptachsen y, z)<br>Die y-Achse zeigt vom Schwerpunkt nach unten<br>σ = M*·y/I<sub>z</sub>, mit M* positiv, wenn die untere Faser gezogen wird<br>M* auf der Zugseite gezeichnet (positiv nach unten)<br>Q ebenfalls positiv nach unten<br>Mit der US-Flagge werden M* und Q positiv nach oben gezeichnet, wie in den USA<br>Einheiten: m, cm, kN, kNm, MPa, GPa',
     disclaimer: 'Lehrmittel. Nicht empfohlen für die Bemessung oder Überprüfung realer Tragwerke.'
   },
   es: {
@@ -1255,7 +1257,7 @@ const I18N = {
     par_D: 'Diámetro <i>D</i>',
     btnFlip: 'Girar 180°',
     yfLabel: 'Fibra <i>y</i> desde el centro de gravedad',
-    secHint: 'La línea neutra pasa por el centro de gravedad C. y apunta hacia abajo. Girar la sección 180° alrededor de x intercambia la fibra superior y la inferior.',
+    secHint: 'La línea neutra pasa por el centro de gravedad C. y apunta hacia abajo. Girar la sección 180° alrededor de x intercambia la fibra superior y la inferior. En el dibujo de las tensiones, la fibra a trazos sigue al puntero; un clic o un arrastre fija la fibra y.',
     eLabel: 'Módulo de elasticidad <i>E</i>',
     stLabel: 'Tensión admisible de tracción',
     scLabel: 'Tensión admisible de compresión',
@@ -1315,7 +1317,7 @@ const I18N = {
     fmlLaw: 'Ley fundamental:',
     fmlCheck: 'Comprobación:',
     fmlNumeric: 'Con números:',
-    footer: '<b>Hipótesis</b><br>Euler-Bernoulli, material elástico lineal<br>Flexión alrededor del eje principal z (secciones con ejes principales y, z)<br>El eje y apunta hacia abajo desde el centro de gravedad<br>σ = M*·y/I<sub>z</sub>, con M* positivo cuando tracciona la fibra inferior<br>M* dibujado del lado de la tracción (positivo hacia abajo)<br>Q positivo hacia arriba<br>Unidades: m, cm, kN, kNm, MPa, GPa',
+    footer: '<b>Hipótesis</b><br>Euler-Bernoulli, material elástico lineal<br>Flexión alrededor del eje principal z (secciones con ejes principales y, z)<br>El eje y apunta hacia abajo desde el centro de gravedad<br>σ = M*·y/I<sub>z</sub>, con M* positivo cuando tracciona la fibra inferior<br>M* dibujado del lado de la tracción (positivo hacia abajo)<br>Q positivo también hacia abajo<br>Con la bandera de EE. UU., M* y Q se dibujan positivos hacia arriba, como en Estados Unidos<br>Unidades: m, cm, kN, kNm, MPa, GPa',
     disclaimer: 'Herramienta didáctica. No se recomienda para el cálculo o la comprobación de estructuras reales.'
   },
   it: {
@@ -1365,7 +1367,7 @@ const I18N = {
     par_D: 'Diametro <i>D</i>',
     btnFlip: 'Ruota di 180°',
     yfLabel: 'Fibra <i>y</i> dal baricentro',
-    secHint: 'L’asse neutro passa per il baricentro C. y è diretto verso il basso. La rotazione di 180° attorno a x scambia la fibra superiore e quella inferiore.',
+    secHint: 'L’asse neutro passa per il baricentro C. y è diretto verso il basso. La rotazione di 180° attorno a x scambia la fibra superiore e quella inferiore. Nel disegno delle tensioni la fibra tratteggiata segue il puntatore; un clic o un trascinamento fissa la fibra y.',
     eLabel: 'Modulo di elasticità <i>E</i>',
     stLabel: 'Tensione ammissibile a trazione',
     scLabel: 'Tensione ammissibile a compressione',
@@ -1425,7 +1427,7 @@ const I18N = {
     fmlLaw: 'Legge fondamentale:',
     fmlCheck: 'Verifica:',
     fmlNumeric: 'Con i numeri:',
-    footer: '<b>Ipotesi</b><br>Euler-Bernoulli, materiale elastico lineare<br>Flessione attorno all’asse principale z (sezioni con assi principali y, z)<br>L’asse y è diretto verso il basso dal baricentro<br>σ = M*·y/I<sub>z</sub>, con M* positivo quando tende la fibra inferiore<br>M* disegnato dal lato teso (positivo verso il basso)<br>Q positivo verso l’alto<br>Unità: m, cm, kN, kNm, MPa, GPa',
+    footer: '<b>Ipotesi</b><br>Euler-Bernoulli, materiale elastico lineare<br>Flessione attorno all’asse principale z (sezioni con assi principali y, z)<br>L’asse y è diretto verso il basso dal baricentro<br>σ = M*·y/I<sub>z</sub>, con M* positivo quando tende la fibra inferiore<br>M* disegnato dal lato teso (positivo verso il basso)<br>Q positivo anch’esso verso il basso<br>Con la bandiera degli Stati Uniti, M* e Q sono disegnati positivi verso l’alto, come negli USA<br>Unità: m, cm, kN, kNm, MPa, GPa',
     disclaimer: 'Strumento didattico. Sconsigliato per la progettazione o la verifica di strutture reali.'
   },
   ru: {
@@ -1475,7 +1477,7 @@ const I18N = {
     par_D: 'Диаметр <i>D</i>',
     btnFlip: 'Повернуть на 180°',
     yfLabel: 'Волокно <i>y</i> от ц.т.',
-    secHint: 'Нейтральная ось проходит через центр тяжести C. Ось y направлена вниз. Поворот на 180° вокруг x меняет местами верхнее и нижнее волокна.',
+    secHint: 'Нейтральная ось проходит через центр тяжести C. Ось y направлена вниз. Поворот на 180° вокруг x меняет местами верхнее и нижнее волокна. На чертеже напряжений штриховое волокно следует за указателем; щелчок или перетаскивание задаёт волокно y.',
     eLabel: 'Модуль упругости <i>E</i>',
     stLabel: 'Допускаемое [σ] растяжения',
     scLabel: 'Допускаемое [σ] сжатия',
@@ -1535,7 +1537,7 @@ const I18N = {
     fmlLaw: 'Основная формула:',
     fmlCheck: 'Проверка:',
     fmlNumeric: 'В числах:',
-    footer: '<b>Допущения</b><br>Балка Эйлера–Бернулли, линейно-упругий материал<br>Изгиб относительно главной оси z (сечения с главными осями y, z)<br>Ось y направлена вниз от центра тяжести<br>σ = M*·y/I<sub>z</sub>, M* положителен, если растянуто нижнее волокно<br>M* откладывается со стороны растяжения (положительный вниз)<br>Q положительна вверх<br>Единицы: m, cm, kN, kNm, MPa, GPa',
+    footer: '<b>Допущения</b><br>Балка Эйлера–Бернулли, линейно-упругий материал<br>Изгиб относительно главной оси z (сечения с главными осями y, z)<br>Ось y направлена вниз от центра тяжести<br>σ = M*·y/I<sub>z</sub>, M* положителен, если растянуто нижнее волокно<br>M* откладывается со стороны растяжения (положительный вниз)<br>Q также положительна вниз<br>С флагом США M* и Q откладываются положительными вверх, как в США<br>Единицы: m, cm, kN, kNm, MPa, GPa',
     disclaimer: 'Учебное пособие. Не рекомендуется для проектирования или проверки реальных конструкций.'
   },
   zh: {
@@ -1585,7 +1587,7 @@ const I18N = {
     par_D: '直径 <i>D</i>',
     btnFlip: '旋转 180°',
     yfLabel: '纤维 <i>y</i>（距形心）',
-    secHint: '中性轴通过形心 C。y 轴向下。绕 x 轴旋转 180° 后，上、下边缘纤维互换。',
+    secHint: '中性轴通过形心 C。y 轴向下。绕 x 轴旋转 180° 后，上、下边缘纤维互换。在应力图中，虚线纤维跟随指针；单击或拖动即可设定纤维 y。',
     eLabel: '弹性模量 <i>E</i>',
     stLabel: '许用拉应力',
     scLabel: '许用压应力',
@@ -1645,7 +1647,7 @@ const I18N = {
     fmlLaw: '基本公式：',
     fmlCheck: '验算：',
     fmlNumeric: '代入数值：',
-    footer: '<b>基本假定</b><br>欧拉-伯努利梁，线弹性材料<br>绕主轴 z 弯曲（截面主轴为 y、z）<br>y 轴自形心向下<br>σ = M*·y/I<sub>z</sub>，下缘受拉时 M* 为正<br>M* 画在受拉一侧（向下为正）<br>Q 向上为正<br>单位：m, cm, kN, kNm, MPa, GPa',
+    footer: '<b>基本假定</b><br>欧拉-伯努利梁，线弹性材料<br>绕主轴 z 弯曲（截面主轴为 y、z）<br>y 轴自形心向下<br>σ = M*·y/I<sub>z</sub>，下缘受拉时 M* 为正<br>M* 画在受拉一侧（向下为正）<br>Q 同样向下为正<br>选择美国国旗时，M* 和 Q 均向上为正（美国惯例）<br>单位：m, cm, kN, kNm, MPa, GPa',
     disclaimer: '教学工具。不建议用于实际结构的设计或验算。'
   },
   ko: {
@@ -1695,7 +1697,7 @@ const I18N = {
     par_D: '지름 <i>D</i>',
     btnFlip: '180° 회전',
     yfLabel: '도심으로부터의 섬유 위치 <i>y</i>',
-    secHint: '중립축은 도심 C를 지납니다. y는 아래쪽입니다. x축에 대해 180° 회전하면 상연과 하연이 바뀝니다.',
+    secHint: '중립축은 도심 C를 지납니다. y는 아래쪽입니다. x축에 대해 180° 회전하면 상연과 하연이 바뀝니다. 응력 그림에서 점선 섬유는 포인터를 따라갑니다. 클릭하거나 끌면 섬유 y가 정해집니다.',
     eLabel: '탄성계수 <i>E</i>',
     stLabel: '허용 인장응력',
     scLabel: '허용 압축응력',
@@ -1755,7 +1757,7 @@ const I18N = {
     fmlLaw: '기본식:',
     fmlCheck: '검토:',
     fmlNumeric: '수치:',
-    footer: '<b>가정</b><br>오일러-베르누이 보, 선형 탄성 재료<br>주축 z에 대한 휨 (주축 y, z를 갖는 단면)<br>y축은 도심에서 아래쪽<br>σ = M*·y/I<sub>z</sub>, 하연 인장일 때 M*는 양<br>M*는 인장 쪽에 그림 (양은 아래쪽)<br>Q는 위쪽이 양<br>단위: m, cm, kN, kNm, MPa, GPa',
+    footer: '<b>가정</b><br>오일러-베르누이 보, 선형 탄성 재료<br>주축 z에 대한 휨 (주축 y, z를 갖는 단면)<br>y축은 도심에서 아래쪽<br>σ = M*·y/I<sub>z</sub>, 하연 인장일 때 M*는 양<br>M*는 인장 쪽에 그림 (양은 아래쪽)<br>Q도 아래쪽이 양<br>미국 국기를 선택하면 M*와 Q 모두 위쪽이 양 (미국 방식)<br>단위: m, cm, kN, kNm, MPa, GPa',
     disclaimer: '교육용 도구입니다. 실제 구조물의 설계나 검토에는 권장되지 않습니다.'
   },
   ja: {
@@ -1805,7 +1807,7 @@ const I18N = {
     par_D: '直径 <i>D</i>',
     btnFlip: '180° 回転',
     yfLabel: '図心からの繊維位置 <i>y</i>',
-    secHint: '中立軸は図心 C を通ります。y は下向き。x 軸まわりに 180° 回転すると上縁と下縁が入れ替わります。',
+    secHint: '中立軸は図心 C を通ります。y は下向き。x 軸まわりに 180° 回転すると上縁と下縁が入れ替わります。応力図では破線の繊維がポインタに追従し、クリックまたはドラッグで繊維 y を設定します。',
     eLabel: 'ヤング係数 <i>E</i>',
     stLabel: '許容引張応力度',
     scLabel: '許容圧縮応力度',
@@ -1865,7 +1867,7 @@ const I18N = {
     fmlLaw: '基本式：',
     fmlCheck: '照査：',
     fmlNumeric: '数値：',
-    footer: '<b>仮定</b><br>オイラー・ベルヌーイばり、線形弾性材料<br>主軸 z まわりの曲げ（主軸 y, z をもつ断面）<br>y 軸は図心から下向き<br>σ = M*·y/I<sub>z</sub>、下縁引張のとき M* は正<br>M* は引張側に描く（正は下向き）<br>Q は上向き正<br>単位：m, cm, kN, kNm, MPa, GPa',
+    footer: '<b>仮定</b><br>オイラー・ベルヌーイばり、線形弾性材料<br>主軸 z まわりの曲げ（主軸 y, z をもつ断面）<br>y 軸は図心から下向き<br>σ = M*·y/I<sub>z</sub>、下縁引張のとき M* は正<br>M* は引張側に描く（正は下向き）<br>Q も下向き正<br>米国旗を選ぶと M* と Q はともに上向き正（米国の慣例）<br>単位：m, cm, kN, kNm, MPa, GPa',
     disclaimer: '教育用ツールです。実際の構造物の設計や照査には推奨されません。'
   }
 };
@@ -2985,12 +2987,14 @@ function svgIt(s) {
   return `<tspan font-style="italic">${s}</tspan>`;
 }
 
-function arrowLine(out, xa, ya, xb, yb, color, w = 2) {
+// head: size of the head (1 for the forces, smaller for the arrows of a distributed load)
+function arrowLine(out, xa, ya, xb, yb, color, w = 2, head = 1) {
 
   const d = Math.hypot(xb - xa, yb - ya) || 1;
   const ux = (xb - xa) / d, uy = (yb - ya) / d;
-  svgLine(out, xa, ya, xb - ux * 8, yb - uy * 8, color, w);
-  svgPolygon(out, [[xb, yb], [xb - ux * 11 - uy * 5, yb - uy * 11 + ux * 5], [xb - ux * 11 + uy * 5, yb - uy * 11 - ux * 5]], color, 'none', 0);
+  const l = 11 * head, b = 5 * head;
+  svgLine(out, xa, ya, xb - ux * 8 * head, yb - uy * 8 * head, color, w);
+  svgPolygon(out, [[xb, yb], [xb - ux * l - uy * b, yb - uy * l + ux * b], [xb - ux * l + uy * b, yb - uy * l - ux * b]], color, 'none', 0);
 }
 
 // Couple: an arc around (x, y) over the angles a0 to a1 (counter-clockwise, a0 < a1), run
@@ -3249,7 +3253,7 @@ function renderBeam(sol) {
 
       for (const [pa, pb, qa, qb] of parts) {
         svgPolygon(out, [[X(pa), base], [X(pa), base - hq(qa)], [X(pb), base - hq(qb)], [X(pb), base]], COLOR.ink, 'none', 0, ' fill-opacity="0.07"');
-        svgLine(out, X(pa), base - hq(qa), X(pb), base - hq(qb), color, w);
+        svgLine(out, X(pa), base - hq(qa), X(pb), base - hq(qb), color, w * 0.65);
         obs.push({ x0: X(pa) - 1, x1: X(pb) + 1, y0: base - Math.max(hq(qa), hq(qb)) - 1, y1: base });
       }
       const n = Math.max(2, Math.round((xb - xa) / 22));
@@ -3260,9 +3264,10 @@ function renderBeam(sol) {
         const h = hq(q);
 
         // An arrow shorter than its head would show as a floating head: left out
-        if (h < 13) continue;
+        if (h < 9) continue;
 
-        if (q > 0) arrowLine(out, xx, base - h, xx, base, color, 1.3); else arrowLine(out, xx, base, xx, base - h, color, 1.3);
+        // Thinner than the arrows of the forces, with smaller heads, so that they stand apart
+        if (q > 0) arrowLine(out, xx, base - h, xx, base, color, 1, 0.65); else arrowLine(out, xx, base, xx, base - h, color, 1, 0.65);
       }
 
       const same = Math.abs(ld.q1 - ld.q2) < EPS;
@@ -3301,12 +3306,13 @@ function renderBeam(sol) {
     obs.push(placeLabel(out, obs.slice(), [[xm, yd - 6, 'middle'], [xm, yd + 15, 'middle'], [xb + 4, yd - 6, 'start'], [xa - 4, yd - 6, 'end'], [xb + 4, yd + 15, 'start'], [xa - 4, yd + 15, 'end']], `${fmt(ticks[i + 1] - ticks[i], 2)} m`, { size: 13, cls: 'dim' }, 1));
   }
 
-  // Diagrams: M* on the side of the tension (positive downwards), Q positive upwards; first all
-  // the diagrams, then their values, which keep clear of all the outlines
-  // In American English (us) the moments are plotted the American way, positive upwards
-  const list = [{ key: 'M', color: COLOR.primary, name: `${svgIt('M')}*`, unit: 'kNm', dir: state.lang === 'us' ? -1 : 1 }];
+  // Diagrams: M* on the side of the tension, and Q too, both positive downwards (European
+  // convention); in American English (us) both positive upwards (US convention). First all the
+  // diagrams, then their values, which keep clear of all the outlines
+  const dir = state.lang === 'us' ? -1 : 1;
+  const list = [{ key: 'M', color: COLOR.primary, name: `${svgIt('M')}*`, unit: 'kNm', dir }];
 
-  if (state.show.shear) list.push({ key: 'Q', color: COLOR.primary, name: `${svgIt('Q')}`, unit: 'kN', dir: -1 });
+  if (state.show.shear) list.push({ key: 'Q', color: COLOR.primary, name: `${svgIt('Q')}`, unit: 'kN', dir });
 
   const amp = zone / 2 - 24;
   const drawn = list.map((b, i) => {
@@ -3387,7 +3393,17 @@ function sectionSegments(sec, X, Y) {
   return segs;
 }
 
-function renderStressSection(sol, sec, bs) {
+// Scale (px per cm) and centroid of the section in the panel of the stresses: the box of the
+// section centred on (165, 250), the centroid may lie off its middle
+function stressView(sec) {
+
+  const bb = sec.bbox;
+  const s = Math.min(240 / (bb.zmax - bb.zmin), 400 / (bb.ymax - bb.ymin));
+  return { s, cx: 165 - s * (bb.zmin + bb.zmax) / 2, cy: 250 - s * (bb.ymin + bb.ymax) / 2 };
+}
+
+// yHover: the fibre under the pointer, drawn instead of the fibre of the controls (null: none)
+function renderStressSection(sol, sec, bs, yHover = null) {
 
   const out = [];
   const M = valueAt(sol, 'M', Math.min(state.xc, sol.L));
@@ -3396,9 +3412,7 @@ function renderStressSection(sol, sec, bs) {
   const Sfull = drawScale('sigma', Math.max(Math.abs(bs.t.s), Math.abs(bs.c.s), Math.abs(sT), Math.abs(sB)));
   const Sref = Sfull / 2;
   const bb = sec.bbox;
-  const s = Math.min(240 / (bb.zmax - bb.zmin), 400 / (bb.ymax - bb.ymin));
-  // The box of the section centred on (165, 250): the centroid may lie off its middle
-  const cx = 165 - s * (bb.zmin + bb.zmax) / 2, cy = 250 - s * (bb.ymin + bb.ymax) / 2;
+  const { s, cx, cy } = stressView(sec);
   const X = z => cx + s * z, Y = y => cy + s * y;
   const obs = sectionSegments(sec, X, Y).concat([{ x0: -1e4, x1: 2, y0: -1e4, y1: 1e4 }, { x0: SC.W - 2, x1: 1e4, y0: -1e4, y1: 1e4 }]);
 
@@ -3411,8 +3425,9 @@ function renderStressSection(sol, sec, bs) {
   out.push(`<defs><linearGradient id="sigGrad" gradientUnits="userSpaceOnUse" x1="0" y1="${n1(Y(bs.yT))}" x2="0" y2="${n1(Y(bs.yB))}">${stops.map(([o, c]) => `<stop offset="${o.toFixed(4)}" stop-color="${c}"/>`).join('')}</linearGradient>${arrowMarker('ahA', COLOR.ink, 9)}</defs>`);
   out.push(`<path d="${sectionPath(sec, X, Y)}" fill="url(#sigGrad)" fill-rule="evenodd" stroke="${COLOR.ink}" stroke-width="1.6"/>`);
 
-  // The fibre y of the readings, under the axes and the labels
-  const yf = Math.min(Math.max(state.yf, bs.yT), bs.yB);
+  // The fibre y of the readings (the one of the controls, or the one under the pointer), under
+  // the axes and the labels
+  const yf = Math.min(Math.max(yHover !== null ? yHover : state.yf, bs.yT), bs.yB);
   svgLine(out, X(bb.zmin) - 14, Y(yf), 500, Y(yf), COLOR.strong, 1.3, ' stroke-dasharray="5 4"');
   obs.push(segObstacle(X(bb.zmin) - 14, Y(yf), 500, Y(yf)));
 
@@ -3437,6 +3452,9 @@ function renderStressSection(sol, sec, bs) {
 
     svgPolygon(out, [[xs, cy], [xs + k * sa, Y(ya)], [xs, Y(ya)]], stressColor(sa, Sref), signColor(sa), 1.4, ' fill-opacity="0.85"');
   }
+
+  // The fibre of the readings on the diagram
+  out.push(`<circle cx="${n1(xs + k * bs.sig(M, yf))}" cy="${n1(Y(yf))}" r="4" fill="${COLOR.strong}" stroke="${COLOR.paper}" stroke-width="1.5"/>`);
 
   svgText(out, xs, Y(bs.yT) - 26, 'σ (MPa)', { size: 13, cls: 'strong', anchor: 'middle' });
   if (!LITE) {
@@ -3822,6 +3840,61 @@ if (typeof document !== 'undefined') {
   });
 
   for (const type of ['pointerup', 'pointercancel']) el.beamSvg.addEventListener(type, () => { dragging = false; });
+
+  // Stresses: the fibre line follows the pointer, with its y and σ; a click or a drag sets the
+  // fibre of the readings (in steps of 0.1 cm, as its control)
+  let fibreDrag = false;
+
+  const fibreAt = e => {
+
+    const svg = el.secSvg.querySelector('svg');
+
+    if (!svg) return null;
+
+    const r = svg.getBoundingClientRect();
+    const vy = (e.clientY - r.top) / r.height * svg.viewBox.baseVal.height;
+    const sec = getSection();
+    const { s, cy } = stressView(sec);
+    const b = sec.bbox;
+    return clamp(Math.round((vy - cy) / s * 10) / 10, Math.ceil(b.ymin * 10) / 10, Math.floor(b.ymax * 10) / 10);
+  };
+  const drawStresses = yHover => {
+
+    const sol = currentSolution();
+    const sec = getSection();
+    el.secSvg.innerHTML = renderStressSection(sol, sec, bendingStresses(sol, sec, state), yHover);
+  };
+  const setFibre = y => {
+
+    state.yf = y;
+    syncControls();
+    update();
+  };
+
+  el.secSvg.addEventListener('pointerdown', e => {
+
+    const y = fibreAt(e);
+
+    if (y === null) return;
+
+    fibreDrag = true;
+
+    try { el.secSvg.setPointerCapture(e.pointerId); } catch (err) { /* no active pointer: drag without capture */ }
+
+    setFibre(y);
+  });
+  el.secSvg.addEventListener('pointermove', e => {
+
+    const y = fibreAt(e);
+
+    if (y === null) return;
+
+    if (fibreDrag) setFibre(y); else drawStresses(y);
+  });
+
+  for (const type of ['pointerup', 'pointercancel']) el.secSvg.addEventListener(type, () => { fibreDrag = false; });
+
+  el.secSvg.addEventListener('pointerleave', () => { if (!fibreDrag) drawStresses(null); });
 
   // Section: buttons, dimensions, and a turn by 180°
   // Dimension controls of the current section

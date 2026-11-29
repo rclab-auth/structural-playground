@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="v1.2 (29/11/2026)">
+<meta name="version" content="v1.4 (29/11/2026)">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ελαστική γραμμή</title>
 <style>
@@ -408,6 +408,16 @@
   .tabs button:hover { border-color: var(--sky); }
   .tabs button.active { border-color: var(--navy); background: var(--hover); font-weight: 600; box-shadow: inset 0 0 0 1px var(--navy); }
   .views { grid-template-columns: minmax(0, 1fr); }
+  /* A function of branches: name, brace, then a row per branch (polynomial, interval) */
+  .formula.branches { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 44px; margin: 4px 0 8px 12px; }
+  .formula.branches .block { display: inline-flex; align-items: center; gap: 6px; }
+  .cases { display: inline-flex; align-items: center; }
+  .cases .brace { width: 10px; margin-right: 2px; color: var(--ink); }
+  .cases table { border-collapse: collapse; }
+  .cases td { padding: 1px 4px; text-align: left; vertical-align: baseline; }
+  .cases td.range { color: var(--muted); padding-left: 16px; white-space: nowrap; }
+  /* Pointer: a cross over the drawing, which answers to it (click or drag moves x), the plain arrow elsewhere */
+  #beamSvg { cursor: crosshair; }
 
   /* Language buttons as flags (site_finish.py) */
   .lang-switch button { padding: 3px 5px; line-height: 0; }
@@ -476,7 +486,7 @@
       <button type="button" data-lang="ja" title="日本語" aria-label="日本語"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="3" height="2" fill="#fff"/><circle cx="1.5" cy="1" r="0.6" fill="#BC002D"/></svg></button>
     </div>
     </div>
-    <div class="build-version"><span class="build-stamp">v1.2 (29/11/2026)</span> · <span data-i18n="disclaimer"></span></div>
+    <div class="build-version"><span class="build-stamp">v1.4 (29/11/2026)</span> · <span data-i18n="disclaimer"></span></div>
   </div>
 </header>
 
@@ -677,6 +687,9 @@ const I18N = {
     nmI: 'second moment of area of the section',
     nmEI: 'reference stiffness',
     fmlODE: 'Equation:',
+    fmlBranches: 'Double integration, interval by interval:',
+    fmlUnitsLead: 'Units:',
+    fmlUnits: '<i>x</i> in m, <i>M</i>* in kNm, <i>EI</i>·θ in kNm², <i>EI</i>·<i>y</i> in kNm³; with <i>EI</i> in kNm², θ comes in rad and <i>y</i> in m.',
     fmlMac: 'Generalized functions:',
     fmlPieces: 'With a different stiffness per segment, the integration goes segment by segment.',
     fmlBC: 'Conditions:',
@@ -759,6 +772,9 @@ const I18N = {
     nmI: 'moment of inertia of the section',
     nmEI: 'reference stiffness',
     fmlODE: 'Equation:',
+    fmlBranches: 'Double integration, interval by interval:',
+    fmlUnitsLead: 'Units:',
+    fmlUnits: '<i>x</i> in m, <i>M</i>* in kNm, <i>EI</i>·θ in kNm², <i>EI</i>·<i>y</i> in kNm³; with <i>EI</i> in kNm², θ comes in rad and <i>y</i> in m.',
     fmlMac: 'Generalized functions:',
     fmlPieces: 'With a different stiffness per segment, the integration goes segment by segment.',
     fmlBC: 'Conditions:',
@@ -841,6 +857,9 @@ const I18N = {
     nmI: 'ροπή αδρανείας της διατομής',
     nmEI: 'δυσκαμψία αναφοράς',
     fmlODE: 'Εξίσωση:',
+    fmlBranches: 'Διπλή ολοκλήρωση ανά διάστημα:',
+    fmlUnitsLead: 'Μονάδες:',
+    fmlUnits: '<i>x</i> σε m, <i>M</i>* σε kNm, <i>EI</i>·θ σε kNm², <i>EI</i>·<i>y</i> σε kNm³· με το <i>EI</i> σε kNm² προκύπτουν θ σε rad και <i>y</i> σε m.',
     fmlMac: 'Γενικευμένες συναρτήσεις:',
     fmlPieces: 'Με διαφορετική δυσκαμψία ανά τμήμα η ολοκλήρωση γίνεται κατά τμήματα.',
     fmlBC: 'Συνθήκες:',
@@ -923,6 +942,9 @@ const I18N = {
     nmI: 'moment quadratique de la section',
     nmEI: 'rigidité de référence',
     fmlODE: 'Équation :',
+    fmlBranches: 'Double intégration, intervalle par intervalle :',
+    fmlUnitsLead: 'Unités :',
+    fmlUnits: '<i>x</i> en m, <i>M</i>* en kNm, <i>EI</i>·θ en kNm², <i>EI</i>·<i>y</i> en kNm³ ; avec <i>EI</i> en kNm², θ est en rad et <i>y</i> en m.',
     fmlMac: 'Fonctions généralisées :',
     fmlPieces: 'Avec une rigidité différente par tronçon, l’intégration se fait tronçon par tronçon.',
     fmlBC: 'Conditions :',
@@ -1005,6 +1027,9 @@ const I18N = {
     nmI: 'Flächenträgheitsmoment des Querschnitts',
     nmEI: 'Bezugssteifigkeit',
     fmlODE: 'Gleichung:',
+    fmlBranches: 'Zweifache Integration, Bereich für Bereich:',
+    fmlUnitsLead: 'Einheiten:',
+    fmlUnits: '<i>x</i> in m, <i>M</i>* in kNm, <i>EI</i>·θ in kNm², <i>EI</i>·<i>y</i> in kNm³; mit <i>EI</i> in kNm² ergeben sich θ in rad und <i>y</i> in m.',
     fmlMac: 'Föppl-Klammern:',
     fmlPieces: 'Bei unterschiedlicher Steifigkeit je Abschnitt wird abschnittsweise integriert.',
     fmlBC: 'Bedingungen:',
@@ -1087,6 +1112,9 @@ const I18N = {
     nmI: 'momento de inercia de la sección',
     nmEI: 'rigidez de referencia',
     fmlODE: 'Ecuación:',
+    fmlBranches: 'Doble integración, intervalo por intervalo:',
+    fmlUnitsLead: 'Unidades:',
+    fmlUnits: '<i>x</i> en m, <i>M</i>* en kNm, <i>EI</i>·θ en kNm², <i>EI</i>·<i>y</i> en kNm³; con <i>EI</i> en kNm², θ resulta en rad e <i>y</i> en m.',
     fmlMac: 'Funciones generalizadas:',
     fmlPieces: 'Con distinta rigidez por tramo, la integración se hace tramo a tramo.',
     fmlBC: 'Condiciones:',
@@ -1169,6 +1197,9 @@ const I18N = {
     nmI: 'momento d’inerzia della sezione',
     nmEI: 'rigidezza di riferimento',
     fmlODE: 'Equazione:',
+    fmlBranches: 'Doppia integrazione, intervallo per intervallo:',
+    fmlUnitsLead: 'Unità:',
+    fmlUnits: '<i>x</i> in m, <i>M</i>* in kNm, <i>EI</i>·θ in kNm², <i>EI</i>·<i>y</i> in kNm³; con <i>EI</i> in kNm², θ risulta in rad e <i>y</i> in m.',
     fmlMac: 'Funzioni generalizzate:',
     fmlPieces: 'Con rigidezza diversa per tratto, l’integrazione procede tratto per tratto.',
     fmlBC: 'Condizioni:',
@@ -1251,6 +1282,9 @@ const I18N = {
     nmI: 'момент инерции сечения',
     nmEI: 'базовая жёсткость',
     fmlODE: 'Уравнение:',
+    fmlBranches: 'Двойное интегрирование по участкам:',
+    fmlUnitsLead: 'Единицы:',
+    fmlUnits: '<i>x</i> в m, <i>M</i>* в kNm, <i>EI</i>·θ в kNm², <i>EI</i>·<i>y</i> в kNm³; при <i>EI</i> в kNm² θ получается в rad, а <i>y</i> в m.',
     fmlMac: 'Обобщённые функции:',
     fmlPieces: 'При разной жёсткости участков интегрирование выполняется по участкам.',
     fmlBC: 'Условия:',
@@ -1333,6 +1367,9 @@ const I18N = {
     nmI: '截面惯性矩',
     nmEI: '参考刚度',
     fmlODE: '方程：',
+    fmlBranches: '逐区间二次积分：',
+    fmlUnitsLead: '单位：',
+    fmlUnits: '<i>x</i> 以 m 计，<i>M</i>* 以 kNm 计，<i>EI</i>·θ 以 kNm² 计，<i>EI</i>·<i>y</i> 以 kNm³ 计；<i>EI</i> 以 kNm² 计时，θ 的单位为 rad，<i>y</i> 的单位为 m。',
     fmlMac: '奇异函数：',
     fmlPieces: '各段刚度不同时，逐段积分。',
     fmlBC: '条件：',
@@ -1415,6 +1452,9 @@ const I18N = {
     nmI: '단면의 단면2차모멘트',
     nmEI: '기준 강성',
     fmlODE: '방정식:',
+    fmlBranches: '구간별 이중 적분:',
+    fmlUnitsLead: '단위:',
+    fmlUnits: '<i>x</i>는 m, <i>M</i>*는 kNm, <i>EI</i>·θ는 kNm², <i>EI</i>·<i>y</i>는 kNm³; <i>EI</i>를 kNm²로 하면 θ는 rad, <i>y</i>는 m로 얻어진다.',
     fmlMac: '특이함수:',
     fmlPieces: '구간마다 강성이 다르면 구간별로 적분합니다.',
     fmlBC: '조건:',
@@ -1497,6 +1537,9 @@ const I18N = {
     nmI: '断面の断面二次モーメント',
     nmEI: '基準剛性',
     fmlODE: '方程式：',
+    fmlBranches: '区間ごとの二重積分：',
+    fmlUnitsLead: '単位：',
+    fmlUnits: '<i>x</i> は m、<i>M</i>* は kNm、<i>EI</i>·θ は kNm²、<i>EI</i>·<i>y</i> は kNm³；<i>EI</i> を kNm² とすると θ は rad、<i>y</i> は m で得られる。',
     fmlMac: '特異関数：',
     fmlPieces: '区間ごとに剛性が異なる場合は、区間ごとに積分します。',
     fmlBC: '条件：',
@@ -2180,12 +2223,14 @@ function placeLabels(out, W, H) {
 }
 
 // Arrow with a filled head at (xb, yb)
-function arrowLine(out, xa, ya, xb, yb, color, w = 2) {
+// head: size of the head (1 for the forces, smaller for the arrows of a distributed load)
+function arrowLine(out, xa, ya, xb, yb, color, w = 2, head = 1) {
 
   const d = Math.hypot(xb - xa, yb - ya) || 1;
   const ux = (xb - xa) / d, uy = (yb - ya) / d;
-  svgLine(out, xa, ya, xb - ux * 8, yb - uy * 8, color, w);
-  svgPolygon(out, [[xb, yb], [xb - ux * 11 - uy * 5, yb - uy * 11 + ux * 5], [xb - ux * 11 + uy * 5, yb - uy * 11 - ux * 5]], color, 'none', 0);
+  const l = 11 * head, b = 5 * head;
+  svgLine(out, xa, ya, xb - ux * 8 * head, yb - uy * 8 * head, color, w);
+  svgPolygon(out, [[xb, yb], [xb - ux * l - uy * b, yb - uy * l + ux * b], [xb - ux * l + uy * b, yb - uy * l - ux * b]], color, 'none', 0);
 }
 
 // Couple: an arc around (x, y) over the angles a0 to a1 (counter-clockwise, a0 < a1), run
@@ -2443,7 +2488,7 @@ function renderBeam(sol) {
 
       for (const [pa, pb, qa, qb] of parts) {
         svgPolygon(out, [[X(pa), base], [X(pa), base - hq(qa)], [X(pb), base - hq(qb)], [X(pb), base]], COLOR.ink, 'none', 0, ' fill-opacity="0.08"');
-        svgLine(out, X(pa), base - hq(qa), X(pb), base - hq(qb), color, w);
+        svgLine(out, X(pa), base - hq(qa), X(pb), base - hq(qb), color, w * 0.65);
       }
       const n = Math.max(2, Math.round((xb - xa) / 22));
 
@@ -2453,9 +2498,10 @@ function renderBeam(sol) {
         const h = hq(q);
 
         // An arrow shorter than its head would show as a floating head: left out
-        if (h < 13) continue;
+        if (h < 9) continue;
 
-        if (q > 0) arrowLine(out, xx, base - h, xx, base, color, 1.3); else arrowLine(out, xx, base, xx, base - h, color, 1.3);
+        // Thinner than the arrows of the forces, with smaller heads, so that they stand apart
+        if (q > 0) arrowLine(out, xx, base - h, xx, base, color, 1, 0.65); else arrowLine(out, xx, base, xx, base - h, color, 1, 0.65);
       }
 
       const same = Math.abs(ld.q1 - ld.q2) < EPS;
@@ -2603,6 +2649,45 @@ function termsHtml(terms) {
   }).join('');
 }
 
+// The double integration, interval by interval: the polynomial of M*, EI·θ or EI·y (key) on every
+// interval, times f, with neighbours that are the same polynomial merged into one branch
+function formulaBranches(sol, key, f = 1) {
+
+  const out = [];
+  const same = (a, b) => Array.from({ length: Math.max(a.length, b.length) }, (_, i) => [a[i] || 0, b[i] || 0])
+    .every(([p, q]) => Math.abs(p - q) <= 1e-9 * Math.max(1, Math.abs(p), Math.abs(q)));
+
+  for (const iv of sol.ivs) {
+    if (iv.xr - iv.xl < 1e-12) continue;
+
+    const c = iv[key].map(v => v * f);
+    const last = out[out.length - 1];
+
+    if (last && same(last.c, c)) last.xr = iv.xr;
+    else out.push({ xl: iv.xl, xr: iv.xr, c, k: iv.k });
+  }
+
+  return out;
+}
+
+// A polynomial [c0, c1, ...] in x, the highest power first, without the terms shown as 0
+function polyHtml(c) {
+
+  return termsHtml(c.map((v, n) => ({ c: v, a: 0, n })).reverse().filter(term => parseFloat(term.c.toFixed(4)) !== 0));
+}
+
+// A function of branches: its name, a brace, and a row per branch with the polynomial and its
+// interval (note adds to the interval, e.g. the stiffness). One branch: the polynomial alone.
+function branchesHtml(name, list, note) {
+
+  if (list.length === 1) return `<span>${name} = ${polyHtml(list[0].c)}</span>`;
+
+  const rows = list.map(b => `<tr><td>${polyHtml(b.c)},</td><td class="range">${fmtC(b.xl)} ≤ <i>x</i> ≤ ${fmtC(b.xr)}${note ? note(b) : ''}</td></tr>`).join('');
+  const brace = `<svg class="brace" viewBox="0 0 10 100" preserveAspectRatio="none" style="height: ${(1.55 * list.length).toFixed(2)}em" aria-hidden="true">`
+    + '<path d="M9,1 C5,1 5,4 5,10 L5,40 C5,46 4,49 1,50 C4,51 5,54 5,60 L5,90 C5,96 5,99 9,99" fill="none" stroke="currentColor" stroke-width="1.3" vector-effect="non-scaling-stroke"/></svg>';
+  return `<span>${name} =</span><span class="cases">${brace}<table>${rows}</table></span>`;
+}
+
 function renderNumbers(sol) {
 
   const rowHtml = row => `<tr title="${row[3] ? t(row[3]).replace(/<[^>]*>/g, '') : ''}"><td class="sym">${row[0]}</td><td class="val">${row[1]}</td><td class="unit">${row[2]}</td></tr>`;
@@ -2650,14 +2735,28 @@ function renderNumbers(sol) {
     [`${t('lblStiff')}`, `${fmtK(k)}·${it('EI')}`, '', 'nmK']
   ]));
 
-  // Formulas: the differential equation, M*(x) and EI·y(x) with generalized functions, the end conditions
+  // Formulas: the differential equation; M*(x), EI·θ(x) and EI·y(x) as functions of branches from
+  // the double integration, interval by interval; M*(x) and EI·y(x) with generalized functions;
+  // the end conditions. The θ and y of the engine are per EI of reference (stiffness k = 1).
   const lines = [];
   const terms = macaulayTerms(sol);
-  lines.push(`<div class="formula"><span class="lead">${t('fmlODE')}</span>${it('EI')}<sub>z</sub>${it('y')}″ = ${MINUS}${hs(it('M'), 'z')}*(${it('x')}), &nbsp; θ = ${it('y')}′, &nbsp; ${hs(it('Q'), 'y')} = d${hs(it('M'), 'z')}*/d${it('x')}</div>`);
-  lines.push(`<div class="formula"><span class="lead">${t('fmlMac')}</span>${hs(it('M'), 'z')}*(${it('x')}) = ${termsHtml(terms)}</div>`);
   const k0 = sol.segs[0].k;
+  const uniform = sol.segs.every(s => Math.abs(s.k - k0) < 1e-12);
+  const kf = uniform ? k0 : 1;
+  const ei = `${kf === 1 ? '' : fmtK(kf)}${it('EI')}<sub>z</sub>`;
+  const note = uniform ? null : b => ` &nbsp;(${b.k === 1 ? '' : fmtK(b.k)}${it('EI')})`;
+  lines.push(`<div class="formula"><span class="lead">${t('fmlODE')}</span>${it('EI')}<sub>z</sub>${it('y')}″ = ${MINUS}${hs(it('M'), 'z')}*(${it('x')}), &nbsp; θ = ${it('y')}′, &nbsp; ${hs(it('Q'), 'y')} = d${hs(it('M'), 'z')}*/d${it('x')}</div>`);
+  // The three functions side by side, in the order of the integration
+  const blocks = [
+    branchesHtml(`${hs(it('M'), 'z')}*(${it('x')})`, formulaBranches(sol, 'M')),
+    branchesHtml(`${ei}θ(${it('x')})`, formulaBranches(sol, 'th', kf), note),
+    branchesHtml(`${ei}${it('y')}(${it('x')})`, formulaBranches(sol, 'y', kf), note)
+  ];
+  lines.push(`<div class="formula"><span class="lead">${t('fmlBranches')}</span></div><div class="formula branches">${blocks.map(b => `<span class="block">${b}</span>`).join('')}</div>`);
+  lines.push(`<div class="formula"><span class="lead">${t('fmlUnitsLead')}</span>${t('fmlUnits')}</div>`);
+  lines.push(`<div class="formula"><span class="lead">${t('fmlMac')}</span>${hs(it('M'), 'z')}*(${it('x')}) = ${termsHtml(terms)}</div>`);
 
-  if (sol.segs.every(s => Math.abs(s.k - k0) < 1e-12)) {
+  if (uniform) {
     const yTerms = terms.map(term => ({ c: -term.c / ((term.n + 1) * (term.n + 2)), a: term.a, n: term.n + 2 }));
     yTerms.push({ c: k0 * sol.T0, a: 0, n: 1 }, { c: k0 * sol.Y0, a: 0, n: 0 });
     lines.push(`<div class="formula"><span class="lead"></span>${k0 === 1 ? '' : fmtK(k0)}${it('EI')}<sub>z</sub>${it('y')}(${it('x')}) = ${termsHtml(yTerms.filter(term => Math.abs(term.c) > 1e-9))}</div>`);

@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="v1.2 (29/11/2026)">
+<meta name="version" content="v1.4 (29/11/2026)">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Διάτμηση</title>
 <style>
@@ -321,7 +321,9 @@
 
   .panel svg { display: block; width: 100%; height: auto; touch-action: none; user-select: none; }
 
+  /* The pointer: a cross over the drawing that answers to it, the plain arrow over the others */
   #secSvg { cursor: crosshair; }
+  #tauYSvg, #tauZSvg { cursor: default; }
   #solidSvg { cursor: grab; }
   #solidSvg.dragging { cursor: grabbing; }
 
@@ -482,7 +484,7 @@
         <button type="button" data-lang="ja" title="日本語" aria-label="日本語"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="3" height="2" fill="#fff"/><circle cx="1.5" cy="1" r="0.6" fill="#BC002D"/></svg></button>
       </div>
     </div>
-    <div class="build-version"><span class="build-stamp">v1.2 (29/11/2026)</span> · <span data-i18n="disclaimer"></span></div>
+    <div class="build-version"><span class="build-stamp">v1.4 (29/11/2026)</span> · <span data-i18n="disclaimer"></span></div>
   </div>
 </header>
 
@@ -676,7 +678,7 @@ const I18N = {
     fmlUnits: '(V in kN, S in cm³, b in cm, I in cm⁴)',
     fmlCuts: 'Cuts:',
     fmlCutsText: 'always normal to the stress we want, horizontal for τ<sub>xy</sub> and vertical for τ<sub>xz</sub>. When the part cut off is joined to several walls of the cut (closed sections), the stress of each wall follows from symmetry.',
-    footer: '<b>Assumptions</b><br>Linear elastic material, plane sections<br>The shear formula also holds when the shear force varies along the beam<br>The stress is the mean value along each cut:<br>τ<sub>xy</sub> = V<sub>y</sub>S<sub>z</sub><sup>u</sup>/(b<sub>z</sub>I<sub>z</sub>) with horizontal cuts<br>τ<sub>xz</sub> = V<sub>z</sub>S<sub>y</sub><sup>r</sup>/(h<sub>y</sub>I<sub>y</sub>) with vertical cuts<br>u: the lower part, r: the right part<br>Axes: y downwards, z to the right, origin at the centroid C<br>Stresses positive along +y and +z<br>In the flanges, τ<sub>xz</sub> continues dashed up to the web axis (thin-walled theory)<br>The shear force is taken through the shear centre<br>Units: cm, kN, MPa (1 kN/cm² = 10 MPa)',
+    footer: '<b>Assumptions</b><br>Linear elastic material, plane sections<br>The shear formula also holds when the shear force varies along the beam<br>The stress is the mean value along each cut:<br>τ<sub>xy</sub> = V<sub>y</sub>S<sub>z</sub><sup>u</sup>/(b<sub>z</sub>I<sub>z</sub>) with horizontal cuts<br>τ<sub>xz</sub> = V<sub>z</sub>S<sub>y</sub><sup>r</sup>/(h<sub>y</sub>I<sub>y</sub>) with vertical cuts<br>u: the lower part, r: the right part<br>Axes: y downwards, z to the right, origin at the centroid C<br>Stresses positive along +y and +z<br>In the flanges, τ<sub>xz</sub> continues dashed up to the web axis (thin-walled theory)<br>In the sections made of walls (all but the rectangle, the circle and the ring), the arrows, the colours and the read-out at the pointer show in each wall only the component along it (τ<sub>xz</sub> in the horizontal walls, τ<sub>xy</sub> in the vertical ones); the other components are ignored<br>The shear force is taken through the shear centre<br>Units: cm, kN, MPa (1 kN/cm² = 10 MPa)',
     disclaimer: 'Teaching aid. Not intended for the design or assessment of real structures.'
   },
   us: {
@@ -776,7 +778,7 @@ const I18N = {
     fmlUnits: '(V in kN, S in cm³, b in cm, I in cm⁴)',
     fmlCuts: 'Cuts:',
     fmlCutsText: 'always normal to the stress we want, horizontal for τ<sub>xy</sub> and vertical for τ<sub>xz</sub>. When the part cut off is joined to several walls of the cut (closed sections), the stress of each wall follows from symmetry.',
-    footer: '<b>Assumptions</b><br>Linear elastic material, plane sections<br>The shear formula also holds when the shear force varies along the beam<br>The stress is the mean value along each cut:<br>τ<sub>xy</sub> = V<sub>y</sub>S<sub>z</sub><sup>u</sup>/(b<sub>z</sub>I<sub>z</sub>) with horizontal cuts<br>τ<sub>xz</sub> = V<sub>z</sub>S<sub>y</sub><sup>r</sup>/(h<sub>y</sub>I<sub>y</sub>) with vertical cuts<br>u: the lower part, r: the right part<br>Axes: y downwards, z to the right, origin at the centroid C<br>Stresses positive along +y and +z<br>In the flanges, τ<sub>xz</sub> continues dashed up to the web axis (thin-walled theory)<br>The shear force is taken through the shear center<br>Units: cm, kN, MPa (1 kN/cm² = 10 MPa)',
+    footer: '<b>Assumptions</b><br>Linear elastic material, plane sections<br>The shear formula also holds when the shear force varies along the beam<br>The stress is the mean value along each cut:<br>τ<sub>xy</sub> = V<sub>y</sub>S<sub>z</sub><sup>u</sup>/(b<sub>z</sub>I<sub>z</sub>) with horizontal cuts<br>τ<sub>xz</sub> = V<sub>z</sub>S<sub>y</sub><sup>r</sup>/(h<sub>y</sub>I<sub>y</sub>) with vertical cuts<br>u: the lower part, r: the right part<br>Axes: y downwards, z to the right, origin at the centroid C<br>Stresses positive along +y and +z<br>In the flanges, τ<sub>xz</sub> continues dashed up to the web axis (thin-walled theory)<br>In the sections made of walls (all but the rectangle, the circle and the ring), the arrows, the colors and the readout at the pointer show in each wall only the component along it (τ<sub>xz</sub> in the horizontal walls, τ<sub>xy</sub> in the vertical ones); the other components are ignored<br>The shear force is taken through the shear center<br>Units: cm, kN, MPa (1 kN/cm² = 10 MPa)',
     disclaimer: 'Teaching aid. Not intended for the design or assessment of real structures.'
   },
   el: {
@@ -876,7 +878,7 @@ const I18N = {
     fmlUnits: '(V σε kN, S σε cm³, b σε cm, I σε cm⁴)',
     fmlCuts: 'Τομές:',
     fmlCutsText: 'κάθε φορά κάθετες στην τάση που ζητάμε, οριζόντιες για την τ<sub>xy</sub> και κατακόρυφες για την τ<sub>xz</sub>. Όταν το αποκοπτόμενο τμήμα συνδέεται με πολλά τοιχώματα της τομής (κλειστές διατομές), η τάση κάθε τοιχώματος προκύπτει από τη συμμετρία.',
-    footer: '<b>Παραδοχές</b><br>Γραμμικά ελαστικό υλικό, επίπεδες διατομές<br>Ο τύπος της διάτμησης ισχύει και όταν η τέμνουσα μεταβάλλεται κατά μήκος της δοκού<br>Η τάση είναι η μέση τιμή κατά μήκος κάθε τομής:<br>τ<sub>xy</sub> = V<sub>y</sub>S<sub>z</sub><sup>u</sup>/(b<sub>z</sub>I<sub>z</sub>) με οριζόντιες τομές<br>τ<sub>xz</sub> = V<sub>z</sub>S<sub>y</sub><sup>r</sup>/(h<sub>y</sub>I<sub>y</sub>) με κατακόρυφες τομές<br>u: το κάτω, r: το δεξί τμήμα<br>Άξονες: y προς τα κάτω, z προς τα δεξιά, με αρχή το κέντρο βάρους C<br>Τάσεις θετικές κατά +y και +z<br>Στα πέλματα η τ<sub>xz</sub> συνεχίζεται διακεκομμένη ως τον άξονα του κορμού (θεωρία λεπτότοιχων διατομών)<br>Η τέμνουσα θεωρείται ότι διέρχεται από το κέντρο διάτμησης<br>Μονάδες: cm, kN, MPa (1 kN/cm² = 10 MPa)',
+    footer: '<b>Παραδοχές</b><br>Γραμμικά ελαστικό υλικό, επίπεδες διατομές<br>Ο τύπος της διάτμησης ισχύει και όταν η τέμνουσα μεταβάλλεται κατά μήκος της δοκού<br>Η τάση είναι η μέση τιμή κατά μήκος κάθε τομής:<br>τ<sub>xy</sub> = V<sub>y</sub>S<sub>z</sub><sup>u</sup>/(b<sub>z</sub>I<sub>z</sub>) με οριζόντιες τομές<br>τ<sub>xz</sub> = V<sub>z</sub>S<sub>y</sub><sup>r</sup>/(h<sub>y</sub>I<sub>y</sub>) με κατακόρυφες τομές<br>u: το κάτω, r: το δεξί τμήμα<br>Άξονες: y προς τα κάτω, z προς τα δεξιά, με αρχή το κέντρο βάρους C<br>Τάσεις θετικές κατά +y και +z<br>Στα πέλματα η τ<sub>xz</sub> συνεχίζεται διακεκομμένη ως τον άξονα του κορμού (θεωρία λεπτότοιχων διατομών)<br>Στις διατομές από τοιχώματα (όλες εκτός από την ορθογωνική, την κυκλική και τον δακτύλιο), τα βέλη, τα χρώματα και η ένδειξη στο σημείο του δείκτη δείχνουν σε κάθε τοίχωμα μόνο τη συνιστώσα κατά μήκος του (τ<sub>xz</sub> στα οριζόντια τοιχώματα, τ<sub>xy</sub> στα κατακόρυφα)· οι άλλες συνιστώσες αγνοούνται<br>Η τέμνουσα θεωρείται ότι διέρχεται από το κέντρο διάτμησης<br>Μονάδες: cm, kN, MPa (1 kN/cm² = 10 MPa)',
     disclaimer: 'Εκπαιδευτικό εργαλείο. Δεν συνιστάται για εκπόνηση μελετών ή έλεγχο πραγματικών κατασκευών.'
   },
   fr: {
@@ -976,7 +978,7 @@ const I18N = {
     fmlUnits: '(V en kN, S en cm³, b en cm, I en cm⁴)',
     fmlCuts: 'Coupes :',
     fmlCutsText: 'toujours perpendiculaires à la contrainte cherchée, horizontales pour τ<sub>xy</sub> et verticales pour τ<sub>xz</sub>. Quand la partie détachée est reliée à plusieurs parois de la coupe (sections fermées), la contrainte de chaque paroi découle de la symétrie.',
-    footer: '<b>Hypothèses</b><br>Matériau élastique linéaire, sections planes<br>La formule du cisaillement vaut aussi quand l’effort tranchant varie le long de la poutre<br>La contrainte est la valeur moyenne le long de chaque coupe :<br>τ<sub>xy</sub> = V<sub>y</sub>S<sub>z</sub><sup>u</sup>/(b<sub>z</sub>I<sub>z</sub>) par coupes horizontales<br>τ<sub>xz</sub> = V<sub>z</sub>S<sub>y</sub><sup>r</sup>/(h<sub>y</sub>I<sub>y</sub>) par coupes verticales<br>u : la partie inférieure, r : la partie droite<br>Axes : y vers le bas, z vers la droite, origine au centre de gravité C<br>Contraintes positives selon +y et +z<br>Dans les ailes, τ<sub>xz</sub> se prolonge en pointillé jusqu’à l’axe de l’âme (théorie des parois minces)<br>L’effort tranchant est supposé passer par le centre de cisaillement<br>Unités : cm, kN, MPa (1 kN/cm² = 10 MPa)',
+    footer: '<b>Hypothèses</b><br>Matériau élastique linéaire, sections planes<br>La formule du cisaillement vaut aussi quand l’effort tranchant varie le long de la poutre<br>La contrainte est la valeur moyenne le long de chaque coupe :<br>τ<sub>xy</sub> = V<sub>y</sub>S<sub>z</sub><sup>u</sup>/(b<sub>z</sub>I<sub>z</sub>) par coupes horizontales<br>τ<sub>xz</sub> = V<sub>z</sub>S<sub>y</sub><sup>r</sup>/(h<sub>y</sub>I<sub>y</sub>) par coupes verticales<br>u : la partie inférieure, r : la partie droite<br>Axes : y vers le bas, z vers la droite, origine au centre de gravité C<br>Contraintes positives selon +y et +z<br>Dans les ailes, τ<sub>xz</sub> se prolonge en pointillé jusqu’à l’axe de l’âme (théorie des parois minces)<br>Dans les sections à parois (toutes sauf le rectangle, le cercle et l’anneau), les flèches, les couleurs et la valeur sous le pointeur ne montrent dans chaque paroi que la composante le long de celle-ci (τ<sub>xz</sub> dans les parois horizontales, τ<sub>xy</sub> dans les verticales) ; les autres composantes sont négligées<br>L’effort tranchant est supposé passer par le centre de cisaillement<br>Unités : cm, kN, MPa (1 kN/cm² = 10 MPa)',
     disclaimer: 'Outil pédagogique. Déconseillé pour le dimensionnement ou la vérification d’ouvrages réels.'
   },
   de: {
@@ -1076,7 +1078,7 @@ const I18N = {
     fmlUnits: '(V in kN, S in cm³, b in cm, I in cm⁴)',
     fmlCuts: 'Schnitte:',
     fmlCutsText: 'stets senkrecht zur gesuchten Spannung, waagerecht für τ<sub>xy</sub> und senkrecht für τ<sub>xz</sub>. Hängt der abgeschnittene Teil mit mehreren Wänden des Schnitts zusammen (geschlossene Querschnitte), folgt die Spannung jeder Wand aus der Symmetrie.',
-    footer: '<b>Annahmen</b><br>Linear-elastisches Material, ebene Querschnitte<br>Die Schubformel gilt auch, wenn sich die Querkraft entlang des Balkens ändert<br>Die Spannung ist der Mittelwert entlang jedes Schnitts:<br>τ<sub>xy</sub> = V<sub>y</sub>S<sub>z</sub><sup>u</sup>/(b<sub>z</sub>I<sub>z</sub>) mit waagerechten Schnitten<br>τ<sub>xz</sub> = V<sub>z</sub>S<sub>y</sub><sup>r</sup>/(h<sub>y</sub>I<sub>y</sub>) mit senkrechten Schnitten<br>u: der untere, r: der rechte Teil<br>Achsen: y nach unten, z nach rechts, Ursprung im Schwerpunkt C<br>Spannungen positiv in +y und +z<br>In den Flanschen wird τ<sub>xz</sub> gestrichelt bis zur Stegachse fortgesetzt (Theorie dünnwandiger Querschnitte)<br>Die Querkraft geht durch den Schubmittelpunkt<br>Einheiten: cm, kN, MPa (1 kN/cm² = 10 MPa)',
+    footer: '<b>Annahmen</b><br>Linear-elastisches Material, ebene Querschnitte<br>Die Schubformel gilt auch, wenn sich die Querkraft entlang des Balkens ändert<br>Die Spannung ist der Mittelwert entlang jedes Schnitts:<br>τ<sub>xy</sub> = V<sub>y</sub>S<sub>z</sub><sup>u</sup>/(b<sub>z</sub>I<sub>z</sub>) mit waagerechten Schnitten<br>τ<sub>xz</sub> = V<sub>z</sub>S<sub>y</sub><sup>r</sup>/(h<sub>y</sub>I<sub>y</sub>) mit senkrechten Schnitten<br>u: der untere, r: der rechte Teil<br>Achsen: y nach unten, z nach rechts, Ursprung im Schwerpunkt C<br>Spannungen positiv in +y und +z<br>In den Flanschen wird τ<sub>xz</sub> gestrichelt bis zur Stegachse fortgesetzt (Theorie dünnwandiger Querschnitte)<br>Bei den aus Wänden bestehenden Querschnitten (alle außer Rechteck, Kreis und Ring) zeigen die Pfeile, die Farben und die Anzeige am Zeiger in jeder Wand nur die Komponente entlang der Wand (τ<sub>xz</sub> in den waagerechten, τ<sub>xy</sub> in den senkrechten Wänden); die anderen Komponenten werden vernachlässigt<br>Die Querkraft geht durch den Schubmittelpunkt<br>Einheiten: cm, kN, MPa (1 kN/cm² = 10 MPa)',
     disclaimer: 'Lehrmittel. Nicht empfohlen für die Bemessung oder Überprüfung realer Tragwerke.'
   },
   es: {
@@ -1176,7 +1178,7 @@ const I18N = {
     fmlUnits: '(V en kN, S en cm³, b en cm, I en cm⁴)',
     fmlCuts: 'Cortes:',
     fmlCutsText: 'siempre perpendiculares a la tensión buscada, horizontales para τ<sub>xy</sub> y verticales para τ<sub>xz</sub>. Cuando la parte separada está unida a varias paredes del corte (secciones cerradas), la tensión de cada pared se obtiene de la simetría.',
-    footer: '<b>Hipótesis</b><br>Material elástico lineal, secciones planas<br>La fórmula del cortante vale también cuando el cortante varía a lo largo de la viga<br>La tensión es el valor medio a lo largo de cada corte:<br>τ<sub>xy</sub> = V<sub>y</sub>S<sub>z</sub><sup>u</sup>/(b<sub>z</sub>I<sub>z</sub>) con cortes horizontales<br>τ<sub>xz</sub> = V<sub>z</sub>S<sub>y</sub><sup>r</sup>/(h<sub>y</sub>I<sub>y</sub>) con cortes verticales<br>u: la parte inferior, r: la parte derecha<br>Ejes: y hacia abajo, z hacia la derecha, origen en el centro de gravedad C<br>Tensiones positivas según +y y +z<br>En las alas, τ<sub>xz</sub> continúa a trazos hasta el eje del alma (teoría de secciones de pared delgada)<br>Se supone que el cortante pasa por el centro de esfuerzos cortantes<br>Unidades: cm, kN, MPa (1 kN/cm² = 10 MPa)',
+    footer: '<b>Hipótesis</b><br>Material elástico lineal, secciones planas<br>La fórmula del cortante vale también cuando el cortante varía a lo largo de la viga<br>La tensión es el valor medio a lo largo de cada corte:<br>τ<sub>xy</sub> = V<sub>y</sub>S<sub>z</sub><sup>u</sup>/(b<sub>z</sub>I<sub>z</sub>) con cortes horizontales<br>τ<sub>xz</sub> = V<sub>z</sub>S<sub>y</sub><sup>r</sup>/(h<sub>y</sub>I<sub>y</sub>) con cortes verticales<br>u: la parte inferior, r: la parte derecha<br>Ejes: y hacia abajo, z hacia la derecha, origen en el centro de gravedad C<br>Tensiones positivas según +y y +z<br>En las alas, τ<sub>xz</sub> continúa a trazos hasta el eje del alma (teoría de secciones de pared delgada)<br>En las secciones formadas por paredes (todas salvo el rectángulo, el círculo y el anillo), las flechas, los colores y la lectura del puntero muestran en cada pared solo la componente a lo largo de ella (τ<sub>xz</sub> en las paredes horizontales, τ<sub>xy</sub> en las verticales); las demás componentes se desprecian<br>Se supone que el cortante pasa por el centro de esfuerzos cortantes<br>Unidades: cm, kN, MPa (1 kN/cm² = 10 MPa)',
     disclaimer: 'Herramienta didáctica. No se recomienda para el cálculo o la comprobación de estructuras reales.'
   },
   it: {
@@ -1276,7 +1278,7 @@ const I18N = {
     fmlUnits: '(V in kN, S in cm³, b in cm, I in cm⁴)',
     fmlCuts: 'Corde:',
     fmlCutsText: 'sempre normali alla tensione cercata, orizzontali per τ<sub>xy</sub> e verticali per τ<sub>xz</sub>. Quando la parte staccata è collegata a più pareti della corda (sezioni chiuse), la tensione di ogni parete si ricava dalla simmetria.',
-    footer: '<b>Ipotesi</b><br>Materiale elastico lineare, sezioni piane<br>La formula del taglio vale anche quando il taglio varia lungo la trave<br>La tensione è il valore medio lungo ogni corda:<br>τ<sub>xy</sub> = V<sub>y</sub>S<sub>z</sub><sup>u</sup>/(b<sub>z</sub>I<sub>z</sub>) con corde orizzontali<br>τ<sub>xz</sub> = V<sub>z</sub>S<sub>y</sub><sup>r</sup>/(h<sub>y</sub>I<sub>y</sub>) con corde verticali<br>u: la parte inferiore, r: la parte destra<br>Assi: y verso il basso, z verso destra, origine nel baricentro C<br>Tensioni positive secondo +y e +z<br>Nelle ali τ<sub>xz</sub> prosegue tratteggiata fino all’asse dell’anima (teoria dei profili sottili)<br>Il taglio si considera passante per il centro di taglio<br>Unità: cm, kN, MPa (1 kN/cm² = 10 MPa)',
+    footer: '<b>Ipotesi</b><br>Materiale elastico lineare, sezioni piane<br>La formula del taglio vale anche quando il taglio varia lungo la trave<br>La tensione è il valore medio lungo ogni corda:<br>τ<sub>xy</sub> = V<sub>y</sub>S<sub>z</sub><sup>u</sup>/(b<sub>z</sub>I<sub>z</sub>) con corde orizzontali<br>τ<sub>xz</sub> = V<sub>z</sub>S<sub>y</sub><sup>r</sup>/(h<sub>y</sub>I<sub>y</sub>) con corde verticali<br>u: la parte inferiore, r: la parte destra<br>Assi: y verso il basso, z verso destra, origine nel baricentro C<br>Tensioni positive secondo +y e +z<br>Nelle ali τ<sub>xz</sub> prosegue tratteggiata fino all’asse dell’anima (teoria dei profili sottili)<br>Nelle sezioni formate da pareti (tutte tranne il rettangolo, il cerchio e l’anello), le frecce, i colori e il valore sotto il puntatore mostrano in ogni parete solo la componente lungo di essa (τ<sub>xz</sub> nelle pareti orizzontali, τ<sub>xy</sub> in quelle verticali); le altre componenti sono trascurate<br>Il taglio si considera passante per il centro di taglio<br>Unità: cm, kN, MPa (1 kN/cm² = 10 MPa)',
     disclaimer: 'Strumento didattico. Sconsigliato per la progettazione o la verifica di strutture reali.'
   },
   ru: {
@@ -1376,7 +1378,7 @@ const I18N = {
     fmlUnits: '(V в kN, S в cm³, b в cm, I в cm⁴)',
     fmlCuts: 'Разрезы:',
     fmlCutsText: 'всегда нормальны к искомому напряжению: горизонтальные для τ<sub>xy</sub> и вертикальные для τ<sub>xz</sub>. Если отсечённая часть связана с несколькими стенками разреза (замкнутые сечения), напряжение в каждой стенке находится из симметрии.',
-    footer: '<b>Допущения</b><br>Линейно-упругий материал, плоские сечения<br>Формула для касательных напряжений верна и при переменной по длине балки поперечной силе<br>Напряжение — среднее значение по каждому разрезу:<br>τ<sub>xy</sub> = V<sub>y</sub>S<sub>z</sub><sup>u</sup>/(b<sub>z</sub>I<sub>z</sub>) по горизонтальным разрезам<br>τ<sub>xz</sub> = V<sub>z</sub>S<sub>y</sub><sup>r</sup>/(h<sub>y</sub>I<sub>y</sub>) по вертикальным разрезам<br>u: нижняя часть, r: правая часть<br>Оси: y вниз, z вправо, начало в центре тяжести C<br>Напряжения положительны по +y и +z<br>В полках τ<sub>xz</sub> продолжена штрихом до оси стенки (теория тонкостенных стержней)<br>Поперечная сила считается проходящей через центр изгиба<br>Единицы: cm, kN, MPa (1 kN/cm² = 10 MPa)',
+    footer: '<b>Допущения</b><br>Линейно-упругий материал, плоские сечения<br>Формула для касательных напряжений верна и при переменной по длине балки поперечной силе<br>Напряжение — среднее значение по каждому разрезу:<br>τ<sub>xy</sub> = V<sub>y</sub>S<sub>z</sub><sup>u</sup>/(b<sub>z</sub>I<sub>z</sub>) по горизонтальным разрезам<br>τ<sub>xz</sub> = V<sub>z</sub>S<sub>y</sub><sup>r</sup>/(h<sub>y</sub>I<sub>y</sub>) по вертикальным разрезам<br>u: нижняя часть, r: правая часть<br>Оси: y вниз, z вправо, начало в центре тяжести C<br>Напряжения положительны по +y и +z<br>В полках τ<sub>xz</sub> продолжена штрихом до оси стенки (теория тонкостенных стержней)<br>В сечениях из стенок (все, кроме прямоугольника, круга и кольца) стрелки, цвета и значение под указателем показывают в каждой стенке только составляющую вдоль неё (τ<sub>xz</sub> в горизонтальных стенках, τ<sub>xy</sub> в вертикальных); остальные составляющие не учитываются<br>Поперечная сила считается проходящей через центр изгиба<br>Единицы: cm, kN, MPa (1 kN/cm² = 10 MPa)',
     disclaimer: 'Учебное пособие. Не рекомендуется для проектирования или проверки реальных конструкций.'
   },
   zh: {
@@ -1476,7 +1478,7 @@ const I18N = {
     fmlUnits: '(V 单位 kN，S 单位 cm³，b 单位 cm，I 单位 cm⁴)',
     fmlCuts: '截线：',
     fmlCutsText: '始终垂直于所求的应力，求 τ<sub>xy</sub> 用水平截线，求 τ<sub>xz</sub> 用竖直截线。当被截出部分与截线上的多个壁相连时（闭口截面），各壁的应力由对称性求得。',
-    footer: '<b>基本假定</b><br>线弹性材料，平截面假定<br>剪力沿梁长变化时剪应力公式仍然成立<br>应力为沿每条截线的平均值：<br>τ<sub>xy</sub> = V<sub>y</sub>S<sub>z</sub><sup>u</sup>/(b<sub>z</sub>I<sub>z</sub>)，水平截线<br>τ<sub>xz</sub> = V<sub>z</sub>S<sub>y</sub><sup>r</sup>/(h<sub>y</sub>I<sub>y</sub>)，竖直截线<br>u：下部，r：右部<br>坐标轴：y 向下，z 向右，原点为形心 C<br>应力沿 +y 和 +z 为正<br>翼缘中 τ<sub>xz</sub> 以虚线延伸至腹板轴线（薄壁理论）<br>剪力假定通过剪切中心<br>单位：cm, kN, MPa (1 kN/cm² = 10 MPa)',
+    footer: '<b>基本假定</b><br>线弹性材料，平截面假定<br>剪力沿梁长变化时剪应力公式仍然成立<br>应力为沿每条截线的平均值：<br>τ<sub>xy</sub> = V<sub>y</sub>S<sub>z</sub><sup>u</sup>/(b<sub>z</sub>I<sub>z</sub>)，水平截线<br>τ<sub>xz</sub> = V<sub>z</sub>S<sub>y</sub><sup>r</sup>/(h<sub>y</sub>I<sub>y</sub>)，竖直截线<br>u：下部，r：右部<br>坐标轴：y 向下，z 向右，原点为形心 C<br>应力沿 +y 和 +z 为正<br>翼缘中 τ<sub>xz</sub> 以虚线延伸至腹板轴线（薄壁理论）<br>由板件组成的截面（除矩形、圆形和圆环外的全部截面）中，箭头、颜色和指针处的读数在每个板件中只显示沿该板件的分量（水平板件中为 τ<sub>xz</sub>，竖直板件中为 τ<sub>xy</sub>），其他分量忽略不计<br>剪力假定通过剪切中心<br>单位：cm, kN, MPa (1 kN/cm² = 10 MPa)',
     disclaimer: '教学工具。不建议用于实际结构的设计或验算。'
   },
   ko: {
@@ -1576,7 +1578,7 @@ const I18N = {
     fmlUnits: '(V는 kN, S는 cm³, b는 cm, I는 cm⁴)',
     fmlCuts: '절단선:',
     fmlCutsText: '항상 구하려는 응력에 수직으로, τ<sub>xy</sub>에는 수평, τ<sub>xz</sub>에는 수직 절단선을 쓴다. 잘려 나간 부분이 절단선의 여러 벽에 이어진 경우(폐단면) 각 벽의 응력은 대칭으로부터 구한다.',
-    footer: '<b>가정</b><br>선형 탄성 재료, 평면 유지<br>전단력이 보를 따라 변해도 전단응력 공식은 성립한다<br>응력은 각 절단선을 따른 평균값:<br>τ<sub>xy</sub> = V<sub>y</sub>S<sub>z</sub><sup>u</sup>/(b<sub>z</sub>I<sub>z</sub>) (수평 절단선)<br>τ<sub>xz</sub> = V<sub>z</sub>S<sub>y</sub><sup>r</sup>/(h<sub>y</sub>I<sub>y</sub>) (수직 절단선)<br>u: 아래쪽 부분, r: 오른쪽 부분<br>좌표축: y 아래쪽, z 오른쪽, 원점은 도심 C<br>응력은 +y, +z 방향을 양으로 한다<br>플랜지에서 τ<sub>xz</sub>는 웨브 축선까지 점선으로 연장한다 (박벽 이론)<br>전단력은 전단중심을 지나는 것으로 한다<br>단위: cm, kN, MPa (1 kN/cm² = 10 MPa)',
+    footer: '<b>가정</b><br>선형 탄성 재료, 평면 유지<br>전단력이 보를 따라 변해도 전단응력 공식은 성립한다<br>응력은 각 절단선을 따른 평균값:<br>τ<sub>xy</sub> = V<sub>y</sub>S<sub>z</sub><sup>u</sup>/(b<sub>z</sub>I<sub>z</sub>) (수평 절단선)<br>τ<sub>xz</sub> = V<sub>z</sub>S<sub>y</sub><sup>r</sup>/(h<sub>y</sub>I<sub>y</sub>) (수직 절단선)<br>u: 아래쪽 부분, r: 오른쪽 부분<br>좌표축: y 아래쪽, z 오른쪽, 원점은 도심 C<br>응력은 +y, +z 방향을 양으로 한다<br>플랜지에서 τ<sub>xz</sub>는 웨브 축선까지 점선으로 연장한다 (박벽 이론)<br>벽체로 이루어진 단면(직사각형, 원형, 원환을 제외한 모든 단면)에서 화살표, 색상, 포인터 위치의 값은 각 벽체에서 그 벽체 방향의 성분만 보여 준다 (수평 벽체는 τ<sub>xz</sub>, 수직 벽체는 τ<sub>xy</sub>), 나머지 성분은 무시한다<br>전단력은 전단중심을 지나는 것으로 한다<br>단위: cm, kN, MPa (1 kN/cm² = 10 MPa)',
     disclaimer: '교육용 도구입니다. 실제 구조물의 설계나 검토에는 권장되지 않습니다.'
   },
   ja: {
@@ -1676,7 +1678,7 @@ const I18N = {
     fmlUnits: '(V は kN、S は cm³、b は cm、I は cm⁴)',
     fmlCuts: '切断線：',
     fmlCutsText: '常に求める応力に直交させ、τ<sub>xy</sub> には水平、τ<sub>xz</sub> には鉛直の切断線を用いる。切り取られた部分が切断線の複数の壁につながる場合（閉断面）、各壁の応力は対称性から求める。',
-    footer: '<b>仮定</b><br>線形弾性材料、平面保持<br>せん断力が梁に沿って変化してもせん断応力の式は成り立つ<br>応力は各切断線に沿った平均値：<br>τ<sub>xy</sub> = V<sub>y</sub>S<sub>z</sub><sup>u</sup>/(b<sub>z</sub>I<sub>z</sub>)（水平切断線）<br>τ<sub>xz</sub> = V<sub>z</sub>S<sub>y</sub><sup>r</sup>/(h<sub>y</sub>I<sub>y</sub>)（鉛直切断線）<br>u：下側の部分、r：右側の部分<br>座標軸：y 下向き、z 右向き、原点は図心 C<br>応力は +y、+z 方向を正とする<br>フランジでは τ<sub>xz</sub> をウェブ軸線まで破線で延長する（薄肉理論）<br>せん断力はせん断中心を通るものとする<br>単位：cm, kN, MPa (1 kN/cm² = 10 MPa)',
+    footer: '<b>仮定</b><br>線形弾性材料、平面保持<br>せん断力が梁に沿って変化してもせん断応力の式は成り立つ<br>応力は各切断線に沿った平均値：<br>τ<sub>xy</sub> = V<sub>y</sub>S<sub>z</sub><sup>u</sup>/(b<sub>z</sub>I<sub>z</sub>)（水平切断線）<br>τ<sub>xz</sub> = V<sub>z</sub>S<sub>y</sub><sup>r</sup>/(h<sub>y</sub>I<sub>y</sub>)（鉛直切断線）<br>u：下側の部分、r：右側の部分<br>座標軸：y 下向き、z 右向き、原点は図心 C<br>応力は +y、+z 方向を正とする<br>フランジでは τ<sub>xz</sub> をウェブ軸線まで破線で延長する（薄肉理論）<br>壁からなる断面（長方形、円形、円環以外のすべて）では、矢印、色、ポインタ位置の値は各壁でその壁に沿った成分のみを示す（水平な壁では τ<sub>xz</sub>、鉛直な壁では τ<sub>xy</sub>）、その他の成分は無視する<br>せん断力はせん断中心を通るものとする<br>単位：cm, kN, MPa (1 kN/cm² = 10 MPa)',
     disclaimer: '教育用ツールです。実際の構造物の設計や照査には推奨されません。'
   }
 };
@@ -2565,13 +2567,13 @@ function solveShear(sec) {
 
       if (txy === null || txz === null) continue;
 
-      sh.grid.cells.push({ i, j, y, z, txy, txz, m: Math.hypot(txy, txz) });
+      sh.grid.cells.push({ i, j, ...alongWall(sec, y, z, txy, txz) });
     }
   }
 
-  // The largest stress: the largest τxy, the largest τxz, or both together at C (each component
-  // is the mean value of its own cut, so they are combined only where both cuts are short, at C,
-  // as for the rectangle; the colours of the cells combine them everywhere, as an indication)
+  // The largest stress: the largest τxy, the largest τxz, or the stress at C (each component is
+  // the mean value of its own cut, so they are combined only where both cuts are short, at C, as
+  // for the rectangle; in a section made of walls C keeps only the component along its wall)
   const c0 = pointTau(sec, 0, 0, Vy, Vz);
   const cand = [{ tau: Math.abs(sh.maxXY.tau), y: sh.maxXY.w, z: sh.maxXY.u }, { tau: Math.abs(sh.maxXZ.tau), y: sh.maxXZ.u, z: sh.maxXZ.w }];
 
@@ -2593,7 +2595,33 @@ function segmentTau(cut, u) {
   return s ? s.tau : null;
 }
 
-// Both components at a point of the section
+// The wall of a section made of walls (more than one rectangle) that holds a point: 'z' for a
+// wall wider than it is tall (a flange), 'y' for the rest (a web). null for the solid sections
+// (rectangle, circle, ring) and for points outside the walls.
+function wallAt(sec, y, z) {
+
+  if (!sec.rects || sec.rects.length < 2) return null;
+
+  const tol = 1e-9 * sec.scale;
+  const r = sec.rects.find(q => y >= q.y0 - tol && y <= q.y1 + tol && z >= q.z0 - tol && z <= q.z1 + tol);
+  return r ? (r.z1 - r.z0 >= r.y1 - r.y0 ? 'z' : 'y') : null;
+}
+
+// The stress at a point from the two cuts through it. In a wall only the component along the
+// wall is kept (thin-walled theory): τxz in a flange, τxy in a web. The other one is the mean
+// value of a cut that also crosses other walls, and it is ignored. along says which one is kept.
+function alongWall(sec, y, z, txy, txz) {
+
+  const along = wallAt(sec, y, z);
+
+  if (along === 'z') txy = 0;
+
+  if (along === 'y') txz = 0;
+
+  return { y, z, txy, txz, m: Math.hypot(txy, txz), along };
+}
+
+// The stress at a point of the section (see alongWall)
 function pointTau(sec, y, z, Vy, Vz) {
 
   if (!insideSection(sec, y, z) && !(y === 0 && z === 0)) return null;
@@ -2603,7 +2631,7 @@ function pointTau(sec, y, z, Vy, Vz) {
 
   if (txy === null || txz === null) return null;
 
-  return { txy, txz, m: Math.hypot(txy, txz) };
+  return alongWall(sec, y, z, txy, txz);
 }
 
 // Everything that the cards show about the cut of the user, on both sides of an edge
@@ -3258,7 +3286,8 @@ function renderSection(sec, sh) {
     layoutLabel([[xDim - 7, ym, 'middle'], [xDim - 7, ym - hw, 'middle'], [xDim - 7, ym + hw, 'middle']], hText, { size: 14, cls: 'muted', prio: 0, rot: true });
   }
 
-  // Arrows of the shear stress (τxz, τxy) at points along the walls, at most about 26 px long
+  // Arrows of the shear stress at points of the section, at most about 26 px long; in a section
+  // made of walls along the wall (see alongWall)
   if (has && state.show.arrows && Sref > 0) {
     const gap = 30;
     const pts = [];
@@ -4139,7 +4168,14 @@ if (typeof document !== 'undefined') {
     const p = insideSection(sec, w.y, w.z) && lastShear.position !== 'none' ? pointTau(sec, w.y, w.z, lastShear.Vy, lastShear.Vz) : null;
 
     if (p) {
-      el.readout.innerHTML = `${coords} · <i>τ</i><sub>xy</sub> = ${fmtSigned(p.txy, 2)} · <i>τ</i><sub>xz</sub> = ${fmtSigned(p.txz, 2)} · <b><i>τ</i> = ${fmt(p.m, 2)} MPa</b>`;
+      // In a wall, only the component along it (the other one is ignored)
+      const parts = [];
+
+      if (p.along !== 'z') parts.push(`<i>τ</i><sub>xy</sub> = ${fmtSigned(p.txy, 2)}`);
+
+      if (p.along !== 'y') parts.push(`<i>τ</i><sub>xz</sub> = ${fmtSigned(p.txz, 2)}`);
+
+      el.readout.innerHTML = `${coords} · ${parts.join(' · ')} · <b><i>τ</i> = ${fmt(p.m, 2)} MPa</b>`;
     } else if (insideSection(sec, w.y, w.z)) {
       el.readout.innerHTML = coords;
     } else {

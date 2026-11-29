@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="v1.2 (29/11/2026)">
+<meta name="version" content="v1.4 (29/11/2026)">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Λυγισμός</title>
 <style>
@@ -315,9 +315,8 @@
 
   .panel svg { display: block; width: 100%; height: auto; touch-action: none; user-select: none; }
 
-  #secSvg { cursor: crosshair; }
-  #solidSvg { cursor: grab; }
-  #solidSvg.dragging { cursor: grabbing; }
+  /* Pointer over the drawings: a cross where a drawing answers to it, the plain arrow elsewhere */
+  #colSvg, #plSvg, #slSvg { cursor: default; }
 
   .colorbar { display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
   .colorbar .bar { width: 150px; height: 10px; border-radius: 3px; border: 1px solid var(--btn-border); }
@@ -492,7 +491,7 @@
         <button type="button" data-lang="ja" title="日本語" aria-label="日本語"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="3" height="2" fill="#fff"/><circle cx="1.5" cy="1" r="0.6" fill="#BC002D"/></svg></button>
       </div>
     </div>
-    <div class="build-version"><span class="build-stamp">v1.2 (29/11/2026)</span> · <span data-i18n="disclaimer"></span></div>
+    <div class="build-version"><span class="build-stamp">v1.4 (29/11/2026)</span> · <span data-i18n="disclaimer"></span></div>
   </div>
 </header>
 
