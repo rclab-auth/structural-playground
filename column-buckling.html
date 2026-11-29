@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="v1.1 (29/11/2026)">
+<meta name="version" content="v1.3 (29/11/2026)">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Λυγισμός</title>
 <style>
@@ -424,8 +424,11 @@
   .build-version { text-align: left; font-size: 12px; color: var(--muted); margin-top: 6px; }
   .build-stamp { font-variant-numeric: tabular-nums; white-space: nowrap; }
   .build-disclaimer { display: none; }
-  html[lang="en"] .build-disclaimer[lang="en"], html[lang="el"] .build-disclaimer[lang="el"], html[lang="fr"] .build-disclaimer[lang="fr"],
-  html[lang="de"] .build-disclaimer[lang="de"], html[lang="es"] .build-disclaimer[lang="es"] { display: inline; }
+  html[lang="en"] .build-disclaimer[lang="en"], html[lang="el"] .build-disclaimer[lang="el"], html[lang="fr"] .build-disclaimer[lang="fr"], html[lang="de"] .build-disclaimer[lang="de"], html[lang="es"] .build-disclaimer[lang="es"] { display: inline; }
+  /* Pointer over the drawings (site_finish.py) */
+  #colSvg { cursor: default; }
+  #plSvg { cursor: default; }
+  #slSvg { cursor: default; }
 </style>
 </head>
 <body>
@@ -444,7 +447,8 @@
       <button type="button" data-theme="blueprint" style="background: #0f2a44"></button>
     </div>
     <div class="lang-switch">
-      <button type="button" data-lang="en" title="English" aria-label="English"><svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><clipPath id="flagUkClip"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#flagUkClip)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg></button>
+      <button type="button" data-lang="en" title="English (UK)" aria-label="English (UK)"><svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><clipPath id="flagUkClip"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#flagUkClip)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg></button>
+      <button type="button" data-lang="en" data-conv="us" title="English (US)" aria-label="English (US)"><svg viewBox="0 0 19 10" preserveAspectRatio="none" aria-hidden="true"><rect width="19" height="10" fill="#B22234"/><path d="M0,1.154h19M0,2.692h19M0,4.231h19M0,5.769h19M0,7.308h19M0,8.846h19" stroke="#fff" stroke-width="0.7692"/><rect width="7.6" height="5.385" fill="#3C3B6E"/><g fill="#fff"><circle cx="0.63" cy="0.54" r="0.24"/><circle cx="1.90" cy="0.54" r="0.24"/><circle cx="3.17" cy="0.54" r="0.24"/><circle cx="4.44" cy="0.54" r="0.24"/><circle cx="5.71" cy="0.54" r="0.24"/><circle cx="6.98" cy="0.54" r="0.24"/><circle cx="0.63" cy="1.62" r="0.24"/><circle cx="1.90" cy="1.62" r="0.24"/><circle cx="3.17" cy="1.62" r="0.24"/><circle cx="4.44" cy="1.62" r="0.24"/><circle cx="5.71" cy="1.62" r="0.24"/><circle cx="6.98" cy="1.62" r="0.24"/><circle cx="0.63" cy="2.69" r="0.24"/><circle cx="1.90" cy="2.69" r="0.24"/><circle cx="3.17" cy="2.69" r="0.24"/><circle cx="4.44" cy="2.69" r="0.24"/><circle cx="5.71" cy="2.69" r="0.24"/><circle cx="6.98" cy="2.69" r="0.24"/><circle cx="0.63" cy="3.77" r="0.24"/><circle cx="1.90" cy="3.77" r="0.24"/><circle cx="3.17" cy="3.77" r="0.24"/><circle cx="4.44" cy="3.77" r="0.24"/><circle cx="5.71" cy="3.77" r="0.24"/><circle cx="6.98" cy="3.77" r="0.24"/><circle cx="0.63" cy="4.85" r="0.24"/><circle cx="1.90" cy="4.85" r="0.24"/><circle cx="3.17" cy="4.85" r="0.24"/><circle cx="4.44" cy="4.85" r="0.24"/><circle cx="5.71" cy="4.85" r="0.24"/><circle cx="6.98" cy="4.85" r="0.24"/></g></svg></button>
       <button type="button" data-lang="el" title="Ελληνικά" aria-label="Ελληνικά"><svg viewBox="0 0 27 18" preserveAspectRatio="none" aria-hidden="true"><rect width="27" height="18" fill="#0D5EAF"/><path d="M0 3h27M0 7h27M0 11h27M0 15h27" stroke="#fff" stroke-width="2"/><rect width="10" height="10" fill="#0D5EAF"/><path d="M0 5h10M5 0v10" stroke="#fff" stroke-width="2"/></svg></button>
       <button type="button" data-lang="fr" title="Français" aria-label="Français"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="1" height="2" fill="#0055A4"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#EF4135"/></svg></button>
       <button type="button" data-lang="de" title="Deutsch" aria-label="Deutsch"><svg viewBox="0 0 5 3" preserveAspectRatio="none" aria-hidden="true"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#DD0000"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg></button>
@@ -531,7 +535,7 @@
 <footer>
   <div data-i18n="footer"></div>
   <div class="build-version">
-    <span class="build-stamp">v1.1 (29/11/2026) ·</span>
+    <span class="build-stamp">v1.3 (29/11/2026) ·</span>
     <span class="build-disclaimer" lang="en">This application is a teaching aid and must not be used for the design or assessment of real structures.</span>
     <span class="build-disclaimer" lang="el">Η παρούσα εφαρμογή αποτελεί εκπαιδευτικό εργαλείο και δεν πρέπει να χρησιμοποιείται για την εκπόνηση μελετών ή τον έλεγχο πραγματικών κατασκευών.</span>
     <span class="build-disclaimer" lang="fr">La présente application est un outil pédagogique et ne doit pas être utilisée pour le dimensionnement ou la vérification d’ouvrages réels.</span>
@@ -2772,6 +2776,48 @@ if (typeof document !== 'undefined') {
   syncControls();
   update();
 }
+</script>
+
+<script>
+// The flags of English: the British one with the European convention of the diagrams, the American
+// one with the US convention (site_finish.py)
+(() => {
+  const box = document.querySelector('.lang-switch');
+  const us = box && box.querySelector('button[data-conv="us"]');
+
+  if (!us) return;
+
+  const hasConv = () => typeof state !== 'undefined' && state.show && 'us' in state.show;
+  let american = false;
+  const mark = () => {
+
+    for (const b of box.querySelectorAll('button')) {
+      const on = typeof state !== 'undefined' && b.dataset.lang === state.lang && (b.dataset.conv === 'us') === american;
+
+      if (b.classList.contains('active') !== on) b.classList.toggle('active', on);
+    }
+  };
+
+  // Before the handler of the tool, which redraws: the convention of the flag
+  box.addEventListener('click', e => {
+
+    const b = e.target.closest('button');
+
+    if (!b) return;
+
+    american = b.dataset.conv === 'us';
+
+    if (hasConv()) state.show.us = american;
+
+    try { localStorage.setItem('ce320.usFlag', american ? '1' : '0'); } catch (err) { /* storage unavailable */ }
+  }, true);
+  // After it (the bubbling phase), and whenever a tool marks the buttons again: a single active flag
+  box.addEventListener('click', mark);
+  new MutationObserver(mark).observe(box, { subtree: true, attributes: true, attributeFilter: ['class'] });
+  mark();
+
+  try { if (localStorage.getItem('ce320.usFlag') === '1' && state.lang === 'en') us.click(); } catch (err) { /* storage unavailable */ }
+})();
 </script>
 </body>
 </html>

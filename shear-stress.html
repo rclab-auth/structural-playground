@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="v1.1 (29/11/2026)">
+<meta name="version" content="v1.3 (29/11/2026)">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Διάτμηση</title>
 <style>
@@ -412,8 +412,11 @@
   .build-version { text-align: left; font-size: 12px; color: var(--muted); margin-top: 6px; }
   .build-stamp { font-variant-numeric: tabular-nums; white-space: nowrap; }
   .build-disclaimer { display: none; }
-  html[lang="en"] .build-disclaimer[lang="en"], html[lang="el"] .build-disclaimer[lang="el"], html[lang="fr"] .build-disclaimer[lang="fr"],
-  html[lang="de"] .build-disclaimer[lang="de"], html[lang="es"] .build-disclaimer[lang="es"] { display: inline; }
+  html[lang="en"] .build-disclaimer[lang="en"], html[lang="el"] .build-disclaimer[lang="el"], html[lang="fr"] .build-disclaimer[lang="fr"], html[lang="de"] .build-disclaimer[lang="de"], html[lang="es"] .build-disclaimer[lang="es"] { display: inline; }
+  /* Pointer over the drawings (site_finish.py) */
+  #secSvg { cursor: crosshair; }
+  #tauYSvg { cursor: default; }
+  #tauZSvg { cursor: default; }
 </style>
 </head>
 <body>
@@ -432,7 +435,8 @@
       <button type="button" data-theme="blueprint" style="background: #0f2a44"></button>
     </div>
     <div class="lang-switch">
-      <button type="button" data-lang="en" title="English" aria-label="English"><svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><clipPath id="flagUkClip"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#flagUkClip)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg></button>
+      <button type="button" data-lang="en" title="English (UK)" aria-label="English (UK)"><svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><clipPath id="flagUkClip"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#flagUkClip)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg></button>
+      <button type="button" data-lang="en" data-conv="us" title="English (US)" aria-label="English (US)"><svg viewBox="0 0 19 10" preserveAspectRatio="none" aria-hidden="true"><rect width="19" height="10" fill="#B22234"/><path d="M0,1.154h19M0,2.692h19M0,4.231h19M0,5.769h19M0,7.308h19M0,8.846h19" stroke="#fff" stroke-width="0.7692"/><rect width="7.6" height="5.385" fill="#3C3B6E"/><g fill="#fff"><circle cx="0.63" cy="0.54" r="0.24"/><circle cx="1.90" cy="0.54" r="0.24"/><circle cx="3.17" cy="0.54" r="0.24"/><circle cx="4.44" cy="0.54" r="0.24"/><circle cx="5.71" cy="0.54" r="0.24"/><circle cx="6.98" cy="0.54" r="0.24"/><circle cx="0.63" cy="1.62" r="0.24"/><circle cx="1.90" cy="1.62" r="0.24"/><circle cx="3.17" cy="1.62" r="0.24"/><circle cx="4.44" cy="1.62" r="0.24"/><circle cx="5.71" cy="1.62" r="0.24"/><circle cx="6.98" cy="1.62" r="0.24"/><circle cx="0.63" cy="2.69" r="0.24"/><circle cx="1.90" cy="2.69" r="0.24"/><circle cx="3.17" cy="2.69" r="0.24"/><circle cx="4.44" cy="2.69" r="0.24"/><circle cx="5.71" cy="2.69" r="0.24"/><circle cx="6.98" cy="2.69" r="0.24"/><circle cx="0.63" cy="3.77" r="0.24"/><circle cx="1.90" cy="3.77" r="0.24"/><circle cx="3.17" cy="3.77" r="0.24"/><circle cx="4.44" cy="3.77" r="0.24"/><circle cx="5.71" cy="3.77" r="0.24"/><circle cx="6.98" cy="3.77" r="0.24"/><circle cx="0.63" cy="4.85" r="0.24"/><circle cx="1.90" cy="4.85" r="0.24"/><circle cx="3.17" cy="4.85" r="0.24"/><circle cx="4.44" cy="4.85" r="0.24"/><circle cx="5.71" cy="4.85" r="0.24"/><circle cx="6.98" cy="4.85" r="0.24"/></g></svg></button>
       <button type="button" data-lang="el" title="Ελληνικά" aria-label="Ελληνικά"><svg viewBox="0 0 27 18" preserveAspectRatio="none" aria-hidden="true"><rect width="27" height="18" fill="#0D5EAF"/><path d="M0 3h27M0 7h27M0 11h27M0 15h27" stroke="#fff" stroke-width="2"/><rect width="10" height="10" fill="#0D5EAF"/><path d="M0 5h10M5 0v10" stroke="#fff" stroke-width="2"/></svg></button>
       <button type="button" data-lang="fr" title="Français" aria-label="Français"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="1" height="2" fill="#0055A4"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#EF4135"/></svg></button>
       <button type="button" data-lang="de" title="Deutsch" aria-label="Deutsch"><svg viewBox="0 0 5 3" preserveAspectRatio="none" aria-hidden="true"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#DD0000"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg></button>
@@ -516,7 +520,7 @@
 <footer>
   <div data-i18n="footer"></div>
   <div class="build-version">
-    <span class="build-stamp">v1.1 (29/11/2026) ·</span>
+    <span class="build-stamp">v1.3 (29/11/2026) ·</span>
     <span class="build-disclaimer" lang="en">This application is a teaching aid and must not be used for the design or assessment of real structures.</span>
     <span class="build-disclaimer" lang="el">Η παρούσα εφαρμογή αποτελεί εκπαιδευτικό εργαλείο και δεν πρέπει να χρησιμοποιείται για την εκπόνηση μελετών ή τον έλεγχο πραγματικών κατασκευών.</span>
     <span class="build-disclaimer" lang="fr">La présente application est un outil pédagogique et ne doit pas être utilisée pour le dimensionnement ou la vérification d’ouvrages réels.</span>
@@ -639,7 +643,7 @@ const I18N = {
     fmlUnits: '(V σε kN, S σε cm³, b σε cm, I σε cm⁴)',
     fmlCuts: 'Τομές:',
     fmlCutsText: 'κάθε φορά κάθετες στην τάση που ζητάμε, οριζόντιες για την τ<sub>xy</sub> και κατακόρυφες για την τ<sub>xz</sub>. Όταν το αποκοπτόμενο τμήμα συνδέεται με πολλά τοιχώματα της τομής (κλειστές διατομές), η τάση κάθε τοιχώματος προκύπτει από τη συμμετρία.',
-    footer: 'Παραδοχές: γραμμικά ελαστικό υλικό, επίπεδες διατομές, ο τύπος της διάτμησης ισχύει και όταν η τέμνουσα μεταβάλλεται κατά μήκος της δοκού. Η τάση είναι η μέση τιμή κατά μήκος κάθε τομής: τ<sub>xy</sub> = V<sub>y</sub>S<sub>z</sub><sup>u</sup>/(b<sub>z</sub>I<sub>z</sub>) με οριζόντιες τομές, τ<sub>xz</sub> = V<sub>z</sub>S<sub>y</sub><sup>r</sup>/(h<sub>y</sub>I<sub>y</sub>) με κατακόρυφες (u: το κάτω, r: το δεξί τμήμα). Άξονες: y προς τα κάτω, z προς τα δεξιά, με αρχή το κέντρο βάρους C· τάσεις θετικές κατά +y και +z. Στα πέλματα η τ<sub>xz</sub> συνεχίζεται διακεκομμένη ως τον άξονα του κορμού (θεωρία λεπτότοιχων διατομών). Η τέμνουσα θεωρείται ότι διέρχεται από το κέντρο διάτμησης. Μονάδες: cm, kN, MPa (1 kN/cm² = 10 MPa).'
+    footer: 'Παραδοχές: γραμμικά ελαστικό υλικό, επίπεδες διατομές, ο τύπος της διάτμησης ισχύει και όταν η τέμνουσα μεταβάλλεται κατά μήκος της δοκού. Η τάση είναι η μέση τιμή κατά μήκος κάθε τομής: τ<sub>xy</sub> = V<sub>y</sub>S<sub>z</sub><sup>u</sup>/(b<sub>z</sub>I<sub>z</sub>) με οριζόντιες τομές, τ<sub>xz</sub> = V<sub>z</sub>S<sub>y</sub><sup>r</sup>/(h<sub>y</sub>I<sub>y</sub>) με κατακόρυφες (u: το κάτω, r: το δεξί τμήμα). Άξονες: y προς τα κάτω, z προς τα δεξιά, με αρχή το κέντρο βάρους C· τάσεις θετικές κατά +y και +z. Στα πέλματα η τ<sub>xz</sub> συνεχίζεται διακεκομμένη ως τον άξονα του κορμού (θεωρία λεπτότοιχων διατομών). Στις διατομές από τοιχώματα (όλες εκτός από την ορθογωνική, την κυκλική και τον δακτύλιο), τα βέλη, τα χρώματα και η ένδειξη στο σημείο του δείκτη δείχνουν σε κάθε τοίχωμα μόνο τη συνιστώσα κατά μήκος του (τ<sub>xz</sub> στα οριζόντια τοιχώματα, τ<sub>xy</sub> στα κατακόρυφα)· οι άλλες συνιστώσες αγνοούνται. Η τέμνουσα θεωρείται ότι διέρχεται από το κέντρο διάτμησης. Μονάδες: cm, kN, MPa (1 kN/cm² = 10 MPa).'
   },
   en: {
     title: 'Shear: distribution of the shear stresses in the section',
@@ -738,7 +742,7 @@ const I18N = {
     fmlUnits: '(V in kN, S in cm³, b in cm, I in cm⁴)',
     fmlCuts: 'Cuts:',
     fmlCutsText: 'always normal to the stress we want, horizontal for τ<sub>xy</sub> and vertical for τ<sub>xz</sub>. When the part cut off is joined to several walls of the cut (closed sections), the stress of each wall follows from symmetry.',
-    footer: 'Assumptions: linear elastic material, plane sections, the shear formula also holds when the shear force varies along the beam. The stress is the mean value along each cut: τ<sub>xy</sub> = V<sub>y</sub>S<sub>z</sub><sup>u</sup>/(b<sub>z</sub>I<sub>z</sub>) with horizontal cuts, τ<sub>xz</sub> = V<sub>z</sub>S<sub>y</sub><sup>r</sup>/(h<sub>y</sub>I<sub>y</sub>) with vertical ones (u: the lower, r: the right part). Axes: y downwards, z to the right, origin at the centroid C; stresses positive along +y and +z. In the flanges, τ<sub>xz</sub> continues dashed up to the web axis (thin-walled theory). The shear force is taken through the shear centre. Units: cm, kN, MPa (1 kN/cm² = 10 MPa).'
+    footer: 'Assumptions: linear elastic material, plane sections, the shear formula also holds when the shear force varies along the beam. The stress is the mean value along each cut: τ<sub>xy</sub> = V<sub>y</sub>S<sub>z</sub><sup>u</sup>/(b<sub>z</sub>I<sub>z</sub>) with horizontal cuts, τ<sub>xz</sub> = V<sub>z</sub>S<sub>y</sub><sup>r</sup>/(h<sub>y</sub>I<sub>y</sub>) with vertical ones (u: the lower, r: the right part). Axes: y downwards, z to the right, origin at the centroid C; stresses positive along +y and +z. In the flanges, τ<sub>xz</sub> continues dashed up to the web axis (thin-walled theory). In the sections made of walls (all but the rectangle, the circle and the ring), the arrows, the colours and the read-out at the pointer show in each wall only the component along it (τ<sub>xz</sub> in the horizontal walls, τ<sub>xy</sub> in the vertical ones); the other components are ignored. The shear force is taken through the shear centre. Units: cm, kN, MPa (1 kN/cm² = 10 MPa).'
   },
   fr: {
     title: 'Cisaillement : répartition des contraintes de cisaillement dans la section',
@@ -837,7 +841,7 @@ const I18N = {
     fmlUnits: '(V en kN, S en cm³, b en cm, I en cm⁴)',
     fmlCuts: 'Coupes :',
     fmlCutsText: 'toujours perpendiculaires à la contrainte cherchée, horizontales pour τ<sub>xy</sub> et verticales pour τ<sub>xz</sub>. Quand la partie détachée est reliée à plusieurs parois de la coupe (sections fermées), la contrainte de chaque paroi découle de la symétrie.',
-    footer: 'Hypothèses : matériau élastique linéaire, sections planes, la formule du cisaillement vaut aussi quand l’effort tranchant varie le long de la poutre. La contrainte est la valeur moyenne le long de chaque coupe : τ<sub>xy</sub> = V<sub>y</sub>S<sub>z</sub><sup>u</sup>/(b<sub>z</sub>I<sub>z</sub>) par coupes horizontales, τ<sub>xz</sub> = V<sub>z</sub>S<sub>y</sub><sup>r</sup>/(h<sub>y</sub>I<sub>y</sub>) par coupes verticales (u : la partie inférieure, r : la partie droite). Axes : y vers le bas, z vers la droite, origine au centre de gravité C ; contraintes positives selon +y et +z. Dans les ailes, τ<sub>xz</sub> se prolonge en pointillé jusqu’à l’axe de l’âme (théorie des parois minces). L’effort tranchant est supposé passer par le centre de cisaillement. Unités : cm, kN, MPa (1 kN/cm² = 10 MPa).'
+    footer: 'Hypothèses : matériau élastique linéaire, sections planes, la formule du cisaillement vaut aussi quand l’effort tranchant varie le long de la poutre. La contrainte est la valeur moyenne le long de chaque coupe : τ<sub>xy</sub> = V<sub>y</sub>S<sub>z</sub><sup>u</sup>/(b<sub>z</sub>I<sub>z</sub>) par coupes horizontales, τ<sub>xz</sub> = V<sub>z</sub>S<sub>y</sub><sup>r</sup>/(h<sub>y</sub>I<sub>y</sub>) par coupes verticales (u : la partie inférieure, r : la partie droite). Axes : y vers le bas, z vers la droite, origine au centre de gravité C ; contraintes positives selon +y et +z. Dans les ailes, τ<sub>xz</sub> se prolonge en pointillé jusqu’à l’axe de l’âme (théorie des parois minces). Dans les sections à parois (toutes sauf le rectangle, le cercle et l’anneau), les flèches, les couleurs et la valeur sous le pointeur ne montrent dans chaque paroi que la composante le long de celle-ci (τ<sub>xz</sub> dans les parois horizontales, τ<sub>xy</sub> dans les verticales) ; les autres composantes sont négligées. L’effort tranchant est supposé passer par le centre de cisaillement. Unités : cm, kN, MPa (1 kN/cm² = 10 MPa).'
   },
   de: {
     title: 'Schub: Verteilung der Schubspannungen im Querschnitt',
@@ -936,7 +940,7 @@ const I18N = {
     fmlUnits: '(V in kN, S in cm³, b in cm, I in cm⁴)',
     fmlCuts: 'Schnitte:',
     fmlCutsText: 'stets senkrecht zur gesuchten Spannung, waagerecht für τ<sub>xy</sub> und senkrecht für τ<sub>xz</sub>. Hängt der abgeschnittene Teil mit mehreren Wänden des Schnitts zusammen (geschlossene Querschnitte), folgt die Spannung jeder Wand aus der Symmetrie.',
-    footer: 'Annahmen: linear-elastisches Material, ebene Querschnitte; die Schubformel gilt auch, wenn sich die Querkraft entlang des Balkens ändert. Die Spannung ist der Mittelwert entlang jedes Schnitts: τ<sub>xy</sub> = V<sub>y</sub>S<sub>z</sub><sup>u</sup>/(b<sub>z</sub>I<sub>z</sub>) mit waagerechten Schnitten, τ<sub>xz</sub> = V<sub>z</sub>S<sub>y</sub><sup>r</sup>/(h<sub>y</sub>I<sub>y</sub>) mit senkrechten (u: der untere, r: der rechte Teil). Achsen: y nach unten, z nach rechts, Ursprung im Schwerpunkt C; Spannungen positiv in +y und +z. In den Flanschen wird τ<sub>xz</sub> gestrichelt bis zur Stegachse fortgesetzt (Theorie dünnwandiger Querschnitte). Die Querkraft geht durch den Schubmittelpunkt. Einheiten: cm, kN, MPa (1 kN/cm² = 10 MPa).'
+    footer: 'Annahmen: linear-elastisches Material, ebene Querschnitte; die Schubformel gilt auch, wenn sich die Querkraft entlang des Balkens ändert. Die Spannung ist der Mittelwert entlang jedes Schnitts: τ<sub>xy</sub> = V<sub>y</sub>S<sub>z</sub><sup>u</sup>/(b<sub>z</sub>I<sub>z</sub>) mit waagerechten Schnitten, τ<sub>xz</sub> = V<sub>z</sub>S<sub>y</sub><sup>r</sup>/(h<sub>y</sub>I<sub>y</sub>) mit senkrechten (u: der untere, r: der rechte Teil). Achsen: y nach unten, z nach rechts, Ursprung im Schwerpunkt C; Spannungen positiv in +y und +z. In den Flanschen wird τ<sub>xz</sub> gestrichelt bis zur Stegachse fortgesetzt (Theorie dünnwandiger Querschnitte). Bei den aus Wänden bestehenden Querschnitten (alle außer Rechteck, Kreis und Ring) zeigen die Pfeile, die Farben und die Anzeige am Zeiger in jeder Wand nur die Komponente entlang der Wand (τ<sub>xz</sub> in den waagerechten, τ<sub>xy</sub> in den senkrechten Wänden); die anderen Komponenten werden vernachlässigt. Die Querkraft geht durch den Schubmittelpunkt. Einheiten: cm, kN, MPa (1 kN/cm² = 10 MPa).'
   },
   es: {
     title: 'Cortante: distribución de las tensiones tangenciales en la sección',
@@ -1035,7 +1039,7 @@ const I18N = {
     fmlUnits: '(V en kN, S en cm³, b en cm, I en cm⁴)',
     fmlCuts: 'Cortes:',
     fmlCutsText: 'siempre perpendiculares a la tensión buscada, horizontales para τ<sub>xy</sub> y verticales para τ<sub>xz</sub>. Cuando la parte separada está unida a varias paredes del corte (secciones cerradas), la tensión de cada pared se obtiene de la simetría.',
-    footer: 'Hipótesis: material elástico lineal, secciones planas; la fórmula del cortante vale también cuando el cortante varía a lo largo de la viga. La tensión es el valor medio a lo largo de cada corte: τ<sub>xy</sub> = V<sub>y</sub>S<sub>z</sub><sup>u</sup>/(b<sub>z</sub>I<sub>z</sub>) con cortes horizontales, τ<sub>xz</sub> = V<sub>z</sub>S<sub>y</sub><sup>r</sup>/(h<sub>y</sub>I<sub>y</sub>) con cortes verticales (u: la parte inferior, r: la parte derecha). Ejes: y hacia abajo, z hacia la derecha, origen en el centro de gravedad C; tensiones positivas según +y y +z. En las alas, τ<sub>xz</sub> continúa a trazos hasta el eje del alma (teoría de secciones de pared delgada). Se supone que el cortante pasa por el centro de esfuerzos cortantes. Unidades: cm, kN, MPa (1 kN/cm² = 10 MPa).'
+    footer: 'Hipótesis: material elástico lineal, secciones planas; la fórmula del cortante vale también cuando el cortante varía a lo largo de la viga. La tensión es el valor medio a lo largo de cada corte: τ<sub>xy</sub> = V<sub>y</sub>S<sub>z</sub><sup>u</sup>/(b<sub>z</sub>I<sub>z</sub>) con cortes horizontales, τ<sub>xz</sub> = V<sub>z</sub>S<sub>y</sub><sup>r</sup>/(h<sub>y</sub>I<sub>y</sub>) con cortes verticales (u: la parte inferior, r: la parte derecha). Ejes: y hacia abajo, z hacia la derecha, origen en el centro de gravedad C; tensiones positivas según +y y +z. En las alas, τ<sub>xz</sub> continúa a trazos hasta el eje del alma (teoría de secciones de pared delgada). En las secciones formadas por paredes (todas salvo el rectángulo, el círculo y el anillo), las flechas, los colores y la lectura del puntero muestran en cada pared solo la componente a lo largo de ella (τ<sub>xz</sub> en las paredes horizontales, τ<sub>xy</sub> en las verticales); las demás componentes se desprecian. Se supone que el cortante pasa por el centro de esfuerzos cortantes. Unidades: cm, kN, MPa (1 kN/cm² = 10 MPa).'
   }
 };
 
@@ -1923,13 +1927,13 @@ function solveShear(sec) {
 
       if (txy === null || txz === null) continue;
 
-      sh.grid.cells.push({ i, j, y, z, txy, txz, m: Math.hypot(txy, txz) });
+      sh.grid.cells.push({ i, j, ...alongWall(sec, y, z, txy, txz) });
     }
   }
 
-  // The largest stress: the largest τxy, the largest τxz, or both together at C (each component
-  // is the mean value of its own cut, so they are combined only where both cuts are short, at C,
-  // as for the rectangle; the colours of the cells combine them everywhere, as an indication)
+  // The largest stress: the largest τxy, the largest τxz, or the stress at C (each component is
+  // the mean value of its own cut, so they are combined only where both cuts are short, at C, as
+  // for the rectangle; in a section made of walls C keeps only the component along its wall)
   const c0 = pointTau(sec, 0, 0, Vy, Vz);
   const cand = [{ tau: Math.abs(sh.maxXY.tau), y: sh.maxXY.w, z: sh.maxXY.u }, { tau: Math.abs(sh.maxXZ.tau), y: sh.maxXZ.u, z: sh.maxXZ.w }];
 
@@ -1951,7 +1955,33 @@ function segmentTau(cut, u) {
   return s ? s.tau : null;
 }
 
-// Both components at a point of the section
+// The wall of a section made of walls (more than one rectangle) that holds a point: 'z' for a
+// wall wider than it is tall (a flange), 'y' for the rest (a web). null for the solid sections
+// (rectangle, circle, ring) and for points outside the walls.
+function wallAt(sec, y, z) {
+
+  if (!sec.rects || sec.rects.length < 2) return null;
+
+  const tol = 1e-9 * sec.scale;
+  const r = sec.rects.find(q => y >= q.y0 - tol && y <= q.y1 + tol && z >= q.z0 - tol && z <= q.z1 + tol);
+  return r ? (r.z1 - r.z0 >= r.y1 - r.y0 ? 'z' : 'y') : null;
+}
+
+// The stress at a point from the two cuts through it. In a wall only the component along the
+// wall is kept (thin-walled theory): τxz in a flange, τxy in a web. The other one is the mean
+// value of a cut that also crosses other walls, and it is ignored. along says which one is kept.
+function alongWall(sec, y, z, txy, txz) {
+
+  const along = wallAt(sec, y, z);
+
+  if (along === 'z') txy = 0;
+
+  if (along === 'y') txz = 0;
+
+  return { y, z, txy, txz, m: Math.hypot(txy, txz), along };
+}
+
+// The stress at a point of the section (see alongWall)
 function pointTau(sec, y, z, Vy, Vz) {
 
   if (!insideSection(sec, y, z) && !(y === 0 && z === 0)) return null;
@@ -1961,7 +1991,7 @@ function pointTau(sec, y, z, Vy, Vz) {
 
   if (txy === null || txz === null) return null;
 
-  return { txy, txz, m: Math.hypot(txy, txz) };
+  return alongWall(sec, y, z, txy, txz);
 }
 
 // Everything that the cards show about the cut of the user, on both sides of an edge
@@ -2369,7 +2399,8 @@ function renderSection(sec, sh) {
 
   out.push(`<path d="${path}" fill="none" stroke="${COLOR.ink}" stroke-width="2" fill-rule="evenodd"/>`);
 
-  // Overall dimensions
+  // Overall dimensions (their texts drawn last, so that the halo clears the cut line and the axes)
+  const late = [];
   const yDim = Y(bb.ymax) + 30;
   const xDim = X(bb.zmin) - 36;
   svgLine(out, X(bb.zmin), Y(bb.ymax) + 5, X(bb.zmin), yDim + 5, COLOR.dim, 0.6);
@@ -2377,7 +2408,7 @@ function renderSection(sec, sh) {
   svgLine(out, X(bb.zmin), yDim, X(bb.zmax), yDim, COLOR.dim, 1);
   svgLine(out, X(bb.zmin) - 4, yDim + 4, X(bb.zmin) + 4, yDim - 4, COLOR.dim, 1.2);
   svgLine(out, X(bb.zmax) - 4, yDim + 4, X(bb.zmax) + 4, yDim - 4, COLOR.dim, 1.2);
-  svgText(out, (X(bb.zmin) + X(bb.zmax)) / 2, yDim + 17, `${sec.dims.bSym ? sec.dims.bSym + ' = ' : ''}${fmt(sec.dims.b, 2)} cm`, { anchor: 'middle', size: 14, cls: 'muted' });
+  svgText(late, (X(bb.zmin) + X(bb.zmax)) / 2, yDim + 17, `${sec.dims.bSym ? sec.dims.bSym + ' = ' : ''}${fmt(sec.dims.b, 2)} cm`, { anchor: 'middle', size: 14, cls: 'muted' });
 
   if (sec.dims.hSym !== 'D') {
     svgLine(out, X(bb.zmin) - 5, Y(bb.ymin), xDim - 5, Y(bb.ymin), COLOR.dim, 0.6);
@@ -2386,10 +2417,73 @@ function renderSection(sec, sh) {
     svgLine(out, xDim - 4, Y(bb.ymin) + 4, xDim + 4, Y(bb.ymin) - 4, COLOR.dim, 1.2);
     svgLine(out, xDim - 4, Y(bb.ymax) + 4, xDim + 4, Y(bb.ymax) - 4, COLOR.dim, 1.2);
     const ym = (Y(bb.ymin) + Y(bb.ymax)) / 2;
-    out.push(`<text x="${n1(xDim - 7)}" y="${n1(ym)}" font-size="14" text-anchor="middle" class="lbl muted" transform="rotate(-90 ${n1(xDim - 7)} ${n1(ym)})">${sec.dims.hSym} = ${fmt(sec.dims.h, 2)} cm</text>`);
+    late.push(`<text x="${n1(xDim - 7)}" y="${n1(ym)}" font-size="14" text-anchor="middle" class="lbl muted" transform="rotate(-90 ${n1(xDim - 7)} ${n1(ym)})">${sec.dims.hSym} = ${fmt(sec.dims.h, 2)} cm</text>`);
   }
 
-  // Arrows of the shear stress (τxz, τxy) at points along the walls, at most about 26 px long
+  // Room taken by lines and labels, so that the labels placed later avoid them: boxes
+  // [x0, y0, x1, y1] and strokes [x0, y0, x1, y1, half width]. Text widths are estimates.
+  const boxes = [], strokes = [];
+  const textBox = (x, y, s, size, anchor) => {
+
+    const w = 0.56 * size * s.replace(/<[^>]*>/g, '').length;
+    const x0 = anchor === 'middle' ? x - w / 2 : anchor === 'end' ? x - w : x;
+    return [x0 - 2, y - 0.8 * size, x0 + w + 2, y + 0.3 * size];
+  };
+  const crosses = (b, [x0, y0, x1, y1, m]) => {
+
+    const n = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0) / 2));
+
+    for (let i = 0; i <= n; i++) {
+      const x = x0 + (x1 - x0) * i / n, y = y0 + (y1 - y0) * i / n;
+
+      if (x > b[0] - m && x < b[2] + m && y > b[1] - m && y < b[3] + m) return true;
+    }
+
+    return false;
+  };
+  const free = b => b[0] >= 2 && b[2] <= SV.W - 2 && b[1] >= 2 && b[3] <= SV.H - 2
+    && !boxes.some(q => b[0] < q[2] && b[2] > q[0] && b[1] < q[3] && b[3] > q[1]) && !strokes.some(q => crosses(b, q));
+  // The first free place among the candidates [x, y, anchor] (else the first one), now taken
+  const place = (s, size, cands) => {
+
+    const c = cands.find(q => free(textBox(q[0], q[1], s, size, q[2]))) || cands[0];
+    boxes.push(textBox(c[0], c[1], s, size, c[2]));
+    return c;
+  };
+
+  // Axes, C and the shear force are drawn last, over the cut; their room is known already
+  const zEnd = Math.min(SV.W - 22, X(bb.zmax) + 48);
+  const yEnd = Math.min(SV.H - 18, Y(bb.ymax) + 62);
+  strokes.push([v.cx, v.cy, zEnd + 6, v.cy, 2], [v.cx, v.cy, v.cx, yEnd + 6, 2]);
+  boxes.push(textBox(zEnd + 2, v.cy - 8, 'z', 16, 'start'), textBox(v.cx + 9, yEnd + 2, 'y', 16, 'start'));
+  boxes.push([v.cx - 6, v.cy - 6, v.cx + 6, v.cy + 6], textBox(v.cx - 8, v.cy - 8, 'C', 15, 'end'));
+  let force = null;
+
+  if (has) {
+    const growth = sh.V / (2 * state.vScale);
+    const L = Math.max(30, Math.min(0.95 * sec.Rmax * v.s, 0.6 * sec.Rmax * v.s * growth));
+    const ux = sh.Vz / sh.V, uy = sh.Vy / sh.V;
+    const x0 = v.cx - L * ux, y0 = v.cy - L * uy;
+    const name = sh.Vz === 0 ? ss(it('V'), 'y') : sh.Vy === 0 ? ss(it('V'), 'z') : it('V');
+    const lab = [x0 - 10 * ux + (Math.abs(ux) < 0.5 ? 10 : 0), y0 - 10 * uy + 4, ux > 0.5 ? 'end' : 'start'];
+    force = { ux, uy, x0, y0, name, lab };
+    strokes.push([x0, y0, v.cx, v.cy, 7]);
+    boxes.push(textBox(lab[0], lab[1], 'Vy', 17, lab[2]));
+  }
+
+  // The dimensions
+  strokes.push([X(bb.zmin), yDim, X(bb.zmax), yDim, 2]);
+  boxes.push(textBox((X(bb.zmin) + X(bb.zmax)) / 2, yDim + 17, `${sec.dims.bSym ? sec.dims.bSym + ' = ' : ''}${fmt(sec.dims.b, 2)} cm`, 14, 'middle'));
+
+  if (sec.dims.hSym !== 'D') {
+    const ym = (Y(bb.ymin) + Y(bb.ymax)) / 2;
+    const half = 0.28 * 14 * `${sec.dims.hSym} = ${fmt(sec.dims.h, 2)} cm`.length + 2;   // the text is turned upright
+    strokes.push([xDim, Y(bb.ymin), xDim, Y(bb.ymax), 2]);
+    boxes.push([xDim - 20, ym - half, xDim - 3, ym + half]);
+  }
+
+  // Arrows of the shear stress at points of the section, at most about 26 px long; in a section
+  // made of walls along the wall (see alongWall)
   if (has && state.show.arrows && Sref > 0) {
     const gap = 30;
     const pts = [];
@@ -2440,23 +2534,42 @@ function renderSection(sec, sh) {
     const part = partBeyond(sec, axis, offEdge(sec, axis, c, 1));
 
     if (part.A > 1e-9 * sec.A) {
-      const lab = axis === 'h' ? [X(bb.zmax) + 10, Y(c) + 18] : [X(c) + 8, Y(bb.ymin) - 8];
-      svgText(out, lab[0], lab[1], it(axis === 'h' ? 'u' : 'r'), { size: 15, cls: 'bold' });
+      const name = it(axis === 'h' ? 'u' : 'r');
+      const lab = place(name, 15, axis === 'h'
+        ? [[X(bb.zmax) + 10, Y(c) + 18, 'start'], [X(bb.zmin) - 10, Y(c) + 18, 'end'], [X(bb.zmax) + 10, Y(c) + 36, 'start']]
+        : [[X(c) + 8, Y(bb.ymin) - 8, 'start'], [X(c) + 8, Y(bb.ymax) + 20, 'start'], [X(c) + 24, Y(bb.ymin) - 8, 'start']]);
+      svgText(out, lab[0], lab[1], name, { size: 15, cls: 'bold', anchor: lab[2] });
     }
 
     if (!LITE && has) {
-      cut.segs.forEach((s, i) => {
+      // The value of each segment next to it, where it does not cover C, the axes, V or another label
+      for (const s of cut.segs) {
+        const text = `${ss('τ', axis === 'h' ? 'xy' : 'xz')} = ${fmtSigned(s.tau, 2)}`;
+        const m = (s.u0 + s.u1) / 2;
+        let cands;
 
-        const lx = axis === 'h' ? X((s.u0 + s.u1) / 2) : X(c) + 8;
-        const ly = axis === 'h' ? Y(c) - 8 - (i % 2) * 15 : Y((s.u0 + s.u1) / 2) + 5;
-        svgText(out, lx, ly, `${ss('τ', axis === 'h' ? 'xy' : 'xz')} = ${fmtSigned(s.tau, 2)}`, { size: 13, cls: 'shear', anchor: axis === 'h' ? 'middle' : 'start' });
-      });
+        if (axis === 'h') {
+          // Over a wide segment, else beside it; with a single segment also beside C
+          const wide = (s.u1 - s.u0) * v.s > textBox(0, 0, text, 13, 'start')[2] + 8;
+          const at = dy => {
+
+            const mid = [X(m), Y(c) + dy, 'middle'], right = [X(s.u1) + 8, Y(c) + dy, 'start'], left = [X(s.u0) - 8, Y(c) + dy, 'end'];
+            const nearC = cut.segs.length === 1 ? [[v.cx + 14, Y(c) + dy, 'start'], [v.cx - 14, Y(c) + dy, 'end']] : [];
+            return wide ? [mid, ...nearC, right, left] : [right, left, ...nearC, mid];
+          };
+          cands = at(-8).concat(at(19));
+        } else {
+          cands = [[X(c) + 8, Y(m) + 5, 'start'], [X(c) - 8, Y(m) + 5, 'end'], [X(c) + 8, Y(m) + 24, 'start'],
+            [X(c) - 8, Y(m) + 24, 'end'], [X(c) + 8, Y(m) - 14, 'start'], [X(c) - 8, Y(m) - 14, 'end']];
+        }
+
+        const lab = place(text, 13, cands);
+        svgText(out, lab[0], lab[1], text, { size: 13, cls: 'shear', anchor: lab[2] });
+      }
     }
   }
 
   // Axes with arrows, centroid
-  const zEnd = Math.min(SV.W - 22, X(bb.zmax) + 48);
-  const yEnd = Math.min(SV.H - 18, Y(bb.ymax) + 62);
   svgLine(out, v.cx, v.cy, zEnd, v.cy, COLOR.dim, 1.3, ' marker-end="url(#ahAxis)"');
   svgLine(out, v.cx, v.cy, v.cx, yEnd, COLOR.dim, 1.3, ' marker-end="url(#ahAxis)"');
   svgText(out, zEnd + 2, v.cy - 8, it('z'), { size: 16, cls: 'bold' });
@@ -2465,27 +2578,29 @@ function renderSection(sec, sh) {
   svgText(out, v.cx - 8, v.cy - 8, it('C'), { size: 15, anchor: 'end', cls: 'bold' });
 
   // The shear force, drawn towards C
-  if (has) {
-    const growth = sh.V / (2 * state.vScale);
-    const L = Math.max(30, Math.min(0.95 * sec.Rmax * v.s, 0.6 * sec.Rmax * v.s * growth));
-    const ux = sh.Vz / sh.V, uy = sh.Vy / sh.V;
-    const x0 = v.cx - L * ux, y0 = v.cy - L * uy;
+  if (force) {
+    const { ux, uy, x0, y0, name, lab } = force;
     svgLine(out, x0, y0, v.cx - 6 * ux, v.cy - 6 * uy, COLOR.ink, 2.6, ' marker-end="url(#ahV)"');
-    const name = sh.Vz === 0 ? ss(it('V'), 'y') : sh.Vy === 0 ? ss(it('V'), 'z') : it('V');
-    svgText(out, x0 - 10 * ux + (Math.abs(ux) < 0.5 ? 10 : 0), y0 - 10 * uy + 4, name, { size: 17, cls: 'bold', anchor: ux > 0.5 ? 'end' : 'start' });
+    svgText(out, lab[0], lab[1], name, { size: 17, cls: 'bold', anchor: lab[2] });
   }
 
-  // The largest stress: a mark at its point, the value outside the section
+  // The largest stress: a mark at its point, the value outside the section, below the point or
+  // near it where that place is taken
   if (has && sh.maxAll.tau > 0) {
     const px = X(sh.maxAll.z), py = Y(sh.maxAll.y);
-    const right = X(bb.zmax) + 190 < SV.W;
-    const lx = right ? X(bb.zmax) + 16 : X(bb.zmin) - 16;
-    const ly = py + 22;
-    svgLine(out, px, py, lx + (right ? -4 : 4), ly - 5, COLOR.shearDark, 0.9);
+    const text = `${ss('τ', 'max')} = ${fmt(sh.maxAll.tau, 2)} MPa`;
+    const dys = [22, 44, -14, 66, -36, 88];
+    const xl = sec.dims.hSym !== 'D' ? xDim - 24 : X(bb.zmin) - 16;
+    const rightSide = dys.map(d => [X(bb.zmax) + 16, py + d, 'start']), leftSide = dys.map(d => [xl, py + d, 'end']);
+    const near = [[px + 16, py + 22, 'start'], [px - 16, py + 22, 'end'], [px + 16, py - 14, 'start'], [px - 16, py - 14, 'end']];
+    const [lx, ly, anchor] = place(text, 14, (px >= v.cx - 0.5 ? rightSide.concat(leftSide) : leftSide.concat(rightSide))
+      .concat(near, [[X(bb.zmax), Y(bb.ymin) - 14, 'end'], [X(bb.zmin), Y(bb.ymin) - 14, 'start'], [X(bb.zmax), yDim + 40, 'end']]));
+    svgLine(out, px, py, lx + (anchor === 'start' ? -4 : 4), ly - 5, COLOR.shearDark, 0.9);
     out.push(`<circle cx="${n1(px)}" cy="${n1(py)}" r="4.5" fill="${COLOR.shearDark}" stroke="${COLOR.paper}" stroke-width="1.5"/>`);
-    svgText(out, lx, ly, `${ss('τ', 'max')} = ${fmt(sh.maxAll.tau, 2)} MPa`, { size: 14, cls: 'shear', anchor: right ? 'start' : 'end' });
+    svgText(out, lx, ly, text, { size: 14, cls: 'shear', anchor });
   }
 
+  out.push(...late);
   return `<svg viewBox="0 0 ${SV.W} ${SV.H}" xmlns="http://www.w3.org/2000/svg" role="img">${out.join('')}</svg>`;
 }
 
@@ -3206,7 +3321,14 @@ if (typeof document !== 'undefined') {
     const p = insideSection(sec, w.y, w.z) && lastShear.position !== 'none' ? pointTau(sec, w.y, w.z, lastShear.Vy, lastShear.Vz) : null;
 
     if (p) {
-      el.readout.innerHTML = `${coords} · <i>τ</i><sub>xy</sub> = ${fmtSigned(p.txy, 2)} · <i>τ</i><sub>xz</sub> = ${fmtSigned(p.txz, 2)} · <b><i>τ</i> = ${fmt(p.m, 2)} MPa</b>`;
+      // In a wall, only the component along it (the other one is ignored)
+      const parts = [];
+
+      if (p.along !== 'z') parts.push(`<i>τ</i><sub>xy</sub> = ${fmtSigned(p.txy, 2)}`);
+
+      if (p.along !== 'y') parts.push(`<i>τ</i><sub>xz</sub> = ${fmtSigned(p.txz, 2)}`);
+
+      el.readout.innerHTML = `${coords} · ${parts.join(' · ')} · <b><i>τ</i> = ${fmt(p.m, 2)} MPa</b>`;
     } else if (insideSection(sec, w.y, w.z)) {
       el.readout.innerHTML = coords;
     } else {
@@ -3362,6 +3484,48 @@ if (typeof document !== 'undefined') {
   syncLoadControls();
   update();
 }
+</script>
+
+<script>
+// The flags of English: the British one with the European convention of the diagrams, the American
+// one with the US convention (site_finish.py)
+(() => {
+  const box = document.querySelector('.lang-switch');
+  const us = box && box.querySelector('button[data-conv="us"]');
+
+  if (!us) return;
+
+  const hasConv = () => typeof state !== 'undefined' && state.show && 'us' in state.show;
+  let american = false;
+  const mark = () => {
+
+    for (const b of box.querySelectorAll('button')) {
+      const on = typeof state !== 'undefined' && b.dataset.lang === state.lang && (b.dataset.conv === 'us') === american;
+
+      if (b.classList.contains('active') !== on) b.classList.toggle('active', on);
+    }
+  };
+
+  // Before the handler of the tool, which redraws: the convention of the flag
+  box.addEventListener('click', e => {
+
+    const b = e.target.closest('button');
+
+    if (!b) return;
+
+    american = b.dataset.conv === 'us';
+
+    if (hasConv()) state.show.us = american;
+
+    try { localStorage.setItem('ce320.usFlag', american ? '1' : '0'); } catch (err) { /* storage unavailable */ }
+  }, true);
+  // After it (the bubbling phase), and whenever a tool marks the buttons again: a single active flag
+  box.addEventListener('click', mark);
+  new MutationObserver(mark).observe(box, { subtree: true, attributes: true, attributeFilter: ['class'] });
+  mark();
+
+  try { if (localStorage.getItem('ce320.usFlag') === '1' && state.lang === 'en') us.click(); } catch (err) { /* storage unavailable */ }
+})();
 </script>
 </body>
 </html>
