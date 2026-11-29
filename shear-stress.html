@@ -418,7 +418,9 @@
   }
 
   svg .lbl.shear { fill: var(--navy); font-weight: 600; }   /* primary line of the theme */
-  .views { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .views { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }   /* τxz(z) under the section, the cards under τxy(y) */
+  .views .numbers { margin-top: 0; align-content: start; }
+  svg .lbl.strong { fill: var(--head); font-weight: 700; }   /* values at the cuts */
 
   @media (max-width: 1280px) {
     .views { grid-template-columns: minmax(0, 1fr); }
@@ -554,12 +556,12 @@
         </div>
         <div id="tauYSvg"></div>
       </div>
+      <div class="panel">
+        <div class="panel-head"><span class="cap" data-i18n="capTauZ"></span></div>
+        <div id="tauZSvg"></div>
+      </div>
+      <div class="numbers" id="numbers"></div>
     </div>
-    <div class="panel lower">
-      <div class="panel-head"><span class="cap" data-i18n="capTauZ"></span></div>
-      <div id="tauZSvg"></div>
-    </div>
-    <div class="numbers" id="numbers"></div>
   </main>
 </div>
 
@@ -616,7 +618,7 @@ const I18N = {
     cutV: 'Vertical (τ<sub>xz</sub>)',
     cutLabelH: 'Position <i>y</i> of the cut',
     cutLabelV: 'Position <i>z</i> of the cut',
-    cutHint: 'The cut is normal to the stress we want: a horizontal cut gives τ<sub>xy</sub>, a vertical one τ<sub>xz</sub>. Measured from <i>C</i>. Click or drag on the section to move it.',
+    cutHint: 'The cut is normal to the stress we want: a horizontal cut gives τ<sub>xy</sub>, a vertical one τ<sub>xz</sub>. Measured from <i>C</i>. Both cuts are shown: a click or a drag on the section moves both, the slider the chosen one, which gives the part cut off and the cards.',
     btnFit: 'Fit scale',
     tg_map: 'Colours of |τ|',
     tg_arrows: 'Arrows of τ',
@@ -716,7 +718,7 @@ const I18N = {
     cutV: 'Vertical (τ<sub>xz</sub>)',
     cutLabelH: 'Position <i>y</i> of the cut',
     cutLabelV: 'Position <i>z</i> of the cut',
-    cutHint: 'The cut is normal to the stress we want: a horizontal cut gives τ<sub>xy</sub>, a vertical one τ<sub>xz</sub>. Measured from <i>C</i>. Click or drag on the section to move it.',
+    cutHint: 'The cut is normal to the stress we want: a horizontal cut gives τ<sub>xy</sub>, a vertical one τ<sub>xz</sub>. Measured from <i>C</i>. Both cuts are shown: a click or a drag on the section moves both, the slider the chosen one, which gives the part cut off and the cards.',
     btnFit: 'Fit scale',
     tg_map: 'Colors of |τ|',
     tg_arrows: 'Arrows of τ',
@@ -816,7 +818,7 @@ const I18N = {
     cutV: 'Κατακόρυφη (τ<sub>xz</sub>)',
     cutLabelH: 'Θέση <i>y</i> της τομής',
     cutLabelV: 'Θέση <i>z</i> της τομής',
-    cutHint: 'Η τομή είναι κάθετη στην τάση που ζητάμε: η οριζόντια δίνει την τ<sub>xy</sub>, η κατακόρυφη την τ<sub>xz</sub>. Μετρά από το <i>C</i>. Κάντε κλικ ή σύρετε στη διατομή για να τη μετακινήσετε.',
+    cutHint: 'Η τομή είναι κάθετη στην τάση που ζητάμε: η οριζόντια δίνει την τ<sub>xy</sub>, η κατακόρυφη την τ<sub>xz</sub>. Μετρά από το <i>C</i>. Φαίνονται και οι δύο τομές: κλικ ή σύρσιμο στη διατομή μετακινεί και τις δύο, ο δρομέας την επιλεγμένη, που δίνει το τμήμα που αποκόπτεται και τις κάρτες.',
     btnFit: 'Προσαρμογή κλίμακας',
     tg_map: 'Χρωματισμός |τ|',
     tg_arrows: 'Βέλη των τ',
@@ -916,7 +918,7 @@ const I18N = {
     cutV: 'Verticale (τ<sub>xz</sub>)',
     cutLabelH: 'Position <i>y</i> de la coupe',
     cutLabelV: 'Position <i>z</i> de la coupe',
-    cutHint: 'La coupe est perpendiculaire à la contrainte cherchée : une coupe horizontale donne τ<sub>xy</sub>, une verticale τ<sub>xz</sub>. Mesurée depuis <i>C</i>. Cliquez ou faites glisser sur la section pour la déplacer.',
+    cutHint: 'La coupe est perpendiculaire à la contrainte cherchée : une coupe horizontale donne τ<sub>xy</sub>, une verticale τ<sub>xz</sub>. Mesurée depuis <i>C</i>. Les deux coupes sont affichées : un clic ou un glissement sur la section déplace les deux, le curseur celle qui est choisie, qui donne la partie séparée et les cartes.',
     btnFit: 'Ajuster l’échelle',
     tg_map: 'Couleurs de |τ|',
     tg_arrows: 'Flèches de τ',
@@ -1016,7 +1018,7 @@ const I18N = {
     cutV: 'Senkrecht (τ<sub>xz</sub>)',
     cutLabelH: 'Lage <i>y</i> des Schnitts',
     cutLabelV: 'Lage <i>z</i> des Schnitts',
-    cutHint: 'Der Schnitt steht senkrecht auf der gesuchten Spannung: Ein waagerechter Schnitt liefert τ<sub>xy</sub>, ein senkrechter τ<sub>xz</sub>. Gemessen ab <i>C</i>. Klicken oder ziehen Sie im Querschnitt, um ihn zu verschieben.',
+    cutHint: 'Der Schnitt steht senkrecht auf der gesuchten Spannung: Ein waagerechter Schnitt liefert τ<sub>xy</sub>, ein senkrechter τ<sub>xz</sub>. Gemessen ab <i>C</i>. Beide Schnitte werden gezeigt: Ein Klick oder Ziehen im Querschnitt verschiebt beide, der Schieberegler den gewählten, der den abgetrennten Teil und die Karten bestimmt.',
     btnFit: 'Maßstab anpassen',
     tg_map: 'Farben von |τ|',
     tg_arrows: 'Pfeile von τ',
@@ -1116,7 +1118,7 @@ const I18N = {
     cutV: 'Vertical (τ<sub>xz</sub>)',
     cutLabelH: 'Posición <i>y</i> del corte',
     cutLabelV: 'Posición <i>z</i> del corte',
-    cutHint: 'El corte es perpendicular a la tensión buscada: un corte horizontal da τ<sub>xy</sub>, uno vertical τ<sub>xz</sub>. Medido desde <i>C</i>. Haga clic o arrastre sobre la sección para moverlo.',
+    cutHint: 'El corte es perpendicular a la tensión buscada: un corte horizontal da τ<sub>xy</sub>, uno vertical τ<sub>xz</sub>. Medido desde <i>C</i>. Se muestran ambos cortes: un clic o un arrastre sobre la sección mueve los dos, el control deslizante el elegido, que da la parte separada y las tarjetas.',
     btnFit: 'Ajustar escala',
     tg_map: 'Colores de |τ|',
     tg_arrows: 'Flechas de τ',
@@ -1216,7 +1218,7 @@ const I18N = {
     cutV: 'Verticale (τ<sub>xz</sub>)',
     cutLabelH: 'Posizione <i>y</i> della corda',
     cutLabelV: 'Posizione <i>z</i> della corda',
-    cutHint: 'La corda è normale alla tensione cercata: una corda orizzontale dà τ<sub>xy</sub>, una verticale τ<sub>xz</sub>. Misurata da <i>C</i>. Fare clic o trascinare sulla sezione per spostarla.',
+    cutHint: 'La corda è normale alla tensione cercata: una corda orizzontale dà τ<sub>xy</sub>, una verticale τ<sub>xz</sub>. Misurata da <i>C</i>. Sono mostrate entrambe le corde: un clic o un trascinamento sulla sezione le sposta entrambe, il cursore quella scelta, che dà la parte separata e le schede.',
     btnFit: 'Adatta la scala',
     tg_map: 'Colori di |τ|',
     tg_arrows: 'Frecce di τ',
@@ -1316,7 +1318,7 @@ const I18N = {
     cutV: 'Вертик. (τ<sub>xz</sub>)',
     cutLabelH: 'Положение <i>y</i> разреза',
     cutLabelV: 'Положение <i>z</i> разреза',
-    cutHint: 'Разрез нормален к искомому напряжению: горизонтальный даёт τ<sub>xy</sub>, вертикальный — τ<sub>xz</sub>. Отсчёт от <i>C</i>. Щёлкните или перетащите по сечению, чтобы переместить его.',
+    cutHint: 'Разрез нормален к искомому напряжению: горизонтальный даёт τ<sub>xy</sub>, вертикальный — τ<sub>xz</sub>. Отсчёт от <i>C</i>. Показаны оба разреза: щелчок или перетаскивание по сечению перемещает оба, ползунок — выбранный, который определяет отсечённую часть и карточки.',
     btnFit: 'Подогнать масштаб',
     tg_map: 'Цвета |τ|',
     tg_arrows: 'Стрелки τ',
@@ -1416,7 +1418,7 @@ const I18N = {
     cutV: '竖直 (τ<sub>xz</sub>)',
     cutLabelH: '截线位置 <i>y</i>',
     cutLabelV: '截线位置 <i>z</i>',
-    cutHint: '截线垂直于所求的应力：水平截线给出 τ<sub>xy</sub>，竖直截线给出 τ<sub>xz</sub>。从 <i>C</i> 起量。在截面上单击或拖动可移动截线。',
+    cutHint: '截线垂直于所求的应力：水平截线给出 τ<sub>xy</sub>，竖直截线给出 τ<sub>xz</sub>。从 <i>C</i> 起量。两条截线都显示：在截面上单击或拖动会同时移动两条，滑块只移动所选的一条，它决定截出部分和卡片。',
     btnFit: '适配比例',
     tg_map: '|τ| 着色',
     tg_arrows: 'τ 箭头',
@@ -1516,7 +1518,7 @@ const I18N = {
     cutV: '수직 (τ<sub>xz</sub>)',
     cutLabelH: '절단선 위치 <i>y</i>',
     cutLabelV: '절단선 위치 <i>z</i>',
-    cutHint: '절단선은 구하려는 응력에 수직이다: 수평 절단선은 τ<sub>xy</sub>, 수직 절단선은 τ<sub>xz</sub>를 준다. <i>C</i>에서 잰다. 단면을 클릭하거나 끌어서 옮길 수 있다.',
+    cutHint: '절단선은 구하려는 응력에 수직이다: 수평 절단선은 τ<sub>xy</sub>, 수직 절단선은 τ<sub>xz</sub>를 준다. <i>C</i>에서 잰다. 두 절단선이 모두 표시된다: 단면을 클릭하거나 끌면 둘 다 움직이고, 슬라이더는 선택한 것을 움직이며, 선택한 것이 잘라낸 부분과 카드를 정한다.',
     btnFit: '축척 맞춤',
     tg_map: '|τ| 색상',
     tg_arrows: 'τ 화살표',
@@ -1616,7 +1618,7 @@ const I18N = {
     cutV: '鉛直 (τ<sub>xz</sub>)',
     cutLabelH: '切断線の位置 <i>y</i>',
     cutLabelV: '切断線の位置 <i>z</i>',
-    cutHint: '切断線は求める応力に直交する：水平の切断線で τ<sub>xy</sub>、鉛直の切断線で τ<sub>xz</sub> が得られる。<i>C</i> から測る。断面上をクリックまたはドラッグして移動できる。',
+    cutHint: '切断線は求める応力に直交する：水平の切断線で τ<sub>xy</sub>、鉛直の切断線で τ<sub>xz</sub> が得られる。<i>C</i> から測る。両方の切断線が表示される：断面上をクリックまたはドラッグすると両方が移動し、スライダーは選択した方を移動する。選択した切断線が切り離す部分とカードを決める。',
     btnFit: '縮尺を合わせる',
     tg_map: '|τ| の色分け',
     tg_arrows: 'τ の矢印',
@@ -3318,23 +3320,26 @@ function renderSection(sec, sh) {
     }
   }
 
-  // The cut: its line, its segments inside the section and the stress on each of them
+  // The cuts: a horizontal and a vertical one, both always, as the reading lines of the other apps.
+  // The horizontal one runs on into τxy(y) beside the section, the vertical one into τxz(z) below
+  // it, where their stresses are written. The segments inside the section, those of the chosen
+  // cut thicker; the chosen cut also gives the part cut off (hatched) and the cards.
   if (state.show.cut) {
-    const seg = axis === 'h' ? clipLineToRect(0, Y(c), 1, 0, 4, 4, SV.W - 4, SV.H - 4) : clipLineToRect(X(c), 0, 0, 1, 4, 4, SV.W - 4, SV.H - 4);
+    for (const ax of ['h', 'v']) {
+      const cc = state.cut.pos[ax];
 
-    if (seg) {
-      if (axis === 'h') svgLine(out, seg[0], Y(c), seg[1], Y(c), COLOR.strong, 1.1, ' stroke-dasharray="7 4"');
-      else svgLine(out, X(c), seg[0], X(c), seg[1], COLOR.strong, 1.1, ' stroke-dasharray="7 4"');
+      if (ax === 'h') svgLine(out, 4, Y(cc), SV.W - 4, Y(cc), COLOR.strong, 1.5, ' stroke-dasharray="6 4"');
+      else svgLine(out, X(cc), 4, X(cc), SV.H - 4, COLOR.strong, 1.5, ' stroke-dasharray="6 4"');
+
+      for (const sg of cutStress(sec, ax, offEdge(sec, ax, cc, 1), sh.Vy, sh.Vz).segs) {
+        const w = ax === axis ? 3.2 : 2;
+
+        if (ax === 'h') svgLine(out, X(sg.u0), Y(cc), X(sg.u1), Y(cc), COLOR.shearDark, w, ' stroke-linecap="round"');
+        else svgLine(out, X(cc), Y(sg.u0), X(cc), Y(sg.u1), COLOR.shearDark, w, ' stroke-linecap="round"');
+      }
     }
 
-    const cut = cutStress(sec, axis, offEdge(sec, axis, c, 1), sh.Vy, sh.Vz);
-
-    for (const s of cut.segs) {
-      if (axis === 'h') svgLine(out, X(s.u0), Y(c), X(s.u1), Y(c), COLOR.shearDark, 3.2, ' stroke-linecap="round"');
-      else svgLine(out, X(c), Y(s.u0), X(c), Y(s.u1), COLOR.shearDark, 3.2, ' stroke-linecap="round"');
-    }
-
-    // The name of the part cut off, near the line on its side
+    // The name of the part cut off by the chosen cut, near the line on its side
     const part = partBeyond(sec, axis, offEdge(sec, axis, c, 1));
 
     if (part.A > 1e-9 * sec.A) {
@@ -3344,34 +3349,6 @@ function renderSection(sec, sh) {
       for (const d of [36, 54]) cands.push(axis === 'h' ? [X(bb.zmin) - 10, Y(c) + d, 'end'] : [X(c) - 8, Y(bb.ymin) - 8 - (d - 36), 'end']);
 
       layoutLabel(cands, it(axis === 'h' ? 'u' : 'r'), { size: 15, cls: 'bold', prio: 2 });
-    }
-
-    // The stress on every segment of the cut: beside the cut line, on the side that is free
-    if (!LITE && has) {
-      cut.segs.forEach(s => {
-
-        const text = `${ss('τ', axis === 'h' ? 'xy' : 'xz')} = ${fmtSigned(s.tau, 2)}`;
-        let cands;
-
-        if (axis === 'h') {
-          const lx = X((s.u0 + s.u1) / 2), y = Y(c);
-          const q1 = X(s.u0 + 0.25 * (s.u1 - s.u0)), q3 = X(s.u0 + 0.75 * (s.u1 - s.u0));
-          cands = [[lx, y - 8, 'middle'], [lx, y + 20, 'middle'], [q3, y - 8, 'middle'], [q1, y - 8, 'middle'], [q3, y + 20, 'middle'], [q1, y + 20, 'middle'],
-            [X(s.u1) + 8, y - 8, 'start'], [X(s.u0) - 8, y - 8, 'end'],
-            [X(s.u1) + 8, y + 20, 'start'], [X(s.u0) - 8, y + 20, 'end'], [lx, y - 26, 'middle'], [lx, y + 38, 'middle'],
-            [X(s.u1) + 8, y - 26, 'start'], [X(s.u0) - 8, y - 26, 'end'], [X(s.u1) + 8, y + 38, 'start'], [X(s.u0) - 8, y + 38, 'end'],
-            [v.cx + 10, y - 8, 'start'], [v.cx + 10, y + 20, 'start'], [v.cx - 10, y - 8, 'end'], [v.cx - 10, y + 20, 'end']];   // clear of the y axis
-        } else {
-          const ly = Y((s.u0 + s.u1) / 2) + 5, x = X(c);
-          cands = [[x + 8, ly, 'start'], [x - 8, ly, 'end']];
-
-          for (const d of [-18, 18, -36, 36, -54, 54]) cands.push([x + 8, ly + d, 'start'], [x - 8, ly + d, 'end']);
-
-          cands.push([x + 8, v.cy - 10, 'start'], [x + 8, v.cy + 22, 'start'], [x - 8, v.cy - 10, 'end'], [x - 8, v.cy + 22, 'end']);   // clear of the z axis
-        }
-
-        layoutLabel(cands, text, { size: 13, cls: 'shear', prio: 3 });
-      });
     }
   }
 
@@ -3430,6 +3407,21 @@ function seriesPath(ws, series, P, Q) {
 
   ws.forEach((w, i) => { if (series[i]) pts.push([P(w), Q(series[i].tau)]); });
   return pts;
+}
+
+// The stress of a cut on its diagram, as the readings of the other apps: a dot on the curve and the
+// value beside it, placed after the values of the diagram (no value where the same one is written)
+function readingMark(out, x, y, text, shown) {
+
+  svgCircle(out, x, y, 4, COLOR.strong, ` stroke="${COLOR.paper}" stroke-width="1.5"`);
+
+  if (shown.some(q => q.text === text && Math.hypot(q.x - x, q.y - y) < 4)) return;
+
+  const cands = [];
+
+  for (const dy of [-8, 18, -24, 34]) cands.push([x + 9, y + dy, 'start'], [x - 9, y + dy, 'end']);
+
+  layoutLabel(cands, text, { size: 13, cls: 'strong', prio: 5 });
 }
 
 // τxy(y): same heights as the section view beside it
@@ -3501,20 +3493,19 @@ function renderTauY(sec, sh) {
   layoutLabel([[x0 + 8 * side, Y(bb.ymin) - 26, side > 0 ? 'start' : 'end'], [x0 - 8 * side, Y(bb.ymin) - 26, side > 0 ? 'end' : 'start'], [x0 + 8 * side, Y(bb.ymin) - 42, side > 0 ? 'start' : 'end']],
     `${ss('τ', 'xy')} (MPa)`, { size: 13, cls: 'muted', prio: 1 });
 
-  // The cut, before the values so that they keep clear of it
-  if (!LITE && state.show.cut && state.cut.axis === 'h') {
-    const c = state.cut.pos.h;
-    svgLine(out, 20, Y(c), W - 20, Y(c), COLOR.strong, 0.9, ' stroke-dasharray="7 4"');
-  }
+  // The horizontal cut of the section beside it, before the values so that they keep clear of it
+  if (state.show.cut) svgLine(out, 4, Y(state.cut.pos.h), W - 4, Y(state.cut.pos.h), COLOR.strong, 1.5, ' stroke-dasharray="6 4"');
 
   // Values: the largest one in every version, the jumps at the edges in the full version. A value
   // goes beside its point on the outer side of the curve, else just above or below its level line
   // (the edge of a flange), else further out.
+  const shown = [];
   const label = (y, tau, cls, prio) => {
 
     if (!(Math.abs(tau) >= ZERO_STRESS)) return;
 
     const x = Xt(tau), yy = Y(y);
+    shown.push({ x, y: yy, text: fmtSigned(tau, 2) });
     const out1 = tau >= 0 ? 8 : -8, a1 = tau >= 0 ? 'start' : 'end', a2 = tau >= 0 ? 'end' : 'start';
     // (yy − 4 and yy + 14 fit the narrow band of a thin flange between two level lines)
     const cands = [[x + out1, yy + 5, a1], [x + out1, yy - 8, a1], [x + out1, yy - 4, a1], [x + out1, yy + 20, a1], [x + out1, yy + 14, a1]];
@@ -3551,18 +3542,29 @@ function renderTauY(sec, sh) {
     for (const e of d.ext) label(e.w1, e.tau1, 'muted', 4);
   }
 
+  // The stresses of the horizontal cut at its level (one per wall, when they differ)
+  if (!LITE && state.show.cut) {
+    const c = state.cut.pos.h;
+    const segs = cutStress(sec, 'h', offEdge(sec, 'h', c, 1), sh.Vy, sh.Vz).segs;
+
+    for (const tau of [...new Set([segs[0], segs[segs.length - 1]].filter(Boolean).map(q => q.tau))]) readingMark(out, Xt(tau), Y(c), fmtSigned(tau, 2), shown);
+  }
+
   layoutFlush(out);
   return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${out.join('')}</svg>`;
 }
 
-// τxz(z): one row, or two when the vertical cuts cross two walls with different stresses
-const DZ = { W: 1200, H: 310 };
+// τxz(z): one row, or two when the vertical cuts cross two walls with different stresses. It sits
+// under the section, as wide, with the z of the section (as τxy(y) beside it has its y), so that
+// the vertical cut runs on from the section into it.
+const DZ = { H: 310 };
 
 function renderTauZ(sec, sh) {
 
-  const W = DZ.W, H = DZ.H;
+  const W = SV.W, H = DZ.H;
   const out = [];
   const bb = sec.bbox;
+  const v = sec.view;
 
   if (sh.position === 'none') {
     svgText(out, W / 2, H / 2, t('lblNoStress'), { anchor: 'middle', size: 16, cls: 'muted' });
@@ -3570,8 +3572,7 @@ function renderTauZ(sec, sh) {
   }
 
   const d = sh.v;
-  const kz = 430 / Math.max(-bb.zmin, bb.zmax);
-  const Xz = z => W / 2 + kz * z;
+  const Xz = z => v.cx + v.s * z;
   const vals = [];
   d.s0.forEach((s, i) => { if (s) vals.push(s.tau); if (d.s1[i]) vals.push(d.s1[i].tau); });
   d.ext.forEach(e => vals.push(e.tau1));
@@ -3583,6 +3584,9 @@ function renderTauZ(sec, sh) {
     svgLine(out, Xz(bb.zmin), H / 2, Xz(bb.zmax) + 40, H / 2, COLOR.ink, 1.4, ' marker-end="url(#ahD)"');
     svgText(out, Xz(bb.zmax) + 46, H / 2 + 5, '<tspan font-style="italic">z</tspan>', { size: 15, cls: 'bold' });
     svgText(out, W / 2, H / 2 - 18, `${ss('τ', 'xz')} = 0: ${t('lblZeroTauZ')}`, { anchor: 'middle', size: 15, cls: 'muted' });
+
+    if (state.show.cut) svgLine(out, Xz(state.cut.pos.v), 4, Xz(state.cut.pos.v), H - 4, COLOR.strong, 1.5, ' stroke-dasharray="6 4"');
+
     return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${out.join('')}</svg>`;
   }
 
@@ -3607,7 +3611,7 @@ function renderTauZ(sec, sh) {
     svgLine(out, Xz(bb.zmin) - 20, row.base, Xz(bb.zmax) + 40, row.base, COLOR.ink, 1.4, ' marker-end="url(#ahD)"');
     layoutLabel([[Xz(bb.zmax) + 46, row.base + 5, 'start'], [Xz(bb.zmax) + 40, row.base - 8, 'start'], [Xz(bb.zmax) + 40, row.base + 20, 'start']], '<tspan font-style="italic">z</tspan>', { size: 15, cls: 'bold', prio: 1 });
 
-    if (row.name) layoutLabel([[40, row.base + 5, 'start'], [40, row.base - 10, 'start'], [40, row.base + 20, 'start']], t(row.name), { size: 13, cls: 'muted', prio: 1 });
+    if (row.name) layoutLabel([[12, row.base - 10, 'start'], [12, row.base + 20, 'start'], [12, row.base + 5, 'start']], t(row.name), { size: 13, cls: 'muted', prio: 1 });
 
     row.Q = Q;
   }
@@ -3626,19 +3630,18 @@ function renderTauZ(sec, sh) {
     svgCircle(out, Xz(e.w1), row.Q(e.tau1), 3, COLOR.shearDark);
   }
 
-  // The cut, before the values so that they keep clear of it
-  if (!LITE && state.show.cut && state.cut.axis === 'v') {
-    const c = state.cut.pos.v;
-    svgLine(out, Xz(c), 30, Xz(c), H - 20, COLOR.strong, 0.9, ' stroke-dasharray="7 4"');
-  }
+  // The vertical cut of the section above, before the values so that they keep clear of it
+  if (state.show.cut) svgLine(out, Xz(state.cut.pos.v), 4, Xz(state.cut.pos.v), H - 4, COLOR.strong, 1.5, ' stroke-dasharray="6 4"');
 
   // Values: the largest one (exact, or at a web axis) in every version, the rest in the full one;
   // above a positive value (below a negative one), else beside it or further out
+  const shown = [];
   const label = (row, z, tau, cls, prio) => {
 
     if (!(Math.abs(tau) >= ZERO_STRESS)) return;
 
     const x = Xz(z), y = row.Q(tau);
+    shown.push({ x, y, text: fmtSigned(tau, 2) });
     const dy = tau >= 0 ? -8 : 18, step = tau >= 0 ? -16 : 16;
     const cands = [];
 
@@ -3650,10 +3653,22 @@ function renderTauZ(sec, sh) {
   const rowOf = u => (rows.length === 1 ? rows[0] : u < 0 ? rows[0] : rows[1]);
   const top = sh.extXZ && Math.abs(sh.extXZ.tau1) > Math.abs(sh.maxXZ.tau) ? { row: extRow(sh.extXZ), z: sh.extXZ.w1, tau: sh.extXZ.tau1 } : { row: rowOf(sh.maxXZ.u), z: sh.maxXZ.w, tau: sh.maxXZ.tau };
   label(top.row, top.z, top.tau, 'shear', 3);
-  layoutLabel([[40, 24, 'start']], `${ss('τ', 'xz')} (MPa)`, { size: 13, cls: 'muted', prio: 0 });
+  layoutLabel([[12, 22, 'start']], `${ss('τ', 'xz')} (MPa)`, { size: 13, cls: 'muted', prio: 0 });
 
   if (!LITE) {
     for (const e of d.ext) if (!(Math.abs(e.w1 - top.z) < 1e-6 * sec.scale && Math.abs(e.tau1 - top.tau) < 1e-9)) label(extRow(e), e.w1, e.tau1, 'muted', 4);
+  }
+
+  // The stresses of the vertical cut at its position, on each row
+  if (!LITE && state.show.cut) {
+    const c = state.cut.pos.v;
+    const segs = cutStress(sec, 'v', offEdge(sec, 'v', c, 1), sh.Vy, sh.Vz).segs;
+
+    if (segs.length) {
+      const pairs = rows.length === 1 ? [[rows[0], segs[0]]] : [[rows[0], segs[0]], [rows[1], segs[segs.length - 1]]];
+
+      for (const [row, sg] of pairs) readingMark(out, Xz(c), row.Q(sg.tau), fmtSigned(sg.tau, 2), shown);
+    }
   }
 
   layoutFlush(out);
@@ -3885,11 +3900,12 @@ if (typeof document !== 'undefined') {
     });
   }
 
-  // The cut: horizontal or vertical, its position from C (cm)
-  const cutRange = () => {
+  // The cuts: a horizontal and a vertical one, their positions from C (cm). Both are drawn; the
+  // chosen one (the buttons) has its part cut off and the cards, and the slider.
+  const cutRange = (axis = state.cut.axis) => {
 
     const bb = getSection().bbox;
-    const lo = state.cut.axis === 'h' ? bb.ymin : bb.zmin, hi = state.cut.axis === 'h' ? bb.ymax : bb.zmax;
+    const lo = axis === 'h' ? bb.ymin : bb.zmin, hi = axis === 'h' ? bb.ymax : bb.zmax;
     return { lo, hi, step: niceStep((hi - lo) / 400) };
   };
 
@@ -3912,10 +3928,9 @@ if (typeof document !== 'undefined') {
   };
 
   // Edges of the rectangles, the ends of the section and C: the cut snaps onto them
-  const cutStops = () => {
+  const cutStops = (axis = state.cut.axis) => {
 
     const sec = getSection();
-    const axis = state.cut.axis;
     const stops = [0, axis === 'h' ? sec.bbox.ymin : sec.bbox.zmin, axis === 'h' ? sec.bbox.ymax : sec.bbox.zmax];
 
     if (sec.rects) for (const r of sec.rects) stops.push(...(axis === 'h' ? [r.y0, r.y1] : [r.z0, r.z1]));
@@ -3923,17 +3938,31 @@ if (typeof document !== 'undefined') {
     return stops;
   };
 
-  const placeCut = w => {
+  const snapCut = (axis, w) => {
 
     const sec = getSection();
-    const r = cutRange();
+    const r = cutRange(axis);
     let c = Math.round(w / r.step) * r.step;
 
-    for (const s of cutStops()) {
+    for (const s of cutStops(axis)) {
       if (Math.abs(s - w) * sec.view.s < 6) c = s;
     }
 
-    state.cut.pos[state.cut.axis] = clamp(c, r.lo, r.hi);
+    state.cut.pos[axis] = clamp(c, r.lo, r.hi);
+  };
+
+  // The slider moves the chosen cut; the pointer on the section moves both to its point
+  const placeCut = w => {
+
+    snapCut(state.cut.axis, w);
+    syncCutControls();
+    update();
+  };
+
+  const placePoint = (y, z) => {
+
+    snapCut('h', y);
+    snapCut('v', z);
     syncCutControls();
     update();
   };
@@ -4195,7 +4224,7 @@ if (typeof document !== 'undefined') {
 
     try { el.secSvg.setPointerCapture(evt.pointerId); } catch (e) { /* no active pointer: drag without capture */ }
 
-    placeCut(state.cut.axis === 'h' ? w.y : w.z);
+    placePoint(w.y, w.z);
   });
 
   el.secSvg.addEventListener('pointermove', evt => {
@@ -4206,7 +4235,7 @@ if (typeof document !== 'undefined') {
 
     state.pointer = w;
 
-    if (dragging) placeCut(state.cut.axis === 'h' ? w.y : w.z);
+    if (dragging) placePoint(w.y, w.z);
 
     updateReadout();
   });
