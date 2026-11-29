@@ -69,7 +69,7 @@ Two modes, chosen with the buttons above the controls : **Design** (M and N give
 
 **Outputs**
 
-- Beam with its loads and reactions, diagrams of the bending moment M* and the shear force Q, both positive downwards (positive upwards with the US flag), with the largest positive and negative moments and the values at the position x on the diagrams themselves
+- Beam with its loads and reactions, diagrams of the bending moment M* and the shear force Q, both positive downwards (positive upwards with the US flag), with the largest positive and negative moments
 - Section at x coloured by the normal stress, neutral axis through the centroid, stress profile, and the stress at the fibre under the pointer or the chosen one
 - Section properties (A, I<sub>z</sub>, extreme fibres, section moduli), largest tensile and compressive stresses along the beam, allowable moments for both signs, utilization, radius of curvature R = EI/M*
 
@@ -93,7 +93,7 @@ Two modes, chosen with the buttons above the controls : **Design** (M and N give
 **Outputs**
 
 - Beam with its loads, reactions and the elastic curve drawn magnified, with the largest deflection
-- Diagrams of M*, θ in rad and y in mm, all positive downwards as the y axis (M* positive upwards with the US flag), with their values at the position x on the diagrams themselves
+- Diagrams of M*, θ in rad and y in mm, all positive downwards as the y axis (M* positive upwards with the US flag)
 - Reactions, largest deflection and its position, largest moment, the readings at any position x
 - M*(x), EI·θ(x) and EI·y(x) from the double integration, as functions of two, three or more branches, one per interval; M*(x) and EI·y(x) also with generalized functions (Macaulay); the end conditions. x in m, M* in kNm, EI·θ in kNm², EI·y in kNm³
 
@@ -215,7 +215,7 @@ Two modes, chosen with the buttons above the controls : **Design** (M and N give
 **Outputs**
 
 - Section coloured by the shear stress, with arrows, the part cut off and the force V. In the sections made of walls the arrows, the colours and the read-out at the pointer show only the component along each wall (τ<sub>xz</sub> in the flanges, τ<sub>xy</sub> in the webs); the other one is ignored
-- Distributions of τ<sub>xy</sub> along the height, beside the section, and τ<sub>xz</sub> along the width, below it, each at the scale of the section, so that a cut runs on into its diagram; the flange stresses extended to the axis of the web
+- Distributions of τ<sub>xy</sub> along the height and τ<sub>xz</sub> along the width, with the flange stresses extended to the axis of the web
 - At the cut : width b, area A<sup>u</sup> and first moment S<sup>u</sup> of the part cut off, and the stress, on both sides when the cut meets a change of width
 
 **Method**
@@ -231,10 +231,10 @@ Two modes, chosen with the buttons above the controls : **Design** (M and N give
 - Positive bending moment : tension at the bottom. Negative moment : the drawing is mirrored
 - Section dimensions in cm, forces in kN, moments in kNm, stresses in MPa, strains in ‰. Lengths of beams, columns and shafts in m, deflections in mm, moduli E and G in GPa
 - The scales of the strength of materials drawings start at half size and stay fixed while the loads change, so the change shows; a drawing that reaches its full size keeps it and only the numbers change. A button fits the scales again
-- English and Greek interface (EN / GR switch at the top right). The strength of materials apps are in ten languages, chosen with flag buttons in this order : English (British and American flags), Greek, French, German, Spanish, Italian, Russian, Chinese, Japanese and Korean, and open in English. The British flag has the European diagrams of M* and Q (positive downwards, M* on the side of the tension), the American one the US diagrams (positive upwards)
+- English and Greek interface (EN / GR switch at the top right). The strength of materials apps are also in French, German and Spanish, chosen with flag buttons, and open in English. They have two English flags : the British one with the European diagrams of M* and Q (positive downwards, M* on the side of the tension) and the American one with the US diagrams (positive upwards)
 - In the strength of materials apps the pointer is a cross over the drawings that answer to it (a read-out, a click or a drag), a hand over a solid that turns by dragging, and the plain arrow elsewhere
 - Four colour themes, chosen with the round buttons at the top right : Brick, Slate, Dark and Blueprint. The strength of materials apps have White and navy, their default, in place of Slate
-- The strength of materials apps show their version and date at the bottom left, e.g. v1.4 (29/11/2026), so that a copy can be told from the latest one, followed by a note that they are teaching aids, in the language of the page
+- The strength of materials apps show their version and date at the bottom left, e.g. v1.3 (29/11/2026), so that a copy can be told from the latest one, followed by a note that they are teaching aids, in the language of the page
 
 ## Disclaimer
 

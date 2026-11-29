@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="v1.4 (29/11/2026)">
+<meta name="version" content="v1.3 (29/11/2026)">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Διάτμηση</title>
 <style>
@@ -398,10 +398,7 @@
   }
 
   svg .lbl.shear { fill: var(--shear-ink, #0e6e5d); font-weight: 600; }
-  /* Two columns of the same width: the section with τxz(z) below it (the same z), τxy(y) beside it
-     (the same y), and the cards below τxy */
   .views { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .views .numbers { margin-top: 0; align-content: start; }
 
   @media (max-width: 1280px) {
     .views { grid-template-columns: minmax(0, 1fr); }
@@ -415,7 +412,7 @@
   .build-version { text-align: left; font-size: 12px; color: var(--muted); margin-top: 6px; }
   .build-stamp { font-variant-numeric: tabular-nums; white-space: nowrap; }
   .build-disclaimer { display: none; }
-  html[lang="en"] .build-disclaimer[lang="en"], html[lang="el"] .build-disclaimer[lang="el"], html[lang="fr"] .build-disclaimer[lang="fr"], html[lang="de"] .build-disclaimer[lang="de"], html[lang="es"] .build-disclaimer[lang="es"], html[lang="it"] .build-disclaimer[lang="it"], html[lang="ru"] .build-disclaimer[lang="ru"], html[lang="zh"] .build-disclaimer[lang="zh"], html[lang="ja"] .build-disclaimer[lang="ja"], html[lang="ko"] .build-disclaimer[lang="ko"] { display: inline; }
+  html[lang="en"] .build-disclaimer[lang="en"], html[lang="el"] .build-disclaimer[lang="el"], html[lang="fr"] .build-disclaimer[lang="fr"], html[lang="de"] .build-disclaimer[lang="de"], html[lang="es"] .build-disclaimer[lang="es"] { display: inline; }
   /* Pointer over the drawings (site_finish.py) */
   #secSvg { cursor: crosshair; }
   #tauYSvg { cursor: default; }
@@ -444,11 +441,6 @@
       <button type="button" data-lang="fr" title="Français" aria-label="Français"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="1" height="2" fill="#0055A4"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#EF4135"/></svg></button>
       <button type="button" data-lang="de" title="Deutsch" aria-label="Deutsch"><svg viewBox="0 0 5 3" preserveAspectRatio="none" aria-hidden="true"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#DD0000"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg></button>
       <button type="button" data-lang="es" title="Español" aria-label="Español"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="3" height="2" fill="#AA151B"/><rect y="0.5" width="3" height="1" fill="#F1BF00"/></svg></button>
-      <button type="button" data-lang="it" title="Italiano" aria-label="Italiano"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#CE2B37"/></svg></button>
-      <button type="button" data-lang="ru" title="Русский" aria-label="Русский"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="3" height="2" fill="#fff"/><rect y="0.667" width="3" height="0.667" fill="#0039A6"/><rect y="1.333" width="3" height="0.667" fill="#D52B1E"/></svg></button>
-      <button type="button" data-lang="zh" title="中文" aria-label="中文"><svg viewBox="0 0 30 20" preserveAspectRatio="none" aria-hidden="true"><rect width="30" height="20" fill="#EE1C25"/><g fill="#FFFF00"><polygon points="5.00,2.00 5.67,4.07 7.85,4.07 6.09,5.35 6.76,7.43 5.00,6.15 3.24,7.43 3.91,5.35 2.15,4.07 4.33,4.07"/><polygon points="10.00,1.00 10.22,1.69 10.95,1.69 10.36,2.12 10.59,2.81 10.00,2.38 9.41,2.81 9.64,2.12 9.05,1.69 9.78,1.69"/><polygon points="12.00,3.00 12.22,3.69 12.95,3.69 12.36,4.12 12.59,4.81 12.00,4.38 11.41,4.81 11.64,4.12 11.05,3.69 11.78,3.69"/><polygon points="12.00,6.00 12.22,6.69 12.95,6.69 12.36,7.12 12.59,7.81 12.00,7.38 11.41,7.81 11.64,7.12 11.05,6.69 11.78,6.69"/><polygon points="10.00,8.00 10.22,8.69 10.95,8.69 10.36,9.12 10.59,9.81 10.00,9.38 9.41,9.81 9.64,9.12 9.05,8.69 9.78,8.69"/></g></svg></button>
-      <button type="button" data-lang="ja" title="日本語" aria-label="日本語"><svg viewBox="0 0 30 20" preserveAspectRatio="none" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="6" fill="#BC002D"/></svg></button>
-      <button type="button" data-lang="ko" title="한국어" aria-label="한국어"><svg viewBox="0 0 36 24" preserveAspectRatio="none" aria-hidden="true"><rect width="36" height="24" fill="#fff"/><g transform="translate(18,12) rotate(33.69)"><circle r="6" fill="#0047A0"/><path d="M-6,0 A6,6 0 0 1 6,0 A3,3 0 0 1 0,0 A3,3 0 0 0 -6,0 Z" fill="#CD2E3A"/></g><g fill="#000"><g transform="translate(9.3,6.2) rotate(123.69)"><rect x="-2" y="-1.6" width="4" height="0.7"/><rect x="-2" y="-0.5" width="4" height="0.7"/><rect x="-2" y="0.6" width="4" height="0.7"/></g><g transform="translate(26.7,17.8) rotate(123.69)"><rect x="-2" y="-1.6" width="4" height="0.7"/><rect x="-2" y="-0.5" width="4" height="0.7"/><rect x="-2" y="0.6" width="4" height="0.7"/></g><g transform="translate(26.7,6.2) rotate(56.31)"><rect x="-2" y="-1.6" width="4" height="0.7"/><rect x="-2" y="-0.5" width="4" height="0.7"/><rect x="-2" y="0.6" width="4" height="0.7"/></g><g transform="translate(9.3,17.8) rotate(56.31)"><rect x="-2" y="-1.6" width="4" height="0.7"/><rect x="-2" y="-0.5" width="4" height="0.7"/><rect x="-2" y="0.6" width="4" height="0.7"/></g></g></svg></button>
     </div>
   </div>
 </header>
@@ -516,29 +508,24 @@
         </div>
         <div id="tauYSvg"></div>
       </div>
-      <div class="panel">
-        <div class="panel-head"><span class="cap" data-i18n="capTauZ"></span></div>
-        <div id="tauZSvg"></div>
-      </div>
-      <div class="numbers" id="numbers"></div>
     </div>
+    <div class="panel lower">
+      <div class="panel-head"><span class="cap" data-i18n="capTauZ"></span></div>
+      <div id="tauZSvg"></div>
+    </div>
+    <div class="numbers" id="numbers"></div>
   </main>
 </div>
 
 <footer>
   <div data-i18n="footer"></div>
   <div class="build-version">
-    <span class="build-stamp">v1.4 (29/11/2026) ·</span>
+    <span class="build-stamp">v1.3 (29/11/2026) ·</span>
     <span class="build-disclaimer" lang="en">This application is a teaching aid and must not be used for the design or assessment of real structures.</span>
     <span class="build-disclaimer" lang="el">Η παρούσα εφαρμογή αποτελεί εκπαιδευτικό εργαλείο και δεν πρέπει να χρησιμοποιείται για την εκπόνηση μελετών ή τον έλεγχο πραγματικών κατασκευών.</span>
     <span class="build-disclaimer" lang="fr">La présente application est un outil pédagogique et ne doit pas être utilisée pour le dimensionnement ou la vérification d’ouvrages réels.</span>
     <span class="build-disclaimer" lang="de">Diese Anwendung ist ein Lehrmittel und darf nicht für die Bemessung oder Überprüfung realer Tragwerke verwendet werden.</span>
     <span class="build-disclaimer" lang="es">La presente aplicación es una herramienta didáctica y no debe utilizarse para el cálculo o la comprobación de estructuras reales.</span>
-    <span class="build-disclaimer" lang="it">La presente applicazione è uno strumento didattico e non deve essere utilizzata per la progettazione o la verifica di strutture reali.</span>
-    <span class="build-disclaimer" lang="ru">Настоящее приложение является учебным пособием и не должно использоваться для проектирования или проверки реальных конструкций.</span>
-    <span class="build-disclaimer" lang="zh">本应用程序为教学工具，不得用于实际结构的设计或校核。</span>
-    <span class="build-disclaimer" lang="ja">本アプリケーションは教育用ツールであり、実際の構造物の設計または照査に使用してはなりません。</span>
-    <span class="build-disclaimer" lang="ko">본 애플리케이션은 교육용 도구이며 실제 구조물의 설계나 검토에 사용해서는 안 됩니다.</span>
   </div>
 </footer>
 
@@ -1053,507 +1040,12 @@ const I18N = {
     fmlCuts: 'Cortes:',
     fmlCutsText: 'siempre perpendiculares a la tensión buscada, horizontales para τ<sub>xy</sub> y verticales para τ<sub>xz</sub>. Cuando la parte separada está unida a varias paredes del corte (secciones cerradas), la tensión de cada pared se obtiene de la simetría.',
     footer: 'Hipótesis: material elástico lineal, secciones planas; la fórmula del cortante vale también cuando el cortante varía a lo largo de la viga. La tensión es el valor medio a lo largo de cada corte: τ<sub>xy</sub> = V<sub>y</sub>S<sub>z</sub><sup>u</sup>/(b<sub>z</sub>I<sub>z</sub>) con cortes horizontales, τ<sub>xz</sub> = V<sub>z</sub>S<sub>y</sub><sup>r</sup>/(h<sub>y</sub>I<sub>y</sub>) con cortes verticales (u: la parte inferior, r: la parte derecha). Ejes: y hacia abajo, z hacia la derecha, origen en el centro de gravedad C; tensiones positivas según +y y +z. En las alas, τ<sub>xz</sub> continúa a trazos hasta el eje del alma (teoría de secciones de pared delgada). En las secciones formadas por paredes (todas salvo el rectángulo, el círculo y el anillo), las flechas, los colores y la lectura del puntero muestran en cada pared solo la componente a lo largo de ella (τ<sub>xz</sub> en las paredes horizontales, τ<sub>xy</sub> en las verticales); las demás componentes se desprecian. Se supone que el cortante pasa por el centro de esfuerzos cortantes. Unidades: cm, kN, MPa (1 kN/cm² = 10 MPa).'
-  },
-  it: {
-    title: 'Taglio: distribuzione delle tensioni tangenziali nella sezione',
-    theme_navy: 'Bianco e blu (predefinito)',
-    theme_brick: 'Mattone',
-    theme_dark: 'Scuro',
-    theme_blueprint: 'Cianografia',
-    course: 'Aristotelis E. Charalampakis · Dipartimento di Ingegneria Civile, Università dell’Attica Occidentale',
-    grpSection: 'Sezione',
-    grpLoad: 'Taglio',
-    grpCut: 'Corda',
-    grpShow: 'Visualizzazione',
-    shape_rect: 'Rettangolo',
-    shape_I: 'Sezione a I',
-    shape_T: 'Sezione a T',
-    shape_U: 'Sezione a C (U)',
-    shape_L: 'Angolare (L)',
-    shape_Z: 'Sezione a Z',
-    shape_Uu: 'Canale (⊔)',
-    shape_box: 'Cassone',
-    shape_circle: 'Cerchio',
-    shape_ring: 'Anello',
-    par_bf: 'Sporgenza dell’ala <i>b</i>',
-    par_b: 'Larghezza <i>b</i>',
-    par_h: 'Altezza <i>h</i>',
-    par_tf: 'Spessore dell’ala <i>t</i><sub>f</sub>',
-    par_tw: 'Spessore dell’anima <i>t</i><sub>w</sub>',
-    par_t: 'Spessore <i>t</i>',
-    par_D: 'Diametro <i>D</i>',
-    vyLabel: 'Taglio <i>V</i><sub>y</sub>',
-    vzLabel: 'Taglio <i>V</i><sub>z</sub>',
-    vHint: 'Positivo lungo +<i>y</i> (verso il basso) e lungo +<i>z</i> (verso destra). La scala dei disegni resta fissa quando cambia solo l’intensità del taglio: le tensioni crescono in proporzione.',
-    cutH: 'Orizzontale (τ<sub>xy</sub>)',
-    cutV: 'Verticale (τ<sub>xz</sub>)',
-    cutLabelH: 'Posizione <i>y</i> della corda',
-    cutLabelV: 'Posizione <i>z</i> della corda',
-    cutHint: 'La corda è normale alla tensione cercata: una corda orizzontale dà τ<sub>xy</sub>, una verticale τ<sub>xz</sub>. Misurata da <i>C</i>. Cliccare o trascinare sulla sezione per spostarla.',
-    btnFit: 'Adatta la scala',
-    tg_map: 'Colori di |τ|',
-    tg_arrows: 'Frecce di τ',
-    tg_cut: 'Corda',
-    capSection: 'Sezione, tensioni tangenziali e corda',
-    capTauY: 'Diagramma τ<sub>xy</sub>(y), con corde orizzontali',
-    capTauZ: 'Diagramma τ<sub>xz</sub>(z), con corde verticali',
-    lblZeroTauZ: 'in ogni corda verticale',
-    lblRowTop: 'sopra',
-    lblRowBottom: 'sotto',
-    lblNoStress: 'V = 0: non ci sono tensioni tangenziali',
-    lblOutside: 'fuori dalla sezione',
-    lblAbove: 'sopra',
-    lblBelow: 'sotto',
-    lblLeft: 'a sinistra',
-    lblRight: 'a destra',
-    msgNone: '<i>V</i> = 0: non ci sono tensioni tangenziali.',
-    msgInfo: 'τ<sub>xy</sub> si ottiene da corde orizzontali e τ<sub>xz</sub> da corde verticali, come valore medio sulla larghezza della corda. Le frecce mostrano il flusso delle tensioni tangenziali.',
-    msgNoSym: 'Il taglio non agisce lungo un asse di simmetria della sezione: le tensioni sono quelle di un taglio passante per il centro di taglio, senza torsione.',
-    msgNonPrincipal: 'Gli assi <i>y</i>, <i>z</i> non sono principali (<i>I</i><sub>yz</sub> ≠ 0): vale la formula generale, con i momenti statici <i>S</i><sub>z</sub> e <i>S</i><sub>y</sub> della parte separata.',
-    msgAverage: 'In alcune corde della sezione chiusa è mostrato il valore medio sulle pareti: la loro distribuzione non segue dal solo equilibrio.',
-    msgClamped: 'Il valore è stato limitato all’intervallo consentito.',
-    grpProps: 'Caratteristiche della sezione',
-    grpLoadC: 'Taglio',
-    grpStress: 'Tensioni tangenziali estreme',
-    grpCutRes: 'Nella corda',
-    grpFormula: 'Formula delle tensioni tangenziali',
-    nmA: 'area',
-    nmYc: 'baricentro dalla fibra superiore',
-    nmZc: 'baricentro dalla fibra sinistra',
-    nmIz: 'momento d’inerzia rispetto all’asse z',
-    nmIy: 'momento d’inerzia rispetto all’asse y',
-    nmIyz: 'momento d’inerzia centrifugo',
-    nmVy: 'taglio lungo y (positivo verso il basso)',
-    nmVz: 'taglio lungo z (positivo verso destra)',
-    nmTave: 'tensione tangenziale media',
-    nmTxyMax: 'massima τ_xy, da corde orizzontali',
-    nmTxzMax: 'massima τ_xz, da corde verticali',
-    nmTxzBeta: 'τ_xz dell’ala sull’asse dell’anima (teoria delle sezioni sottili)',
-    nmTxyBeta: 'τ_xy dell’anima sull’asse dell’ala (teoria delle sezioni sottili)',
-    nmTauMax: 'massima τ risultante = √(τ_xy² + τ_xz²)',
-    nmAt: 'punto (y, z)',
-    nmAtY: 'livello y',
-    nmAtZ: 'posizione z',
-    nmCutY: 'posizione della corda orizzontale, da C',
-    nmCutZ: 'posizione della corda verticale, da C',
-    nmWidth: 'larghezza della sezione nella corda (tutte le pareti)',
-    nmHeight: 'altezza della sezione nella corda (tutte le pareti)',
-    nmPartA: 'area della parte separata (sotto o a destra)',
-    nmSz: 'momento statico della parte separata rispetto all’asse z',
-    nmSy: 'momento statico della parte separata rispetto all’asse y',
-    how_exact: 'dall’equilibrio della parte separata',
-    how_sym: 'uguale in ogni parete della corda, per simmetria',
-    how_strip: 'per simmetria: la tensione si annulla sull’asse di simmetria',
-    how_average: 'valore medio sulle pareti (sezione chiusa)',
-    fmlPrincipal: 'Assi principali:',
-    fmlGeneral: 'Formula generale:',
-    fmlNumeric: 'Nella corda:',
-    fmlUnits: '(V in kN, S in cm³, b in cm, I in cm⁴)',
-    fmlCuts: 'Corde:',
-    fmlCutsText: 'sempre normali alla tensione cercata, orizzontali per τ<sub>xy</sub> e verticali per τ<sub>xz</sub>. Quando la parte separata è collegata a più pareti della corda (sezioni chiuse), la tensione di ogni parete segue dalla simmetria.',
-    footer: 'Ipotesi: materiale elastico lineare, sezioni piane, la formula del taglio vale anche quando il taglio varia lungo la trave. La tensione è il valore medio lungo ogni corda: τ<sub>xy</sub> = V<sub>y</sub>S<sub>z</sub><sup>u</sup>/(b<sub>z</sub>I<sub>z</sub>) con corde orizzontali, τ<sub>xz</sub> = V<sub>z</sub>S<sub>y</sub><sup>r</sup>/(h<sub>y</sub>I<sub>y</sub>) con corde verticali (u: la parte inferiore, r: la parte destra). Assi: y verso il basso, z verso destra, origine nel baricentro C; tensioni positive lungo +y e +z. Nelle ali, τ<sub>xz</sub> prosegue tratteggiata fino all’asse dell’anima (teoria delle sezioni sottili). Nelle sezioni formate da pareti (tutte tranne il rettangolo, il cerchio e l’anello), le frecce, i colori e la lettura sotto il puntatore mostrano in ogni parete solo la componente lungo di essa (τ<sub>xz</sub> nelle pareti orizzontali, τ<sub>xy</sub> in quelle verticali); le altre componenti sono trascurate. Il taglio si considera passante per il centro di taglio. Unità: cm, kN, MPa (1 kN/cm² = 10 MPa).'
-  },
-  ru: {
-    title: 'Сдвиг: распределение касательных напряжений в сечении',
-    theme_navy: 'Белый и тёмно-синий (по умолчанию)',
-    theme_brick: 'Кирпич',
-    theme_dark: 'Тёмная',
-    theme_blueprint: 'Чертёж',
-    course: 'Аристотелис Э. Харалампакис · Факультет гражданского строительства, Университет Западной Аттики',
-    grpSection: 'Сечение',
-    grpLoad: 'Поперечная сила',
-    grpCut: 'Сечение-разрез',
-    grpShow: 'Отображение',
-    shape_rect: 'Прямоугольник',
-    shape_I: 'Двутавр',
-    shape_T: 'Тавр',
-    shape_U: 'Швеллер (U)',
-    shape_L: 'Уголок (L)',
-    shape_Z: 'Z-профиль',
-    shape_Uu: 'Корыто (⊔)',
-    shape_box: 'Коробчатое',
-    shape_circle: 'Круг',
-    shape_ring: 'Кольцо',
-    par_bf: 'Свес полки <i>b</i>',
-    par_b: 'Ширина <i>b</i>',
-    par_h: 'Высота <i>h</i>',
-    par_tf: 'Толщина полки <i>t</i><sub>f</sub>',
-    par_tw: 'Толщина стенки <i>t</i><sub>w</sub>',
-    par_t: 'Толщина <i>t</i>',
-    par_D: 'Диаметр <i>D</i>',
-    vyLabel: 'Поперечная сила <i>V</i><sub>y</sub>',
-    vzLabel: 'Поперечная сила <i>V</i><sub>z</sub>',
-    vHint: 'Положительна вдоль +<i>y</i> (вниз) и вдоль +<i>z</i> (вправо). Масштаб рисунков не меняется, когда меняется только величина поперечной силы: напряжения растут пропорционально.',
-    cutH: 'Горизонтальный (τ<sub>xy</sub>)',
-    cutV: 'Вертикальный (τ<sub>xz</sub>)',
-    cutLabelH: 'Положение <i>y</i> разреза',
-    cutLabelV: 'Положение <i>z</i> разреза',
-    cutHint: 'Разрез перпендикулярен искомому напряжению: горизонтальный разрез даёт τ<sub>xy</sub>, вертикальный — τ<sub>xz</sub>. Отсчитывается от <i>C</i>. Щёлкните или тяните по сечению, чтобы его переместить.',
-    btnFit: 'Подогнать масштаб',
-    tg_map: 'Цвета |τ|',
-    tg_arrows: 'Стрелки τ',
-    tg_cut: 'Разрез',
-    capSection: 'Сечение, касательные напряжения и разрез',
-    capTauY: 'Эпюра τ<sub>xy</sub>(y), по горизонтальным разрезам',
-    capTauZ: 'Эпюра τ<sub>xz</sub>(z), по вертикальным разрезам',
-    lblZeroTauZ: 'в каждом вертикальном разрезе',
-    lblRowTop: 'верх',
-    lblRowBottom: 'низ',
-    lblNoStress: 'V = 0: касательных напряжений нет',
-    lblOutside: 'вне сечения',
-    lblAbove: 'сверху',
-    lblBelow: 'снизу',
-    lblLeft: 'слева',
-    lblRight: 'справа',
-    msgNone: '<i>V</i> = 0: касательных напряжений нет.',
-    msgInfo: 'τ<sub>xy</sub> находится по горизонтальным разрезам, τ<sub>xz</sub> — по вертикальным, как среднее значение по ширине разреза. Стрелки показывают поток касательных напряжений.',
-    msgNoSym: 'Поперечная сила не действует вдоль оси симметрии сечения: напряжения соответствуют силе, проходящей через центр изгиба, без кручения.',
-    msgNonPrincipal: 'Оси <i>y</i>, <i>z</i> не главные (<i>I</i><sub>yz</sub> ≠ 0): применяется общая формула со статическими моментами <i>S</i><sub>z</sub> и <i>S</i><sub>y</sub> отсечённой части.',
-    msgAverage: 'В некоторых разрезах замкнутого сечения показано среднее значение по стенкам: их распределение не следует из одного лишь равновесия.',
-    msgClamped: 'Значение ограничено допустимым диапазоном.',
-    grpProps: 'Геометрические характеристики',
-    grpLoadC: 'Поперечная сила',
-    grpStress: 'Экстремальные касательные напряжения',
-    grpCutRes: 'В разрезе',
-    grpFormula: 'Формула касательных напряжений',
-    nmA: 'площадь',
-    nmYc: 'центр тяжести от верхнего волокна',
-    nmZc: 'центр тяжести от левого волокна',
-    nmIz: 'момент инерции относительно оси z',
-    nmIy: 'момент инерции относительно оси y',
-    nmIyz: 'центробежный момент инерции',
-    nmVy: 'поперечная сила вдоль y (положительна вниз)',
-    nmVz: 'поперечная сила вдоль z (положительна вправо)',
-    nmTave: 'среднее касательное напряжение',
-    nmTxyMax: 'наибольшее τ_xy, по горизонтальным разрезам',
-    nmTxzMax: 'наибольшее τ_xz, по вертикальным разрезам',
-    nmTxzBeta: 'τ_xz полки на оси стенки (теория тонкостенных стержней)',
-    nmTxyBeta: 'τ_xy стенки на оси полки (теория тонкостенных стержней)',
-    nmTauMax: 'наибольшее результирующее τ = √(τ_xy² + τ_xz²)',
-    nmAt: 'точка (y, z)',
-    nmAtY: 'уровень y',
-    nmAtZ: 'положение z',
-    nmCutY: 'положение горизонтального разреза от C',
-    nmCutZ: 'положение вертикального разреза от C',
-    nmWidth: 'ширина сечения в разрезе (все стенки)',
-    nmHeight: 'высота сечения в разрезе (все стенки)',
-    nmPartA: 'площадь отсечённой части (снизу или справа)',
-    nmSz: 'статический момент отсечённой части относительно оси z',
-    nmSy: 'статический момент отсечённой части относительно оси y',
-    how_exact: 'из равновесия отсечённой части',
-    how_sym: 'одинаково во всех стенках разреза, по симметрии',
-    how_strip: 'по симметрии: напряжение равно нулю на оси симметрии',
-    how_average: 'среднее значение по стенкам (замкнутое сечение)',
-    fmlPrincipal: 'Главные оси:',
-    fmlGeneral: 'Общая формула:',
-    fmlNumeric: 'В разрезе:',
-    fmlUnits: '(V в kN, S в cm³, b в cm, I в cm⁴)',
-    fmlCuts: 'Разрезы:',
-    fmlCutsText: 'всегда перпендикулярны искомому напряжению: горизонтальные для τ<sub>xy</sub> и вертикальные для τ<sub>xz</sub>. Если отсечённая часть связана с несколькими стенками разреза (замкнутые сечения), напряжение каждой стенки находится из симметрии.',
-    footer: 'Допущения: линейно-упругий материал, плоские сечения; формула для касательных напряжений применима и при изменении поперечной силы по длине балки. Напряжение — среднее значение вдоль каждого разреза: τ<sub>xy</sub> = V<sub>y</sub>S<sub>z</sub><sup>u</sup>/(b<sub>z</sub>I<sub>z</sub>) по горизонтальным разрезам, τ<sub>xz</sub> = V<sub>z</sub>S<sub>y</sub><sup>r</sup>/(h<sub>y</sub>I<sub>y</sub>) по вертикальным (u: нижняя, r: правая часть). Оси: y вниз, z вправо, начало в центре тяжести C; напряжения положительны вдоль +y и +z. В полках τ<sub>xz</sub> продолжена штриховой линией до оси стенки (теория тонкостенных стержней). В сечениях, составленных из стенок (все, кроме прямоугольника, круга и кольца), стрелки, цвета и показание под указателем дают в каждой стенке только составляющую вдоль неё (τ<sub>xz</sub> в горизонтальных стенках, τ<sub>xy</sub> в вертикальных); остальные составляющие не учитываются. Поперечная сила считается проходящей через центр изгиба. Единицы: cm, kN, MPa (1 kN/cm² = 10 MPa).'
-  },
-  zh: {
-    title: '剪切：截面上切应力的分布',
-    theme_navy: '白与藏青（默认）',
-    theme_brick: '砖红',
-    theme_dark: '深色',
-    theme_blueprint: '蓝图',
-    course: 'Aristotelis E. Charalampakis · 西阿提卡大学土木工程系',
-    grpSection: '截面',
-    grpLoad: '剪力',
-    grpCut: '截线',
-    grpShow: '显示',
-    shape_rect: '矩形',
-    shape_I: '工字形',
-    shape_T: 'T 形',
-    shape_U: '槽形 (U)',
-    shape_L: '角形 (L)',
-    shape_Z: 'Z 形',
-    shape_Uu: '开口槽 (⊔)',
-    shape_box: '箱形',
-    shape_circle: '圆形',
-    shape_ring: '圆环',
-    par_bf: '翼缘外伸宽度 <i>b</i>',
-    par_b: '宽度 <i>b</i>',
-    par_h: '高度 <i>h</i>',
-    par_tf: '翼缘厚度 <i>t</i><sub>f</sub>',
-    par_tw: '腹板厚度 <i>t</i><sub>w</sub>',
-    par_t: '厚度 <i>t</i>',
-    par_D: '直径 <i>D</i>',
-    vyLabel: '剪力 <i>V</i><sub>y</sub>',
-    vzLabel: '剪力 <i>V</i><sub>z</sub>',
-    vHint: '沿 +<i>y</i>（向下）和沿 +<i>z</i>（向右）为正。仅剪力大小变化时图的比例保持不变：应力按比例增大。',
-    cutH: '水平 (τ<sub>xy</sub>)',
-    cutV: '竖直 (τ<sub>xz</sub>)',
-    cutLabelH: '截线位置 <i>y</i>',
-    cutLabelV: '截线位置 <i>z</i>',
-    cutHint: '截线垂直于所求的应力：水平截线给出 τ<sub>xy</sub>，竖直截线给出 τ<sub>xz</sub>。从 <i>C</i> 量起。在截面上单击或拖动可移动截线。',
-    btnFit: '调整比例',
-    tg_map: '|τ| 着色',
-    tg_arrows: 'τ 的箭头',
-    tg_cut: '截线',
-    capSection: '截面、切应力与截线',
-    capTauY: 'τ<sub>xy</sub>(y) 分布图，用水平截线',
-    capTauZ: 'τ<sub>xz</sub>(z) 分布图，用竖直截线',
-    lblZeroTauZ: '在每条竖直截线上',
-    lblRowTop: '上',
-    lblRowBottom: '下',
-    lblNoStress: 'V = 0：没有切应力',
-    lblOutside: '在截面之外',
-    lblAbove: '上方',
-    lblBelow: '下方',
-    lblLeft: '左侧',
-    lblRight: '右侧',
-    msgNone: '<i>V</i> = 0：没有切应力。',
-    msgInfo: 'τ<sub>xy</sub> 由水平截线求得，τ<sub>xz</sub> 由竖直截线求得，均为沿截线宽度的平均值。箭头表示切应力流。',
-    msgNoSym: '剪力不沿截面的对称轴作用：所示应力为剪力通过弯曲中心（无扭转）时的应力。',
-    msgNonPrincipal: '轴 <i>y</i>、<i>z</i> 不是主轴（<i>I</i><sub>yz</sub> ≠ 0）：采用一般公式，含截出部分的静矩 <i>S</i><sub>z</sub> 和 <i>S</i><sub>y</sub>。',
-    msgAverage: '闭口截面的某些截线上显示的是各壁的平均值：其分布不能仅由平衡求得。',
-    msgClamped: '数值已限制在允许范围内。',
-    grpProps: '截面特性',
-    grpLoadC: '剪力',
-    grpStress: '切应力极值',
-    grpCutRes: '截线处',
-    grpFormula: '切应力公式',
-    nmA: '面积',
-    nmYc: '形心距上缘',
-    nmZc: '形心距左缘',
-    nmIz: '对 z 轴的惯性矩',
-    nmIy: '对 y 轴的惯性矩',
-    nmIyz: '惯性积',
-    nmVy: '沿 y 的剪力（向下为正）',
-    nmVz: '沿 z 的剪力（向右为正）',
-    nmTave: '平均切应力',
-    nmTxyMax: '最大 τ_xy，由水平截线求得',
-    nmTxzMax: '最大 τ_xz，由竖直截线求得',
-    nmTxzBeta: '翼缘在腹板轴线处的 τ_xz（薄壁理论）',
-    nmTxyBeta: '腹板在翼缘轴线处的 τ_xy（薄壁理论）',
-    nmTauMax: '最大合切应力 τ = √(τ_xy² + τ_xz²)',
-    nmAt: '点 (y, z)',
-    nmAtY: '高度 y',
-    nmAtZ: '位置 z',
-    nmCutY: '水平截线距 C 的位置',
-    nmCutZ: '竖直截线距 C 的位置',
-    nmWidth: '截线处截面宽度（所有壁）',
-    nmHeight: '截线处截面高度（所有壁）',
-    nmPartA: '截出部分的面积（下方或右侧）',
-    nmSz: '截出部分对 z 轴的静矩',
-    nmSy: '截出部分对 y 轴的静矩',
-    how_exact: '由截出部分的平衡求得',
-    how_sym: '由对称性，截线的各壁相同',
-    how_strip: '由对称性：应力在对称轴上为零',
-    how_average: '各壁的平均值（闭口截面）',
-    fmlPrincipal: '主轴：',
-    fmlGeneral: '一般公式：',
-    fmlNumeric: '截线处：',
-    fmlUnits: '（V 单位 kN，S 单位 cm³，b 单位 cm，I 单位 cm⁴）',
-    fmlCuts: '截线：',
-    fmlCutsText: '始终垂直于所求的应力：τ<sub>xy</sub> 用水平截线，τ<sub>xz</sub> 用竖直截线。当截出部分与截线的多个壁相连（闭口截面）时，各壁的应力由对称性求得。',
-    footer: '假设：线弹性材料，平截面；剪力沿梁变化时剪应力公式仍然成立。应力为沿每条截线的平均值：水平截线 τ<sub>xy</sub> = V<sub>y</sub>S<sub>z</sub><sup>u</sup>/(b<sub>z</sub>I<sub>z</sub>)，竖直截线 τ<sub>xz</sub> = V<sub>z</sub>S<sub>y</sub><sup>r</sup>/(h<sub>y</sub>I<sub>y</sub>)（u：下部，r：右部）。坐标轴：y 向下，z 向右，原点在形心 C；应力沿 +y 和 +z 为正。在翼缘中，τ<sub>xz</sub> 以虚线延伸至腹板轴线（薄壁理论）。在由壁组成的截面中（矩形、圆形和圆环除外），箭头、颜色和指针处的读数在每个壁中只显示沿壁的分量（水平壁为 τ<sub>xz</sub>，竖直壁为 τ<sub>xy</sub>），其他分量忽略不计。剪力假定通过弯曲中心。单位：cm、kN、MPa（1 kN/cm² = 10 MPa）。'
-  },
-  ja: {
-    title: 'せん断：断面内のせん断応力の分布',
-    theme_navy: '白と紺（既定）',
-    theme_brick: 'レンガ',
-    theme_dark: 'ダーク',
-    theme_blueprint: '青図',
-    course: 'Aristotelis E. Charalampakis · 西アッティカ大学 土木工学科',
-    grpSection: '断面',
-    grpLoad: 'せん断力',
-    grpCut: '切断線',
-    grpShow: '表示',
-    shape_rect: '長方形',
-    shape_I: 'I形',
-    shape_T: 'T形',
-    shape_U: '溝形 (U)',
-    shape_L: '山形 (L)',
-    shape_Z: 'Z形',
-    shape_Uu: 'トラフ (⊔)',
-    shape_box: '箱形',
-    shape_circle: '円形',
-    shape_ring: '円環',
-    par_bf: 'フランジ突出幅 <i>b</i>',
-    par_b: '幅 <i>b</i>',
-    par_h: '高さ <i>h</i>',
-    par_tf: 'フランジ厚 <i>t</i><sub>f</sub>',
-    par_tw: 'ウェブ厚 <i>t</i><sub>w</sub>',
-    par_t: '厚さ <i>t</i>',
-    par_D: '直径 <i>D</i>',
-    vyLabel: 'せん断力 <i>V</i><sub>y</sub>',
-    vzLabel: 'せん断力 <i>V</i><sub>z</sub>',
-    vHint: '+<i>y</i>（下向き）および +<i>z</i>（右向き）を正とします。せん断力の大きさだけが変わるとき図の縮尺は一定のままで、応力は比例して大きくなります。',
-    cutH: '水平 (τ<sub>xy</sub>)',
-    cutV: '鉛直 (τ<sub>xz</sub>)',
-    cutLabelH: '切断線の位置 <i>y</i>',
-    cutLabelV: '切断線の位置 <i>z</i>',
-    cutHint: '切断線は求める応力に垂直です：水平の切断線は τ<sub>xy</sub>、鉛直の切断線は τ<sub>xz</sub> を与えます。<i>C</i> から測ります。断面上でクリックまたはドラッグすると移動します。',
-    btnFit: '縮尺を合わせる',
-    tg_map: '|τ| の色',
-    tg_arrows: 'τ の矢印',
-    tg_cut: '切断線',
-    capSection: '断面、せん断応力と切断線',
-    capTauY: 'τ<sub>xy</sub>(y) 分布図（水平切断線）',
-    capTauZ: 'τ<sub>xz</sub>(z) 分布図（鉛直切断線）',
-    lblZeroTauZ: 'すべての鉛直切断線で',
-    lblRowTop: '上',
-    lblRowBottom: '下',
-    lblNoStress: 'V = 0：せん断応力はありません',
-    lblOutside: '断面の外',
-    lblAbove: '上側',
-    lblBelow: '下側',
-    lblLeft: '左側',
-    lblRight: '右側',
-    msgNone: '<i>V</i> = 0：せん断応力はありません。',
-    msgInfo: 'τ<sub>xy</sub> は水平の切断線から、τ<sub>xz</sub> は鉛直の切断線から、切断線の幅にわたる平均値として求まります。矢印はせん断応力の流れを示します。',
-    msgNoSym: 'せん断力が断面の対称軸に沿って作用していません：応力はせん断中心を通るせん断力（ねじりなし）によるものです。',
-    msgNonPrincipal: '軸 <i>y</i>、<i>z</i> は主軸ではありません（<i>I</i><sub>yz</sub> ≠ 0）：切り離した部分の断面一次モーメント <i>S</i><sub>z</sub> と <i>S</i><sub>y</sub> を用いる一般式を適用します。',
-    msgAverage: '閉断面のいくつかの切断線では壁の平均値を示しています：その分布はつり合いだけからは求まりません。',
-    msgClamped: '値は許容範囲内に制限されました。',
-    grpProps: '断面諸量',
-    grpLoadC: 'せん断力',
-    grpStress: 'せん断応力の極値',
-    grpCutRes: '切断線において',
-    grpFormula: 'せん断応力の式',
-    nmA: '断面積',
-    nmYc: '上縁からの図心',
-    nmZc: '左縁からの図心',
-    nmIz: 'z 軸まわりの断面二次モーメント',
-    nmIy: 'y 軸まわりの断面二次モーメント',
-    nmIyz: '断面相乗モーメント',
-    nmVy: 'y 方向のせん断力（下向きが正）',
-    nmVz: 'z 方向のせん断力（右向きが正）',
-    nmTave: '平均せん断応力',
-    nmTxyMax: '最大 τ_xy（水平切断線から）',
-    nmTxzMax: '最大 τ_xz（鉛直切断線から）',
-    nmTxzBeta: 'ウェブ軸上のフランジの τ_xz（薄肉理論）',
-    nmTxyBeta: 'フランジ軸上のウェブの τ_xy（薄肉理論）',
-    nmTauMax: '最大合成せん断応力 τ = √(τ_xy² + τ_xz²)',
-    nmAt: '点 (y, z)',
-    nmAtY: '高さ y',
-    nmAtZ: '位置 z',
-    nmCutY: 'C からの水平切断線の位置',
-    nmCutZ: 'C からの鉛直切断線の位置',
-    nmWidth: '切断線での断面の幅（全壁）',
-    nmHeight: '切断線での断面の高さ（全壁）',
-    nmPartA: '切り離した部分の面積（下側または右側）',
-    nmSz: '切り離した部分の z 軸まわりの断面一次モーメント',
-    nmSy: '切り離した部分の y 軸まわりの断面一次モーメント',
-    how_exact: '切り離した部分のつり合いから',
-    how_sym: '対称性により、切断線のすべての壁で同じ',
-    how_strip: '対称性により：対称軸上で応力はゼロ',
-    how_average: '壁の平均値（閉断面）',
-    fmlPrincipal: '主軸：',
-    fmlGeneral: '一般式：',
-    fmlNumeric: '切断線において：',
-    fmlUnits: '（V は kN、S は cm³、b は cm、I は cm⁴）',
-    fmlCuts: '切断線：',
-    fmlCutsText: '常に求める応力に垂直で、τ<sub>xy</sub> には水平、τ<sub>xz</sub> には鉛直の切断線を用います。切り離した部分が切断線の複数の壁とつながっている場合（閉断面）、各壁の応力は対称性から求まります。',
-    footer: '仮定：線形弾性材料、平面保持。せん断力がはりに沿って変化してもせん断応力の式は成り立つ。応力は各切断線に沿った平均値：水平切断線では τ<sub>xy</sub> = V<sub>y</sub>S<sub>z</sub><sup>u</sup>/(b<sub>z</sub>I<sub>z</sub>)、鉛直切断線では τ<sub>xz</sub> = V<sub>z</sub>S<sub>y</sub><sup>r</sup>/(h<sub>y</sub>I<sub>y</sub>)（u：下側、r：右側の部分）。座標軸：y は下向き、z は右向き、原点は図心 C；応力は +y および +z 方向を正とする。フランジでは τ<sub>xz</sub> をウェブ軸まで破線で延長する（薄肉理論）。壁で構成される断面（長方形、円形、円環以外）では、矢印、色、ポインタ位置の読みは各壁でその壁に沿った成分のみを示す（水平の壁では τ<sub>xz</sub>、鉛直の壁では τ<sub>xy</sub>）；他の成分は無視する。せん断力はせん断中心を通るものとする。単位：cm、kN、MPa（1 kN/cm² = 10 MPa）。'
-  },
-  ko: {
-    title: '전단: 단면 내 전단응력의 분포',
-    theme_navy: '흰색과 남색 (기본값)',
-    theme_brick: '벽돌',
-    theme_dark: '다크',
-    theme_blueprint: '청사진',
-    course: 'Aristotelis E. Charalampakis · 서아티카 대학교 토목공학과',
-    grpSection: '단면',
-    grpLoad: '전단력',
-    grpCut: '절단선',
-    grpShow: '표시',
-    shape_rect: '직사각형',
-    shape_I: 'I형',
-    shape_T: 'T형',
-    shape_U: 'ㄷ형 (U)',
-    shape_L: 'ㄱ형 (L)',
-    shape_Z: 'Z형',
-    shape_Uu: '트로프 (⊔)',
-    shape_box: '상자형',
-    shape_circle: '원형',
-    shape_ring: '원환',
-    par_bf: '플랜지 돌출폭 <i>b</i>',
-    par_b: '폭 <i>b</i>',
-    par_h: '높이 <i>h</i>',
-    par_tf: '플랜지 두께 <i>t</i><sub>f</sub>',
-    par_tw: '웨브 두께 <i>t</i><sub>w</sub>',
-    par_t: '두께 <i>t</i>',
-    par_D: '지름 <i>D</i>',
-    vyLabel: '전단력 <i>V</i><sub>y</sub>',
-    vzLabel: '전단력 <i>V</i><sub>z</sub>',
-    vHint: '+<i>y</i>(아래쪽)와 +<i>z</i>(오른쪽) 방향이 양입니다. 전단력의 크기만 바뀌면 그림의 축척은 그대로이며 응력이 비례하여 커집니다.',
-    cutH: '수평 (τ<sub>xy</sub>)',
-    cutV: '수직 (τ<sub>xz</sub>)',
-    cutLabelH: '절단선의 위치 <i>y</i>',
-    cutLabelV: '절단선의 위치 <i>z</i>',
-    cutHint: '절단선은 구하려는 응력에 수직입니다: 수평 절단선은 τ<sub>xy</sub>, 수직 절단선은 τ<sub>xz</sub>를 줍니다. <i>C</i>에서 잽니다. 단면을 클릭하거나 끌어서 옮깁니다.',
-    btnFit: '축척 맞춤',
-    tg_map: '|τ| 색상',
-    tg_arrows: 'τ 화살표',
-    tg_cut: '절단선',
-    capSection: '단면, 전단응력과 절단선',
-    capTauY: 'τ<sub>xy</sub>(y) 분포도, 수평 절단선',
-    capTauZ: 'τ<sub>xz</sub>(z) 분포도, 수직 절단선',
-    lblZeroTauZ: '모든 수직 절단선에서',
-    lblRowTop: '위',
-    lblRowBottom: '아래',
-    lblNoStress: 'V = 0: 전단응력이 없습니다',
-    lblOutside: '단면 밖',
-    lblAbove: '위쪽',
-    lblBelow: '아래쪽',
-    lblLeft: '왼쪽',
-    lblRight: '오른쪽',
-    msgNone: '<i>V</i> = 0: 전단응력이 없습니다.',
-    msgInfo: 'τ<sub>xy</sub>는 수평 절단선에서, τ<sub>xz</sub>는 수직 절단선에서 절단선 폭에 대한 평균값으로 구합니다. 화살표는 전단응력의 흐름을 보여 줍니다.',
-    msgNoSym: '전단력이 단면의 대칭축을 따라 작용하지 않습니다: 응력은 전단중심을 지나는 전단력(비틀림 없음)에 의한 것입니다.',
-    msgNonPrincipal: '축 <i>y</i>, <i>z</i>는 주축이 아닙니다(<i>I</i><sub>yz</sub> ≠ 0): 잘라낸 부분의 단면1차모멘트 <i>S</i><sub>z</sub>와 <i>S</i><sub>y</sub>를 쓰는 일반식을 적용합니다.',
-    msgAverage: '폐단면의 일부 절단선에서는 벽들의 평균값을 보여 줍니다: 그 분포는 평형만으로는 정해지지 않습니다.',
-    msgClamped: '값이 허용 범위로 제한되었습니다.',
-    grpProps: '단면 성질',
-    grpLoadC: '전단력',
-    grpStress: '전단응력의 극값',
-    grpCutRes: '절단선에서',
-    grpFormula: '전단응력 공식',
-    nmA: '단면적',
-    nmYc: '위 연단에서 도심까지',
-    nmZc: '왼쪽 연단에서 도심까지',
-    nmIz: 'z축에 대한 단면2차모멘트',
-    nmIy: 'y축에 대한 단면2차모멘트',
-    nmIyz: '단면상승모멘트',
-    nmVy: 'y 방향 전단력 (아래쪽이 양)',
-    nmVz: 'z 방향 전단력 (오른쪽이 양)',
-    nmTave: '평균 전단응력',
-    nmTxyMax: '최대 τ_xy, 수평 절단선에서',
-    nmTxzMax: '최대 τ_xz, 수직 절단선에서',
-    nmTxzBeta: '웨브 축에서 플랜지의 τ_xz (얇은 벽 이론)',
-    nmTxyBeta: '플랜지 축에서 웨브의 τ_xy (얇은 벽 이론)',
-    nmTauMax: '최대 합성 전단응력 τ = √(τ_xy² + τ_xz²)',
-    nmAt: '점 (y, z)',
-    nmAtY: '높이 y',
-    nmAtZ: '위치 z',
-    nmCutY: 'C에서 수평 절단선까지의 위치',
-    nmCutZ: 'C에서 수직 절단선까지의 위치',
-    nmWidth: '절단선에서 단면의 폭 (모든 벽)',
-    nmHeight: '절단선에서 단면의 높이 (모든 벽)',
-    nmPartA: '잘라낸 부분의 면적 (아래쪽 또는 오른쪽)',
-    nmSz: 'z축에 대한 잘라낸 부분의 단면1차모멘트',
-    nmSy: 'y축에 대한 잘라낸 부분의 단면1차모멘트',
-    how_exact: '잘라낸 부분의 평형에서',
-    how_sym: '대칭에 의해 절단선의 모든 벽에서 같음',
-    how_strip: '대칭에 의해: 대칭축에서 응력이 0',
-    how_average: '벽들의 평균값 (폐단면)',
-    fmlPrincipal: '주축:',
-    fmlGeneral: '일반식:',
-    fmlNumeric: '절단선에서:',
-    fmlUnits: '(V는 kN, S는 cm³, b는 cm, I는 cm⁴)',
-    fmlCuts: '절단선:',
-    fmlCutsText: '항상 구하려는 응력에 수직으로, τ<sub>xy</sub>에는 수평, τ<sub>xz</sub>에는 수직 절단선을 씁니다. 잘라낸 부분이 절단선의 여러 벽과 이어져 있으면(폐단면) 각 벽의 응력은 대칭에서 구합니다.',
-    footer: '가정: 선형 탄성 재료, 평면 유지; 전단력이 보를 따라 변해도 전단응력 공식은 성립한다. 응력은 각 절단선을 따른 평균값이다: 수평 절단선은 τ<sub>xy</sub> = V<sub>y</sub>S<sub>z</sub><sup>u</sup>/(b<sub>z</sub>I<sub>z</sub>), 수직 절단선은 τ<sub>xz</sub> = V<sub>z</sub>S<sub>y</sub><sup>r</sup>/(h<sub>y</sub>I<sub>y</sub>) (u: 아래 부분, r: 오른쪽 부분). 좌표축: y는 아래, z는 오른쪽, 원점은 도심 C; 응력은 +y와 +z 방향이 양이다. 플랜지에서 τ<sub>xz</sub>는 웨브 축까지 점선으로 연장한다(얇은 벽 이론). 벽으로 이루어진 단면(직사각형, 원형, 원환 제외)에서 화살표, 색상, 포인터 위치의 값은 각 벽에서 벽을 따른 성분만 보여 준다(수평 벽은 τ<sub>xz</sub>, 수직 벽은 τ<sub>xy</sub>); 다른 성분은 무시한다. 전단력은 전단중심을 지난다고 본다. 단위: cm, kN, MPa (1 kN/cm² = 10 MPa).'
   }
 };
 
 
 // Languages of the interface, in the order of their buttons
-const LANGS = ['en', 'el', 'fr', 'de', 'es', 'it', 'ru', 'zh', 'ja', 'ko'];
+const LANGS = ['en', 'el', 'fr', 'de', 'es'];
 
 // =====================================================================
 // (1) Catalogue of sections (dimensions in cm, local axes: y down from
@@ -3027,9 +2519,8 @@ function renderSection(sec, sh) {
     const seg = axis === 'h' ? clipLineToRect(0, Y(c), 1, 0, 4, 4, SV.W - 4, SV.H - 4) : clipLineToRect(X(c), 0, 0, 1, 4, 4, SV.W - 4, SV.H - 4);
 
     if (seg) {
-      // Sky blue and dashed, as the line of the readings in the other tools
-      if (axis === 'h') svgLine(out, seg[0], Y(c), seg[1], Y(c), COLOR.sky, 1.5, ' stroke-dasharray="6 4"');
-      else svgLine(out, X(c), seg[0], X(c), seg[1], COLOR.sky, 1.5, ' stroke-dasharray="6 4"');
+      if (axis === 'h') svgLine(out, seg[0], Y(c), seg[1], Y(c), COLOR.ink, 1.1, ' stroke-dasharray="7 4"');
+      else svgLine(out, X(c), seg[0], X(c), seg[1], COLOR.ink, 1.1, ' stroke-dasharray="7 4"');
     }
 
     const cut = cutStress(sec, axis, offEdge(sec, axis, c, 1), sh.Vy, sh.Vz);
@@ -3222,22 +2713,19 @@ function renderTauY(sec, sh) {
 
     if (state.show.cut && state.cut.axis === 'h') {
       const c = state.cut.pos.h;
-      svgLine(out, 4, Y(c), W - 4, Y(c), COLOR.sky, 1.5, ' stroke-dasharray="6 4"');
+      svgLine(out, 20, Y(c), W - 20, Y(c), COLOR.ink, 0.9, ' stroke-dasharray="7 4"');
     }
   }
 
   return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${out.join('')}</svg>`;
 }
 
-// τxz(z): one row, or two when the vertical cuts cross two walls with different stresses. It sits
-// below the section, as wide, with the z of the section (as τxy(y) beside it has its y), so that a
-// vertical cut runs on from the section into it.
-const DZ = { H: 310 };
+// τxz(z): one row, or two when the vertical cuts cross two walls with different stresses
+const DZ = { W: 1200, H: 310 };
 
 function renderTauZ(sec, sh) {
 
-  const W = SV.W, H = DZ.H;
-  const v = sec.view;
+  const W = DZ.W, H = DZ.H;
   const out = [];
   const bb = sec.bbox;
 
@@ -3247,7 +2735,8 @@ function renderTauZ(sec, sh) {
   }
 
   const d = sh.v;
-  const Xz = z => v.cx + v.s * z;
+  const kz = 430 / Math.max(-bb.zmin, bb.zmax);
+  const Xz = z => W / 2 + kz * z;
   const vals = [];
   d.s0.forEach((s, i) => { if (s) vals.push(s.tau); if (d.s1[i]) vals.push(d.s1[i].tau); });
   d.ext.forEach(e => vals.push(e.tau1));
@@ -3282,7 +2771,7 @@ function renderTauZ(sec, sh) {
     svgLine(out, Xz(bb.zmin) - 20, row.base, Xz(bb.zmax) + 40, row.base, COLOR.ink, 1.4, ' marker-end="url(#ahD)"');
     svgText(out, Xz(bb.zmax) + 46, row.base + 5, '<tspan font-style="italic">z</tspan>', { size: 15, cls: 'bold' });
 
-    if (row.name) svgText(out, 12, row.base - 10, t(row.name), { size: 13, cls: 'muted' });
+    if (row.name) svgText(out, 40, row.base + 5, t(row.name), { size: 13, cls: 'muted' });
 
     row.Q = Q;
   }
@@ -3310,14 +2799,14 @@ function renderTauZ(sec, sh) {
   const rowOf = u => (rows.length === 1 ? rows[0] : u < 0 ? rows[0] : rows[1]);
   const top = sh.extXZ && Math.abs(sh.extXZ.tau1) > Math.abs(sh.maxXZ.tau) ? { row: extRow(sh.extXZ), z: sh.extXZ.w1, tau: sh.extXZ.tau1 } : { row: rowOf(sh.maxXZ.u), z: sh.maxXZ.w, tau: sh.maxXZ.tau };
   label(top.row, top.z, top.tau, 'shear');
-  svgText(out, 12, 22, `${ss('τ', 'xz')} (MPa)`, { size: 13, cls: 'muted' });
+  svgText(out, 40, 24, `${ss('τ', 'xz')} (MPa)`, { size: 13, cls: 'muted' });
 
   if (!LITE) {
     for (const e of d.ext) if (!(Math.abs(e.w1 - top.z) < 1e-6 * sec.scale && Math.abs(e.tau1 - top.tau) < 1e-9)) label(extRow(e), e.w1, e.tau1, 'muted');
 
     if (state.show.cut && state.cut.axis === 'v') {
       const c = state.cut.pos.v;
-      svgLine(out, Xz(c), 4, Xz(c), H - 4, COLOR.sky, 1.5, ' stroke-dasharray="6 4"');
+      svgLine(out, Xz(c), 30, Xz(c), H - 20, COLOR.ink, 0.9, ' stroke-dasharray="7 4"');
     }
   }
 

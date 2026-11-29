@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="v1.4 (29/11/2026)">
+<meta name="version" content="v1.3 (29/11/2026)">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Απλή κάμψη</title>
 <style>
@@ -428,7 +428,7 @@
   .build-version { text-align: left; font-size: 12px; color: var(--muted); margin-top: 6px; }
   .build-stamp { font-variant-numeric: tabular-nums; white-space: nowrap; }
   .build-disclaimer { display: none; }
-  html[lang="en"] .build-disclaimer[lang="en"], html[lang="el"] .build-disclaimer[lang="el"], html[lang="fr"] .build-disclaimer[lang="fr"], html[lang="de"] .build-disclaimer[lang="de"], html[lang="es"] .build-disclaimer[lang="es"], html[lang="it"] .build-disclaimer[lang="it"], html[lang="ru"] .build-disclaimer[lang="ru"], html[lang="zh"] .build-disclaimer[lang="zh"], html[lang="ja"] .build-disclaimer[lang="ja"], html[lang="ko"] .build-disclaimer[lang="ko"] { display: inline; }
+  html[lang="en"] .build-disclaimer[lang="en"], html[lang="el"] .build-disclaimer[lang="el"], html[lang="fr"] .build-disclaimer[lang="fr"], html[lang="de"] .build-disclaimer[lang="de"], html[lang="es"] .build-disclaimer[lang="es"] { display: inline; }
   /* Pointer over the drawings (site_finish.py) */
   #beamSvg { cursor: crosshair; }
   #secSvg { cursor: crosshair; }
@@ -456,11 +456,6 @@
       <button type="button" data-lang="fr" title="Français" aria-label="Français"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="1" height="2" fill="#0055A4"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#EF4135"/></svg></button>
       <button type="button" data-lang="de" title="Deutsch" aria-label="Deutsch"><svg viewBox="0 0 5 3" preserveAspectRatio="none" aria-hidden="true"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#DD0000"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg></button>
       <button type="button" data-lang="es" title="Español" aria-label="Español"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="3" height="2" fill="#AA151B"/><rect y="0.5" width="3" height="1" fill="#F1BF00"/></svg></button>
-      <button type="button" data-lang="it" title="Italiano" aria-label="Italiano"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#CE2B37"/></svg></button>
-      <button type="button" data-lang="ru" title="Русский" aria-label="Русский"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="3" height="2" fill="#fff"/><rect y="0.667" width="3" height="0.667" fill="#0039A6"/><rect y="1.333" width="3" height="0.667" fill="#D52B1E"/></svg></button>
-      <button type="button" data-lang="zh" title="中文" aria-label="中文"><svg viewBox="0 0 30 20" preserveAspectRatio="none" aria-hidden="true"><rect width="30" height="20" fill="#EE1C25"/><g fill="#FFFF00"><polygon points="5.00,2.00 5.67,4.07 7.85,4.07 6.09,5.35 6.76,7.43 5.00,6.15 3.24,7.43 3.91,5.35 2.15,4.07 4.33,4.07"/><polygon points="10.00,1.00 10.22,1.69 10.95,1.69 10.36,2.12 10.59,2.81 10.00,2.38 9.41,2.81 9.64,2.12 9.05,1.69 9.78,1.69"/><polygon points="12.00,3.00 12.22,3.69 12.95,3.69 12.36,4.12 12.59,4.81 12.00,4.38 11.41,4.81 11.64,4.12 11.05,3.69 11.78,3.69"/><polygon points="12.00,6.00 12.22,6.69 12.95,6.69 12.36,7.12 12.59,7.81 12.00,7.38 11.41,7.81 11.64,7.12 11.05,6.69 11.78,6.69"/><polygon points="10.00,8.00 10.22,8.69 10.95,8.69 10.36,9.12 10.59,9.81 10.00,9.38 9.41,9.81 9.64,9.12 9.05,8.69 9.78,8.69"/></g></svg></button>
-      <button type="button" data-lang="ja" title="日本語" aria-label="日本語"><svg viewBox="0 0 30 20" preserveAspectRatio="none" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="6" fill="#BC002D"/></svg></button>
-      <button type="button" data-lang="ko" title="한국어" aria-label="한국어"><svg viewBox="0 0 36 24" preserveAspectRatio="none" aria-hidden="true"><rect width="36" height="24" fill="#fff"/><g transform="translate(18,12) rotate(33.69)"><circle r="6" fill="#0047A0"/><path d="M-6,0 A6,6 0 0 1 6,0 A3,3 0 0 1 0,0 A3,3 0 0 0 -6,0 Z" fill="#CD2E3A"/></g><g fill="#000"><g transform="translate(9.3,6.2) rotate(123.69)"><rect x="-2" y="-1.6" width="4" height="0.7"/><rect x="-2" y="-0.5" width="4" height="0.7"/><rect x="-2" y="0.6" width="4" height="0.7"/></g><g transform="translate(26.7,17.8) rotate(123.69)"><rect x="-2" y="-1.6" width="4" height="0.7"/><rect x="-2" y="-0.5" width="4" height="0.7"/><rect x="-2" y="0.6" width="4" height="0.7"/></g><g transform="translate(26.7,6.2) rotate(56.31)"><rect x="-2" y="-1.6" width="4" height="0.7"/><rect x="-2" y="-0.5" width="4" height="0.7"/><rect x="-2" y="0.6" width="4" height="0.7"/></g><g transform="translate(9.3,17.8) rotate(56.31)"><rect x="-2" y="-1.6" width="4" height="0.7"/><rect x="-2" y="-0.5" width="4" height="0.7"/><rect x="-2" y="0.6" width="4" height="0.7"/></g></g></svg></button>
     </div>
   </div>
 </header>
@@ -601,17 +596,12 @@
 <footer>
   <div data-i18n="footer"></div>
   <div class="build-version">
-    <span class="build-stamp">v1.4 (29/11/2026) ·</span>
+    <span class="build-stamp">v1.3 (29/11/2026) ·</span>
     <span class="build-disclaimer" lang="en">This application is a teaching aid and must not be used for the design or assessment of real structures.</span>
     <span class="build-disclaimer" lang="el">Η παρούσα εφαρμογή αποτελεί εκπαιδευτικό εργαλείο και δεν πρέπει να χρησιμοποιείται για την εκπόνηση μελετών ή τον έλεγχο πραγματικών κατασκευών.</span>
     <span class="build-disclaimer" lang="fr">La présente application est un outil pédagogique et ne doit pas être utilisée pour le dimensionnement ou la vérification d’ouvrages réels.</span>
     <span class="build-disclaimer" lang="de">Diese Anwendung ist ein Lehrmittel und darf nicht für die Bemessung oder Überprüfung realer Tragwerke verwendet werden.</span>
     <span class="build-disclaimer" lang="es">La presente aplicación es una herramienta didáctica y no debe utilizarse para el cálculo o la comprobación de estructuras reales.</span>
-    <span class="build-disclaimer" lang="it">La presente applicazione è uno strumento didattico e non deve essere utilizzata per la progettazione o la verifica di strutture reali.</span>
-    <span class="build-disclaimer" lang="ru">Настоящее приложение является учебным пособием и не должно использоваться для проектирования или проверки реальных конструкций.</span>
-    <span class="build-disclaimer" lang="zh">本应用程序为教学工具，不得用于实际结构的设计或校核。</span>
-    <span class="build-disclaimer" lang="ja">本アプリケーションは教育用ツールであり、実際の構造物の設計または照査に使用してはなりません。</span>
-    <span class="build-disclaimer" lang="ko">본 애플리케이션은 교육용 도구이며 실제 구조물의 설계나 검토에 사용해서는 안 됩니다.</span>
   </div>
 </footer>
 
@@ -1176,557 +1166,12 @@ const I18N = {
     fmlCheck: 'Comprobación:',
     fmlNumeric: 'Con números:',
     footer: 'Hipótesis: Euler-Bernoulli, material elástico lineal, flexión alrededor del eje principal z (secciones con ejes principales y, z). El eje y apunta hacia abajo desde el centro de gravedad: σ = M*·y/I<sub>z</sub>, con M* positivo cuando tracciona la fibra inferior. M* se dibuja del lado de la tracción (positivo hacia abajo) y Q positivo también hacia abajo. Con la bandera de EE. UU. (inglés) ambos se dibujan positivos hacia arriba, como en Estados Unidos. Unidades: m, cm, kN, kNm, MPa, GPa.'
-  },
-  it: {
-    title: 'Flessione semplice: tensioni normali in una trave',
-    theme_navy: 'Bianco e blu (predefinito)',
-    theme_brick: 'Mattone',
-    theme_dark: 'Scuro',
-    theme_blueprint: 'Cianografia',
-    course: 'Aristotelis E. Charalampakis · Dipartimento di Ingegneria Civile, Università dell’Attica Occidentale',
-    grpSupports: 'Vincoli e lunghezza',
-    grpLoads: 'Carichi',
-    grpSection: 'Sezione',
-    grpMaterial: 'Materiale e tensioni ammissibili',
-    grpShow: 'Visualizzazione',
-    sup_ss: 'Appoggiata, con sbalzo',
-    sup_cl: 'Mensola, incastro a sinistra',
-    sup_cr: 'Mensola, incastro a destra',
-    lLabel: 'Lunghezza <i>ℓ</i>',
-    xaLabel: 'Cerniera A in <i>x</i>',
-    xbLabel: 'Carrello B in <i>x</i>',
-    nLoadLabel: 'Numero di carichi',
-    loadPick: 'Carico',
-    typePick: 'Tipo',
-    type_P: 'Forza',
-    type_M: 'Coppia',
-    type_q: 'Distribuito',
-    aLabel: 'Posizione <i>a</i>',
-    aLabelQ: 'Inizio <i>a</i>',
-    bLabel: 'Fine <i>b</i>',
-    vLabelP: 'Forza <i>P</i>',
-    vLabelM: 'Coppia <i>M</i>',
-    vLabelQ: 'Intensità <i>q</i><sub>1</sub> in <i>a</i>',
-    v2Label: 'Intensità <i>q</i><sub>2</sub> in <i>b</i>',
-    loadHint: 'Positivi: P e q verso il basso, M in senso orario. Con q₁ ≠ q₂ il carico è trapezoidale o triangolare. Un clic sopra la trave seleziona il carico più vicino; un trascinamento lungo la trave sposta la posizione x.',
-    shape_rect: 'Rettangolo',
-    shape_I: 'Sezione a I',
-    shape_T: 'Sezione a T',
-    shape_U: 'Sezione a C (U)',
-    shape_box: 'Cassone',
-    shape_circle: 'Cerchio',
-    shape_ring: 'Anello',
-    par_b: 'Larghezza <i>b</i>',
-    par_h: 'Altezza <i>h</i>',
-    par_tf: 'Spessore dell’ala <i>t</i><sub>f</sub>',
-    par_tw: 'Spessore dell’anima <i>t</i><sub>w</sub>',
-    par_t: 'Spessore <i>t</i>',
-    par_D: 'Diametro <i>D</i>',
-    btnFlip: 'Ruota di 180°',
-    yfLabel: 'Fibra <i>y</i> dal baricentro',
-    secHint: 'L’asse neutro passa per il baricentro C. y è rivolto verso il basso. Una rotazione di 180° attorno a x scambia la fibra superiore e quella inferiore. Nel disegno delle tensioni la fibra tratteggiata segue il puntatore; un clic o un trascinamento fissa la fibra y.',
-    eLabel: 'Modulo di elasticità <i>E</i>',
-    stLabel: 'Tensione ammissibile a trazione',
-    scLabel: 'Tensione ammissibile a compressione',
-    matHint: 'Con entrambe uguali alla tensione di snervamento σ<sub>Y</sub>, i momenti ammissibili sono i momenti di snervamento. E dà il raggio di curvatura.',
-    tg_hatch: 'Tratteggio',
-    btnFit: 'Scala automatica',
-    fitHint: 'Le scale dei disegni restano fisse mentre i carichi cambiano, così li si vede crescere o diminuire; quando un disegno raggiunge la sua dimensione piena vi rimane e cambiano solo i valori. Il pulsante adatta di nuovo le scale.',
-    tg_shear: 'Diagramma di Q',
-    capBeam: 'Trave, carichi e diagrammi di M*, Q',
-    capSection: 'Tensioni normali nella posizione <i>x</i>',
-    lblNA: 'A.N.',
-    msgMax: 'Tensioni massime:',
-    msgOk: 'Le tensioni sono entro quelle ammissibili.',
-    msgNotOk: 'Le tensioni superano quelle ammissibili.',
-    msgNoLoad: 'Nessun carico.',
-    msgClamped: 'Il valore è stato limitato all’intervallo consentito.',
-    grpProps: 'Caratteristiche della sezione',
-    grpReactions: 'Reazioni',
-    grpExtremes: 'Tensioni e momenti massimi',
-    grpCheck: 'Verifica delle tensioni',
-    grpCursor: 'Nella posizione x',
-    grpFormula: 'Formule',
-    lblTop: 'sopra',
-    lblBottom: 'sotto',
-    lblTotal: 'Carico totale ΣP + ∫q:',
-    supT: 't',
-    supC: 'c',
-    subAllow: 'amm',
-    lblUtil: 'Utilizzo',
-    lblCheck: 'Verifica:',
-    lblOk: 'soddisfatta',
-    lblNotOk: 'non soddisfatta',
-    nmA: 'area',
-    nmIz: 'momento d’inerzia rispetto all’asse baricentrico z',
-    nmYa: 'posizione della fibra superiore dal baricentro (negativa)',
-    nmYu: 'posizione della fibra inferiore dal baricentro',
-    nmW: 'modulo di resistenza',
-    nmV: 'reazione verticale (positiva verso l’alto)',
-    nmMsup: 'momento all’incastro, M* (positivo quando la fibra inferiore è tesa)',
-    nmSt: 'massima tensione di trazione nella trave',
-    nmSc: 'massima tensione di compressione nella trave',
-    nmMpos: 'massimo momento positivo (trazione in basso)',
-    nmMneg: 'massimo momento negativo (trazione in alto)',
-    nmXm: 'posizione del momento',
-    nmAllowT: 'tensione ammissibile a trazione',
-    nmAllowC: 'tensione ammissibile a compressione, in valore assoluto',
-    nmMallowP: 'massimo momento positivo consentito dalle tensioni ammissibili',
-    nmMallowN: 'massimo momento negativo, in valore assoluto, consentito dalle tensioni ammissibili',
-    nmUtil: 'rapporto fra la tensione massima e quella ammissibile (≤ 1)',
-    nmX: 'posizione dall’estremità sinistra',
-    nmM: 'momento flettente (positivo quando la fibra inferiore è tesa)',
-    nmQ: 'taglio, Q = dM*/dx',
-    nmSa: 'tensione nella fibra superiore',
-    nmSu: 'tensione nella fibra inferiore',
-    nmSf: 'tensione nella fibra y scelta',
-    nmR: 'raggio di curvatura',
-    fmlLaw: 'Legge fondamentale:',
-    fmlCheck: 'Verifica:',
-    fmlNumeric: 'In numeri:',
-    footer: 'Ipotesi: Eulero-Bernoulli, materiale elastico lineare, flessione attorno all’asse principale z (sezioni con assi principali y, z). L’asse y è rivolto verso il basso dal baricentro: σ = M*·y/I<sub>z</sub>, con M* positivo quando la fibra inferiore è tesa. M* è disegnato dalla parte delle fibre tese (positivo verso il basso) e anche Q positivo verso il basso. Con la bandiera degli Stati Uniti (inglese) entrambi sono disegnati positivi verso l’alto, come negli Stati Uniti. Unità: m, cm, kN, kNm, MPa, GPa.'
-  },
-  ru: {
-    title: 'Плоский изгиб: нормальные напряжения в балке',
-    theme_navy: 'Белый и тёмно-синий (по умолчанию)',
-    theme_brick: 'Кирпич',
-    theme_dark: 'Тёмная',
-    theme_blueprint: 'Чертёж',
-    course: 'Аристотелис Э. Харалампакис · Факультет гражданского строительства, Университет Западной Аттики',
-    grpSupports: 'Опоры и длина',
-    grpLoads: 'Нагрузки',
-    grpSection: 'Сечение',
-    grpMaterial: 'Материал и допускаемые напряжения',
-    grpShow: 'Отображение',
-    sup_ss: 'Шарнирно опёртая, с консолью',
-    sup_cl: 'Консоль, заделка слева',
-    sup_cr: 'Консоль, заделка справа',
-    lLabel: 'Длина <i>ℓ</i>',
-    xaLabel: 'Шарнир A в <i>x</i>',
-    xbLabel: 'Подвижная опора B в <i>x</i>',
-    nLoadLabel: 'Число нагрузок',
-    loadPick: 'Нагрузка',
-    typePick: 'Вид',
-    type_P: 'Сила',
-    type_M: 'Момент',
-    type_q: 'Распределённая',
-    aLabel: 'Положение <i>a</i>',
-    aLabelQ: 'Начало <i>a</i>',
-    bLabel: 'Конец <i>b</i>',
-    vLabelP: 'Сила <i>P</i>',
-    vLabelM: 'Момент <i>M</i>',
-    vLabelQ: 'Интенсивность <i>q</i><sub>1</sub> в <i>a</i>',
-    v2Label: 'Интенсивность <i>q</i><sub>2</sub> в <i>b</i>',
-    loadHint: 'Положительны: P и q вниз, M по часовой стрелке. При q₁ ≠ q₂ нагрузка трапециевидная или треугольная. Щелчок над балкой выбирает ближайшую нагрузку; перетаскивание вдоль балки перемещает положение x.',
-    shape_rect: 'Прямоугольник',
-    shape_I: 'Двутавр',
-    shape_T: 'Тавр',
-    shape_U: 'Швеллер (U)',
-    shape_box: 'Коробчатое',
-    shape_circle: 'Круг',
-    shape_ring: 'Кольцо',
-    par_b: 'Ширина <i>b</i>',
-    par_h: 'Высота <i>h</i>',
-    par_tf: 'Толщина полки <i>t</i><sub>f</sub>',
-    par_tw: 'Толщина стенки <i>t</i><sub>w</sub>',
-    par_t: 'Толщина <i>t</i>',
-    par_D: 'Диаметр <i>D</i>',
-    btnFlip: 'Повернуть на 180°',
-    yfLabel: 'Волокно <i>y</i> от центра тяжести',
-    secHint: 'Нейтральная ось проходит через центр тяжести C. y направлена вниз. Поворот на 180° вокруг x меняет местами верхнее и нижнее волокно. На рисунке напряжений штриховое волокно следует за указателем; щелчок или перетаскивание задаёт волокно y.',
-    eLabel: 'Модуль упругости <i>E</i>',
-    stLabel: 'Допускаемое напряжение на растяжение',
-    scLabel: 'Допускаемое напряжение на сжатие',
-    matHint: 'Если оба равны пределу текучести σ<sub>Y</sub>, допускаемые моменты равны моментам начала текучести. E даёт радиус кривизны.',
-    tg_hatch: 'Штриховка',
-    btnFit: 'Автоматический масштаб',
-    fitHint: 'Масштабы рисунков остаются постоянными, пока меняются нагрузки, поэтому видно, как они растут или уменьшаются; когда рисунок достигает полного размера, он остаётся таким, и меняются только значения. Кнопка заново подгоняет масштабы.',
-    tg_shear: 'Эпюра Q',
-    capBeam: 'Балка, нагрузки и эпюры M*, Q',
-    capSection: 'Нормальные напряжения в положении <i>x</i>',
-    lblNA: 'Н.О.',
-    msgMax: 'Наибольшие напряжения:',
-    msgOk: 'Напряжения не превышают допускаемых.',
-    msgNotOk: 'Напряжения превышают допускаемые.',
-    msgNoLoad: 'Нет нагрузки.',
-    msgClamped: 'Значение ограничено допустимым диапазоном.',
-    grpProps: 'Геометрические характеристики',
-    grpReactions: 'Реакции',
-    grpExtremes: 'Наибольшие напряжения и моменты',
-    grpCheck: 'Проверка прочности',
-    grpCursor: 'В положении x',
-    grpFormula: 'Формулы',
-    lblTop: 'верх',
-    lblBottom: 'низ',
-    lblTotal: 'Полная нагрузка ΣP + ∫q:',
-    supT: 'р',
-    supC: 'с',
-    subAllow: 'доп',
-    lblUtil: 'Использование',
-    lblCheck: 'Проверка:',
-    lblOk: 'выполняется',
-    lblNotOk: 'не выполняется',
-    nmA: 'площадь',
-    nmIz: 'момент инерции относительно центральной оси z',
-    nmYa: 'положение верхнего волокна от центра тяжести (отрицательно)',
-    nmYu: 'положение нижнего волокна от центра тяжести',
-    nmW: 'момент сопротивления',
-    nmV: 'вертикальная реакция (положительна вверх)',
-    nmMsup: 'момент в заделке, M* (положителен при растянутом нижнем волокне)',
-    nmSt: 'наибольшее растягивающее напряжение в балке',
-    nmSc: 'наибольшее сжимающее напряжение в балке',
-    nmMpos: 'наибольший положительный момент (растяжение снизу)',
-    nmMneg: 'наибольший отрицательный момент (растяжение сверху)',
-    nmXm: 'положение момента',
-    nmAllowT: 'допускаемое напряжение на растяжение',
-    nmAllowC: 'допускаемое напряжение на сжатие по абсолютной величине',
-    nmMallowP: 'наибольший положительный момент, допускаемый по напряжениям',
-    nmMallowN: 'наибольший отрицательный момент по абсолютной величине, допускаемый по напряжениям',
-    nmUtil: 'отношение наибольшего напряжения к допускаемому (≤ 1)',
-    nmX: 'положение от левого конца',
-    nmM: 'изгибающий момент (положителен при растянутом нижнем волокне)',
-    nmQ: 'поперечная сила, Q = dM*/dx',
-    nmSa: 'напряжение в верхнем волокне',
-    nmSu: 'напряжение в нижнем волокне',
-    nmSf: 'напряжение в выбранном волокне y',
-    nmR: 'радиус кривизны',
-    fmlLaw: 'Основной закон:',
-    fmlCheck: 'Проверка:',
-    fmlNumeric: 'В числах:',
-    footer: 'Допущения: Эйлер–Бернулли, линейно-упругий материал, изгиб относительно главной оси z (сечения с главными осями y, z). Ось y направлена вниз от центра тяжести: σ = M*·y/I<sub>z</sub>, где M* положителен при растянутом нижнем волокне. M* строится со стороны растянутых волокон (положительный вниз), Q также положительной вниз. С флагом США (английский) обе эпюры строятся положительными вверх, как в США. Единицы: m, cm, kN, kNm, MPa, GPa.'
-  },
-  zh: {
-    title: '平面弯曲：梁中的正应力',
-    theme_navy: '白与藏青（默认）',
-    theme_brick: '砖红',
-    theme_dark: '深色',
-    theme_blueprint: '蓝图',
-    course: 'Aristotelis E. Charalampakis · 西阿提卡大学土木工程系',
-    grpSupports: '支座与长度',
-    grpLoads: '荷载',
-    grpSection: '截面',
-    grpMaterial: '材料与许用应力',
-    grpShow: '显示',
-    sup_ss: '简支，带外伸段',
-    sup_cl: '悬臂，左端固定',
-    sup_cr: '悬臂，右端固定',
-    lLabel: '长度 <i>ℓ</i>',
-    xaLabel: '固定铰支座 A 位于 <i>x</i>',
-    xbLabel: '可动铰支座 B 位于 <i>x</i>',
-    nLoadLabel: '荷载数',
-    loadPick: '荷载',
-    typePick: '类型',
-    type_P: '集中力',
-    type_M: '力偶',
-    type_q: '分布荷载',
-    aLabel: '位置 <i>a</i>',
-    aLabelQ: '起点 <i>a</i>',
-    bLabel: '终点 <i>b</i>',
-    vLabelP: '集中力 <i>P</i>',
-    vLabelM: '力偶 <i>M</i>',
-    vLabelQ: '<i>a</i> 处集度 <i>q</i><sub>1</sub>',
-    v2Label: '<i>b</i> 处集度 <i>q</i><sub>2</sub>',
-    loadHint: '正向：P 和 q 向下，M 顺时针。q₁ ≠ q₂ 时为梯形或三角形荷载。在梁上方单击选择最近的荷载；沿梁拖动可移动位置 x。',
-    shape_rect: '矩形',
-    shape_I: '工字形',
-    shape_T: 'T 形',
-    shape_U: '槽形 (U)',
-    shape_box: '箱形',
-    shape_circle: '圆形',
-    shape_ring: '圆环',
-    par_b: '宽度 <i>b</i>',
-    par_h: '高度 <i>h</i>',
-    par_tf: '翼缘厚度 <i>t</i><sub>f</sub>',
-    par_tw: '腹板厚度 <i>t</i><sub>w</sub>',
-    par_t: '厚度 <i>t</i>',
-    par_D: '直径 <i>D</i>',
-    btnFlip: '旋转 180°',
-    yfLabel: '距形心的纤维 <i>y</i>',
-    secHint: '中性轴通过形心 C。y 向下。绕 x 旋转 180° 会交换上缘与下缘纤维。在应力图中，虚线纤维跟随指针；单击或拖动可设定纤维 y。',
-    eLabel: '弹性模量 <i>E</i>',
-    stLabel: '许用拉应力',
-    scLabel: '许用压应力',
-    matHint: '两者都等于屈服应力 σ<sub>Y</sub> 时，许用弯矩即为屈服弯矩。E 用于求曲率半径。',
-    tg_hatch: '阴影线',
-    btnFit: '自动比例',
-    fitHint: '荷载变化时图的比例保持不变，因此可以看到图形变大或变小；某个图达到满幅后保持不变，只有数值变化。该按钮重新调整比例。',
-    tg_shear: 'Q 图',
-    capBeam: '梁、荷载与 M*、Q 图',
-    capSection: '位置 <i>x</i> 处的正应力',
-    lblNA: '中性轴',
-    msgMax: '最大应力：',
-    msgOk: '应力在许用范围内。',
-    msgNotOk: '应力超过许用值。',
-    msgNoLoad: '无荷载。',
-    msgClamped: '数值已限制在允许范围内。',
-    grpProps: '截面特性',
-    grpReactions: '支座反力',
-    grpExtremes: '最大应力与弯矩',
-    grpCheck: '强度校核',
-    grpCursor: '位置 x 处',
-    grpFormula: '公式',
-    lblTop: '上缘',
-    lblBottom: '下缘',
-    lblTotal: '总荷载 ΣP + ∫q：',
-    supT: 't',
-    supC: 'c',
-    subAllow: '许用',
-    lblUtil: '利用率',
-    lblCheck: '校核：',
-    lblOk: '满足',
-    lblNotOk: '不满足',
-    nmA: '面积',
-    nmIz: '对形心轴 z 的惯性矩',
-    nmYa: '上缘纤维距形心的位置（负值）',
-    nmYu: '下缘纤维距形心的位置',
-    nmW: '抗弯截面系数',
-    nmV: '竖向反力（向上为正）',
-    nmMsup: '固定端弯矩 M*（下缘受拉为正）',
-    nmSt: '梁中最大拉应力',
-    nmSc: '梁中最大压应力',
-    nmMpos: '最大正弯矩（下缘受拉）',
-    nmMneg: '最大负弯矩（上缘受拉）',
-    nmXm: '弯矩所在位置',
-    nmAllowT: '许用拉应力',
-    nmAllowC: '许用压应力（绝对值）',
-    nmMallowP: '许用应力所允许的最大正弯矩',
-    nmMallowN: '许用应力所允许的最大负弯矩（绝对值）',
-    nmUtil: '最大应力与许用应力之比（≤ 1）',
-    nmX: '距左端的位置',
-    nmM: '弯矩（下缘受拉为正）',
-    nmQ: '剪力，Q = dM*/dx',
-    nmSa: '上缘纤维应力',
-    nmSu: '下缘纤维应力',
-    nmSf: '所选纤维 y 处的应力',
-    nmR: '曲率半径',
-    fmlLaw: '基本公式：',
-    fmlCheck: '校核：',
-    fmlNumeric: '数值：',
-    footer: '假设：欧拉-伯努利梁，线弹性材料，绕主轴 z 弯曲（截面主轴为 y、z）。y 轴自形心向下：σ = M*·y/I<sub>z</sub>，M* 以下缘受拉为正。M* 画在受拉一侧（向下为正），Q 也以向下为正。使用美国国旗（英语）时，两者按美国习惯以向上为正绘制。单位：m、cm、kN、kNm、MPa、GPa。'
-  },
-  ja: {
-    title: '単純曲げ：はりの垂直応力',
-    theme_navy: '白と紺（既定）',
-    theme_brick: 'レンガ',
-    theme_dark: 'ダーク',
-    theme_blueprint: '青図',
-    course: 'Aristotelis E. Charalampakis · 西アッティカ大学 土木工学科',
-    grpSupports: '支持条件と長さ',
-    grpLoads: '荷重',
-    grpSection: '断面',
-    grpMaterial: '材料と許容応力',
-    grpShow: '表示',
-    sup_ss: '単純支持（張出しあり）',
-    sup_cl: '片持ち、左端固定',
-    sup_cr: '片持ち、右端固定',
-    lLabel: '長さ <i>ℓ</i>',
-    xaLabel: 'ピン A の位置 <i>x</i>',
-    xbLabel: 'ローラー B の位置 <i>x</i>',
-    nLoadLabel: '荷重の数',
-    loadPick: '荷重',
-    typePick: '種類',
-    type_P: '集中荷重',
-    type_M: 'モーメント荷重',
-    type_q: '分布荷重',
-    aLabel: '位置 <i>a</i>',
-    aLabelQ: '始点 <i>a</i>',
-    bLabel: '終点 <i>b</i>',
-    vLabelP: '集中荷重 <i>P</i>',
-    vLabelM: 'モーメント <i>M</i>',
-    vLabelQ: '<i>a</i> での強さ <i>q</i><sub>1</sub>',
-    v2Label: '<i>b</i> での強さ <i>q</i><sub>2</sub>',
-    loadHint: '正の向き：P と q は下向き、M は時計回り。q₁ ≠ q₂ のとき台形または三角形分布荷重です。はりの上をクリックすると最も近い荷重が選択され、はりに沿ってドラッグすると位置 x が移動します。',
-    shape_rect: '長方形',
-    shape_I: 'I形',
-    shape_T: 'T形',
-    shape_U: '溝形 (U)',
-    shape_box: '箱形',
-    shape_circle: '円形',
-    shape_ring: '円環',
-    par_b: '幅 <i>b</i>',
-    par_h: '高さ <i>h</i>',
-    par_tf: 'フランジ厚 <i>t</i><sub>f</sub>',
-    par_tw: 'ウェブ厚 <i>t</i><sub>w</sub>',
-    par_t: '厚さ <i>t</i>',
-    par_D: '直径 <i>D</i>',
-    btnFlip: '180° 回転',
-    yfLabel: '図心からの繊維 <i>y</i>',
-    secHint: '中立軸は図心 C を通ります。y は下向きです。x 軸まわりに 180° 回転すると上縁と下縁が入れ替わります。応力の図では破線の繊維がポインタに追従し、クリックまたはドラッグで繊維 y を設定します。',
-    eLabel: 'ヤング係数 <i>E</i>',
-    stLabel: '許容引張応力',
-    scLabel: '許容圧縮応力',
-    matHint: '両方を降伏応力 σ<sub>Y</sub> に等しくすると、許容モーメントは降伏モーメントになります。E から曲率半径が求まります。',
-    tg_hatch: 'ハッチング',
-    btnFit: '自動スケール',
-    fitHint: '荷重が変化しても図の縮尺は一定なので、図が大きくなったり小さくなったりする様子が見えます。図が最大の大きさに達するとそのままとなり、値だけが変わります。ボタンで縮尺を合わせ直します。',
-    tg_shear: 'Q 図',
-    capBeam: 'はり、荷重と M*、Q の図',
-    capSection: '位置 <i>x</i> の垂直応力',
-    lblNA: '中立軸',
-    msgMax: '最大応力：',
-    msgOk: '応力は許容応力以内です。',
-    msgNotOk: '応力が許容応力を超えています。',
-    msgNoLoad: '荷重がありません。',
-    msgClamped: '値は許容範囲内に制限されました。',
-    grpProps: '断面諸量',
-    grpReactions: '反力',
-    grpExtremes: '最大応力とモーメント',
-    grpCheck: '応力の照査',
-    grpCursor: '位置 x',
-    grpFormula: '公式',
-    lblTop: '上縁',
-    lblBottom: '下縁',
-    lblTotal: '全荷重 ΣP + ∫q：',
-    supT: 't',
-    supC: 'c',
-    subAllow: '許容',
-    lblUtil: '利用率',
-    lblCheck: '照査：',
-    lblOk: 'OK',
-    lblNotOk: 'NG',
-    nmA: '断面積',
-    nmIz: '図心軸 z まわりの断面二次モーメント',
-    nmYa: '図心からの上縁の位置（負）',
-    nmYu: '図心からの下縁の位置',
-    nmW: '断面係数',
-    nmV: '鉛直反力（上向きが正）',
-    nmMsup: '固定端のモーメント M*（下縁が引張のとき正）',
-    nmSt: 'はりの最大引張応力',
-    nmSc: 'はりの最大圧縮応力',
-    nmMpos: '最大正モーメント（下側が引張）',
-    nmMneg: '最大負モーメント（上側が引張）',
-    nmXm: 'モーメントの位置',
-    nmAllowT: '許容引張応力',
-    nmAllowC: '許容圧縮応力（絶対値）',
-    nmMallowP: '許容応力が許す最大正モーメント',
-    nmMallowN: '許容応力が許す最大負モーメント（絶対値）',
-    nmUtil: '最大応力と許容応力の比（≤ 1）',
-    nmX: '左端からの位置',
-    nmM: '曲げモーメント（下縁が引張のとき正）',
-    nmQ: 'せん断力、Q = dM*/dx',
-    nmSa: '上縁の応力',
-    nmSu: '下縁の応力',
-    nmSf: '選んだ繊維 y の応力',
-    nmR: '曲率半径',
-    fmlLaw: '基本式：',
-    fmlCheck: '照査：',
-    fmlNumeric: '数値：',
-    footer: '仮定：オイラー・ベルヌーイ、線形弾性材料、主軸 z まわりの曲げ（主軸が y、z の断面）。y 軸は図心から下向き：σ = M*·y/I<sub>z</sub>、M* は下縁が引張のとき正。M* は引張側に描き（下向きが正）、Q も下向きを正とする。米国旗（英語）では、米国式に両方を上向きを正として描く。単位：m、cm、kN、kNm、MPa、GPa。'
-  },
-  ko: {
-    title: '단순 휨: 보의 수직응력',
-    theme_navy: '흰색과 남색 (기본값)',
-    theme_brick: '벽돌',
-    theme_dark: '다크',
-    theme_blueprint: '청사진',
-    course: 'Aristotelis E. Charalampakis · 서아티카 대학교 토목공학과',
-    grpSupports: '지점과 길이',
-    grpLoads: '하중',
-    grpSection: '단면',
-    grpMaterial: '재료와 허용응력',
-    grpShow: '표시',
-    sup_ss: '단순지지, 내민 부분 포함',
-    sup_cl: '캔틸레버, 왼쪽 고정',
-    sup_cr: '캔틸레버, 오른쪽 고정',
-    lLabel: '길이 <i>ℓ</i>',
-    xaLabel: '힌지 A의 위치 <i>x</i>',
-    xbLabel: '롤러 B의 위치 <i>x</i>',
-    nLoadLabel: '하중 수',
-    loadPick: '하중',
-    typePick: '종류',
-    type_P: '집중하중',
-    type_M: '우력',
-    type_q: '분포하중',
-    aLabel: '위치 <i>a</i>',
-    aLabelQ: '시작 <i>a</i>',
-    bLabel: '끝 <i>b</i>',
-    vLabelP: '집중하중 <i>P</i>',
-    vLabelM: '우력 <i>M</i>',
-    vLabelQ: '<i>a</i>에서의 세기 <i>q</i><sub>1</sub>',
-    v2Label: '<i>b</i>에서의 세기 <i>q</i><sub>2</sub>',
-    loadHint: '양의 방향: P와 q는 아래, M은 시계 방향. q₁ ≠ q₂이면 사다리꼴 또는 삼각형 하중입니다. 보 위쪽을 클릭하면 가장 가까운 하중이 선택되고, 보를 따라 끌면 위치 x가 이동합니다.',
-    shape_rect: '직사각형',
-    shape_I: 'I형',
-    shape_T: 'T형',
-    shape_U: 'ㄷ형 (U)',
-    shape_box: '상자형',
-    shape_circle: '원형',
-    shape_ring: '원환',
-    par_b: '폭 <i>b</i>',
-    par_h: '높이 <i>h</i>',
-    par_tf: '플랜지 두께 <i>t</i><sub>f</sub>',
-    par_tw: '웨브 두께 <i>t</i><sub>w</sub>',
-    par_t: '두께 <i>t</i>',
-    par_D: '지름 <i>D</i>',
-    btnFlip: '180° 회전',
-    yfLabel: '도심에서의 섬유 <i>y</i>',
-    secHint: '중립축은 도심 C를 지납니다. y는 아래쪽입니다. x축에 대해 180° 회전하면 위 연단과 아래 연단이 바뀝니다. 응력 그림에서 점선 섬유가 포인터를 따라가며, 클릭하거나 끌어서 섬유 y를 정합니다.',
-    eLabel: '탄성계수 <i>E</i>',
-    stLabel: '허용 인장응력',
-    scLabel: '허용 압축응력',
-    matHint: '둘 다 항복응력 σ<sub>Y</sub>와 같으면 허용모멘트는 항복모멘트가 됩니다. E로 곡률반경을 구합니다.',
-    tg_hatch: '해칭',
-    btnFit: '자동 축척',
-    fitHint: '하중이 바뀌어도 그림의 축척은 고정되므로 그림이 커지거나 작아지는 것이 보입니다. 그림이 최대 크기에 이르면 그대로 있고 값만 바뀝니다. 이 버튼은 축척을 다시 맞춥니다.',
-    tg_shear: 'Q 선도',
-    capBeam: '보, 하중과 M*, Q 선도',
-    capSection: '위치 <i>x</i>의 수직응력',
-    lblNA: '중립축',
-    msgMax: '최대 응력:',
-    msgOk: '응력이 허용응력 이내입니다.',
-    msgNotOk: '응력이 허용응력을 초과합니다.',
-    msgNoLoad: '하중이 없습니다.',
-    msgClamped: '값이 허용 범위로 제한되었습니다.',
-    grpProps: '단면 성질',
-    grpReactions: '반력',
-    grpExtremes: '최대 응력과 모멘트',
-    grpCheck: '응력 검토',
-    grpCursor: '위치 x',
-    grpFormula: '공식',
-    lblTop: '위',
-    lblBottom: '아래',
-    lblTotal: '전체 하중 ΣP + ∫q:',
-    supT: 't',
-    supC: 'c',
-    subAllow: '허용',
-    lblUtil: '이용률',
-    lblCheck: '검토:',
-    lblOk: '만족',
-    lblNotOk: '불만족',
-    nmA: '단면적',
-    nmIz: '도심축 z에 대한 단면2차모멘트',
-    nmYa: '도심에서 위 연단까지의 위치 (음)',
-    nmYu: '도심에서 아래 연단까지의 위치',
-    nmW: '단면계수',
-    nmV: '수직 반력 (위쪽이 양)',
-    nmMsup: '고정단의 모멘트 M* (아래 연단이 인장일 때 양)',
-    nmSt: '보의 최대 인장응력',
-    nmSc: '보의 최대 압축응력',
-    nmMpos: '최대 정모멘트 (아래쪽 인장)',
-    nmMneg: '최대 부모멘트 (위쪽 인장)',
-    nmXm: '모멘트의 위치',
-    nmAllowT: '허용 인장응력',
-    nmAllowC: '허용 압축응력 (절댓값)',
-    nmMallowP: '허용응력이 허락하는 최대 정모멘트',
-    nmMallowN: '허용응력이 허락하는 최대 부모멘트 (절댓값)',
-    nmUtil: '최대 응력과 허용응력의 비 (≤ 1)',
-    nmX: '왼쪽 끝에서의 위치',
-    nmM: '휨모멘트 (아래 연단이 인장일 때 양)',
-    nmQ: '전단력, Q = dM*/dx',
-    nmSa: '위 연단의 응력',
-    nmSu: '아래 연단의 응력',
-    nmSf: '선택한 섬유 y의 응력',
-    nmR: '곡률반경',
-    fmlLaw: '기본 법칙:',
-    fmlCheck: '검토:',
-    fmlNumeric: '수치:',
-    footer: '가정: 오일러-베르누이, 선형 탄성 재료, 주축 z에 대한 휨(주축이 y, z인 단면). y축은 도심에서 아래쪽: σ = M*·y/I<sub>z</sub>, M*는 아래 연단이 인장일 때 양. M*는 인장 쪽에 그리고(아래쪽이 양) Q도 아래쪽을 양으로 그린다. 미국 국기(영어)에서는 미국식으로 둘 다 위쪽을 양으로 그린다. 단위: m, cm, kN, kNm, MPa, GPa.'
   }
 };
 
 
 // Languages of the interface, in the order of their buttons
-const LANGS = ['en', 'el', 'fr', 'de', 'es', 'it', 'ru', 'zh', 'ja', 'ko'];
+const LANGS = ['en', 'el', 'fr', 'de', 'es'];
 // =====================================================================
 // (1) Catalogue of sections (dimensions in cm, local axes: y down from
 //     the top fibre, z right from the left fibre)
@@ -2768,11 +2213,7 @@ function clipLineToRect(px, py, dx, dy, x0, y0, x1, y1) {
 // (6) Drawing: the beam with its loads, and the diagrams of M* and Q
 // =====================================================================
 
-// The member (beam, shaft, column) in one dark brown in all the tools, drawn first, under everything
-const BEAM_FILL = '#5c3b22';
-
-// Room beside the beam for the moment of a fixed end, written outside it (as in the beam deflection tool)
-const BM = { W: 940, x0: 150, x1: 790, yB: 120, top: 262, zone: 150 };
+const BM = { W: 880, x0: 120, x1: 780, yB: 120, top: 262, zone: 150 };
 
 function svgIt(s) {
 
@@ -2856,8 +2297,7 @@ function drawReactions(out, sol, X) {
     if (Math.abs(M) > 1e-9) {
       const x = X(left ? 0 : sol.L), side = left ? -1 : 1;
       coupleArc(out, x, yB, 30, left ? 110 : -70, left ? 250 : 70, left ? M > 0 : M < 0, COLOR.kernel);
-      // Outside the beam, beside the fixed end, so that it does not cover the loads
-      svgText(out, x + side * 34, yB - 40, `${ss(svgIt('M'), names[0])} = ${fmt(Math.abs(M), 2)} kNm`, { size: 14, cls: 'kern', anchor: left ? 'end' : 'start' });
+      svgText(out, x - side * 10, yB - 46, `${ss(svgIt('M'), names[0])} = ${fmt(Math.abs(M), 2)} kNm`, { size: 14, cls: 'kern', anchor: left ? 'start' : 'end' });
     }
   }
 }
@@ -2873,11 +2313,9 @@ function diagramValues(out, marks, yOf, dec, dir) {
 
     if (placed.some(p => Math.abs(p.x - m.x) < 46 && Math.abs(p.y - y) < 14)) continue;
 
-    placed.push({ x: m.x, y, w: 7.5 * fmt(m.v, dec).length, anchor: m.anchor || 'middle' });
+    placed.push({ x: m.x, y });
     out.push(`<text x="${n1(m.x)}" y="${n1(y)}" font-size="13" text-anchor="${m.anchor || 'middle'}" class="lbl bold">${fmt(m.v, dec)}</text>`);
   }
-
-  return placed;
 }
 
 // A diagram in a band: positive downwards (dir = 1, the side of the tension for M*) or upwards
@@ -2948,9 +2386,9 @@ function renderBeam(sol) {
   const H = top + zone * bands + 30;
   const supportXs = sol.kind === 'ss' ? [sol.xA, sol.xB] : [sol.kind === 'cl' ? 0 : sol.L];
 
-  out.push(`<rect x="${n1(X(0))}" y="${n1(yB - 6)}" width="${n1(X(sol.L) - X(0))}" height="12" fill="${BEAM_FILL}" stroke="${COLOR.ink}" stroke-width="1.4"/>`);
-
   for (const x of supportXs) svgLine(out, X(x), top - 4, X(x), H - 30, COLOR.axis, 0.8, ' stroke-dasharray="3 4"');
+
+  out.push(`<rect x="${n1(X(0))}" y="${n1(yB - 6)}" width="${n1(X(sol.L) - X(0))}" height="12" fill="${COLOR.sectionFill}" stroke="${COLOR.ink}" stroke-width="1.4"/>`);
 
   if (sol.kind === 'ss') {
     drawSupportAt(out, 'pin', X(sol.xA), -1);
@@ -3037,7 +2475,6 @@ function renderBeam(sol) {
   if (state.show.shear) list.push({ key: 'Q', color: COLOR.kernel, name: `${svgIt('Q')}`, unit: 'kN', dir });
 
   const amp = zone / 2 - 24;
-  const reads = [];
 
   list.forEach((b, i) => {
 
@@ -3072,10 +2509,7 @@ function renderBeam(sol) {
         if (k === sol.ivs.length - 1 || Math.abs(f(sol.ivs[k + 1], iv.xr) - vr) > ref * 1e-6) marks.push({ x: X(iv.xr), v: vr, anchor: k === sol.ivs.length - 1 ? 'end' : 'middle' });
       });
 
-      const placed = diagramValues(out, marks.filter(m => Math.abs(m.v) > ref * 1e-6), Y, 2, b.dir);
-
-      const vr = valueAt(sol, b.key, Math.min(state.xc, sol.L));
-      reads.push({ y: Y(vr), text: fmt(vr, 2), placed });
+      diagramValues(out, marks.filter(m => Math.abs(m.v) > ref * 1e-6), Y, 2, b.dir);
     }
   });
 
@@ -3083,30 +2517,6 @@ function renderBeam(sol) {
   svgLine(out, xc, yB - 4, xc, H - 26, COLOR.sky, 1.5, ' stroke-dasharray="6 4"');
   svgPolygon(out, [[xc, H - 26], [xc - 6, H - 16], [xc + 6, H - 16]], COLOR.sky, 'none', 0);
   svgText(out, Math.min(x1, Math.max(x0, xc)), H - 2, `${svgIt('x')} = ${fmt(state.xc, 2)} m`, { size: 13, cls: 'muted', anchor: 'middle' });
-
-  // The values of the diagrams at x, on the diagrams themselves, beside the line of x
-  const side = xc < (x0 + x1) / 2 ? 1 : -1;
-
-  const box = (x, y, w, anchor) => {
-
-    const x0b = anchor === 'middle' ? x - w / 2 : anchor === 'end' ? x - w : x;
-    return [x0b - 2, y - 11, x0b + w + 2, y + 3];
-  };
-
-  for (const r of reads) {
-    out.push(`<circle cx="${n1(xc)}" cy="${n1(r.y)}" r="4" fill="${COLOR.sky}" stroke="${COLOR.paper}" stroke-width="1.5"/>`);
-
-    // Beside the dot, where it covers no value of the diagram; not at all where that value is shown already
-    if (r.placed.some(p => Math.abs(p.x - xc) < 3)) continue;
-
-    const w = 7.5 * r.text.length;
-    const taken = r.placed.map(p => box(p.x, p.y, p.w, p.anchor));
-    const spot = [[side, -6], [side, 16], [-side, -6], [-side, 16]].map(([sx, dy]) => [xc + sx * 9, r.y + dy, sx > 0 ? 'start' : 'end'])
-      .find(([x, y, a]) => { const b = box(x, y, w, a); return !taken.some(q => b[0] < q[2] && b[2] > q[0] && b[1] < q[3] && b[3] > q[1]); });
-
-    if (spot) out.push(`<text x="${n1(spot[0])}" y="${n1(spot[1])}" font-size="13" text-anchor="${spot[2]}" class="lbl bold" style="fill: var(--sky)">${r.text}</text>`);
-  }
-
   return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img">${out.join('')}</svg>`;
 }
 
