@@ -2,44 +2,34 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="v1.1 (29/11/2026)">
+<meta name="version" content="v1.2 (29/11/2026)">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ελαστική γραμμή</title>
 <style>
   :root {
-    --page: #f3f6f9;
+    --page: #f4f6f9;
     --panel: #ffffff;
-    --ink: #1d2733;
-    --muted: #5f6b78;
-    --navy: #084168;
-    --sky: #009bd9;
-    --line: #d8e1e9;
-    --comp: #2a78d6;
-    --tens: #eb6834;
-    --kernel: #8a6500;
-    --na: #7b2d8e;
+    --ink: #1f2933;
+    --muted: #66727f;
+    --head: #1f3f5f;
+    --navy: #2f5d8a;
+    --sky: #7fa6cc;
+    --line: #d5dde6;
+    --dim: #4a5562;
     --ok: #2e7d32;
     --amber: #b26a00;
     --header: #ffffff;
     --on-accent: #ffffff;
     --btn: #ffffff;
-    --btn-border: #c9d5df;
+    --btn-border: #b9c4d0;
     --input-bg: #ffffff;
-    --input-border: #b9c7d3;
-    --hover: #e8f1f8;
+    --input-border: #b9c4d0;
+    --hover: #e6edf4;
     --bad-bg: #fff7e8;
-    --info-bg: #eaf2f8;
-    --comp-bg: #eaf1fb;
-    --mixed-bg: #fdf0e9;
-    --edge-bg: #fbf5e3;
+    --info-bg: #eaeff4;
     --warn-bg: #fff4e0;
     --warn-ink: #6b4000;
     --readout-bg: rgba(255, 255, 255, 0.92);
-    --comp-ink: #1c5cab;
-    --tens-ink: #b4501f;
-    --zero-ink: #6b6f75;
-    --dd-ink: #33383e;
-    --load-ink: #6d4c00;
     --halo: #ffffff;
     --logo-bg: transparent;
   }
@@ -54,10 +44,14 @@
     font-size: 15px;
   }
 
+  /* Header as a grid: the logo over both rows, the title and the dots + flags on the first row,
+     the author line and the version line on the second row, on one baseline */
   header {
-    display: flex;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    column-gap: 16px;
     align-items: center;
-    gap: 16px;
     padding: 10px 18px 10px 14px;
     background: var(--header);
     border-bottom: 3px solid var(--navy);
@@ -65,20 +59,22 @@
     margin-bottom: 2px;
   }
 
-  header .logo { width: 72px; height: 72px; flex-shrink: 0; background: var(--logo-bg); border-radius: 50%; }
+  header .logo { grid-row: 1 / 3; width: 72px; height: 72px; flex-shrink: 0; background: var(--logo-bg); border-radius: 50%; }
 
-  header .titles { flex: 1; min-width: 0; }
+  header .titles { display: contents; }
+  header h1 { grid-column: 2; grid-row: 1; min-width: 0; white-space: nowrap; }
+  header .course { grid-column: 2; grid-row: 2; align-self: baseline; min-width: 0; }
 
   header h1 {
     margin: 0;
     font-size: 24px;
-    color: var(--navy);
+    color: var(--head);
     font-weight: 700;
     letter-spacing: 0.1px;
   }
 
   header .course { margin-top: 3px; font-size: 14px; color: var(--muted); }
-  header .author { margin-top: 2px; font-size: 14px; color: var(--navy); font-weight: 600; }
+  header .author { margin-top: 2px; font-size: 14px; color: var(--head); font-weight: 600; }
 
   .lang-switch {
     display: flex;
@@ -102,7 +98,8 @@
 
   .lang-switch button.active { background: var(--navy); color: var(--on-accent); }
 
-  .top-right { display: flex; align-items: center; gap: 12px; flex-shrink: 0; align-self: flex-start; margin-top: 4px; }
+  .top-right { display: contents; }
+  .top-controls { grid-column: 3; grid-row: 1; justify-self: end; display: flex; align-items: center; gap: 12px; }
   .top-right .lang-switch { margin-top: 0; }
 
   .theme-switch { display: flex; gap: 8px; }
@@ -112,11 +109,11 @@
     height: 20px;
     padding: 0;
     border-radius: 50%;
-    border: 2px solid var(--btn-border);
+    border: 2px solid #000000;
     cursor: pointer;
   }
 
-  .theme-switch button.active { border-color: var(--panel); outline: 2px solid var(--ink); }
+  .theme-switch button.active { border-color: #ffffff; outline: 2px solid #000000; outline-offset: 0; }
 
   .app {
     display: grid;
@@ -135,7 +132,7 @@
 
   .controls h2 {
     font-size: 15px;
-    color: var(--navy);
+    color: var(--head);
     margin: 14px 0 6px 0;
     padding-bottom: 3px;
     border-bottom: 1px solid var(--line);
@@ -267,9 +264,8 @@
   }
 
   .msg.info { background: var(--info-bg); border-color: var(--sky); }
-  .msg.comp { background: var(--comp-bg); border-color: var(--comp); }
-  .msg.mixed { background: var(--mixed-bg); border-color: var(--tens); }
-  .msg.edge { background: var(--edge-bg); border-color: var(--kernel); }
+  .msg.comp { background: var(--info-bg); border-color: var(--navy); }
+  .msg.edge { background: var(--info-bg); border-color: var(--head); }
   .msg.warn { background: var(--warn-bg); border-color: var(--amber); color: var(--warn-ink); }
 
   .views {
@@ -297,7 +293,7 @@
     padding: 0 4px;
   }
 
-  .panel-head .cap { font-weight: 700; color: var(--navy); font-size: 15.5px; }
+  .panel-head .cap { font-weight: 700; color: var(--head); font-size: 15.5px; }
   .panel-head .cap-hint { font-weight: 400; color: var(--muted); font-size: 13px; margin-left: 6px; }
 
   .panel svg { display: block; width: 100%; height: auto; touch-action: none; user-select: none; }
@@ -341,7 +337,7 @@
     padding: 6px 10px 8px 10px;
   }
 
-  .card h3 { margin: 0 0 4px 0; font-size: 14px; color: var(--navy); }
+  .card h3 { margin: 0 0 4px 0; font-size: 14px; color: var(--head); }
 
   .card table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
   .card td { padding: 1px 0; font-size: 14px; vertical-align: baseline; }
@@ -357,13 +353,12 @@
 
   .kv { font-size: 13.5px; margin-top: 4px; color: var(--muted); }
 
-  .pos-in { color: var(--comp); font-weight: 600; }
-  .pos-edge { color: var(--kernel); font-weight: 600; }
-  .pos-out { color: var(--tens-ink); font-weight: 600; }
+  .side { align-self: start; min-width: 0; }
 
-  footer {
-    padding: 4px 18px 14px 18px;
+  .assumptions {
+    padding: 8px 4px 0 4px;
     font-size: 13px;
+    line-height: 1.45;
     color: var(--muted);
   }
 
@@ -378,14 +373,12 @@
     stroke-linejoin: round;
   }
 
-  svg .lbl.na { fill: var(--na); font-weight: 600; }
-  svg .lbl.kern { fill: var(--kernel); font-weight: 600; }
-  svg .lbl.comp { fill: var(--comp-ink); font-weight: 600; }
-  svg .lbl.tens { fill: var(--tens-ink); font-weight: 600; }
-  svg .lbl.navy { fill: var(--navy); font-weight: 600; }
-  svg .lbl.zero { fill: var(--zero-ink); font-weight: 600; }
-  svg .lbl.dd { fill: var(--dd-ink); font-weight: 700; }
-  svg .lbl.muted { fill: var(--muted); }
+  /* Labels by colour role: primary (the quantity of a diagram), strong (headings, the cut),
+     ink (loads, reactions), dim (dimensions, captions) */
+  svg .lbl.primary { fill: var(--navy); font-weight: 600; }
+  svg .lbl.strong { fill: var(--head); font-weight: 600; }
+  svg .lbl.ink { fill: var(--ink); font-weight: 600; }
+  svg .lbl.dim { fill: var(--dim); }
   svg .lbl.bold { font-weight: 700; }
 
   @media (max-width: 1280px) {
@@ -421,11 +414,36 @@
   .lang-switch button svg { display: block; width: 24px; height: 16px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25); }
   .lang-switch button:not(.active) svg { opacity: 0.5; filter: saturate(0.55); }
   .lang-switch button:hover svg { opacity: 1; filter: none; }
-  .build-version { text-align: left; font-size: 12px; color: var(--muted); margin-top: 6px; }
-  .build-stamp { font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .build-disclaimer { display: none; }
-  html[lang="en"] .build-disclaimer[lang="en"], html[lang="el"] .build-disclaimer[lang="el"], html[lang="fr"] .build-disclaimer[lang="fr"],
-  html[lang="de"] .build-disclaimer[lang="de"], html[lang="es"] .build-disclaimer[lang="es"] { display: inline; }
+  .build-version { grid-column: 3; grid-row: 2; justify-self: end; align-self: baseline; text-align: right; font-size: 12px; line-height: 1.35; color: var(--muted); white-space: nowrap; }
+  /* Narrow single column: the header stacks and the version line may wrap */
+  @media (max-width: 980px) {
+    header { grid-template-columns: auto minmax(0, 1fr); row-gap: 4px; }
+    .top-controls { grid-column: 1 / -1; grid-row: 3; }
+    .build-version { grid-column: 1 / -1; grid-row: 4; white-space: normal; }
+    header h1 { white-space: normal; }
+  }
+  .build-stamp { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  /* Structural Playground suite : header, flags and hints identical in every app (keep in sync across files) */
+  header { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto auto; column-gap: 16px; row-gap: 0; align-items: center; padding: 10px 18px 8px 14px; background: transparent; border-bottom: 2px solid var(--head); box-shadow: none; margin-bottom: 0; }
+  header .logo { grid-column: 1; grid-row: 1 / 3; width: 72px; height: 72px; }
+  header .titles { display: contents; }
+  header h1 { grid-column: 2; grid-row: 1; align-self: end; min-width: 0; white-space: nowrap; margin: 0; font-size: 24px; font-weight: 700; letter-spacing: normal; color: var(--head); }
+  header .subtitle, header .course { grid-column: 2; grid-row: 2; align-self: baseline; min-width: 0; margin: 2px 0 0 0; font-size: 13px; font-weight: 400; color: var(--muted); }
+  header .top-right { display: contents; }
+  header .top-controls { grid-column: 3; grid-row: 1; justify-self: end; align-self: center; display: flex; align-items: center; gap: 12px; margin: 0; }
+  header .build-version { grid-column: 3; grid-row: 2; justify-self: end; align-self: baseline; text-align: right; font-size: 12px; line-height: 1.35; color: var(--muted); white-space: nowrap; margin: 0; }
+  .build-stamp { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .lang-switch { display: flex; gap: 2px; padding: 1px; border-radius: 6px; overflow: hidden; flex-shrink: 0; margin: 0; }
+  .lang-switch button { border: 0; background: transparent; padding: 3px; border-radius: 4px; line-height: 0; cursor: pointer; }
+  .lang-switch button svg { display: block; width: 24px; height: 16px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25); }
+  .lang-switch button:not(.active) svg { opacity: 0.5; filter: saturate(0.55); }
+  .lang-switch button:hover svg { opacity: 1; filter: none; }
+  @media (max-width: 1100px) {
+    header h1 { white-space: normal; }
+    header .top-controls { grid-column: 1 / -1; grid-row: 3; justify-self: end; flex-wrap: wrap; justify-content: flex-end; margin-top: 8px; }
+    header .build-version { grid-column: 1 / -1; grid-row: 4; white-space: normal; margin-top: 4px; }
+  }
+  .ctl-hint { margin-top: 6px; }
 </style>
 </head>
 <body>
@@ -437,23 +455,33 @@
     <div class="course" data-i18n="course"></div>
   </div>
   <div class="top-right">
+    <div class="top-controls">
     <div class="theme-switch" id="themeButtons">
-      <button type="button" data-theme="navy" style="background: linear-gradient(135deg, #ffffff 50%, #084168 50%)"></button>
+      <button type="button" data-theme="slate" style="background: #2f5d8a"></button>
       <button type="button" data-theme="brick" style="background: #9c3b26"></button>
       <button type="button" data-theme="dark" style="background: #1f2227"></button>
       <button type="button" data-theme="blueprint" style="background: #0f2a44"></button>
     </div>
     <div class="lang-switch">
-      <button type="button" data-lang="en" title="English" aria-label="English"><svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><clipPath id="flagUkClip"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#flagUkClip)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg></button>
+      <button type="button" data-lang="en" title="English (UK)" aria-label="English (UK)"><svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><clipPath id="flagUkClip"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#flagUkClip)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg></button>
+      <button type="button" data-lang="us" title="English (US)" aria-label="English (US)"><svg viewBox="0 0 7410 3900" preserveAspectRatio="none" aria-hidden="true"><rect width="7410" height="3900" fill="#B22234"/><path d="M0,450H7410M0,1050H7410M0,1650H7410M0,2250H7410M0,2850H7410M0,3450H7410" stroke="#fff" stroke-width="300"/><rect width="2964" height="2100" fill="#3C3B6E"/></svg></button>
       <button type="button" data-lang="el" title="Ελληνικά" aria-label="Ελληνικά"><svg viewBox="0 0 27 18" preserveAspectRatio="none" aria-hidden="true"><rect width="27" height="18" fill="#0D5EAF"/><path d="M0 3h27M0 7h27M0 11h27M0 15h27" stroke="#fff" stroke-width="2"/><rect width="10" height="10" fill="#0D5EAF"/><path d="M0 5h10M5 0v10" stroke="#fff" stroke-width="2"/></svg></button>
       <button type="button" data-lang="fr" title="Français" aria-label="Français"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="1" height="2" fill="#0055A4"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#EF4135"/></svg></button>
       <button type="button" data-lang="de" title="Deutsch" aria-label="Deutsch"><svg viewBox="0 0 5 3" preserveAspectRatio="none" aria-hidden="true"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#DD0000"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg></button>
       <button type="button" data-lang="es" title="Español" aria-label="Español"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="3" height="2" fill="#AA151B"/><rect y="0.5" width="3" height="1" fill="#F1BF00"/></svg></button>
+      <button type="button" data-lang="it" title="Italiano" aria-label="Italiano"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#CE2B37"/></svg></button>
+      <button type="button" data-lang="ru" title="Русский" aria-label="Русский"><svg viewBox="0 0 9 6" preserveAspectRatio="none" aria-hidden="true"><rect width="9" height="2" fill="#fff"/><rect y="2" width="9" height="2" fill="#0039A6"/><rect y="4" width="9" height="2" fill="#D52B1E"/></svg></button>
+      <button type="button" data-lang="zh" title="简体中文" aria-label="简体中文"><svg viewBox="0 0 30 20" preserveAspectRatio="none" aria-hidden="true"><defs><path id="flagCnStar" d="M0,-1 L0.588,0.809 L-0.951,-0.309 L0.951,-0.309 L-0.588,0.809 Z" fill="#FFDE00"/></defs><rect width="30" height="20" fill="#EE1C25"/><use href="#flagCnStar" transform="translate(5,5) scale(3)"/><use href="#flagCnStar" transform="translate(10,2) rotate(23.036)"/><use href="#flagCnStar" transform="translate(12,4) rotate(45.87)"/><use href="#flagCnStar" transform="translate(12,7) rotate(69.945)"/><use href="#flagCnStar" transform="translate(10,9) rotate(20.66)"/></svg></button>
+      <button type="button" data-lang="ko" title="한국어" aria-label="한국어"><svg viewBox="0 0 36 24" preserveAspectRatio="none" aria-hidden="true"><rect width="36" height="24" fill="#fff"/><g transform="translate(18 12) rotate(33.69)"><circle r="6" fill="#0047A0"/><path d="M-6,0A6,6 0 0 1 6,0A3,3 0 0 1 0,0A3,3 0 0 0 -6,0Z" fill="#CD2E3A"/><g fill="#000"><rect x="-12" y="-3" width="1" height="6"/><rect x="-10.5" y="-3" width="1" height="6"/><rect x="-9" y="-3" width="1" height="6"/><rect x="8" y="-3" width="1" height="6"/><rect x="9.5" y="-3" width="1" height="6"/><rect x="11" y="-3" width="1" height="6"/></g></g><g transform="translate(18 12) rotate(-33.69)" fill="#000"><rect x="-12" y="-3" width="1" height="6"/><rect x="-10.5" y="-3" width="1" height="6"/><rect x="-9" y="-3" width="1" height="6"/><rect x="8" y="-3" width="1" height="6"/><rect x="9.5" y="-3" width="1" height="6"/><rect x="11" y="-3" width="1" height="6"/></g></svg></button>
+      <button type="button" data-lang="ja" title="日本語" aria-label="日本語"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="3" height="2" fill="#fff"/><circle cx="1.5" cy="1" r="0.6" fill="#BC002D"/></svg></button>
     </div>
+    </div>
+    <div class="build-version"><span class="build-stamp">v1.2 (29/11/2026)</span> · <span data-i18n="disclaimer"></span></div>
   </div>
 </header>
 
 <div class="app">
+  <div class="side">
   <aside class="controls">
     <h2 data-i18n="grpSupports"></h2>
     <div class="shape-grid support-grid" id="supportButtons"></div>
@@ -542,6 +570,8 @@
     <div class="ctl-hint" data-i18n="fitHint"></div>
 
   </aside>
+  <div class="assumptions" data-i18n="footer"></div>
+  </div>
 
   <main class="main">
     <div class="status-bar" id="statusBar"></div>
@@ -554,18 +584,6 @@
     <div class="numbers" id="numbers"></div>
   </main>
 </div>
-
-<footer>
-  <div data-i18n="footer"></div>
-  <div class="build-version">
-    <span class="build-stamp">v1.1 (29/11/2026) ·</span>
-    <span class="build-disclaimer" lang="en">This application is a teaching aid and must not be used for the design or assessment of real structures.</span>
-    <span class="build-disclaimer" lang="el">Η παρούσα εφαρμογή αποτελεί εκπαιδευτικό εργαλείο και δεν πρέπει να χρησιμοποιείται για την εκπόνηση μελετών ή τον έλεγχο πραγματικών κατασκευών.</span>
-    <span class="build-disclaimer" lang="fr">La présente application est un outil pédagogique et ne doit pas être utilisée pour le dimensionnement ou la vérification d’ouvrages réels.</span>
-    <span class="build-disclaimer" lang="de">Diese Anwendung ist ein Lehrmittel und darf nicht für die Bemessung oder Überprüfung realer Tragwerke verwendet werden.</span>
-    <span class="build-disclaimer" lang="es">La presente aplicación es una herramienta didáctica y no debe utilizarse para el cálculo o la comprobación de estructuras reales.</span>
-  </div>
-</footer>
 
 <script>
 'use strict';
@@ -584,90 +602,9 @@ const LITE = false;
 // =====================================================================
 
 const I18N = {
-  el: {
-    title: 'Ελαστική γραμμή: κλίσεις και βέλη κάμψης δοκού',
-    theme_navy: 'Λευκό και μπλε (προεπιλογή)',
-    theme_brick: 'Κεραμιδί',
-    theme_dark: 'Σκούρο',
-    theme_blueprint: 'Μπλε σχεδίου (blueprint)',
-    course: 'Αριστοτέλης Ε. Χαραλαμπάκης · Τμήμα Πολιτικών Μηχανικών, Πανεπιστήμιο Δυτικής Αττικής',
-    grpSupports: 'Στήριξη',
-    grpSegments: 'Τμήματα της δοκού',
-    grpLoads: 'Φορτία',
-    grpMaterial: 'Υλικό και διατομή',
-    grpShow: 'Εμφάνιση',
-    sup_ss: 'Αμφιέρειστη',
-    sup_cl: 'Πρόβολος, πάκτωση αριστερά',
-    sup_cr: 'Πρόβολος, πάκτωση δεξιά',
-    sup_pc: 'Πάκτωση και κύλιση',
-    sup_pf: 'Άρθρωση και πάκτωση',
-    sup_ff: 'Αμφίπακτη',
-    nSegLabel: 'Πλήθος τμημάτων',
-    segPick: 'Τμήμα',
-    lLabel: 'Μήκος <i>ℓ</i>',
-    kLabel: 'Δυσκαμψία',
-    segHint: 'Κάθε τμήμα έχει δυσκαμψία k·EI, π.χ. 2EI, με το EI = E·I από το υλικό και τη διατομή παρακάτω.',
-    nLoadLabel: 'Πλήθος φορτίων',
-    loadPick: 'Φορτίο',
-    typePick: 'Είδος',
-    type_P: 'Δύναμη',
-    type_M: 'Ροπή',
-    type_q: 'Κατανεμημένο',
-    aLabel: 'Θέση <i>a</i>',
-    aLabelQ: 'Αρχή <i>a</i>',
-    bLabel: 'Τέλος <i>b</i>',
-    vLabelP: 'Δύναμη <i>P</i>',
-    vLabelM: 'Ροπή <i>M</i>',
-    vLabelQ: 'Ένταση <i>q</i><sub>1</sub> στο <i>a</i>',
-    v2Label: 'Ένταση <i>q</i><sub>2</sub> στο <i>b</i>',
-    loadHint: 'Θετικά: P και q προς τα κάτω, M δεξιόστροφη. Με q₁ ≠ q₂ το φορτίο είναι τραπεζοειδές ή τριγωνικό. Ένα κλικ πάνω από τη δοκό επιλέγει το πλησιέστερο φορτίο, πάνω στη δοκό το τμήμα.',
-    eLabel: 'Μέτρο ελαστικότητας <i>E</i>',
-    iLabel: 'Ροπή αδρανείας <i>I</i>',
-    lblEI: 'Δυσκαμψία <i>EI</i> = <i>E</i>·<i>I</i>',
-    tg_shape: 'Ελαστική γραμμή',
-    tg_hatch: 'Γραμμοσκίαση',
-    btnFit: 'Αυτόματη κλίμακα',
-    fitHint: 'Οι κλίμακες των σχεδίων μένουν σταθερές όταν αλλάζουν τα φορτία, ώστε να φαίνεται πώς μεγαλώνουν ή μικραίνουν· όταν ένα σχέδιο φτάσει το πλήρες μέγεθος, μένει σε αυτό και αλλάζουν μόνο οι τιμές. Το κουμπί ξαναπροσαρμόζει τις κλίμακες.',
-    tg_theta: '<span>Διάγραμμα θ</span>',
-    capBeam: 'Δοκός, φορτία, ελαστική γραμμή και διαγράμματα',
-    lblShape: 'ελαστική γραμμή σε μεγέθυνση',
-    msgDeterminate: 'Στατικά ορισμένη δοκός: οι αντιδράσεις βγαίνουν από την ισορροπία.',
-    msgIndeterminate: 'Υπερστατική δοκός, βαθμού {n}: οι επιπλέον αντιδράσεις βγαίνουν από τις συνθήκες της ελαστικής γραμμής στις στηρίξεις.',
-    msgNoLoad: 'Χωρίς φόρτιση.',
-    msgYmax: 'Μέγιστο βέλος:',
-    msgClamped: 'Η τιμή περιορίστηκε στο επιτρεπτό εύρος.',
-    grpReactions: 'Αντιδράσεις',
-    grpExtremes: 'Μέγιστες τιμές',
-    grpCursor: 'Στη θέση x',
-    grpFormula: 'Τύποι',
-    lblTotal: 'Συνολικό φορτίο ΣP + ∫q:',
-    lblStiff: 'Δυσκαμψία',
-    nmV: 'κατακόρυφη αντίδραση (θετική προς τα πάνω)',
-    nmMsup: 'ροπή στη στήριξη, M* (θετική όταν εφελκύει την κάτω ίνα)',
-    nmYmax: 'μέγιστο βέλος κάμψης',
-    nmXmax: 'θέση του μεγίστου',
-    nmYmm: 'βέλος σε mm, με EI = E·I',
-    nmMmax: 'μέγιστη ροπή κάμψης, κατ’ απόλυτη τιμή',
-    nmX: 'θέση από το αριστερό άκρο',
-    nmM: 'ροπή κάμψης (θετική όταν εφελκύει την κάτω ίνα)',
-    nmQ: 'τέμνουσα δύναμη, Q = dM*/dx',
-    nmTh: 'κλίση της ελαστικής γραμμής, επί EI',
-    nmY: 'βέλος κάμψης, επί EI (θετικό προς τα κάτω)',
-    nmThRad: 'κλίση σε rad, με EI = E·I',
-    nmK: 'δυσκαμψία του τμήματος',
-    nmE: 'μέτρο ελαστικότητας',
-    nmI: 'ροπή αδρανείας της διατομής',
-    nmEI: 'δυσκαμψία αναφοράς',
-    fmlODE: 'Εξίσωση:',
-    fmlMac: 'Γενικευμένες συναρτήσεις:',
-    fmlPieces: 'Με διαφορετική δυσκαμψία ανά τμήμα η ολοκλήρωση γίνεται κατά τμήματα.',
-    fmlBC: 'Συνθήκες:',
-    fmlContinuity: 'κοινά y και y′ στα όρια των τμημάτων',
-    footer: 'Παραδοχές: Euler-Bernoulli, μικρές παραμορφώσεις, γραμμικά ελαστικό υλικό, ακλόνητες στηρίξεις. Άξονας y προς τα κάτω: EI y″ = −M*, με M* θετική όταν εφελκύει την κάτω ίνα. Τα διαγράμματα M*, θ και y σχεδιάζονται θετικά προς τα κάτω, όπως ο άξονας y. Η ελαστική γραμμή σχεδιάζεται σε μεγέθυνση. Η λύση είναι ακριβής: πολυώνυμα ανά διάστημα, χωρίς αριθμητική προσέγγιση. Μονάδες: m, kN, kNm, GPa, cm⁴.'
-  },
   en: {
     title: 'Elastic curve: slopes and deflections of a beam',
-    theme_navy: 'White and navy (default)',
+    theme_slate: 'Slate',
     theme_brick: 'Brick',
     theme_dark: 'Dark',
     theme_blueprint: 'Blueprint',
@@ -744,11 +681,176 @@ const I18N = {
     fmlPieces: 'With a different stiffness per segment, the integration goes segment by segment.',
     fmlBC: 'Conditions:',
     fmlContinuity: 'common y and y′ at the ends of the segments',
-    footer: 'Assumptions: Euler-Bernoulli, small deformations, linear elastic material, unyielding supports. The y axis points down: EI y″ = −M*, with M* positive when the bottom fibre is in tension. The diagrams of M*, θ and y are drawn positive downwards, as the y axis. The elastic curve is drawn magnified. The solution is exact: polynomials on every interval, with no numerical approximation. Units: m, kN, kNm, GPa, cm⁴.'
+    footer: '<b>Assumptions</b><br>Euler-Bernoulli, small deformations<br>Linear elastic material<br>Unyielding supports<br>The y axis points down: EI y″ = −M*<br>M* positive when the bottom fibre is in tension<br>M*, θ and y drawn positive downwards, as the y axis<br>Elastic curve drawn magnified<br>Exact solution: polynomials on every interval, no numerical approximation<br>Units: m, kN, kNm, GPa, cm⁴',
+    disclaimer: 'Teaching aid. Not intended for the design or assessment of real structures.'
+  },
+  us: {
+    title: 'Elastic curve: slopes and deflections of a beam',
+    theme_slate: 'Slate',
+    theme_brick: 'Brick',
+    theme_dark: 'Dark',
+    theme_blueprint: 'Blueprint',
+    course: 'Aristotelis E. Charalampakis · Department of Civil Engineering, University of West Attica',
+    grpSupports: 'Supports',
+    grpSegments: 'Segments of the beam',
+    grpLoads: 'Loads',
+    grpMaterial: 'Material and section',
+    grpShow: 'Display',
+    sup_ss: 'Simply supported',
+    sup_cl: 'Cantilever, fixed at the left',
+    sup_cr: 'Cantilever, fixed at the right',
+    sup_pc: 'Fixed and roller',
+    sup_pf: 'Pin and fixed',
+    sup_ff: 'Fixed at both ends',
+    nSegLabel: 'Number of segments',
+    segPick: 'Segment',
+    lLabel: 'Length <i>ℓ</i>',
+    kLabel: 'Stiffness',
+    segHint: 'Every segment has stiffness k·EI, e.g. 2EI, with EI = E·I from the material and section below.',
+    nLoadLabel: 'Number of loads',
+    loadPick: 'Load',
+    typePick: 'Type',
+    type_P: 'Force',
+    type_M: 'Couple',
+    type_q: 'Distributed',
+    aLabel: 'Position <i>a</i>',
+    aLabelQ: 'Start <i>a</i>',
+    bLabel: 'End <i>b</i>',
+    vLabelP: 'Force <i>P</i>',
+    vLabelM: 'Couple <i>M</i>',
+    vLabelQ: 'Intensity <i>q</i><sub>1</sub> at <i>a</i>',
+    v2Label: 'Intensity <i>q</i><sub>2</sub> at <i>b</i>',
+    loadHint: 'Positive: P and q downwards, M clockwise. With q₁ ≠ q₂ the load is trapezoidal or triangular. A click above the beam selects the nearest load, on the beam the segment.',
+    eLabel: 'Modulus of elasticity <i>E</i>',
+    iLabel: 'Moment of inertia <i>I</i>',
+    lblEI: 'Stiffness <i>EI</i> = <i>E</i>·<i>I</i>',
+    tg_shape: 'Elastic curve',
+    tg_hatch: 'Hatching',
+    btnFit: 'Automatic scale',
+    fitHint: 'The scales of the drawings stay fixed while the loads change, so you see them grow or shrink; once a drawing reaches its full size it stays there and only the values change. The button fits the scales again.',
+    tg_theta: '<span>Diagram of θ</span>',
+    capBeam: 'Beam, loads, elastic curve and diagrams',
+    lblShape: 'elastic curve, magnified',
+    msgDeterminate: 'Statically determinate beam: the reactions follow from equilibrium.',
+    msgIndeterminate: 'Statically indeterminate beam, degree {n}: the extra reactions follow from the conditions of the elastic curve at the supports.',
+    msgNoLoad: 'No load.',
+    msgYmax: 'Largest deflection:',
+    msgClamped: 'The value was limited to the allowed range.',
+    grpReactions: 'Reactions',
+    grpExtremes: 'Largest values',
+    grpCursor: 'At position x',
+    grpFormula: 'Formulas',
+    lblTotal: 'Total load ΣP + ∫q:',
+    lblStiff: 'Stiffness',
+    nmV: 'vertical reaction (positive upwards)',
+    nmMsup: 'moment at the support, M* (positive when the bottom fiber is in tension)',
+    nmYmax: 'largest deflection',
+    nmXmax: 'position of the maximum',
+    nmYmm: 'deflection in mm, with EI = E·I',
+    nmMmax: 'largest bending moment, in absolute value',
+    nmX: 'position from the left end',
+    nmM: 'bending moment (positive when the bottom fiber is in tension)',
+    nmQ: 'shear force, Q = dM*/dx',
+    nmTh: 'slope of the elastic curve, times EI',
+    nmY: 'deflection, times EI (positive downwards)',
+    nmThRad: 'slope in rad, with EI = E·I',
+    nmK: 'stiffness of the segment',
+    nmE: 'modulus of elasticity',
+    nmI: 'moment of inertia of the section',
+    nmEI: 'reference stiffness',
+    fmlODE: 'Equation:',
+    fmlMac: 'Generalized functions:',
+    fmlPieces: 'With a different stiffness per segment, the integration goes segment by segment.',
+    fmlBC: 'Conditions:',
+    fmlContinuity: 'common y and y′ at the ends of the segments',
+    footer: '<b>Assumptions</b><br>Euler-Bernoulli, small deformations<br>Linear elastic material<br>Unyielding supports<br>The y axis points down: EI y″ = −M*<br>M* positive when the bottom fiber is in tension<br>Positive moments plotted upwards<br>θ and y drawn positive downwards, as the y axis<br>Elastic curve drawn magnified<br>Exact solution: polynomials on every interval, no numerical approximation<br>Units: m, kN, kNm, GPa, cm⁴',
+    disclaimer: 'Teaching aid. Not intended for the design or assessment of real structures.'
+  },
+  el: {
+    title: 'Ελαστική γραμμή: κλίσεις και βέλη δοκού',
+    theme_slate: 'Γκρι μπλε',
+    theme_brick: 'Κεραμιδί',
+    theme_dark: 'Σκούρο',
+    theme_blueprint: 'Μπλε σχεδίου (blueprint)',
+    course: 'Αριστοτέλης Ε. Χαραλαμπάκης · Τμήμα Πολιτικών Μηχανικών, Πανεπιστήμιο Δυτικής Αττικής',
+    grpSupports: 'Στήριξη',
+    grpSegments: 'Τμήματα της δοκού',
+    grpLoads: 'Φορτία',
+    grpMaterial: 'Υλικό και διατομή',
+    grpShow: 'Εμφάνιση',
+    sup_ss: 'Αμφιέρειστη',
+    sup_cl: 'Πρόβολος, πάκτωση αριστερά',
+    sup_cr: 'Πρόβολος, πάκτωση δεξιά',
+    sup_pc: 'Πάκτωση και κύλιση',
+    sup_pf: 'Άρθρωση και πάκτωση',
+    sup_ff: 'Αμφίπακτη',
+    nSegLabel: 'Πλήθος τμημάτων',
+    segPick: 'Τμήμα',
+    lLabel: 'Μήκος <i>ℓ</i>',
+    kLabel: 'Δυσκαμψία',
+    segHint: 'Κάθε τμήμα έχει δυσκαμψία k·EI, π.χ. 2EI, με το EI = E·I από το υλικό και τη διατομή παρακάτω.',
+    nLoadLabel: 'Πλήθος φορτίων',
+    loadPick: 'Φορτίο',
+    typePick: 'Είδος',
+    type_P: 'Δύναμη',
+    type_M: 'Ροπή',
+    type_q: 'Κατανεμημένο',
+    aLabel: 'Θέση <i>a</i>',
+    aLabelQ: 'Αρχή <i>a</i>',
+    bLabel: 'Τέλος <i>b</i>',
+    vLabelP: 'Δύναμη <i>P</i>',
+    vLabelM: 'Ροπή <i>M</i>',
+    vLabelQ: 'Ένταση <i>q</i><sub>1</sub> στο <i>a</i>',
+    v2Label: 'Ένταση <i>q</i><sub>2</sub> στο <i>b</i>',
+    loadHint: 'Θετικά: P και q προς τα κάτω, M δεξιόστροφη. Με q₁ ≠ q₂ το φορτίο είναι τραπεζοειδές ή τριγωνικό. Ένα κλικ πάνω από τη δοκό επιλέγει το πλησιέστερο φορτίο, πάνω στη δοκό το τμήμα.',
+    eLabel: 'Μέτρο ελαστικότητας <i>E</i>',
+    iLabel: 'Ροπή αδρανείας <i>I</i>',
+    lblEI: 'Δυσκαμψία <i>EI</i> = <i>E</i>·<i>I</i>',
+    tg_shape: 'Ελαστική γραμμή',
+    tg_hatch: 'Γραμμοσκίαση',
+    btnFit: 'Αυτόματη κλίμακα',
+    fitHint: 'Οι κλίμακες των σχεδίων μένουν σταθερές όταν αλλάζουν τα φορτία, ώστε να φαίνεται πώς μεγαλώνουν ή μικραίνουν· όταν ένα σχέδιο φτάσει το πλήρες μέγεθος, μένει σε αυτό και αλλάζουν μόνο οι τιμές. Το κουμπί ξαναπροσαρμόζει τις κλίμακες.',
+    tg_theta: '<span>Διάγραμμα θ</span>',
+    capBeam: 'Δοκός, φορτία, ελαστική γραμμή και διαγράμματα',
+    lblShape: 'ελαστική γραμμή σε μεγέθυνση',
+    msgDeterminate: 'Στατικά ορισμένη δοκός: οι αντιδράσεις βγαίνουν από την ισορροπία.',
+    msgIndeterminate: 'Υπερστατική δοκός, βαθμού {n}: οι επιπλέον αντιδράσεις βγαίνουν από τις συνθήκες της ελαστικής γραμμής στις στηρίξεις.',
+    msgNoLoad: 'Χωρίς φόρτιση.',
+    msgYmax: 'Μέγιστο βέλος:',
+    msgClamped: 'Η τιμή περιορίστηκε στο επιτρεπτό εύρος.',
+    grpReactions: 'Αντιδράσεις',
+    grpExtremes: 'Μέγιστες τιμές',
+    grpCursor: 'Στη θέση x',
+    grpFormula: 'Τύποι',
+    lblTotal: 'Συνολικό φορτίο ΣP + ∫q:',
+    lblStiff: 'Δυσκαμψία',
+    nmV: 'κατακόρυφη αντίδραση (θετική προς τα πάνω)',
+    nmMsup: 'ροπή στη στήριξη, M* (θετική όταν εφελκύει την κάτω ίνα)',
+    nmYmax: 'μέγιστο βέλος κάμψης',
+    nmXmax: 'θέση του μεγίστου',
+    nmYmm: 'βέλος σε mm, με EI = E·I',
+    nmMmax: 'μέγιστη ροπή κάμψης, κατ’ απόλυτη τιμή',
+    nmX: 'θέση από το αριστερό άκρο',
+    nmM: 'ροπή κάμψης (θετική όταν εφελκύει την κάτω ίνα)',
+    nmQ: 'τέμνουσα δύναμη, Q = dM*/dx',
+    nmTh: 'κλίση της ελαστικής γραμμής, επί EI',
+    nmY: 'βέλος κάμψης, επί EI (θετικό προς τα κάτω)',
+    nmThRad: 'κλίση σε rad, με EI = E·I',
+    nmK: 'δυσκαμψία του τμήματος',
+    nmE: 'μέτρο ελαστικότητας',
+    nmI: 'ροπή αδρανείας της διατομής',
+    nmEI: 'δυσκαμψία αναφοράς',
+    fmlODE: 'Εξίσωση:',
+    fmlMac: 'Γενικευμένες συναρτήσεις:',
+    fmlPieces: 'Με διαφορετική δυσκαμψία ανά τμήμα η ολοκλήρωση γίνεται κατά τμήματα.',
+    fmlBC: 'Συνθήκες:',
+    fmlContinuity: 'κοινά y και y′ στα όρια των τμημάτων',
+    footer: '<b>Παραδοχές</b><br>Euler-Bernoulli, μικρές παραμορφώσεις<br>Γραμμικά ελαστικό υλικό<br>Ακλόνητες στηρίξεις<br>Άξονας y προς τα κάτω: EI y″ = −M*<br>M* θετική όταν εφελκύει την κάτω ίνα<br>Διαγράμματα M*, θ και y θετικά προς τα κάτω, όπως ο άξονας y<br>Ελαστική γραμμή σε μεγέθυνση<br>Ακριβής λύση: πολυώνυμα ανά διάστημα, χωρίς αριθμητική προσέγγιση<br>Μονάδες: m, kN, kNm, GPa, cm⁴',
+    disclaimer: 'Εκπαιδευτικό εργαλείο. Δεν συνιστάται για εκπόνηση μελετών ή έλεγχο πραγματικών κατασκευών.'
   },
   fr: {
     title: 'Déformée : rotations et flèches d’une poutre',
-    theme_navy: 'Blanc et bleu marine (par défaut)',
+    theme_slate: 'Ardoise',
     theme_brick: 'Brique',
     theme_dark: 'Sombre',
     theme_blueprint: 'Plan (blueprint)',
@@ -825,11 +927,12 @@ const I18N = {
     fmlPieces: 'Avec une rigidité différente par tronçon, l’intégration se fait tronçon par tronçon.',
     fmlBC: 'Conditions :',
     fmlContinuity: 'y et y′ communs aux limites des tronçons',
-    footer: 'Hypothèses : Euler-Bernoulli, petites déformations, matériau élastique linéaire, appuis fixes. L’axe y est dirigé vers le bas : EI y″ = −M*, avec M* positif quand la fibre inférieure est tendue. Les diagrammes de M*, θ et y sont dessinés positifs vers le bas, comme l’axe y. La déformée est dessinée amplifiée. La solution est exacte : des polynômes sur chaque intervalle, sans approximation numérique. Unités : m, kN, kNm, GPa, cm⁴.'
+    footer: '<b>Hypothèses</b><br>Euler-Bernoulli, petites déformations<br>Matériau élastique linéaire<br>Appuis fixes<br>Axe y dirigé vers le bas : EI y″ = −M*<br>M* positif quand la fibre inférieure est tendue<br>M*, θ et y positifs vers le bas, comme l’axe y<br>Déformée dessinée amplifiée<br>Solution exacte : polynômes sur chaque intervalle, sans approximation numérique<br>Unités : m, kN, kNm, GPa, cm⁴',
+    disclaimer: 'Outil pédagogique. Déconseillé pour le dimensionnement ou la vérification d’ouvrages réels.'
   },
   de: {
     title: 'Biegelinie: Neigungen und Durchbiegungen eines Balkens',
-    theme_navy: 'Weiß und Marineblau (Standard)',
+    theme_slate: 'Schiefergrau',
     theme_brick: 'Ziegelrot',
     theme_dark: 'Dunkel',
     theme_blueprint: 'Blaupause',
@@ -906,11 +1009,12 @@ const I18N = {
     fmlPieces: 'Bei unterschiedlicher Steifigkeit je Abschnitt wird abschnittsweise integriert.',
     fmlBC: 'Bedingungen:',
     fmlContinuity: 'gleiche y und y′ an den Abschnittsgrenzen',
-    footer: 'Annahmen: Euler-Bernoulli, kleine Verformungen, linear-elastischer Werkstoff, unverschiebliche Lager. Die y-Achse zeigt nach unten: EI y″ = −M*, mit M* positiv, wenn die untere Faser gezogen wird. Die Verläufe von M*, θ und y sind positiv nach unten gezeichnet, wie die y-Achse. Die Biegelinie ist vergrößert gezeichnet. Die Lösung ist exakt: Polynome auf jedem Intervall, ohne numerische Näherung. Einheiten: m, kN, kNm, GPa, cm⁴.'
+    footer: '<b>Annahmen</b><br>Euler-Bernoulli, kleine Verformungen<br>Linear-elastischer Werkstoff<br>Unverschiebliche Lager<br>Die y-Achse zeigt nach unten: EI y″ = −M*<br>M* positiv, wenn die untere Faser gezogen wird<br>M*, θ und y positiv nach unten, wie die y-Achse<br>Biegelinie vergrößert gezeichnet<br>Exakte Lösung: Polynome auf jedem Intervall, ohne numerische Näherung<br>Einheiten: m, kN, kNm, GPa, cm⁴',
+    disclaimer: 'Lehrmittel. Nicht empfohlen für die Bemessung oder Überprüfung realer Tragwerke.'
   },
   es: {
     title: 'Elástica: giros y flechas de una viga',
-    theme_navy: 'Blanco y azul marino (predeterminado)',
+    theme_slate: 'Pizarra',
     theme_brick: 'Ladrillo',
     theme_dark: 'Oscuro',
     theme_blueprint: 'Plano (blueprint)',
@@ -987,13 +1091,424 @@ const I18N = {
     fmlPieces: 'Con distinta rigidez por tramo, la integración se hace tramo a tramo.',
     fmlBC: 'Condiciones:',
     fmlContinuity: 'y e y′ comunes en los límites de los tramos',
-    footer: 'Hipótesis: Euler-Bernoulli, pequeñas deformaciones, material elástico lineal, apoyos fijos. El eje y apunta hacia abajo: EI y″ = −M*, con M* positivo cuando tracciona la fibra inferior. Los diagramas de M*, de θ y de y se dibujan positivos hacia abajo, como el eje y. La elástica se dibuja ampliada. La solución es exacta: polinomios en cada intervalo, sin aproximación numérica. Unidades: m, kN, kNm, GPa, cm⁴.'
+    footer: '<b>Hipótesis</b><br>Euler-Bernoulli, pequeñas deformaciones<br>Material elástico lineal<br>Apoyos fijos<br>El eje y apunta hacia abajo: EI y″ = −M*<br>M* positivo cuando tracciona la fibra inferior<br>M*, θ e y positivos hacia abajo, como el eje y<br>Elástica dibujada ampliada<br>Solución exacta: polinomios en cada intervalo, sin aproximación numérica<br>Unidades: m, kN, kNm, GPa, cm⁴',
+    disclaimer: 'Herramienta didáctica. No se recomienda para el cálculo o la comprobación de estructuras reales.'
+  },
+  it: {
+    title: 'Linea elastica: rotazioni e abbassamenti di una trave',
+    theme_slate: 'Ardesia',
+    theme_brick: 'Mattone',
+    theme_dark: 'Scuro',
+    theme_blueprint: 'Cianografia (blueprint)',
+    course: 'Aristotelis E. Charalampakis · Dipartimento di Ingegneria Civile, Università dell’Attica Occidentale',
+    grpSupports: 'Vincoli',
+    grpSegments: 'Tratti della trave',
+    grpLoads: 'Carichi',
+    grpMaterial: 'Materiale e sezione',
+    grpShow: 'Visualizzazione',
+    sup_ss: 'Semplicemente appoggiata',
+    sup_cl: 'Mensola, incastrata a sinistra',
+    sup_cr: 'Mensola, incastrata a destra',
+    sup_pc: 'Incastro e carrello',
+    sup_pf: 'Cerniera e incastro',
+    sup_ff: 'Doppiamente incastrata',
+    nSegLabel: 'Numero di tratti',
+    segPick: 'Tratto',
+    lLabel: 'Lunghezza <i>ℓ</i>',
+    kLabel: 'Rigidezza',
+    segHint: 'Ogni tratto ha rigidezza k·EI, ad es. 2EI, con EI = E·I dal materiale e dalla sezione qui sotto.',
+    nLoadLabel: 'Numero di carichi',
+    loadPick: 'Carico',
+    typePick: 'Tipo',
+    type_P: 'Forza',
+    type_M: 'Coppia',
+    type_q: 'Distribuito',
+    aLabel: 'Posizione <i>a</i>',
+    aLabelQ: 'Inizio <i>a</i>',
+    bLabel: 'Fine <i>b</i>',
+    vLabelP: 'Forza <i>P</i>',
+    vLabelM: 'Coppia <i>M</i>',
+    vLabelQ: 'Intensità <i>q</i><sub>1</sub> in <i>a</i>',
+    v2Label: 'Intensità <i>q</i><sub>2</sub> in <i>b</i>',
+    loadHint: 'Positivi: P e q verso il basso, M in senso orario. Con q₁ ≠ q₂ il carico è trapezoidale o triangolare. Un clic sopra la trave seleziona il carico più vicino, sulla trave il tratto.',
+    eLabel: 'Modulo di elasticità <i>E</i>',
+    iLabel: 'Momento d’inerzia <i>I</i>',
+    lblEI: 'Rigidezza <i>EI</i> = <i>E</i>·<i>I</i>',
+    tg_shape: 'Linea elastica',
+    tg_hatch: 'Tratteggio',
+    btnFit: 'Scala automatica',
+    fitHint: 'Le scale dei disegni restano fisse quando cambiano i carichi, così si vede come crescono o diminuiscono; quando un disegno raggiunge la dimensione massima vi rimane e cambiano solo i valori. Il pulsante riadatta le scale.',
+    tg_theta: '<span>Diagramma di θ</span>',
+    capBeam: 'Trave, carichi, linea elastica e diagrammi',
+    lblShape: 'linea elastica amplificata',
+    msgDeterminate: 'Trave isostatica: le reazioni si ricavano dall’equilibrio.',
+    msgIndeterminate: 'Trave iperstatica di grado {n}: le reazioni sovrabbondanti si ricavano dalle condizioni della linea elastica ai vincoli.',
+    msgNoLoad: 'Nessun carico.',
+    msgYmax: 'Abbassamento massimo:',
+    msgClamped: 'Il valore è stato limitato all’intervallo ammesso.',
+    grpReactions: 'Reazioni vincolari',
+    grpExtremes: 'Valori massimi',
+    grpCursor: 'Nella posizione x',
+    grpFormula: 'Formule',
+    lblTotal: 'Carico totale ΣP + ∫q:',
+    lblStiff: 'Rigidezza',
+    nmV: 'reazione verticale (positiva verso l’alto)',
+    nmMsup: 'momento al vincolo, M* (positivo quando tende la fibra inferiore)',
+    nmYmax: 'abbassamento massimo',
+    nmXmax: 'posizione del massimo',
+    nmYmm: 'abbassamento in mm, con EI = E·I',
+    nmMmax: 'momento flettente massimo, in valore assoluto',
+    nmX: 'posizione dall’estremo sinistro',
+    nmM: 'momento flettente (positivo quando tende la fibra inferiore)',
+    nmQ: 'taglio, Q = dM*/dx',
+    nmTh: 'rotazione della linea elastica, moltiplicata per EI',
+    nmY: 'abbassamento, moltiplicato per EI (positivo verso il basso)',
+    nmThRad: 'rotazione in rad, con EI = E·I',
+    nmK: 'rigidezza del tratto',
+    nmE: 'modulo di elasticità',
+    nmI: 'momento d’inerzia della sezione',
+    nmEI: 'rigidezza di riferimento',
+    fmlODE: 'Equazione:',
+    fmlMac: 'Funzioni generalizzate:',
+    fmlPieces: 'Con rigidezza diversa per tratto, l’integrazione procede tratto per tratto.',
+    fmlBC: 'Condizioni:',
+    fmlContinuity: 'y e y′ comuni ai confini dei tratti',
+    footer: '<b>Ipotesi</b><br>Euler-Bernoulli, piccole deformazioni<br>Materiale elastico lineare<br>Vincoli rigidi<br>L’asse y è rivolto verso il basso: EI y″ = −M*<br>M* positivo quando tende la fibra inferiore<br>M*, θ e y positivi verso il basso, come l’asse y<br>Linea elastica disegnata amplificata<br>Soluzione esatta: polinomi su ogni intervallo, senza approssimazione numerica<br>Unità: m, kN, kNm, GPa, cm⁴',
+    disclaimer: 'Strumento didattico. Sconsigliato per la progettazione o la verifica di strutture reali.'
+  },
+  ru: {
+    title: 'Упругая линия: углы поворота и прогибы балки',
+    theme_slate: 'Сланцевая',
+    theme_brick: 'Кирпичная',
+    theme_dark: 'Тёмная',
+    theme_blueprint: 'Синька (blueprint)',
+    course: 'Aristotelis E. Charalampakis · Факультет гражданского строительства, Университет Западной Аттики',
+    grpSupports: 'Опоры',
+    grpSegments: 'Участки балки',
+    grpLoads: 'Нагрузки',
+    grpMaterial: 'Материал и сечение',
+    grpShow: 'Отображение',
+    sup_ss: 'Шарнирно опёртая',
+    sup_cl: 'Консоль, заделка слева',
+    sup_cr: 'Консоль, заделка справа',
+    sup_pc: 'Заделка и подвижная опора',
+    sup_pf: 'Шарнир и заделка',
+    sup_ff: 'Две заделки',
+    nSegLabel: 'Число участков',
+    segPick: 'Участок',
+    lLabel: 'Длина <i>ℓ</i>',
+    kLabel: 'Жёсткость',
+    segHint: 'Каждый участок имеет жёсткость k·EI, напр. 2EI, где EI = E·I по материалу и сечению ниже.',
+    nLoadLabel: 'Число нагрузок',
+    loadPick: 'Нагрузка',
+    typePick: 'Вид',
+    type_P: 'Сила',
+    type_M: 'Момент',
+    type_q: 'Распределённая',
+    aLabel: 'Положение <i>a</i>',
+    aLabelQ: 'Начало <i>a</i>',
+    bLabel: 'Конец <i>b</i>',
+    vLabelP: 'Сила <i>P</i>',
+    vLabelM: 'Момент <i>M</i>',
+    vLabelQ: 'Интенсивность <i>q</i><sub>1</sub> в <i>a</i>',
+    v2Label: 'Интенсивность <i>q</i><sub>2</sub> в <i>b</i>',
+    loadHint: 'Положительные: P и q вниз, M по часовой стрелке. При q₁ ≠ q₂ нагрузка трапециевидная или треугольная. Щелчок над балкой выбирает ближайшую нагрузку, щелчок по балке выбирает участок.',
+    eLabel: 'Модуль упругости <i>E</i>',
+    iLabel: 'Момент инерции <i>I</i>',
+    lblEI: 'Жёсткость <i>EI</i> = <i>E</i>·<i>I</i>',
+    tg_shape: 'Упругая линия',
+    tg_hatch: 'Штриховка',
+    btnFit: 'Автомасштаб',
+    fitHint: 'Масштабы чертежей не меняются при изменении нагрузок, чтобы было видно, как они растут или уменьшаются; когда чертёж достигает полного размера, он остаётся таким и меняются только значения. Кнопка заново подбирает масштабы.',
+    tg_theta: '<span>Эпюра θ</span>',
+    capBeam: 'Балка, нагрузки, упругая линия и эпюры',
+    lblShape: 'упругая линия в увеличенном масштабе',
+    msgDeterminate: 'Статически определимая балка: реакции находятся из уравнений равновесия.',
+    msgIndeterminate: 'Статически неопределимая балка, степень {n}: лишние реакции находятся из условий для упругой линии на опорах.',
+    msgNoLoad: 'Нагрузки нет.',
+    msgYmax: 'Наибольший прогиб:',
+    msgClamped: 'Значение ограничено допустимым диапазоном.',
+    grpReactions: 'Опорные реакции',
+    grpExtremes: 'Наибольшие значения',
+    grpCursor: 'В сечении x',
+    grpFormula: 'Формулы',
+    lblTotal: 'Полная нагрузка ΣP + ∫q:',
+    lblStiff: 'Жёсткость',
+    nmV: 'вертикальная реакция (положительна вверх)',
+    nmMsup: 'момент на опоре, M* (положителен, когда растянуто нижнее волокно)',
+    nmYmax: 'наибольший прогиб',
+    nmXmax: 'положение максимума',
+    nmYmm: 'прогиб в mm при EI = E·I',
+    nmMmax: 'наибольший изгибающий момент по абсолютной величине',
+    nmX: 'расстояние от левого конца',
+    nmM: 'изгибающий момент (положителен, когда растянуто нижнее волокно)',
+    nmQ: 'поперечная сила, Q = dM*/dx',
+    nmTh: 'угол поворота сечения, умноженный на EI',
+    nmY: 'прогиб, умноженный на EI (положителен вниз)',
+    nmThRad: 'угол поворота в rad при EI = E·I',
+    nmK: 'жёсткость участка',
+    nmE: 'модуль упругости',
+    nmI: 'момент инерции сечения',
+    nmEI: 'базовая жёсткость',
+    fmlODE: 'Уравнение:',
+    fmlMac: 'Обобщённые функции:',
+    fmlPieces: 'При разной жёсткости участков интегрирование выполняется по участкам.',
+    fmlBC: 'Условия:',
+    fmlContinuity: 'равные y и y′ на границах участков',
+    footer: '<b>Допущения</b><br>Теория Эйлера–Бернулли, малые деформации<br>Линейно-упругий материал<br>Несмещаемые опоры<br>Ось y направлена вниз: EI y″ = −M*<br>M* положителен, когда растянуто нижнее волокно<br>M*, θ и y откладываются положительными вниз, как ось y<br>Упругая линия показана в увеличенном масштабе<br>Точное решение: полиномы на каждом участке, без численного приближения<br>Единицы: m, kN, kNm, GPa, cm⁴',
+    disclaimer: 'Учебное пособие. Не рекомендуется для проектирования или проверки реальных конструкций.'
+  },
+  zh: {
+    title: '挠曲线：梁的转角与挠度',
+    theme_slate: '石板蓝',
+    theme_brick: '砖红',
+    theme_dark: '深色',
+    theme_blueprint: '蓝图',
+    course: 'Aristotelis E. Charalampakis · 西阿提卡大学土木工程系',
+    grpSupports: '支承',
+    grpSegments: '梁段',
+    grpLoads: '荷载',
+    grpMaterial: '材料与截面',
+    grpShow: '显示',
+    sup_ss: '简支梁',
+    sup_cl: '左端固定悬臂梁',
+    sup_cr: '右端固定悬臂梁',
+    sup_pc: '左固定右滚动',
+    sup_pf: '左铰支右固定',
+    sup_ff: '两端固定',
+    nSegLabel: '梁段数',
+    segPick: '梁段',
+    lLabel: '长度 <i>ℓ</i>',
+    kLabel: '刚度',
+    segHint: '每段的刚度为 k·EI，例如 2EI，其中 EI = E·I 由下方的材料与截面确定。',
+    nLoadLabel: '荷载数',
+    loadPick: '荷载',
+    typePick: '类型',
+    type_P: '集中力',
+    type_M: '力偶',
+    type_q: '分布荷载',
+    aLabel: '位置 <i>a</i>',
+    aLabelQ: '起点 <i>a</i>',
+    bLabel: '终点 <i>b</i>',
+    vLabelP: '集中力 <i>P</i>',
+    vLabelM: '力偶矩 <i>M</i>',
+    vLabelQ: '<i>a</i> 处集度 <i>q</i><sub>1</sub>',
+    v2Label: '<i>b</i> 处集度 <i>q</i><sub>2</sub>',
+    loadHint: '正向：P 和 q 向下，M 顺时针。q₁ ≠ q₂ 时为梯形或三角形荷载。在梁上方单击选择最近的荷载，在梁上单击选择梁段。',
+    eLabel: '弹性模量 <i>E</i>',
+    iLabel: '惯性矩 <i>I</i>',
+    lblEI: '抗弯刚度 <i>EI</i> = <i>E</i>·<i>I</i>',
+    tg_shape: '挠曲线',
+    tg_hatch: '阴影线',
+    btnFit: '自动比例',
+    fitHint: '荷载变化时图形比例保持不变，以便看出其增大或减小；图形达到满幅后保持该大小，只有数值变化。此按钮重新调整比例。',
+    tg_theta: '<span>θ 图</span>',
+    capBeam: '梁、荷载、挠曲线与 M*、θ、y 图',
+    lblShape: '挠曲线（放大）',
+    msgDeterminate: '静定梁：支座反力由平衡条件求得。',
+    msgIndeterminate: '{n} 次超静定梁：多余反力由支座处挠曲线的条件求得。',
+    msgNoLoad: '无荷载。',
+    msgYmax: '最大挠度：',
+    msgClamped: '数值已限制在允许范围内。',
+    grpReactions: '支座反力',
+    grpExtremes: '最大值',
+    grpCursor: '位置 x 处',
+    grpFormula: '公式',
+    lblTotal: '总荷载 ΣP + ∫q：',
+    lblStiff: '刚度',
+    nmV: '竖向反力（向上为正）',
+    nmMsup: '支座弯矩 M*（下侧纤维受拉为正）',
+    nmYmax: '最大挠度',
+    nmXmax: '最大值位置',
+    nmYmm: '挠度（mm），取 EI = E·I',
+    nmMmax: '最大弯矩（绝对值）',
+    nmX: '距左端的位置',
+    nmM: '弯矩（下侧纤维受拉为正）',
+    nmQ: '剪力，Q = dM*/dx',
+    nmTh: '截面转角乘以 EI',
+    nmY: '挠度乘以 EI（向下为正）',
+    nmThRad: '转角（rad），取 EI = E·I',
+    nmK: '梁段刚度',
+    nmE: '弹性模量',
+    nmI: '截面惯性矩',
+    nmEI: '参考刚度',
+    fmlODE: '方程：',
+    fmlMac: '奇异函数：',
+    fmlPieces: '各段刚度不同时，逐段积分。',
+    fmlBC: '条件：',
+    fmlContinuity: '各段交界处 y 与 y′ 连续',
+    footer: '<b>基本假定</b><br>欧拉–伯努利梁理论，小变形<br>线弹性材料<br>支座无位移<br>y 轴向下：EI y″ = −M*<br>下侧纤维受拉时 M* 为正<br>M*、θ、y 图以向下为正，与 y 轴一致<br>挠曲线按放大比例绘制<br>精确解：各区间为多项式，无数值近似<br>单位：m, kN, kNm, GPa, cm⁴',
+    disclaimer: '教学工具。不建议用于实际结构的设计或验算。'
+  },
+  ko: {
+    title: '탄성곡선: 보의 처짐각과 처짐',
+    theme_slate: '슬레이트',
+    theme_brick: '벽돌',
+    theme_dark: '다크',
+    theme_blueprint: '청사진',
+    course: 'Aristotelis E. Charalampakis · 서아티카 대학교 토목공학과',
+    grpSupports: '지점 조건',
+    grpSegments: '보의 구간',
+    grpLoads: '하중',
+    grpMaterial: '재료와 단면',
+    grpShow: '표시',
+    sup_ss: '단순보',
+    sup_cl: '캔틸레버 (왼쪽 고정)',
+    sup_cr: '캔틸레버 (오른쪽 고정)',
+    sup_pc: '고정-롤러',
+    sup_pf: '힌지-고정',
+    sup_ff: '양단 고정',
+    nSegLabel: '구간 수',
+    segPick: '구간',
+    lLabel: '길이 <i>ℓ</i>',
+    kLabel: '강성',
+    segHint: '각 구간의 강성은 k·EI(예: 2EI)이며, EI = E·I는 아래의 재료와 단면에서 구합니다.',
+    nLoadLabel: '하중 수',
+    loadPick: '하중',
+    typePick: '종류',
+    type_P: '집중하중',
+    type_M: '우력',
+    type_q: '분포하중',
+    aLabel: '위치 <i>a</i>',
+    aLabelQ: '시작점 <i>a</i>',
+    bLabel: '끝점 <i>b</i>',
+    vLabelP: '집중하중 <i>P</i>',
+    vLabelM: '우력 모멘트 <i>M</i>',
+    vLabelQ: '<i>a</i>에서의 강도 <i>q</i><sub>1</sub>',
+    v2Label: '<i>b</i>에서의 강도 <i>q</i><sub>2</sub>',
+    loadHint: '양의 방향: P와 q는 아래쪽, M은 시계 방향. q₁ ≠ q₂이면 사다리꼴 또는 삼각형 분포하중입니다. 보 위쪽을 클릭하면 가장 가까운 하중을, 보 자체를 클릭하면 구간을 선택합니다.',
+    eLabel: '탄성계수 <i>E</i>',
+    iLabel: '단면2차모멘트 <i>I</i>',
+    lblEI: '휨강성 <i>EI</i> = <i>E</i>·<i>I</i>',
+    tg_shape: '탄성곡선',
+    tg_hatch: '해칭',
+    btnFit: '자동 축척',
+    fitHint: '하중을 바꾸어도 그림의 축척은 고정되어 그림이 커지거나 작아지는 것을 볼 수 있습니다. 그림이 최대 크기에 이르면 그대로 유지되고 값만 바뀝니다. 이 버튼은 축척을 다시 맞춥니다.',
+    tg_theta: '<span>θ 선도</span>',
+    capBeam: '보, 하중, 탄성곡선과 M*, θ, y 선도',
+    lblShape: '탄성곡선 (확대)',
+    msgDeterminate: '정정보: 반력은 평형 조건으로 구합니다.',
+    msgIndeterminate: '{n}차 부정정보: 여분의 반력은 지점에서의 탄성곡선 조건으로 구합니다.',
+    msgNoLoad: '하중 없음.',
+    msgYmax: '최대 처짐:',
+    msgClamped: '값을 허용 범위 안으로 제한했습니다.',
+    grpReactions: '반력',
+    grpExtremes: '최댓값',
+    grpCursor: '위치 x에서',
+    grpFormula: '식',
+    lblTotal: '전체 하중 ΣP + ∫q:',
+    lblStiff: '강성',
+    nmV: '연직 반력 (위쪽이 양)',
+    nmMsup: '지점의 휨모멘트 M* (아래 섬유가 인장일 때 양)',
+    nmYmax: '최대 처짐',
+    nmXmax: '최댓값의 위치',
+    nmYmm: '처짐 (mm), EI = E·I',
+    nmMmax: '휨모멘트의 최댓값 (절댓값)',
+    nmX: '왼쪽 끝에서의 위치',
+    nmM: '휨모멘트 (아래 섬유가 인장일 때 양)',
+    nmQ: '전단력, Q = dM*/dx',
+    nmTh: '처짐각 × EI',
+    nmY: '처짐 × EI (아래쪽이 양)',
+    nmThRad: '처짐각 (rad), EI = E·I',
+    nmK: '구간의 강성',
+    nmE: '탄성계수',
+    nmI: '단면의 단면2차모멘트',
+    nmEI: '기준 강성',
+    fmlODE: '방정식:',
+    fmlMac: '특이함수:',
+    fmlPieces: '구간마다 강성이 다르면 구간별로 적분합니다.',
+    fmlBC: '조건:',
+    fmlContinuity: '구간 경계에서 y와 y′가 연속',
+    footer: '<b>가정</b><br>오일러-베르누이 보, 미소 변형<br>선형 탄성 재료<br>지점은 움직이지 않음<br>y축은 아래쪽: EI y″ = −M*<br>아래 섬유가 인장일 때 M*가 양<br>M*, θ, y는 y축과 같이 아래쪽을 양으로 그림<br>탄성곡선은 확대하여 그림<br>엄밀해: 각 구간에서 다항식, 수치 근사 없음<br>단위: m, kN, kNm, GPa, cm⁴',
+    disclaimer: '교육용 도구입니다. 실제 구조물의 설계나 검토에는 권장되지 않습니다.'
+  },
+  ja: {
+    title: '弾性曲線：はりのたわみ角とたわみ',
+    theme_slate: 'スレート',
+    theme_brick: 'れんが',
+    theme_dark: 'ダーク',
+    theme_blueprint: '青図（ブループリント）',
+    course: 'Aristotelis E. Charalampakis · 西アッティカ大学 土木工学科',
+    grpSupports: '支持条件',
+    grpSegments: 'はりの区間',
+    grpLoads: '荷重',
+    grpMaterial: '材料と断面',
+    grpShow: '表示',
+    sup_ss: '単純支持',
+    sup_cl: '片持ばり（左端固定）',
+    sup_cr: '片持ばり（右端固定）',
+    sup_pc: '固定・ローラー',
+    sup_pf: 'ピン・固定',
+    sup_ff: '両端固定',
+    nSegLabel: '区間数',
+    segPick: '区間',
+    lLabel: '長さ <i>ℓ</i>',
+    kLabel: '剛性',
+    segHint: '各区間の剛性は k·EI（例：2EI）で、EI = E·I は下の材料と断面から求めます。',
+    nLoadLabel: '荷重数',
+    loadPick: '荷重',
+    typePick: '種類',
+    type_P: '集中荷重',
+    type_M: '偶力',
+    type_q: '分布荷重',
+    aLabel: '位置 <i>a</i>',
+    aLabelQ: '始点 <i>a</i>',
+    bLabel: '終点 <i>b</i>',
+    vLabelP: '集中荷重 <i>P</i>',
+    vLabelM: '偶力モーメント <i>M</i>',
+    vLabelQ: '<i>a</i> における強度 <i>q</i><sub>1</sub>',
+    v2Label: '<i>b</i> における強度 <i>q</i><sub>2</sub>',
+    loadHint: '正の向き：P と q は下向き、M は時計回り。q₁ ≠ q₂ のときは台形または三角形の分布荷重。はりの上方をクリックすると最も近い荷重を、はり自体をクリックすると区間を選択します。',
+    eLabel: 'ヤング係数 <i>E</i>',
+    iLabel: '断面二次モーメント <i>I</i>',
+    lblEI: '曲げ剛性 <i>EI</i> = <i>E</i>·<i>I</i>',
+    tg_shape: '弾性曲線',
+    tg_hatch: 'ハッチング',
+    btnFit: '自動スケール',
+    fitHint: '荷重を変えても図のスケールは固定され、図が大きくなったり小さくなったりする様子が分かります。図が最大の大きさに達するとそのまま保たれ、数値だけが変わります。このボタンでスケールを再調整します。',
+    tg_theta: '<span>θ 図</span>',
+    capBeam: 'はり、荷重、弾性曲線と M*、θ、y 図',
+    lblShape: '弾性曲線（拡大表示）',
+    msgDeterminate: '静定ばり：反力はつり合い条件から求まります。',
+    msgIndeterminate: '{n} 次不静定ばり：余剰反力は支点における弾性曲線の条件から求まります。',
+    msgNoLoad: '荷重なし。',
+    msgYmax: '最大たわみ：',
+    msgClamped: '値を許容範囲内に制限しました。',
+    grpReactions: '反力',
+    grpExtremes: '最大値',
+    grpCursor: '位置 x において',
+    grpFormula: '式',
+    lblTotal: '全荷重 ΣP + ∫q：',
+    lblStiff: '剛性',
+    nmV: '鉛直反力（上向きを正）',
+    nmMsup: '支点の曲げモーメント M*（下縁が引張のとき正）',
+    nmYmax: '最大たわみ',
+    nmXmax: '最大値の位置',
+    nmYmm: 'たわみ（mm）、EI = E·I',
+    nmMmax: '曲げモーメントの最大値（絶対値）',
+    nmX: '左端からの位置',
+    nmM: '曲げモーメント（下縁が引張のとき正）',
+    nmQ: 'せん断力、Q = dM*/dx',
+    nmTh: 'たわみ角 × EI',
+    nmY: 'たわみ × EI（下向きを正）',
+    nmThRad: 'たわみ角（rad）、EI = E·I',
+    nmK: '区間の剛性',
+    nmE: 'ヤング係数',
+    nmI: '断面の断面二次モーメント',
+    nmEI: '基準剛性',
+    fmlODE: '方程式：',
+    fmlMac: '特異関数：',
+    fmlPieces: '区間ごとに剛性が異なる場合は、区間ごとに積分します。',
+    fmlBC: '条件：',
+    fmlContinuity: '区間の境界で y と y′ が連続',
+    footer: '<b>仮定</b><br>オイラー・ベルヌーイばり、微小変形<br>線形弾性材料<br>支点は移動しない<br>y 軸は下向き：EI y″ = −M*<br>下縁が引張のとき M* を正<br>M*、θ、y は y 軸と同じく下向きを正として描く<br>弾性曲線は拡大して描く<br>厳密解：各区間で多項式、数値近似なし<br>単位：m, kN, kNm, GPa, cm⁴',
+    disclaimer: '教育用ツールです。実際の構造物の設計や照査には推奨されません。'
   }
 };
 
 
 // Languages of the interface, in the order of their buttons
-const LANGS = ['en', 'el', 'fr', 'de', 'es'];
+const LANGS = ['en', 'us', 'el', 'fr', 'de', 'es', 'it', 'ru', 'zh', 'ko', 'ja'];
 function niceCeil(v) {
 
   const step = v < 5 ? 0.25 : v < 20 ? 0.5 : v < 100 ? 1 : 5;
@@ -1403,89 +1918,67 @@ function arrowMarker(id, color, size) {
   return `<marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="${size}" markerHeight="${size}" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="${color}"/></marker>`;
 }
 
-// Diverging colours: compression blue, tension orange, neutral grey midpoint
+// Colours of the drawings by role, the same in all the strength of materials apps. The
+// diagrams of M*, θ and y and the elastic curve are single-quantity diagrams: primary line and
+// primary fill, whatever their sign. Loads, reactions and the beam are ink; the cut x is strong.
 const COLOR = {
-  ink: '#1d2733',
-  muted: '#5f6b78',
-  navy: '#084168',
-  sky: '#009bd9',
-  comp: [42, 120, 214],
-  tens: [235, 104, 52],
-  neutral: [240, 239, 236],
-  compDark: '#1c5cab',
-  tensDark: '#b4501f',
-  kernel: '#8a6500',
-  kernelFill: 'rgba(242, 193, 78, 0.38)',
-  na: '#7b2d8e',
-  dim: '#4f5d6b',
-  axis: '#9aa8b5',
-  zero: '#6b6f75',
-  dd: '#33383e',
-  paper: '#ffffff',         // fill of small circles and marks
-  sectionFill: '#e9eef3',   // the section without the stress colours
-  solidBase: '#dbe4ec',     // base of the stress solid
-  inactive: '#e3e7eb',      // inactive zone on the section
-  hatch: '#8b939c',         // hatching of the inactive zone
-  inactiveSolid: '#7d8792', // inactive zone on the base of the solid
-  icon: '#7fa6c4',          // fill of the section icons
-  compArrow: '#3d4752'      // components of a moment vector
+  primary: '#2f5d8a',       // line, arrows and values of the diagrams and of the elastic curve
+  primaryFill: '#c3cedb',   // fill of the diagrams, the support icons
+  strong: '#1f3f5f',        // the cut x, the selected segment, headings
+  neutral: '#e3e8ee',       // the beam without stresses
+  ink: '#1f2933',           // loads, reactions, supports, the beam outline
+  dim: '#4a5562',           // dimensions
+  guide: '#9aa7b5',         // helper lines at the nodes
+  paper: '#ffffff'          // fill of small circles and marks
 };
 
-// Colour themes, chosen with the round buttons at the top right. 'navy' is the default: white
-// panels and the colours of UniWA. The others follow the apps of the Structural Playground
-// (brick, dark, blueprint). A theme gives the CSS variables of the page (css) and the colours
-// of the drawings (svg, over the default ones). Compression stays blue and tension orange.
+// Colour themes, chosen with the round buttons at the top right, the same four as in all the
+// apps of the Structural Playground (slate, brick, dark, blueprint). 'slate' is the default and
+// its values are the defaults of the CSS and of COLOR. A theme gives the CSS variables of the
+// page (css) and the colours of the drawings (svg, over the default ones).
 const COLOR_DEFAULT = Object.assign({}, COLOR);
 
 const THEMES = {
-  navy: { css: {}, svg: {} },
+  slate: { css: {}, svg: {} },
   brick: {
     css: {
       '--page': '#fbf8f3', '--panel': '#ffffff', '--header': '#ffffff', '--ink': '#2b2421', '--muted': '#7a6c64',
-      '--navy': '#8a3420', '--sky': '#d08b5b', '--line': '#e4d6ca', '--btn-border': '#cdb9aa', '--input-border': '#cdb9aa',
-      '--hover': '#f3ede6', '--info-bg': '#f3ede6', '--comp-bg': '#edf1f7', '--mixed-bg': '#fbeee6', '--edge-bg': '#f8f1e0'
+      '--head': '#6e2a1c', '--navy': '#9c3b26', '--sky': '#d08b5b', '--line': '#e4d6ca', '--btn-border': '#cdb9aa',
+      '--input-border': '#cdb9aa', '--hover': '#f3ede6', '--info-bg': '#f3ede6', '--dim': '#5b4d45'
     },
     svg: {
-      ink: '#2b2421', muted: '#7a6c64', navy: '#8a3420', sky: '#d08b5b', neutral: [244, 238, 231], dim: '#5b4d45',
-      axis: '#b8a497', sectionFill: '#efe6dd', solidBase: '#e8ddd2', icon: '#d6a58c', compArrow: '#4a3d36'
+      primary: '#9c3b26', primaryFill: '#e3c2ab', strong: '#6e2a1c', neutral: '#f0e2d6', ink: '#2b2421',
+      dim: '#5b4d45', guide: '#b8a497'
     }
   },
   dark: {
     css: {
       'color-scheme': 'dark', '--page': '#16181c', '--panel': '#1f2227', '--header': '#1f2227', '--ink': '#e6e9ee',
-      '--muted': '#9aa3ad', '--navy': '#9cc4ee', '--sky': '#5b9bd5', '--line': '#343941', '--comp': '#4a90e2',
-      '--tens': '#f08050', '--kernel': '#e0b040', '--na': '#d9a0e8', '--ok': '#6cc070', '--amber': '#e0a445',
+      '--muted': '#9aa3ad', '--head': '#9cc4ee', '--navy': '#7fb2e5', '--sky': '#5b9bd5', '--line': '#343941',
+      '--dim': '#b3bcc6', '--ok': '#6cc070', '--amber': '#e0a445',
       '--on-accent': '#10151b', '--btn': '#262a30', '--btn-border': '#4a515b', '--input-bg': '#16181c',
-      '--input-border': '#4a515b', '--hover': '#2c333c', '--bad-bg': '#3a3020', '--info-bg': '#22303d',
-      '--comp-bg': '#1f2d3d', '--mixed-bg': '#3a2a22', '--edge-bg': '#352e1c', '--warn-bg': '#3a3020',
-      '--warn-ink': '#f0c680', '--readout-bg': 'rgba(31, 34, 39, 0.92)', '--comp-ink': '#8cbcf5', '--tens-ink': '#ffa77a',
-      '--zero-ink': '#a7adb4', '--dd-ink': '#e0e3e8', '--load-ink': '#e0b040', '--halo': '#1f2227', '--logo-bg': '#ffffff'
+      '--input-border': '#4a515b', '--hover': '#2c333c', '--bad-bg': '#3a3020', '--info-bg': '#2a2f36',
+      '--warn-bg': '#3a3020', '--warn-ink': '#f0c680', '--readout-bg': 'rgba(31, 34, 39, 0.92)',
+      '--halo': '#1f2227', '--logo-bg': '#ffffff'
     },
     svg: {
-      ink: '#e6e9ee', muted: '#9aa3ad', navy: '#9cc4ee', sky: '#5b9bd5', comp: [74, 144, 226], tens: [240, 128, 80],
-      neutral: [58, 64, 72], compDark: '#8cbcf5', tensDark: '#ffa77a', kernel: '#e0b040', kernelFill: 'rgba(224, 176, 64, 0.28)',
-      na: '#d9a0e8', dim: '#b3bcc6', axis: '#5b636e', zero: '#a7adb4', dd: '#e0e3e8', paper: '#1f2227',
-      sectionFill: '#2c3138', solidBase: '#3a4048', inactive: '#353a41', hatch: '#8b939c', inactiveSolid: '#9aa3ad',
-      icon: '#5f86a8', compArrow: '#c4ccd6'
+      primary: '#7fb2e5', primaryFill: '#56606c', strong: '#9cc4ee', neutral: '#3a4048', ink: '#e6e9ee',
+      dim: '#b3bcc6', guide: '#5b636e', paper: '#1f2227'
     }
   },
   blueprint: {
     css: {
       'color-scheme': 'dark', '--page': '#0c2238', '--panel': '#0f2a44', '--header': '#0f2a44', '--ink': '#eaf4ff',
-      '--muted': '#9bb8d3', '--navy': '#bfe0ff', '--sky': '#6fb4f0', '--line': '#1f4567', '--comp': '#6eb4ff',
-      '--tens': '#ff9a5a', '--kernel': '#ffd27a', '--na': '#f0a8ff', '--ok': '#7fd68a', '--amber': '#ffc66b',
+      '--muted': '#9bb8d3', '--head': '#bfe0ff', '--navy': '#9fd0ff', '--sky': '#6fb4f0', '--line': '#1f4567',
+      '--dim': '#b9d3ea', '--ok': '#7fd68a', '--amber': '#ffc66b',
       '--on-accent': '#0c2238', '--btn': '#12314f', '--btn-border': '#3a638a', '--input-bg': '#0c2238',
       '--input-border': '#3a638a', '--hover': '#1a3d60', '--bad-bg': '#3b3a2a', '--info-bg': '#163656',
-      '--comp-bg': '#16385a', '--mixed-bg': '#3a2f36', '--edge-bg': '#33392a', '--warn-bg': '#3b3a2a',
-      '--warn-ink': '#ffd899', '--readout-bg': 'rgba(15, 42, 68, 0.92)', '--comp-ink': '#a8d4ff', '--tens-ink': '#ffb38a',
-      '--zero-ink': '#9bb8d3', '--dd-ink': '#eaf4ff', '--load-ink': '#ffd27a', '--halo': '#0f2a44', '--logo-bg': '#ffffff'
+      '--warn-bg': '#3b3a2a', '--warn-ink': '#ffd899', '--readout-bg': 'rgba(15, 42, 68, 0.92)',
+      '--halo': '#0f2a44', '--logo-bg': '#ffffff'
     },
     svg: {
-      ink: '#eaf4ff', muted: '#9bb8d3', navy: '#bfe0ff', sky: '#6fb4f0', comp: [110, 180, 255], tens: [255, 150, 90],
-      neutral: [29, 68, 104], compDark: '#a8d4ff', tensDark: '#ffb38a', kernel: '#ffd27a', kernelFill: 'rgba(255, 210, 122, 0.25)',
-      na: '#f0a8ff', dim: '#b9d3ea', axis: '#3f6a92', zero: '#9bb8d3', dd: '#eaf4ff', paper: '#0f2a44',
-      sectionFill: '#1d4468', solidBase: '#1d4468', inactive: '#22466a', hatch: '#7f9fbf', inactiveSolid: '#9bb8d3',
-      icon: '#6fa3d6', compArrow: '#cfe3f7'
+      primary: '#9fd0ff', primaryFill: '#2f6394', strong: '#bfe0ff', neutral: '#1d4468', ink: '#eaf4ff',
+      dim: '#b9d3ea', guide: '#3f6a92', paper: '#0f2a44'
     }
   }
 };
@@ -1498,35 +1991,7 @@ function isTheme(name) {
 // The colours of a theme into COLOR (the user interface themes the page itself)
 function setThemeColors(name) {
 
-  Object.assign(COLOR, COLOR_DEFAULT, THEMES[isTheme(name) ? name : 'navy'].svg);
-}
-
-// A stress below this (MPa) rounds to 0.00: it prints in neutral grey, so that a value
-// that is zero up to round-off (e.g. N on the boundary of the core) does not flicker
-const ZERO_STRESS = 0.005;
-
-function signCls(v) {
-
-  return Math.abs(v) < ZERO_STRESS ? 'zero' : v > 0 ? 'tens' : 'comp';
-}
-
-function signColor(v) {
-
-  return Math.abs(v) < ZERO_STRESS ? COLOR.zero : v > 0 ? COLOR.tensDark : COLOR.compDark;
-}
-
-function rgb(c) {
-
-  return `rgb(${Math.round(c[0])},${Math.round(c[1])},${Math.round(c[2])})`;
-}
-
-function stressColor(s, S) {
-
-  if (!(S > 0)) return rgb(COLOR.neutral);
-
-  const k = Math.min(1, Math.abs(s) / S);
-  const pole = s < 0 ? COLOR.comp : COLOR.tens;
-  return rgb(COLOR.neutral.map((c, i) => c + (pole[i] - c) * k));
+  Object.assign(COLOR, COLOR_DEFAULT, THEMES[isTheme(name) ? name : 'slate'].svg);
 }
 
 // Names of the points: Greek capitals in Greek (Α, Β, Γ, Δ), Latin otherwise
@@ -1557,7 +2022,7 @@ const state = {
   scales: {},          // scales of the drawings, see drawScale
   show: { shape: true, hatch: true, theta: true },
   lang: 'en',
-  theme: 'navy'
+  theme: 'slate'
 };
 
 const L_RANGE = { min: 0.2, max: 12, step: 0.05 };
@@ -1615,6 +2080,105 @@ function svgIt(s) {
   return `<tspan font-style="italic">${s}</tspan>`;
 }
 
+// The labels of the beam, its loads and reactions are placed last, so that they overlap neither
+// one another nor the arrows, arcs and supports. obstacleBoxes keeps the boxes of those marks,
+// labelBoxes the approximate boxes of the labels placed (both read by the overlap self check).
+const obstacleBoxes = [];
+const labelBoxes = [];
+const pendingLabels = [];
+
+// Length of a label in characters: subscripts count less, Chinese, Japanese and Korean characters more
+function plainLength(content) {
+
+  const subChars = (content.match(/<tspan baseline-shift[^>]*>([^<]*)<\/tspan>/g) || []).map(s => s.replace(/<[^>]*>/g, '').length).reduce((a, n) => a + n, 0);
+  const plain = content.replace(/<[^>]*>/g, '').replace(/&[a-z]+;/g, 'x');
+  const wide = (plain.match(/[\u2e80-\u9fff\uac00-\ud7af\uff00-\uffef]/g) || []).length;
+  return plain.length + 0.8 * wide - 0.28 * subChars;
+}
+
+function labelBox(x, y, content, opt) {
+
+  const size = opt.size || 15;
+  const width = Math.max(0.85 * size, plainLength(content) * size * (/bold|ink|primary|strong/.test(opt.cls || '') ? 0.6 : 0.56));
+  const anchor = opt.anchor || 'start';
+  const xa = anchor === 'start' ? x : anchor === 'middle' ? x - width / 2 : x - width;
+  // A subscript reaches lower than the text
+  const low = /baseline-shift="sub"/.test(content) ? 0.9 : 0.26;
+  return { x1: xa, x2: xa + width, y1: y - 0.92 * size, y2: y + low * size };
+}
+
+function obstacle(xa, ya, xb, yb, kind) {
+
+  obstacleBoxes.push({ x1: Math.min(xa, xb), x2: Math.max(xa, xb), y1: Math.min(ya, yb), y2: Math.max(ya, yb), kind });
+}
+
+// Box of an arc around (x, y), over the angles a0 to a1 (degrees, counter-clockwise)
+function arcObstacle(x, y, r, a0, a1, kind) {
+
+  const xs = [], ys = [];
+
+  for (let k = 0; k <= 12; k++) {
+    const a = (a0 + (a1 - a0) * k / 12) * Math.PI / 180;
+    xs.push(x + r * Math.cos(a));
+    ys.push(y - r * Math.sin(a));
+  }
+
+  obstacle(Math.min(...xs) - 3, Math.min(...ys) - 3, Math.max(...xs) + 3, Math.max(...ys) + 3, kind);
+}
+
+function overlapArea(a, b) {
+
+  const ox = Math.min(a.x2, b.x2) - Math.max(a.x1, b.x1);
+  const oy = Math.min(a.y2, b.y2) - Math.max(a.y1, b.y1);
+  return ox > 1 && oy > 1 ? ox * oy : 0;
+}
+
+// Offsets [dx, dy] in n equal steps
+function steps(dx, dy, n) {
+
+  return Array.from({ length: n }, (_, i) => [dx * (i + 1), dy * (i + 1)]);
+}
+
+// A label to place later; moves are the offsets tried in turn while it collides, and the labels
+// of lower prio are placed first (they keep their place)
+function queueLabel(x, y, content, opt, moves = [], prio = 5) {
+
+  pendingLabels.push({ x, y, content, opt, moves: [[0, 0]].concat(moves), prio });
+}
+
+// Each label in turn takes the first offset free of collisions (else the least colliding one),
+// kept inside the drawing
+function placeLabels(out, W, H) {
+
+  pendingLabels.sort((a, b) => a.prio - b.prio);
+
+  for (const lb of pendingLabels) {
+    let best = null;
+
+    for (const [dx, dy] of lb.moves) {
+      const box = labelBox(lb.x + dx, lb.y + dy, lb.content, lb.opt);
+      const shift = box.x1 < 3 ? 3 - box.x1 : box.x2 > W - 3 ? W - 3 - box.x2 : 0;
+      box.x1 += shift;
+      box.x2 += shift;
+
+      if (box.y1 < 2 || box.y2 > H - 2) continue;
+
+      const cost = labelBoxes.concat(obstacleBoxes).reduce((s, b) => s + overlapArea(box, b), 0);
+
+      if (!best || cost < best.cost) best = { cost, box, x: lb.x + dx + shift, y: lb.y + dy };
+
+      if (cost === 0) break;
+    }
+
+    if (!best) best = { box: labelBox(lb.x, lb.y, lb.content, lb.opt), x: lb.x, y: lb.y };
+
+    labelBoxes.push(Object.assign(best.box, { text: lb.content.replace(/<[^>]*>/g, '') }));
+    svgText(out, best.x, best.y, lb.content, lb.opt);
+  }
+
+  pendingLabels.length = 0;
+}
+
 // Arrow with a filled head at (xb, yb)
 function arrowLine(out, xa, ya, xb, yb, color, w = 2) {
 
@@ -1648,6 +2212,9 @@ function drawSupportEnd(out, kind, x, side) {
 
     for (let xx = xa + 4; xx <= xb; xx += 8) svgLine(out, xx, y, xx - 7, y + 8, dim, 1);
   };
+
+  if (kind === 'pin' || kind === 'roller') obstacle(x - 21, yB + 5, x + 21, yB + 46, 'support');
+  else if (kind === 'fixed') obstacle(x - 3, yB - 35, x + side * 12, yB + 35, 'support');
 
   if (kind === 'pin' || kind === 'roller') {
     const y0 = yB + 9;
@@ -1683,40 +2250,48 @@ function drawReactions(out, sol, X) {
 
     if (Math.abs(e.V) > 1e-9) {
       const up = e.V > 0;
-      arrowLine(out, e.x, up ? yB + 96 : yB + 40, e.x, up ? yB + 40 : yB + 96, COLOR.kernel, 2.4);
-      svgText(out, e.x - e.side * 10, yB + 80, `${ss(svgIt('V'), e.name)} = ${fmt(Math.abs(e.V), 2)} kN`, { size: 14, cls: 'kern', anchor: e.side < 0 ? 'start' : 'end' });
+      arrowLine(out, e.x, up ? yB + 96 : yB + 40, e.x, up ? yB + 40 : yB + 96, COLOR.ink, 2.4);
+      obstacle(e.x - 6, yB + 40, e.x + 6, yB + 96, 'reaction');
+      queueLabel(e.x - e.side * 10, yB + 80, `${ss(svgIt('V'), e.name)} = ${fmt(Math.abs(e.V), 2)} kN`, { size: 14, cls: 'ink', anchor: e.side < 0 ? 'start' : 'end' }, [[0, -17], [0, -34], [0, 17]], 4);
     }
 
     if (e.kind === 'fixed' && Math.abs(e.M) > 1e-9) {
       // The moment that the support applies on the beam: clockwise when positive at A, and
       // counter-clockwise when M*(ℓ) is positive at the right end
       const cw = e.side < 0 ? e.M > 0 : e.M < 0;
-      coupleArc(out, e.x, yB, 30, e.side < 0 ? 110 : -70, e.side < 0 ? 250 : 70, cw, COLOR.kernel);
-      svgText(out, e.x + e.side * 34, yB - 40, `${ss(svgIt('M'), e.name)} = ${fmt(Math.abs(e.M), 2)} kNm`, { size: 14, cls: 'kern', anchor: e.side < 0 ? 'end' : 'start' });
+      coupleArc(out, e.x, yB, 30, e.side < 0 ? 110 : -70, e.side < 0 ? 250 : 70, cw, COLOR.ink);
+      arcObstacle(e.x, yB, 30, e.side < 0 ? 110 : -70, e.side < 0 ? 250 : 70, 'reaction');
+      queueLabel(e.x + e.side * 34, yB - 40, `${ss(svgIt('M'), e.name)} = ${fmt(Math.abs(e.M), 2)} kNm`, { size: 14, cls: 'ink', anchor: e.side < 0 ? 'end' : 'start' }, steps(0, -17, 4), 4);
     }
   }
 }
 
-// Values on a diagram, skipping those that would sit on top of each other
-function diagramValues(out, marks, yOf, dec) {
+// Values on a diagram, skipping those that would sit on top of each other. A value goes on the
+// free side of the curve: beyond the curve over the whole width of the label (pts: the curve).
+function diagramValues(out, marks, yOf, dec, pts) {
 
   const placed = [];
 
   for (const m of marks) {
-    const below = m.v >= 0;
-    const y = below ? yOf(m.v) + 16 : yOf(m.v) - 7;
+    // Below the base line when the value is drawn below it (positive, or negative in 'us' for M*)
+    const below = yOf(m.v) >= yOf(0);
+    const w = fmt(m.v, dec).length * 13 * 0.62;
+    const xa = m.anchor === 'start' ? m.x : m.anchor === 'end' ? m.x - w : m.x - w / 2;
+    const near = pts.filter(p => p[0] >= xa - 2 && p[0] <= xa + w + 2).map(p => p[1]).concat(yOf(m.v));
+    const y = below ? Math.max(...near) + 16 : Math.min(...near) - 7;
 
     if (placed.some(p => Math.abs(p.x - m.x) < 46 && Math.abs(p.y - y) < 14)) continue;
 
     placed.push({ x: m.x, y });
-    out.push(`<text x="${n1(m.x)}" y="${n1(y)}" font-size="13" text-anchor="${m.anchor || 'middle'}" class="lbl bold">${fmt(m.v, dec)}</text>`);
+    out.push(`<text x="${n1(m.x)}" y="${n1(y)}" font-size="13" text-anchor="${m.anchor || 'middle'}" class="lbl primary bold">${fmt(m.v, dec)}</text>`);
   }
 }
 
-// A diagram in a band, positive downwards as the y axis: f(iv, x) on every interval
-function drawBand(out, sol, X, yb, amp, ref, f, color) {
+// A diagram in a band, positive downwards as the y axis (upwards when up, the American way of
+// drawing M*): f(iv, x) on every interval
+function drawBand(out, sol, X, yb, amp, ref, f, color, up = false) {
 
-  const Y = v => ref > 0 ? yb + amp * v / ref : yb;
+  const Y = v => ref > 0 ? yb + (up ? -1 : 1) * amp * v / ref : yb;
   const outline = [];
 
   for (const iv of sol.ivs) {
@@ -1728,7 +2303,7 @@ function drawBand(out, sol, X, yb, amp, ref, f, color) {
       pts.push([x, f(iv, x)]);
     }
 
-    // Fill by sign, split at the zero crossings
+    // Fill in the primary fill whatever the sign (one quantity), split at the zero crossings
     let run = [pts[0]];
     const flush = () => {
 
@@ -1737,7 +2312,7 @@ function drawBand(out, sol, X, yb, amp, ref, f, color) {
 
         if (Math.abs(vm) > ref * 1e-9) {
           const poly2 = [[X(run[0][0]), yb]].concat(run.map(p => [X(p[0]), Y(p[1])]), [[X(run[run.length - 1][0]), yb]]);
-          svgPolygon(out, poly2, rgb(vm > 0 ? COLOR.tens : COLOR.comp), 'none', 0, ' fill-opacity="0.14"');
+          svgPolygon(out, poly2, COLOR.primaryFill, 'none', 0, ' fill-opacity="0.7"');
         }
       }
     };
@@ -1769,7 +2344,7 @@ function drawBand(out, sol, X, yb, amp, ref, f, color) {
 
   out.push(`<polyline points="${[[X(0), yb]].concat(outline, [[X(sol.L), yb]]).map(q => n1(q[0]) + ',' + n1(q[1])).join(' ')}" fill="none" stroke="${color}" stroke-width="1.8" stroke-linejoin="round"/>`);
   svgLine(out, X(0), yb, X(sol.L), yb, COLOR.ink, 1.4);
-  return Y;
+  return { Y, outline };
 }
 
 function renderBeam(sol) {
@@ -1779,19 +2354,26 @@ function renderBeam(sol) {
   const names = nodeNames();
   const X = x => x0 + (x1 - x0) * x / sol.L;
   const bands = state.show.theta ? 3 : 2;
-  const H = top + zone * bands + 30;
+  const H = top + zone * bands + 34;
+  obstacleBoxes.length = 0;
+  labelBoxes.length = 0;
+  pendingLabels.length = 0;
 
   // Guides at the nodes, through all the diagrams
-  for (const x of sol.xs) svgLine(out, X(x), top - 4, X(x), H - 30, COLOR.axis, 0.8, ' stroke-dasharray="3 4"');
+  for (const x of sol.xs) svgLine(out, X(x), top - 4, X(x), H - 34, COLOR.guide, 0.8, ' stroke-dasharray="3 4"');
+
+  const xc = X(Math.min(state.xc, sol.L));
+  svgLine(out, xc, yB - 4, xc, H - 30, COLOR.strong, 1.5, ' stroke-dasharray="6 4"');
 
   // The beam: thicker where it is stiffer
   sol.segs.forEach((s, j) => {
 
     const h = Math.min(20, 5 + 3 * s.k);
     const sel = j === state.segSel;
-    out.push(`<rect x="${n1(X(sol.xs[j]))}" y="${n1(yB - h / 2)}" width="${n1(X(sol.xs[j + 1]) - X(sol.xs[j]))}" height="${n1(h)}" fill="${COLOR.sectionFill}" stroke="${sel ? COLOR.sky : COLOR.ink}" stroke-width="${sel ? 2.4 : 1.4}"/>`);
+    out.push(`<rect x="${n1(X(sol.xs[j]))}" y="${n1(yB - h / 2)}" width="${n1(X(sol.xs[j + 1]) - X(sol.xs[j]))}" height="${n1(h)}" fill="${COLOR.neutral}" stroke="${sel ? COLOR.strong : COLOR.ink}" stroke-width="${sel ? 2.4 : 1.4}"/>`);
   });
 
+  obstacle(x0, yB - 10, x1, yB + 10, 'beam');
   drawSupportEnd(out, sol.sup.left, X(0), -1);
   drawSupportEnd(out, sol.sup.right, X(sol.L), 1);
 
@@ -1808,14 +2390,20 @@ function renderBeam(sol) {
       }
     }
 
-    out.push(`<polyline points="${pts.map(q => n1(q[0]) + ',' + n1(q[1])).join(' ')}" fill="none" stroke="${COLOR.na}" stroke-width="2.6" stroke-linejoin="round"/>`);
+    out.push(`<polyline points="${pts.map(q => n1(q[0]) + ',' + n1(q[1])).join(' ')}" fill="none" stroke="${COLOR.primary}" stroke-width="2.6" stroke-linejoin="round"/>`);
+
+    for (let i = 0; i < pts.length; i += 3) obstacle(pts[i][0] - 2, pts[i][1] - 2, pts[i][0] + 2, pts[i][1] + 2, 'curve');
+
     const px = X(sol.yMax.x), py = yB + s * sol.yMax.v;
-    out.push(`<circle cx="${n1(px)}" cy="${n1(py)}" r="4.5" fill="${COLOR.na}" stroke="${COLOR.paper}" stroke-width="1.5"/>`);
+    out.push(`<circle cx="${n1(px)}" cy="${n1(py)}" r="4.5" fill="${COLOR.primary}" stroke="${COLOR.paper}" stroke-width="1.5"/>`);
     const ymm = Math.abs(toMM(sol.yMax.v));
     let label = `|${svgIt('y')}|${'<tspan baseline-shift="sub" font-size="72%">max</tspan>'} = ${fmt(ymm, decimalsFor(ymm))} mm`;
     if (!LITE) label += ` (${svgIt('x')} = ${fmt(sol.yMax.x, 3)} m)`;
-    svgText(out, Math.min(x1 - 10, Math.max(x0 + 10, px)), py + (sol.yMax.v >= 0 ? 22 : -12), label, { size: 13, cls: 'na', anchor: px < x0 + 120 ? 'start' : px > x1 - 120 ? 'end' : 'middle' });
-    svgText(out, x1, 18, t('lblShape'), { size: 13, cls: 'muted', anchor: 'end' });
+    obstacle(px - 6, py - 6, px + 6, py + 6, 'marker');
+    // On the free side of the curve, moved further away while it collides
+    const away = sol.yMax.v >= 0 ? 1 : -1;
+    queueLabel(Math.min(x1 - 10, Math.max(x0 + 10, px)), py + (away > 0 ? 22 : -16), label, { size: 13, cls: 'primary', anchor: px < x0 + 120 ? 'start' : px > x1 - 120 ? 'end' : 'middle' }, steps(0, 16 * away, 4).concat([[-130, 0], [130, 0], [-130, 16 * away], [130, 16 * away]]), 6);
+    queueLabel(x1, 18, t('lblShape'), { size: 13, cls: 'dim', anchor: 'end' }, steps(-120, 0, 5), 7);
   }
 
   // Loads
@@ -1824,7 +2412,7 @@ function renderBeam(sol) {
   sol.loads.forEach((ld, i) => {
 
     const sel = i === state.loadSel;
-    const color = COLOR.na;
+    const color = COLOR.ink;
     const w = sel ? 2.8 : 2;
 
     if (ld.type === 'P') {
@@ -1834,12 +2422,14 @@ function renderBeam(sol) {
 
       if (ld.P > 0) arrowLine(out, xa, yB - 78, xa, yB - 12, color, w); else arrowLine(out, xa, yB - 12, xa, yB - 78, color, w);
 
-      svgText(out, xa, yB - 84, `${svgIt('P')} = ${fmt(Math.abs(ld.P), 2)} kN`, { size: 14, cls: 'na', anchor: 'middle' });
+      obstacle(xa - 6, yB - 79, xa + 6, yB - 12, 'load');
+      queueLabel(xa, yB - 84, `${svgIt('P')} = ${fmt(Math.abs(ld.P), 2)} kN`, { size: 14, cls: 'ink', anchor: 'middle' }, steps(0, -17, 4).concat([[-60, 0], [60, 0]]), 3);
     } else if (ld.type === 'M') {
       if (Math.abs(ld.M) < EPS) return;
 
       coupleArc(out, X(ld.a), yB, 22, 30, 150, ld.M > 0, color);
-      svgText(out, X(ld.a), yB - 32, `${svgIt('M')} = ${fmt(Math.abs(ld.M), 2)} kNm`, { size: 14, cls: 'na', anchor: 'middle' });
+      arcObstacle(X(ld.a), yB, 22, 30, 150, 'load');
+      queueLabel(X(ld.a), yB - 32, `${svgIt('M')} = ${fmt(Math.abs(ld.M), 2)} kNm`, { size: 14, cls: 'ink', anchor: 'middle' }, steps(0, -17, 5), 3);
     } else {
       if (ld.b - ld.a < EPS || (Math.abs(ld.q1) < EPS && Math.abs(ld.q2) < EPS)) return;
 
@@ -1852,7 +2442,7 @@ function renderBeam(sol) {
         : [[ld.a, ld.b, ld.q1, ld.q2]];
 
       for (const [pa, pb, qa, qb] of parts) {
-        svgPolygon(out, [[X(pa), base], [X(pa), base - hq(qa)], [X(pb), base - hq(qb)], [X(pb), base]], rgb(COLOR.comp), 'none', 0, ' fill-opacity="0.10"');
+        svgPolygon(out, [[X(pa), base], [X(pa), base - hq(qa)], [X(pb), base - hq(qb)], [X(pb), base]], COLOR.ink, 'none', 0, ' fill-opacity="0.08"');
         svgLine(out, X(pa), base - hq(qa), X(pb), base - hq(qb), color, w);
       }
       const n = Math.max(2, Math.round((xb - xa) / 22));
@@ -1869,14 +2459,17 @@ function renderBeam(sol) {
       }
 
       const same = Math.abs(ld.q1 - ld.q2) < EPS;
-      svgText(out, (xa + xb) / 2, base - Math.max(hq(ld.q1), hq(ld.q2)) - 8, `${svgIt('q')} = ${same ? fmt(Math.abs(ld.q1), 2) : fmt(ld.q1, 2) + ' … ' + fmt(ld.q2, 2)} kN/m`, { size: 14, cls: 'na', anchor: 'middle' });
+      obstacle(xa, base - Math.max(hq(ld.q1), hq(ld.q2)) - 2, xb, base, 'load');
+      // Moved first along the load (off the arrows of point loads), then upwards
+      const along = [40, -40, 80, -80, 120, -120, 160, -160].filter(dx => Math.abs(dx) < (xb - xa) / 2).map(dx => [dx, 0]);
+      queueLabel((xa + xb) / 2, base - Math.max(hq(ld.q1), hq(ld.q2)) - 8, `${svgIt('q')} = ${same ? fmt(Math.abs(ld.q1), 2) : fmt(ld.q1, 2) + ' … ' + fmt(ld.q2, 2)} kN/m`, { size: 14, cls: 'ink', anchor: 'middle' }, along.concat(steps(0, -17, 2), [[-120, 0], [120, 0], [-120, -17], [120, -17]], steps(0, -17, 4).slice(2)), 3.5);
     }
   });
 
   if (!LITE) drawReactions(out, sol, X);
 
-  // Names of the nodes, lengths and stiffness of the segments
-  sol.xs.forEach((x, k) => svgText(out, X(x), yB + 116, svgIt(names[k]), { size: 16, cls: 'bold', anchor: 'middle' }));
+  // Names of the nodes (moved aside when two nodes are close), lengths and stiffness of the segments
+  sol.xs.forEach((x, k) => queueLabel(X(x), yB + 116, svgIt(names[k]), { size: 16, cls: 'bold', anchor: 'middle' }, [[9, 0], [-9, 0], [16, 0], [-16, 0]], 1));
 
   const yd = yB + 142;
 
@@ -1884,16 +2477,17 @@ function renderBeam(sol) {
 
     const xa = X(sol.xs[j]), xb = X(sol.xs[j + 1]), xm = (xa + xb) / 2;
     svgLine(out, xa, yd, xb, yd, COLOR.dim, 1);
-    svgText(out, xm, yd - 6, `${fmt(s.L, 2)} m · ${s.k === 1 ? '' : fmtK(s.k)}${svgIt('EI')}`, { size: 13, cls: 'muted', anchor: 'middle' });
+    queueLabel(xm, yd - 6, `${fmt(s.L, 2)} m · ${s.k === 1 ? '' : fmtK(s.k)}${svgIt('EI')}`, { size: 13, cls: 'dim', anchor: 'middle' }, [[0, 18], [-70, 0], [70, 0], [-70, 18], [70, 18]], 2);
   });
 
   for (const x of sol.xs) svgLine(out, X(x), yd - 7, X(x), yd + 7, COLOR.dim, 1);
 
-  // Diagrams: M*, θ in rad and y in mm (from EI = E·I), all positive downwards as the y axis
+  // Diagrams: M*, θ in rad and y in mm (from EI = E·I), all positive downwards as the y axis,
+  // except M* in American English ('us'), drawn with the positive moments upwards
   const list = [
-    { key: 'M', color: COLOR.navy, name: `${svgIt('M')}*`, unit: 'kNm', scale: 1 },
-    { key: 'th', color: COLOR.kernel, name: 'θ', unit: 'rad', scale: toRad(1) },
-    { key: 'y', color: COLOR.na, name: svgIt('y'), unit: 'mm', scale: toMM(1) }
+    { key: 'M', color: COLOR.primary, name: `${svgIt('M')}*`, unit: 'kNm', scale: 1, up: state.lang === 'us' },
+    { key: 'th', color: COLOR.primary, name: 'θ', unit: 'rad', scale: toRad(1) },
+    { key: 'y', color: COLOR.primary, name: svgIt('y'), unit: 'mm', scale: toMM(1) }
   ].filter(b => b.key !== 'th' || state.show.theta);
   const amp = zone / 2 - 24;
 
@@ -1907,9 +2501,9 @@ function renderBeam(sol) {
       for (let k = 0; k <= 40; k++) ref = Math.max(ref, Math.abs(f(iv, iv.xl + (iv.xr - iv.xl) * k / 40)));
     }
 
-    const Y = drawBand(out, sol, X, yb, amp, drawScale(b.key, ref), f, b.color);
-    svgText(out, x1 + 24, yb - 2, `[${b.name}]`, { size: 16, cls: 'bold' });
-    svgText(out, x1 + 24, yb + 16, b.unit, { size: 12, cls: 'muted' });
+    const { Y, outline } = drawBand(out, sol, X, yb, amp, drawScale(b.key, ref), f, b.color, b.up);
+    svgText(out, x1 + 24, yb - 2, `[${b.name}]`, { size: 16, cls: 'strong bold' });
+    svgText(out, x1 + 24, yb + 16, b.unit, { size: 12, cls: 'dim' });
 
     if (!LITE && ref > 0) {
       const marks = [];
@@ -1930,15 +2524,14 @@ function renderBeam(sol) {
 
       if (ex) marks.unshift({ x: X(ex.x), v: b.scale * ex.v, anchor: 'middle' });
 
-      diagramValues(out, marks.filter(m => Math.abs(m.v) > ref * 1e-6), Y, dec);
+      diagramValues(out, marks.filter(m => Math.abs(m.v) > ref * 1e-6), Y, dec, outline);
     }
   });
 
-  // Position x of the readings
-  const xc = X(Math.min(state.xc, sol.L));
-  svgLine(out, xc, yB - 4, xc, H - 26, COLOR.sky, 1.5, ' stroke-dasharray="6 4"');
-  svgPolygon(out, [[xc, H - 26], [xc - 6, H - 16], [xc + 6, H - 16]], COLOR.sky, 'none', 0);
-  svgText(out, Math.min(x1, Math.max(x0, xc)), H - 2, `${svgIt('x')} = ${fmt(state.xc, 2)} m`, { size: 13, cls: 'muted', anchor: 'middle' });
+  // Position x of the readings: its line is drawn first, under the diagrams and the labels
+  svgPolygon(out, [[xc, H - 30], [xc - 6, H - 20], [xc + 6, H - 20]], COLOR.strong, 'none', 0);
+  svgText(out, Math.min(x1, Math.max(x0, xc)), H - 6, `${svgIt('x')} = ${fmt(state.xc, 2)} m`, { size: 13, cls: 'strong', anchor: 'middle' });
+  placeLabels(out, W, H);
   return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img">${out.join('')}</svg>`;
 }
 
@@ -2227,7 +2820,7 @@ if (typeof document !== 'undefined') {
   // Supports: six buttons with small icons
   const supportIcon = id => {
 
-    const s = SUPPORTS[id], ink = COLOR.ink, nv = COLOR.navy;
+    const s = SUPPORTS[id], ink = COLOR.ink, nv = COLOR.primary;
     const end = (kind, x, side) => {
 
       if (kind === 'fixed') return `<path d="M${x} 9 L${x} 23" stroke="${ink}" stroke-width="2"/>` + [11, 15, 19, 23].map(y => `<path d="M${x} ${y} L${x + side * 3.5} ${y - 3.5}" stroke="${COLOR.dim}" stroke-width="1"/>`).join('');
@@ -2237,7 +2830,7 @@ if (typeof document !== 'undefined') {
       return `<path d="M${x} 17 L${x - 4} 24 L${x + 4} 24 Z" fill="none" stroke="${ink}" stroke-width="1.2"/>` + (kind === 'roller' ? `<path d="M${x - 5} 27 L${x + 5} 27" stroke="${ink}" stroke-width="1.2"/>` : '');
     };
 
-    return `<svg viewBox="0 0 40 32"><rect x="5" y="14" width="30" height="3" fill="${COLOR.icon}" stroke="${nv}" stroke-width="0.8"/>${end(s.left, 5, -1)}${end(s.right, 35, 1)}</svg>`;
+    return `<svg viewBox="0 0 40 32"><rect x="5" y="14" width="30" height="3" fill="${COLOR.primaryFill}" stroke="${nv}" stroke-width="0.8"/>${end(s.left, 5, -1)}${end(s.right, 35, 1)}</svg>`;
   };
 
   const buildSupportButtons = () => {
@@ -2451,7 +3044,7 @@ if (typeof document !== 'undefined') {
 
     state.theme = btn.dataset.theme;
 
-    try { localStorage.setItem('beamDeflection.theme', state.theme); } catch (e) { /* storage unavailable */ }
+    try { localStorage.setItem('structuralPlayground.theme', state.theme); } catch (e) { /* storage unavailable */ }
 
     applyTheme();
     buildSupportButtons();
@@ -2461,7 +3054,7 @@ if (typeof document !== 'undefined') {
   // Language
   const applyLanguage = () => {
 
-    document.documentElement.lang = state.lang;
+    document.documentElement.lang = { en: 'en-GB', us: 'en-US', zh: 'zh-Hans' }[state.lang] || state.lang;
     document.querySelectorAll('[data-i18n]').forEach(node => { node.innerHTML = t(node.dataset.i18n); });
     document.title = t('title');
     el.langButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.lang === state.lang));
@@ -2479,7 +3072,7 @@ if (typeof document !== 'undefined') {
 
     state.lang = lang;
 
-    try { localStorage.setItem('beamDeflection.lang', lang); } catch (e) { /* storage unavailable */ }
+    try { localStorage.setItem('structuralPlayground.lang', lang); } catch (e) { /* storage unavailable */ }
 
     applyLanguage();
     syncControls();
@@ -2489,11 +3082,11 @@ if (typeof document !== 'undefined') {
   el.langButtons.forEach(btn => btn.addEventListener('click', () => setLanguage(btn.dataset.lang)));
 
   try {
-    const saved = localStorage.getItem('beamDeflection.lang');
+    const saved = localStorage.getItem('structuralPlayground.lang');
 
     if (LANGS.includes(saved)) state.lang = saved;
 
-    const savedTheme = localStorage.getItem('beamDeflection.theme');
+    const savedTheme = localStorage.getItem('structuralPlayground.theme');
 
     if (isTheme(savedTheme)) state.theme = savedTheme;
   } catch (e) {
@@ -2520,6 +3113,15 @@ if (typeof document !== 'undefined') {
   syncControls();
   update();
 }
+
+// Suite-wide : a language or theme chosen in another open Structural Playground app is applied here too
+window.addEventListener('storage', event => {
+  if (!event.newValue) return;
+  const selector = event.key === 'structuralPlayground.lang' ? '.lang-switch [data-lang="' + event.newValue + '"]'
+    : event.key === 'structuralPlayground.theme' ? '#themeButtons [data-theme="' + event.newValue + '"]' : null;
+  const button = selector && document.querySelector(selector);
+  if (button && !button.classList.contains('active')) button.click();
+});
 </script>
 </body>
 </html>

@@ -2,44 +2,42 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="v1.1 (29/11/2026)">
+<meta name="version" content="v1.2 (29/11/2026)">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Απλή κάμψη</title>
 <style>
   :root {
-    --page: #f3f6f9;
+    --page: #f4f6f9;
     --panel: #ffffff;
-    --ink: #1d2733;
-    --muted: #5f6b78;
-    --navy: #084168;
-    --sky: #009bd9;
-    --line: #d8e1e9;
-    --comp: #2a78d6;
-    --tens: #eb6834;
-    --kernel: #8a6500;
-    --na: #7b2d8e;
+    --ink: #1f2933;
+    --muted: #66727f;
+    --head: #1f3f5f;
+    --navy: #2f5d8a;
+    --sky: #7fa6cc;
+    --line: #d5dde6;
+    --comp: #2f5d8a;
+    --tens: #d40000;
+    --dim: #4a5562;
     --ok: #2e7d32;
     --amber: #b26a00;
     --header: #ffffff;
     --on-accent: #ffffff;
     --btn: #ffffff;
-    --btn-border: #c9d5df;
+    --btn-border: #b9c4d0;
     --input-bg: #ffffff;
-    --input-border: #b9c7d3;
-    --hover: #e8f1f8;
+    --input-border: #b9c4d0;
+    --hover: #eaeff4;
     --bad-bg: #fff7e8;
-    --info-bg: #eaf2f8;
+    --info-bg: #eaeff4;
     --comp-bg: #eaf1fb;
     --mixed-bg: #fdf0e9;
     --edge-bg: #fbf5e3;
     --warn-bg: #fff4e0;
     --warn-ink: #6b4000;
     --readout-bg: rgba(255, 255, 255, 0.92);
-    --comp-ink: #1c5cab;
-    --tens-ink: #b4501f;
-    --zero-ink: #6b6f75;
-    --dd-ink: #33383e;
-    --load-ink: #6d4c00;
+    --comp-ink: #2f5d8a;
+    --tens-ink: #b00000;
+    --zero-ink: #4a5562;
     --halo: #ffffff;
     --logo-bg: transparent;
   }
@@ -72,13 +70,13 @@
   header h1 {
     margin: 0;
     font-size: 24px;
-    color: var(--navy);
+    color: var(--head);
     font-weight: 700;
     letter-spacing: 0.1px;
   }
 
   header .course { margin-top: 3px; font-size: 14px; color: var(--muted); }
-  header .author { margin-top: 2px; font-size: 14px; color: var(--navy); font-weight: 600; }
+  header .author { margin-top: 2px; font-size: 14px; color: var(--head); font-weight: 600; }
 
   .lang-switch {
     display: flex;
@@ -102,7 +100,8 @@
 
   .lang-switch button.active { background: var(--navy); color: var(--on-accent); }
 
-  .top-right { display: flex; align-items: center; gap: 12px; flex-shrink: 0; align-self: flex-start; margin-top: 4px; }
+  .top-right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0; align-self: flex-start; margin-top: 4px; }
+  .top-controls { display: flex; align-items: center; gap: 12px; }
   .top-right .lang-switch { margin-top: 0; }
 
   .theme-switch { display: flex; gap: 8px; }
@@ -112,11 +111,11 @@
     height: 20px;
     padding: 0;
     border-radius: 50%;
-    border: 2px solid var(--btn-border);
+    border: 2px solid #000000;
     cursor: pointer;
   }
 
-  .theme-switch button.active { border-color: var(--panel); outline: 2px solid var(--ink); }
+  .theme-switch button.active { border-color: #ffffff; outline: 2px solid #000000; outline-offset: 0; }
 
   .app {
     display: grid;
@@ -124,6 +123,8 @@
     gap: 14px;
     padding: 12px 18px;
   }
+
+  .side { align-self: start; min-width: 0; }
 
   .controls {
     background: var(--panel);
@@ -135,7 +136,7 @@
 
   .controls h2 {
     font-size: 15px;
-    color: var(--navy);
+    color: var(--head);
     margin: 14px 0 6px 0;
     padding-bottom: 3px;
     border-bottom: 1px solid var(--line);
@@ -269,7 +270,7 @@
   .msg.info { background: var(--info-bg); border-color: var(--sky); }
   .msg.comp { background: var(--comp-bg); border-color: var(--comp); }
   .msg.mixed { background: var(--mixed-bg); border-color: var(--tens); }
-  .msg.edge { background: var(--edge-bg); border-color: var(--kernel); }
+  .msg.edge { background: var(--edge-bg); border-color: var(--head); }
   .msg.warn { background: var(--warn-bg); border-color: var(--amber); color: var(--warn-ink); }
 
   .views {
@@ -297,7 +298,7 @@
     padding: 0 4px;
   }
 
-  .panel-head .cap { font-weight: 700; color: var(--navy); font-size: 15.5px; }
+  .panel-head .cap { font-weight: 700; color: var(--head); font-size: 15.5px; }
   .panel-head .cap-hint { font-weight: 400; color: var(--muted); font-size: 13px; margin-left: 6px; }
 
   .panel svg { display: block; width: 100%; height: auto; touch-action: none; user-select: none; }
@@ -341,7 +342,7 @@
     padding: 6px 10px 8px 10px;
   }
 
-  .card h3 { margin: 0 0 4px 0; font-size: 14px; color: var(--navy); }
+  .card h3 { margin: 0 0 4px 0; font-size: 14px; color: var(--head); }
 
   .card table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
   .card td { padding: 1px 0; font-size: 14px; vertical-align: baseline; }
@@ -357,13 +358,14 @@
 
   .kv { font-size: 13.5px; margin-top: 4px; color: var(--muted); }
 
-  .pos-in { color: var(--comp); font-weight: 600; }
-  .pos-edge { color: var(--kernel); font-weight: 600; }
+  .pos-in { color: var(--navy); font-weight: 600; }
+  .pos-edge { color: var(--head); font-weight: 600; }
   .pos-out { color: var(--tens-ink); font-weight: 600; }
 
-  footer {
-    padding: 4px 18px 14px 18px;
+  .assumptions {
+    padding: 8px 4px 0 4px;
     font-size: 13px;
+    line-height: 1.45;
     color: var(--muted);
   }
 
@@ -378,13 +380,15 @@
     stroke-linejoin: round;
   }
 
-  svg .lbl.na { fill: var(--na); font-weight: 600; }
-  svg .lbl.kern { fill: var(--kernel); font-weight: 600; }
+  /* Drawing roles of the theme: strong (neutral axis, cut, headings), primary (M*, Q),
+     ink (loads, reactions), compression / tension (σ), dim (dimensions) */
+  svg .lbl.strong { fill: var(--head); font-weight: 600; }
+  svg .lbl.load { fill: var(--ink); font-weight: 600; }
   svg .lbl.comp { fill: var(--comp-ink); font-weight: 600; }
   svg .lbl.tens { fill: var(--tens-ink); font-weight: 600; }
   svg .lbl.navy { fill: var(--navy); font-weight: 600; }
   svg .lbl.zero { fill: var(--zero-ink); font-weight: 600; }
-  svg .lbl.dd { fill: var(--dd-ink); font-weight: 700; }
+  svg .lbl.dim { fill: var(--dim); }
   svg .lbl.muted { fill: var(--muted); }
   svg .lbl.bold { font-weight: 700; }
 
@@ -425,11 +429,46 @@
   .lang-switch button svg { display: block; width: 24px; height: 16px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25); }
   .lang-switch button:not(.active) svg { opacity: 0.5; filter: saturate(0.55); }
   .lang-switch button:hover svg { opacity: 1; filter: none; }
-  .build-version { text-align: left; font-size: 12px; color: var(--muted); margin-top: 6px; }
-  .build-stamp { font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .build-disclaimer { display: none; }
-  html[lang="en"] .build-disclaimer[lang="en"], html[lang="el"] .build-disclaimer[lang="el"], html[lang="fr"] .build-disclaimer[lang="fr"],
-  html[lang="de"] .build-disclaimer[lang="de"], html[lang="es"] .build-disclaimer[lang="es"] { display: inline; }
+  .build-version { text-align: right; font-size: 12px; line-height: 1.35; color: var(--muted); white-space: nowrap; }
+  /* Header as a grid: logo | title over author line | dots and flags over the version line, which
+     sits on the baseline of the author line */
+  header { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto auto; column-gap: 16px; align-items: center; }
+  header .logo { grid-row: 1 / 3; }
+  header .titles { display: contents; }
+  header h1 { grid-column: 2; grid-row: 1; align-self: end; white-space: nowrap; }
+  header .course { grid-column: 2; grid-row: 2; align-self: baseline; }
+  header .top-right { display: contents; }
+  header .top-controls { grid-column: 3; grid-row: 1; justify-self: end; align-self: end; }
+  header .build-version { grid-column: 3; grid-row: 2; justify-self: end; align-self: baseline; }
+  /* Narrow, single-column layout: the controls go under the titles and the version line may wrap */
+  @media (max-width: 980px) {
+    header { grid-template-columns: auto minmax(0, 1fr); }
+    header h1 { white-space: normal; }
+    header .top-controls { grid-column: 1 / -1; grid-row: 3; margin-top: 8px; }
+    header .build-version { grid-column: 1 / -1; grid-row: 4; white-space: normal; margin-top: 4px; }
+  }
+  .build-stamp { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  /* Structural Playground suite : header, flags and hints identical in every app (keep in sync across files) */
+  header { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto auto; column-gap: 16px; row-gap: 0; align-items: center; padding: 10px 18px 8px 14px; background: transparent; border-bottom: 2px solid var(--head); box-shadow: none; margin-bottom: 0; }
+  header .logo { grid-column: 1; grid-row: 1 / 3; width: 72px; height: 72px; }
+  header .titles { display: contents; }
+  header h1 { grid-column: 2; grid-row: 1; align-self: end; min-width: 0; white-space: nowrap; margin: 0; font-size: 24px; font-weight: 700; letter-spacing: normal; color: var(--head); }
+  header .subtitle, header .course { grid-column: 2; grid-row: 2; align-self: baseline; min-width: 0; margin: 2px 0 0 0; font-size: 13px; font-weight: 400; color: var(--muted); }
+  header .top-right { display: contents; }
+  header .top-controls { grid-column: 3; grid-row: 1; justify-self: end; align-self: center; display: flex; align-items: center; gap: 12px; margin: 0; }
+  header .build-version { grid-column: 3; grid-row: 2; justify-self: end; align-self: baseline; text-align: right; font-size: 12px; line-height: 1.35; color: var(--muted); white-space: nowrap; margin: 0; }
+  .build-stamp { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .lang-switch { display: flex; gap: 2px; padding: 1px; border-radius: 6px; overflow: hidden; flex-shrink: 0; margin: 0; }
+  .lang-switch button { border: 0; background: transparent; padding: 3px; border-radius: 4px; line-height: 0; cursor: pointer; }
+  .lang-switch button svg { display: block; width: 24px; height: 16px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25); }
+  .lang-switch button:not(.active) svg { opacity: 0.5; filter: saturate(0.55); }
+  .lang-switch button:hover svg { opacity: 1; filter: none; }
+  @media (max-width: 1100px) {
+    header h1 { white-space: normal; }
+    header .top-controls { grid-column: 1 / -1; grid-row: 3; justify-self: end; flex-wrap: wrap; justify-content: flex-end; margin-top: 8px; }
+    header .build-version { grid-column: 1 / -1; grid-row: 4; white-space: normal; margin-top: 4px; }
+  }
+  .ctl-hint { margin-top: 6px; }
 </style>
 </head>
 <body>
@@ -441,23 +480,33 @@
     <div class="course" data-i18n="course"></div>
   </div>
   <div class="top-right">
-    <div class="theme-switch" id="themeButtons">
-      <button type="button" data-theme="navy" style="background: linear-gradient(135deg, #ffffff 50%, #084168 50%)"></button>
-      <button type="button" data-theme="brick" style="background: #9c3b26"></button>
-      <button type="button" data-theme="dark" style="background: #1f2227"></button>
-      <button type="button" data-theme="blueprint" style="background: #0f2a44"></button>
+    <div class="top-controls">
+      <div class="theme-switch" id="themeButtons">
+        <button type="button" data-theme="slate" style="background: #2f5d8a"></button>
+        <button type="button" data-theme="brick" style="background: #9c3b26"></button>
+        <button type="button" data-theme="dark" style="background: #1f2227"></button>
+        <button type="button" data-theme="blueprint" style="background: #0f2a44"></button>
+      </div>
+      <div class="lang-switch">
+        <button type="button" data-lang="en" title="English (UK)" aria-label="English (UK)"><svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><clipPath id="flagUkClip"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#flagUkClip)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg></button>
+        <button type="button" data-lang="us" title="English (US)" aria-label="English (US)"><svg viewBox="0 0 7410 3900" preserveAspectRatio="none" aria-hidden="true"><rect width="7410" height="3900" fill="#B22234"/><path d="M0,450H7410M0,1050H7410M0,1650H7410M0,2250H7410M0,2850H7410M0,3450H7410" stroke="#fff" stroke-width="300"/><rect width="2964" height="2100" fill="#3C3B6E"/></svg></button>
+        <button type="button" data-lang="el" title="Ελληνικά" aria-label="Ελληνικά"><svg viewBox="0 0 27 18" preserveAspectRatio="none" aria-hidden="true"><rect width="27" height="18" fill="#0D5EAF"/><path d="M0 3h27M0 7h27M0 11h27M0 15h27" stroke="#fff" stroke-width="2"/><rect width="10" height="10" fill="#0D5EAF"/><path d="M0 5h10M5 0v10" stroke="#fff" stroke-width="2"/></svg></button>
+        <button type="button" data-lang="fr" title="Français" aria-label="Français"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="1" height="2" fill="#0055A4"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#EF4135"/></svg></button>
+        <button type="button" data-lang="de" title="Deutsch" aria-label="Deutsch"><svg viewBox="0 0 5 3" preserveAspectRatio="none" aria-hidden="true"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#DD0000"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg></button>
+        <button type="button" data-lang="es" title="Español" aria-label="Español"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="3" height="2" fill="#AA151B"/><rect y="0.5" width="3" height="1" fill="#F1BF00"/></svg></button>
+        <button type="button" data-lang="it" title="Italiano" aria-label="Italiano"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#CE2B37"/></svg></button>
+        <button type="button" data-lang="ru" title="Русский" aria-label="Русский"><svg viewBox="0 0 9 6" preserveAspectRatio="none" aria-hidden="true"><rect width="9" height="2" fill="#fff"/><rect y="2" width="9" height="2" fill="#0039A6"/><rect y="4" width="9" height="2" fill="#D52B1E"/></svg></button>
+        <button type="button" data-lang="zh" title="简体中文" aria-label="简体中文"><svg viewBox="0 0 30 20" preserveAspectRatio="none" aria-hidden="true"><defs><path id="flagCnStar" d="M0,-1 L0.588,0.809 L-0.951,-0.309 L0.951,-0.309 L-0.588,0.809 Z" fill="#FFDE00"/></defs><rect width="30" height="20" fill="#EE1C25"/><use href="#flagCnStar" transform="translate(5,5) scale(3)"/><use href="#flagCnStar" transform="translate(10,2) rotate(23.036)"/><use href="#flagCnStar" transform="translate(12,4) rotate(45.87)"/><use href="#flagCnStar" transform="translate(12,7) rotate(69.945)"/><use href="#flagCnStar" transform="translate(10,9) rotate(20.66)"/></svg></button>
+        <button type="button" data-lang="ko" title="한국어" aria-label="한국어"><svg viewBox="0 0 36 24" preserveAspectRatio="none" aria-hidden="true"><rect width="36" height="24" fill="#fff"/><g transform="translate(18 12) rotate(33.69)"><circle r="6" fill="#0047A0"/><path d="M-6,0A6,6 0 0 1 6,0A3,3 0 0 1 0,0A3,3 0 0 0 -6,0Z" fill="#CD2E3A"/><g fill="#000"><rect x="-12" y="-3" width="1" height="6"/><rect x="-10.5" y="-3" width="1" height="6"/><rect x="-9" y="-3" width="1" height="6"/><rect x="8" y="-3" width="1" height="6"/><rect x="9.5" y="-3" width="1" height="6"/><rect x="11" y="-3" width="1" height="6"/></g></g><g transform="translate(18 12) rotate(-33.69)" fill="#000"><rect x="-12" y="-3" width="1" height="6"/><rect x="-10.5" y="-3" width="1" height="6"/><rect x="-9" y="-3" width="1" height="6"/><rect x="8" y="-3" width="1" height="6"/><rect x="9.5" y="-3" width="1" height="6"/><rect x="11" y="-3" width="1" height="6"/></g></svg></button>
+        <button type="button" data-lang="ja" title="日本語" aria-label="日本語"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="3" height="2" fill="#fff"/><circle cx="1.5" cy="1" r="0.6" fill="#BC002D"/></svg></button>
+      </div>
     </div>
-    <div class="lang-switch">
-      <button type="button" data-lang="en" title="English" aria-label="English"><svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><clipPath id="flagUkClip"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#flagUkClip)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg></button>
-      <button type="button" data-lang="el" title="Ελληνικά" aria-label="Ελληνικά"><svg viewBox="0 0 27 18" preserveAspectRatio="none" aria-hidden="true"><rect width="27" height="18" fill="#0D5EAF"/><path d="M0 3h27M0 7h27M0 11h27M0 15h27" stroke="#fff" stroke-width="2"/><rect width="10" height="10" fill="#0D5EAF"/><path d="M0 5h10M5 0v10" stroke="#fff" stroke-width="2"/></svg></button>
-      <button type="button" data-lang="fr" title="Français" aria-label="Français"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="1" height="2" fill="#0055A4"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#EF4135"/></svg></button>
-      <button type="button" data-lang="de" title="Deutsch" aria-label="Deutsch"><svg viewBox="0 0 5 3" preserveAspectRatio="none" aria-hidden="true"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#DD0000"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg></button>
-      <button type="button" data-lang="es" title="Español" aria-label="Español"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="3" height="2" fill="#AA151B"/><rect y="0.5" width="3" height="1" fill="#F1BF00"/></svg></button>
-    </div>
+    <div class="build-version"><span class="build-stamp">v1.2 (29/11/2026)</span> · <span data-i18n="disclaimer"></span></div>
   </div>
 </header>
 
 <div class="app">
+  <div class="side">
   <aside class="controls">
     <h2 data-i18n="grpSupports"></h2>
     <div class="shape-grid support-grid" id="supportButtons"></div>
@@ -573,6 +622,8 @@
     <div class="ctl-hint" data-i18n="fitHint"></div>
 
   </aside>
+  <div class="assumptions" data-i18n="footer"></div>
+  </div>
 
   <main class="main">
     <div class="status-bar" id="statusBar"></div>
@@ -589,18 +640,6 @@
     <div class="numbers" id="numbers"></div>
   </main>
 </div>
-
-<footer>
-  <div data-i18n="footer"></div>
-  <div class="build-version">
-    <span class="build-stamp">v1.1 (29/11/2026) ·</span>
-    <span class="build-disclaimer" lang="en">This application is a teaching aid and must not be used for the design or assessment of real structures.</span>
-    <span class="build-disclaimer" lang="el">Η παρούσα εφαρμογή αποτελεί εκπαιδευτικό εργαλείο και δεν πρέπει να χρησιμοποιείται για την εκπόνηση μελετών ή τον έλεγχο πραγματικών κατασκευών.</span>
-    <span class="build-disclaimer" lang="fr">La présente application est un outil pédagogique et ne doit pas être utilisée pour le dimensionnement ou la vérification d’ouvrages réels.</span>
-    <span class="build-disclaimer" lang="de">Diese Anwendung ist ein Lehrmittel und darf nicht für die Bemessung oder Überprüfung realer Tragwerke verwendet werden.</span>
-    <span class="build-disclaimer" lang="es">La presente aplicación es una herramienta didáctica y no debe utilizarse para el cálculo o la comprobación de estructuras reales.</span>
-  </div>
-</footer>
 
 <script>
 'use strict';
@@ -619,118 +658,9 @@ const LITE = false;
 // =====================================================================
 
 const I18N = {
-  el: {
-    title: 'Απλή κάμψη: ορθές τάσεις σε δοκό',
-    theme_navy: 'Λευκό και μπλε (προεπιλογή)',
-    theme_brick: 'Κεραμιδί',
-    theme_dark: 'Σκούρο',
-    theme_blueprint: 'Μπλε σχεδίου (blueprint)',
-    course: 'Αριστοτέλης Ε. Χαραλαμπάκης · Τμήμα Πολιτικών Μηχανικών, Πανεπιστήμιο Δυτικής Αττικής',
-    grpSupports: 'Στήριξη και μήκος',
-    grpLoads: 'Φορτία',
-    grpSection: 'Διατομή',
-    grpMaterial: 'Υλικό και επιτρεπόμενες τάσεις',
-    grpShow: 'Εμφάνιση',
-    sup_ss: 'Αμφιέρειστη ή μονοπροέχουσα',
-    sup_cl: 'Πρόβολος, πάκτωση αριστερά',
-    sup_cr: 'Πρόβολος, πάκτωση δεξιά',
-    lLabel: 'Μήκος <i>ℓ</i>',
-    xaLabel: 'Άρθρωση Α στο <i>x</i>',
-    xbLabel: 'Κύλιση Β στο <i>x</i>',
-    nLoadLabel: 'Πλήθος φορτίων',
-    loadPick: 'Φορτίο',
-    typePick: 'Είδος',
-    type_P: 'Δύναμη',
-    type_M: 'Ροπή',
-    type_q: 'Κατανεμημένο',
-    aLabel: 'Θέση <i>a</i>',
-    aLabelQ: 'Αρχή <i>a</i>',
-    bLabel: 'Τέλος <i>b</i>',
-    vLabelP: 'Δύναμη <i>P</i>',
-    vLabelM: 'Ροπή <i>M</i>',
-    vLabelQ: 'Ένταση <i>q</i><sub>1</sub> στο <i>a</i>',
-    v2Label: 'Ένταση <i>q</i><sub>2</sub> στο <i>b</i>',
-    loadHint: 'Θετικά: P και q προς τα κάτω, M δεξιόστροφη. Με q₁ ≠ q₂ το φορτίο είναι τραπεζοειδές ή τριγωνικό. Ένα κλικ πάνω από τη δοκό επιλέγει το πλησιέστερο φορτίο· σύρσιμο κατά μήκος της δοκού μετακινεί τη θέση x.',
-    shape_rect: 'Ορθογωνική',
-    shape_I: 'Διπλό ταυ',
-    shape_T: 'Ταυ',
-    shape_U: 'Π (U)',
-    shape_box: 'Κοιλοδοκός',
-    shape_circle: 'Κυκλική',
-    shape_ring: 'Δακτύλιος',
-    par_b: 'Πλάτος <i>b</i>',
-    par_h: 'Ύψος <i>h</i>',
-    par_tf: 'Πάχος πέλματος <i>t</i><sub>f</sub>',
-    par_tw: 'Πάχος κορμού <i>t</i><sub>w</sub>',
-    par_t: 'Πάχος <i>t</i>',
-    par_D: 'Διάμετρος <i>D</i>',
-    btnFlip: 'Αναστροφή κατά 180°',
-    yfLabel: 'Ίνα <i>y</i> από το κ.β.',
-    secHint: 'Η ουδέτερη γραμμή περνά από το κέντρο βάρους C. Το y μετρά προς τα κάτω. Η αναστροφή κατά 180° γύρω από τον x αλλάζει θέση στην πάνω και την κάτω ίνα.',
-    eLabel: 'Μέτρο ελαστικότητας <i>E</i>',
-    stLabel: 'Επιτρεπόμενη τάση εφελκυσμού',
-    scLabel: 'Επιτρεπόμενη τάση θλίψης',
-    matHint: 'Με τις δύο ίσες με την τάση διαρροής σ<sub>Y</sub>, οι επιτρεπόμενες ροπές είναι οι ροπές διαρροής. Το E δίνει την ακτίνα καμπυλότητας.',
-    tg_hatch: 'Γραμμοσκίαση',
-    btnFit: 'Αυτόματη κλίμακα',
-    fitHint: 'Οι κλίμακες των σχεδίων μένουν σταθερές όταν αλλάζουν τα φορτία, ώστε να φαίνεται πώς μεγαλώνουν ή μικραίνουν· όταν ένα σχέδιο φτάσει το πλήρες μέγεθος, μένει σε αυτό και αλλάζουν μόνο οι τιμές. Το κουμπί ξαναπροσαρμόζει τις κλίμακες.',
-    tg_shear: 'Διάγραμμα Q',
-    capBeam: 'Δοκός, φορτία και διαγράμματα M*, Q',
-    capSection: 'Ορθές τάσεις στη θέση <i>x</i>',
-    lblNA: 'Ο.Γ.',
-    msgMax: 'Μέγιστες τάσεις:',
-    msgOk: 'Οι τάσεις είναι μέσα στις επιτρεπόμενες.',
-    msgNotOk: 'Οι τάσεις ξεπερνούν τις επιτρεπόμενες.',
-    msgNoLoad: 'Χωρίς φόρτιση.',
-    msgClamped: 'Η τιμή περιορίστηκε στο επιτρεπτό εύρος.',
-    grpProps: 'Χαρακτηριστικά διατομής',
-    grpReactions: 'Αντιδράσεις',
-    grpExtremes: 'Μέγιστες τάσεις και ροπές',
-    grpCheck: 'Έλεγχος τάσεων',
-    grpCursor: 'Στη θέση x',
-    grpFormula: 'Τύποι',
-    lblTop: 'πάνω',
-    lblBottom: 'κάτω',
-    lblTotal: 'Συνολικό φορτίο ΣP + ∫q:',
-    supT: 'εφ',
-    supC: 'θλ',
-    subAllow: 'επ',
-    lblUtil: 'Αξιοποίηση',
-    lblCheck: 'Έλεγχος:',
-    lblOk: 'ικανοποιείται',
-    lblNotOk: 'δεν ικανοποιείται',
-    nmA: 'εμβαδόν',
-    nmIz: 'ροπή αδρανείας ως προς τον κεντροβαρικό άξονα z',
-    nmYa: 'θέση της ανώτατης ίνας από το κ.β. (αρνητική)',
-    nmYu: 'θέση της κατώτατης ίνας από το κ.β.',
-    nmW: 'ροπή αντίστασης',
-    nmV: 'κατακόρυφη αντίδραση (θετική προς τα πάνω)',
-    nmMsup: 'ροπή στην πάκτωση, M* (θετική όταν εφελκύει την κάτω ίνα)',
-    nmSt: 'μέγιστη εφελκυστική τάση της δοκού',
-    nmSc: 'μέγιστη θλιπτική τάση της δοκού',
-    nmMpos: 'μέγιστη θετική ροπή (εφελκυσμός κάτω)',
-    nmMneg: 'μέγιστη αρνητική ροπή (εφελκυσμός πάνω)',
-    nmXm: 'θέση της ροπής',
-    nmAllowT: 'επιτρεπόμενη τάση εφελκυσμού',
-    nmAllowC: 'επιτρεπόμενη τάση θλίψης, κατ’ απόλυτη τιμή',
-    nmMallowP: 'μέγιστη θετική ροπή που επιτρέπουν οι επιτρεπόμενες τάσεις',
-    nmMallowN: 'μέγιστη αρνητική ροπή, κατ’ απόλυτη τιμή, που επιτρέπουν οι επιτρεπόμενες τάσεις',
-    nmUtil: 'λόγος της μέγιστης τάσης προς την επιτρεπόμενη (≤ 1)',
-    nmX: 'θέση από το αριστερό άκρο',
-    nmM: 'ροπή κάμψης (θετική όταν εφελκύει την κάτω ίνα)',
-    nmQ: 'τέμνουσα δύναμη, Q = dM*/dx',
-    nmSa: 'τάση στην ανώτατη ίνα',
-    nmSu: 'τάση στην κατώτατη ίνα',
-    nmSf: 'τάση στην ίνα y που επιλέχθηκε',
-    nmR: 'ακτίνα καμπυλότητας',
-    fmlLaw: 'Θεμελιώδης νόμος:',
-    fmlCheck: 'Έλεγχος:',
-    fmlNumeric: 'Με αριθμούς:',
-    footer: 'Παραδοχές: Euler-Bernoulli, γραμμικά ελαστικό υλικό, κάμψη γύρω από τον κύριο άξονα z (διατομές με κύριους άξονες y, z). Ο άξονας y μετρά προς τα κάτω από το κ.β.: σ = M*·y/I<sub>z</sub>, με M* θετική όταν εφελκύει την κάτω ίνα. Το M* σχεδιάζεται από την πλευρά του εφελκυσμού (θετικό προς τα κάτω) και το Q θετικό προς τα πάνω. Μονάδες: m, cm, kN, kNm, MPa, GPa.'
-  },
   en: {
     title: 'Simple bending: normal stresses in a beam',
-    theme_navy: 'White and navy (default)',
+    theme_slate: 'Slate',
     theme_brick: 'Brick',
     theme_dark: 'Dark',
     theme_blueprint: 'Blueprint',
@@ -835,11 +765,232 @@ const I18N = {
     fmlLaw: 'Fundamental law:',
     fmlCheck: 'Check:',
     fmlNumeric: 'In numbers:',
-    footer: 'Assumptions: Euler-Bernoulli, linear elastic material, bending about the principal axis z (sections with principal axes y, z). The y axis points down from the centroid: σ = M*·y/I<sub>z</sub>, with M* positive when the bottom fibre is in tension. M* is drawn on the side of the tension (positive downwards) and Q positive upwards. Units: m, cm, kN, kNm, MPa, GPa.'
+    footer: '<b>Assumptions</b><br>Euler-Bernoulli, linear elastic material<br>Bending about the principal axis z (sections with principal axes y, z)<br>The y axis points down from the centroid<br>σ = M*·y/I<sub>z</sub>, with M* positive when the bottom fibre is in tension<br>M* drawn on the side of the tension (positive downwards)<br>Q positive upwards<br>Units: m, cm, kN, kNm, MPa, GPa',
+    disclaimer: 'Teaching aid. Not intended for the design or assessment of real structures.'
+  },
+  us: {
+    title: 'Simple bending: normal stresses in a beam',
+    theme_slate: 'Slate',
+    theme_brick: 'Brick',
+    theme_dark: 'Dark',
+    theme_blueprint: 'Blueprint',
+    course: 'Aristotelis E. Charalampakis · Department of Civil Engineering, University of West Attica',
+    grpSupports: 'Supports and length',
+    grpLoads: 'Loads',
+    grpSection: 'Section',
+    grpMaterial: 'Material and allowable stresses',
+    grpShow: 'Display',
+    sup_ss: 'Simply supported, with overhang',
+    sup_cl: 'Cantilever, fixed at the left',
+    sup_cr: 'Cantilever, fixed at the right',
+    lLabel: 'Length <i>ℓ</i>',
+    xaLabel: 'Pin A at <i>x</i>',
+    xbLabel: 'Roller B at <i>x</i>',
+    nLoadLabel: 'Number of loads',
+    loadPick: 'Load',
+    typePick: 'Type',
+    type_P: 'Force',
+    type_M: 'Couple',
+    type_q: 'Distributed',
+    aLabel: 'Position <i>a</i>',
+    aLabelQ: 'Start <i>a</i>',
+    bLabel: 'End <i>b</i>',
+    vLabelP: 'Force <i>P</i>',
+    vLabelM: 'Couple <i>M</i>',
+    vLabelQ: 'Intensity <i>q</i><sub>1</sub> at <i>a</i>',
+    v2Label: 'Intensity <i>q</i><sub>2</sub> at <i>b</i>',
+    loadHint: 'Positive: P and q downward, M clockwise. With q₁ ≠ q₂ the load is trapezoidal or triangular. A click above the beam selects the nearest load; a drag along the beam moves the position x.',
+    shape_rect: 'Rectangle',
+    shape_I: 'I-section',
+    shape_T: 'T-section',
+    shape_U: 'Channel (U)',
+    shape_box: 'Box',
+    shape_circle: 'Circle',
+    shape_ring: 'Ring',
+    par_b: 'Width <i>b</i>',
+    par_h: 'Height <i>h</i>',
+    par_tf: 'Flange thickness <i>t</i><sub>f</sub>',
+    par_tw: 'Web thickness <i>t</i><sub>w</sub>',
+    par_t: 'Thickness <i>t</i>',
+    par_D: 'Diameter <i>D</i>',
+    btnFlip: 'Turn by 180°',
+    yfLabel: 'Fiber <i>y</i> from the centroid',
+    secHint: 'The neutral axis passes through the centroid C. y points down. A turn by 180° about x swaps the top and the bottom fiber.',
+    eLabel: 'Modulus of elasticity <i>E</i>',
+    stLabel: 'Allowable tensile stress',
+    scLabel: 'Allowable compressive stress',
+    matHint: 'With both equal to the yield stress σ<sub>Y</sub>, the allowable moments are the yield moments. E gives the radius of curvature.',
+    tg_hatch: 'Hatching',
+    btnFit: 'Automatic scale',
+    fitHint: 'The scales of the drawings stay fixed while the loads change, so you see them grow or shrink; once a drawing reaches its full size it stays there and only the values change. The button fits the scales again.',
+    tg_shear: 'Diagram of Q',
+    capBeam: 'Beam, loads and diagrams of M*, Q',
+    capSection: 'Normal stresses at position <i>x</i>',
+    lblNA: 'N.A.',
+    msgMax: 'Largest stresses:',
+    msgOk: 'The stresses are within the allowable ones.',
+    msgNotOk: 'The stresses exceed the allowable ones.',
+    msgNoLoad: 'No load.',
+    msgClamped: 'The value was limited to the allowed range.',
+    grpProps: 'Section properties',
+    grpReactions: 'Reactions',
+    grpExtremes: 'Largest stresses and moments',
+    grpCheck: 'Stress check',
+    grpCursor: 'At position x',
+    grpFormula: 'Formulas',
+    lblTop: 'top',
+    lblBottom: 'bottom',
+    lblTotal: 'Total load ΣP + ∫q:',
+    supT: 't',
+    supC: 'c',
+    subAllow: 'allow',
+    lblUtil: 'Utilization',
+    lblCheck: 'Check:',
+    lblOk: 'satisfied',
+    lblNotOk: 'not satisfied',
+    nmA: 'area',
+    nmIz: 'moment of inertia about the centroidal axis z',
+    nmYa: 'position of the top fiber from the centroid (negative)',
+    nmYu: 'position of the bottom fiber from the centroid',
+    nmW: 'section modulus',
+    nmV: 'vertical reaction (positive upward)',
+    nmMsup: 'moment at the fixed end, M* (positive when the bottom fiber is in tension)',
+    nmSt: 'largest tensile stress in the beam',
+    nmSc: 'largest compressive stress in the beam',
+    nmMpos: 'largest positive moment (tension at the bottom)',
+    nmMneg: 'largest negative moment (tension at the top)',
+    nmXm: 'position of the moment',
+    nmAllowT: 'allowable tensile stress',
+    nmAllowC: 'allowable compressive stress, in absolute value',
+    nmMallowP: 'largest positive moment that the allowable stresses permit',
+    nmMallowN: 'largest negative moment, in absolute value, that the allowable stresses permit',
+    nmUtil: 'ratio of the largest stress to the allowable one (≤ 1)',
+    nmX: 'position from the left end',
+    nmM: 'bending moment (positive when the bottom fiber is in tension)',
+    nmQ: 'shear force, Q = dM*/dx',
+    nmSa: 'stress at the top fiber',
+    nmSu: 'stress at the bottom fiber',
+    nmSf: 'stress at the chosen fiber y',
+    nmR: 'radius of curvature',
+    fmlLaw: 'Fundamental law:',
+    fmlCheck: 'Check:',
+    fmlNumeric: 'In numbers:',
+    footer: '<b>Assumptions</b><br>Euler-Bernoulli, linear elastic material<br>Bending about the principal axis z (sections with principal axes y, z)<br>The y axis points down from the centroid<br>σ = M*·y/I<sub>z</sub>, with M* positive when the bottom fiber is in tension<br>M* diagram with positive moments plotted upward (American convention)<br>Q positive upward<br>Units: m, cm, kN, kNm, MPa, GPa',
+    disclaimer: 'Teaching aid. Not intended for the design or assessment of real structures.'
+  },
+  el: {
+    title: 'Απλή κάμψη: ορθές τάσεις σε δοκό',
+    theme_slate: 'Γκρι μπλε',
+    theme_brick: 'Κεραμιδί',
+    theme_dark: 'Σκούρο',
+    theme_blueprint: 'Μπλε σχεδίου (blueprint)',
+    course: 'Αριστοτέλης Ε. Χαραλαμπάκης · Τμήμα Πολιτικών Μηχανικών, Πανεπιστήμιο Δυτικής Αττικής',
+    grpSupports: 'Στήριξη και μήκος',
+    grpLoads: 'Φορτία',
+    grpSection: 'Διατομή',
+    grpMaterial: 'Υλικό και επιτρεπόμενες τάσεις',
+    grpShow: 'Εμφάνιση',
+    sup_ss: 'Αμφιέρειστη ή μονοπροέχουσα',
+    sup_cl: 'Πρόβολος, πάκτωση αριστερά',
+    sup_cr: 'Πρόβολος, πάκτωση δεξιά',
+    lLabel: 'Μήκος <i>ℓ</i>',
+    xaLabel: 'Άρθρωση Α στο <i>x</i>',
+    xbLabel: 'Κύλιση Β στο <i>x</i>',
+    nLoadLabel: 'Πλήθος φορτίων',
+    loadPick: 'Φορτίο',
+    typePick: 'Είδος',
+    type_P: 'Δύναμη',
+    type_M: 'Ροπή',
+    type_q: 'Κατανεμημένο',
+    aLabel: 'Θέση <i>a</i>',
+    aLabelQ: 'Αρχή <i>a</i>',
+    bLabel: 'Τέλος <i>b</i>',
+    vLabelP: 'Δύναμη <i>P</i>',
+    vLabelM: 'Ροπή <i>M</i>',
+    vLabelQ: 'Ένταση <i>q</i><sub>1</sub> στο <i>a</i>',
+    v2Label: 'Ένταση <i>q</i><sub>2</sub> στο <i>b</i>',
+    loadHint: 'Θετικά: P και q προς τα κάτω, M δεξιόστροφη. Με q₁ ≠ q₂ το φορτίο είναι τραπεζοειδές ή τριγωνικό. Ένα κλικ πάνω από τη δοκό επιλέγει το πλησιέστερο φορτίο· σύρσιμο κατά μήκος της δοκού μετακινεί τη θέση x.',
+    shape_rect: 'Ορθογωνική',
+    shape_I: 'Διπλό ταυ',
+    shape_T: 'Ταυ',
+    shape_U: 'Π (U)',
+    shape_box: 'Κοιλοδοκός',
+    shape_circle: 'Κυκλική',
+    shape_ring: 'Δακτύλιος',
+    par_b: 'Πλάτος <i>b</i>',
+    par_h: 'Ύψος <i>h</i>',
+    par_tf: 'Πάχος πέλματος <i>t</i><sub>f</sub>',
+    par_tw: 'Πάχος κορμού <i>t</i><sub>w</sub>',
+    par_t: 'Πάχος <i>t</i>',
+    par_D: 'Διάμετρος <i>D</i>',
+    btnFlip: 'Αναστροφή κατά 180°',
+    yfLabel: 'Ίνα <i>y</i> από το κ.β.',
+    secHint: 'Η ουδέτερη γραμμή περνά από το κέντρο βάρους C. Το y μετρά προς τα κάτω. Η αναστροφή κατά 180° γύρω από τον x αλλάζει θέση στην πάνω και την κάτω ίνα.',
+    eLabel: 'Μέτρο ελαστικότητας <i>E</i>',
+    stLabel: 'Επιτρεπόμενη τάση εφελκυσμού',
+    scLabel: 'Επιτρεπόμενη τάση θλίψης',
+    matHint: 'Με τις δύο ίσες με την τάση διαρροής σ<sub>Y</sub>, οι επιτρεπόμενες ροπές είναι οι ροπές διαρροής. Το E δίνει την ακτίνα καμπυλότητας.',
+    tg_hatch: 'Γραμμοσκίαση',
+    btnFit: 'Αυτόματη κλίμακα',
+    fitHint: 'Οι κλίμακες των σχεδίων μένουν σταθερές όταν αλλάζουν τα φορτία, ώστε να φαίνεται πώς μεγαλώνουν ή μικραίνουν· όταν ένα σχέδιο φτάσει το πλήρες μέγεθος, μένει σε αυτό και αλλάζουν μόνο οι τιμές. Το κουμπί ξαναπροσαρμόζει τις κλίμακες.',
+    tg_shear: 'Διάγραμμα Q',
+    capBeam: 'Δοκός, φορτία και διαγράμματα M*, Q',
+    capSection: 'Ορθές τάσεις στη θέση <i>x</i>',
+    lblNA: 'Ο.Γ.',
+    msgMax: 'Μέγιστες τάσεις:',
+    msgOk: 'Οι τάσεις είναι μέσα στις επιτρεπόμενες.',
+    msgNotOk: 'Οι τάσεις ξεπερνούν τις επιτρεπόμενες.',
+    msgNoLoad: 'Χωρίς φόρτιση.',
+    msgClamped: 'Η τιμή περιορίστηκε στο επιτρεπτό εύρος.',
+    grpProps: 'Χαρακτηριστικά διατομής',
+    grpReactions: 'Αντιδράσεις',
+    grpExtremes: 'Μέγιστες τάσεις και ροπές',
+    grpCheck: 'Έλεγχος τάσεων',
+    grpCursor: 'Στη θέση x',
+    grpFormula: 'Τύποι',
+    lblTop: 'πάνω',
+    lblBottom: 'κάτω',
+    lblTotal: 'Συνολικό φορτίο ΣP + ∫q:',
+    supT: 'εφ',
+    supC: 'θλ',
+    subAllow: 'επ',
+    lblUtil: 'Αξιοποίηση',
+    lblCheck: 'Έλεγχος:',
+    lblOk: 'ικανοποιείται',
+    lblNotOk: 'δεν ικανοποιείται',
+    nmA: 'εμβαδόν',
+    nmIz: 'ροπή αδρανείας ως προς τον κεντροβαρικό άξονα z',
+    nmYa: 'θέση της ανώτατης ίνας από το κ.β. (αρνητική)',
+    nmYu: 'θέση της κατώτατης ίνας από το κ.β.',
+    nmW: 'ροπή αντίστασης',
+    nmV: 'κατακόρυφη αντίδραση (θετική προς τα πάνω)',
+    nmMsup: 'ροπή στην πάκτωση, M* (θετική όταν εφελκύει την κάτω ίνα)',
+    nmSt: 'μέγιστη εφελκυστική τάση της δοκού',
+    nmSc: 'μέγιστη θλιπτική τάση της δοκού',
+    nmMpos: 'μέγιστη θετική ροπή (εφελκυσμός κάτω)',
+    nmMneg: 'μέγιστη αρνητική ροπή (εφελκυσμός πάνω)',
+    nmXm: 'θέση της ροπής',
+    nmAllowT: 'επιτρεπόμενη τάση εφελκυσμού',
+    nmAllowC: 'επιτρεπόμενη τάση θλίψης, κατ’ απόλυτη τιμή',
+    nmMallowP: 'μέγιστη θετική ροπή που επιτρέπουν οι επιτρεπόμενες τάσεις',
+    nmMallowN: 'μέγιστη αρνητική ροπή, κατ’ απόλυτη τιμή, που επιτρέπουν οι επιτρεπόμενες τάσεις',
+    nmUtil: 'λόγος της μέγιστης τάσης προς την επιτρεπόμενη (≤ 1)',
+    nmX: 'θέση από το αριστερό άκρο',
+    nmM: 'ροπή κάμψης (θετική όταν εφελκύει την κάτω ίνα)',
+    nmQ: 'τέμνουσα δύναμη, Q = dM*/dx',
+    nmSa: 'τάση στην ανώτατη ίνα',
+    nmSu: 'τάση στην κατώτατη ίνα',
+    nmSf: 'τάση στην ίνα y που επιλέχθηκε',
+    nmR: 'ακτίνα καμπυλότητας',
+    fmlLaw: 'Θεμελιώδης νόμος:',
+    fmlCheck: 'Έλεγχος:',
+    fmlNumeric: 'Με αριθμούς:',
+    footer: '<b>Παραδοχές</b><br>Euler-Bernoulli, γραμμικά ελαστικό υλικό<br>Κάμψη γύρω από τον κύριο άξονα z (διατομές με κύριους άξονες y, z)<br>Ο άξονας y μετρά προς τα κάτω από το κ.β.<br>σ = M*·y/I<sub>z</sub>, με M* θετική όταν εφελκύει την κάτω ίνα<br>Το M* σχεδιάζεται από την πλευρά του εφελκυσμού (θετικό προς τα κάτω)<br>Το Q θετικό προς τα πάνω<br>Μονάδες: m, cm, kN, kNm, MPa, GPa',
+    disclaimer: 'Εκπαιδευτικό εργαλείο. Δεν συνιστάται για εκπόνηση μελετών ή έλεγχο πραγματικών κατασκευών.'
   },
   fr: {
     title: 'Flexion simple : contraintes normales dans une poutre',
-    theme_navy: 'Blanc et bleu marine (par défaut)',
+    theme_slate: 'Ardoise',
     theme_brick: 'Brique',
     theme_dark: 'Sombre',
     theme_blueprint: 'Plan (blueprint)',
@@ -944,11 +1095,12 @@ const I18N = {
     fmlLaw: 'Loi fondamentale :',
     fmlCheck: 'Vérification :',
     fmlNumeric: 'En chiffres :',
-    footer: 'Hypothèses : Euler-Bernoulli, matériau élastique linéaire, flexion autour de l’axe principal z (sections à axes principaux y, z). L’axe y est dirigé vers le bas depuis le centre de gravité : σ = M*·y/I<sub>z</sub>, avec M* positif quand la fibre inférieure est tendue. M* est dessiné du côté de la traction (positif vers le bas) et Q positif vers le haut. Unités : m, cm, kN, kNm, MPa, GPa.'
+    footer: '<b>Hypothèses</b><br>Euler-Bernoulli, matériau élastique linéaire<br>Flexion autour de l’axe principal z (sections à axes principaux y, z)<br>L’axe y est dirigé vers le bas depuis le centre de gravité<br>σ = M*·y/I<sub>z</sub>, avec M* positif quand la fibre inférieure est tendue<br>M* dessiné du côté de la traction (positif vers le bas)<br>Q positif vers le haut<br>Unités : m, cm, kN, kNm, MPa, GPa',
+    disclaimer: 'Outil pédagogique. Déconseillé pour le dimensionnement ou la vérification d’ouvrages réels.'
   },
   de: {
     title: 'Einfache Biegung: Normalspannungen in einem Balken',
-    theme_navy: 'Weiß und Marineblau (Standard)',
+    theme_slate: 'Schiefergrau',
     theme_brick: 'Ziegelrot',
     theme_dark: 'Dunkel',
     theme_blueprint: 'Blaupause',
@@ -1053,11 +1205,12 @@ const I18N = {
     fmlLaw: 'Grundgesetz:',
     fmlCheck: 'Nachweis:',
     fmlNumeric: 'Mit Zahlen:',
-    footer: 'Annahmen: Euler-Bernoulli, linear-elastischer Werkstoff, Biegung um die Hauptachse z (Querschnitte mit Hauptachsen y, z). Die y-Achse zeigt vom Schwerpunkt nach unten: σ = M*·y/I<sub>z</sub>, mit M* positiv, wenn die untere Faser gezogen wird. M* ist auf der Zugseite gezeichnet (positiv nach unten), Q positiv nach oben. Einheiten: m, cm, kN, kNm, MPa, GPa.'
+    footer: '<b>Annahmen</b><br>Euler-Bernoulli, linear-elastischer Werkstoff<br>Biegung um die Hauptachse z (Querschnitte mit Hauptachsen y, z)<br>Die y-Achse zeigt vom Schwerpunkt nach unten<br>σ = M*·y/I<sub>z</sub>, mit M* positiv, wenn die untere Faser gezogen wird<br>M* auf der Zugseite gezeichnet (positiv nach unten)<br>Q positiv nach oben<br>Einheiten: m, cm, kN, kNm, MPa, GPa',
+    disclaimer: 'Lehrmittel. Nicht empfohlen für die Bemessung oder Überprüfung realer Tragwerke.'
   },
   es: {
     title: 'Flexión simple: tensiones normales en una viga',
-    theme_navy: 'Blanco y azul marino (predeterminado)',
+    theme_slate: 'Pizarra',
     theme_brick: 'Ladrillo',
     theme_dark: 'Oscuro',
     theme_blueprint: 'Plano (blueprint)',
@@ -1162,13 +1315,564 @@ const I18N = {
     fmlLaw: 'Ley fundamental:',
     fmlCheck: 'Comprobación:',
     fmlNumeric: 'Con números:',
-    footer: 'Hipótesis: Euler-Bernoulli, material elástico lineal, flexión alrededor del eje principal z (secciones con ejes principales y, z). El eje y apunta hacia abajo desde el centro de gravedad: σ = M*·y/I<sub>z</sub>, con M* positivo cuando tracciona la fibra inferior. M* se dibuja del lado de la tracción (positivo hacia abajo) y Q positivo hacia arriba. Unidades: m, cm, kN, kNm, MPa, GPa.'
+    footer: '<b>Hipótesis</b><br>Euler-Bernoulli, material elástico lineal<br>Flexión alrededor del eje principal z (secciones con ejes principales y, z)<br>El eje y apunta hacia abajo desde el centro de gravedad<br>σ = M*·y/I<sub>z</sub>, con M* positivo cuando tracciona la fibra inferior<br>M* dibujado del lado de la tracción (positivo hacia abajo)<br>Q positivo hacia arriba<br>Unidades: m, cm, kN, kNm, MPa, GPa',
+    disclaimer: 'Herramienta didáctica. No se recomienda para el cálculo o la comprobación de estructuras reales.'
+  },
+  it: {
+    title: 'Flessione semplice: tensioni normali in una trave',
+    theme_slate: 'Ardesia',
+    theme_brick: 'Mattone',
+    theme_dark: 'Scuro',
+    theme_blueprint: 'Cianografia (blueprint)',
+    course: 'Aristotelis E. Charalampakis · Dipartimento di Ingegneria Civile, Università dell’Attica Occidentale',
+    grpSupports: 'Vincoli e lunghezza',
+    grpLoads: 'Carichi',
+    grpSection: 'Sezione',
+    grpMaterial: 'Materiale e tensioni ammissibili',
+    grpShow: 'Visualizzazione',
+    sup_ss: 'Appoggiata, con sbalzo',
+    sup_cl: 'Mensola, incastro a sinistra',
+    sup_cr: 'Mensola, incastro a destra',
+    lLabel: 'Lunghezza <i>ℓ</i>',
+    xaLabel: 'Cerniera A in <i>x</i>',
+    xbLabel: 'Carrello B in <i>x</i>',
+    nLoadLabel: 'Numero di carichi',
+    loadPick: 'Carico',
+    typePick: 'Tipo',
+    type_P: 'Forza',
+    type_M: 'Coppia',
+    type_q: 'Distribuito',
+    aLabel: 'Posizione <i>a</i>',
+    aLabelQ: 'Inizio <i>a</i>',
+    bLabel: 'Fine <i>b</i>',
+    vLabelP: 'Forza <i>P</i>',
+    vLabelM: 'Coppia <i>M</i>',
+    vLabelQ: 'Intensità <i>q</i><sub>1</sub> in <i>a</i>',
+    v2Label: 'Intensità <i>q</i><sub>2</sub> in <i>b</i>',
+    loadHint: 'Positivi: P e q verso il basso, M in senso orario. Con q₁ ≠ q₂ il carico è trapezoidale o triangolare. Un clic sopra la trave seleziona il carico più vicino; un trascinamento lungo la trave sposta la posizione x.',
+    shape_rect: 'Rettangolare',
+    shape_I: 'Doppio T',
+    shape_T: 'Sezione a T',
+    shape_U: 'Profilo a U',
+    shape_box: 'Scatolare',
+    shape_circle: 'Circolare',
+    shape_ring: 'Anulare',
+    par_b: 'Larghezza <i>b</i>',
+    par_h: 'Altezza <i>h</i>',
+    par_tf: 'Spessore ala <i>t</i><sub>f</sub>',
+    par_tw: 'Spessore anima <i>t</i><sub>w</sub>',
+    par_t: 'Spessore <i>t</i>',
+    par_D: 'Diametro <i>D</i>',
+    btnFlip: 'Ruota di 180°',
+    yfLabel: 'Fibra <i>y</i> dal baricentro',
+    secHint: 'L’asse neutro passa per il baricentro C. y è diretto verso il basso. La rotazione di 180° attorno a x scambia la fibra superiore e quella inferiore.',
+    eLabel: 'Modulo di elasticità <i>E</i>',
+    stLabel: 'Tensione ammissibile a trazione',
+    scLabel: 'Tensione ammissibile a compressione',
+    matHint: 'Con entrambe uguali alla tensione di snervamento σ<sub>Y</sub>, i momenti ammissibili sono i momenti di snervamento. E fornisce il raggio di curvatura.',
+    tg_hatch: 'Tratteggio',
+    btnFit: 'Scala automatica',
+    fitHint: 'Le scale dei disegni restano fisse mentre i carichi cambiano, così si vede come crescono o diminuiscono; quando un disegno raggiunge la dimensione piena vi rimane e cambiano solo i valori. Il pulsante riadatta le scale.',
+    tg_shear: 'Diagramma di Q',
+    capBeam: 'Trave, carichi e diagrammi di M*, Q',
+    capSection: 'Tensioni normali nella posizione <i>x</i>',
+    lblNA: 'A.N.',
+    msgMax: 'Tensioni massime:',
+    msgOk: 'Le tensioni rientrano in quelle ammissibili.',
+    msgNotOk: 'Le tensioni superano quelle ammissibili.',
+    msgNoLoad: 'Nessun carico.',
+    msgClamped: 'Il valore è stato limitato all’intervallo consentito.',
+    grpProps: 'Caratteristiche della sezione',
+    grpReactions: 'Reazioni vincolari',
+    grpExtremes: 'Tensioni e momenti massimi',
+    grpCheck: 'Verifica delle tensioni',
+    grpCursor: 'Nella posizione x',
+    grpFormula: 'Formule',
+    lblTop: 'sopra',
+    lblBottom: 'sotto',
+    lblTotal: 'Carico totale ΣP + ∫q:',
+    supT: 't',
+    supC: 'c',
+    subAllow: 'amm',
+    lblUtil: 'Sfruttamento',
+    lblCheck: 'Verifica:',
+    lblOk: 'soddisfatta',
+    lblNotOk: 'non soddisfatta',
+    nmA: 'area',
+    nmIz: 'momento d’inerzia rispetto all’asse baricentrico z',
+    nmYa: 'posizione della fibra superiore dal baricentro (negativa)',
+    nmYu: 'posizione della fibra inferiore dal baricentro',
+    nmW: 'modulo di resistenza',
+    nmV: 'reazione verticale (positiva verso l’alto)',
+    nmMsup: 'momento all’incastro, M* (positivo quando tende la fibra inferiore)',
+    nmSt: 'tensione massima di trazione nella trave',
+    nmSc: 'tensione massima di compressione nella trave',
+    nmMpos: 'momento positivo massimo (trazione in basso)',
+    nmMneg: 'momento negativo massimo (trazione in alto)',
+    nmXm: 'posizione del momento',
+    nmAllowT: 'tensione ammissibile a trazione',
+    nmAllowC: 'tensione ammissibile a compressione, in valore assoluto',
+    nmMallowP: 'momento positivo massimo consentito dalle tensioni ammissibili',
+    nmMallowN: 'momento negativo massimo, in valore assoluto, consentito dalle tensioni ammissibili',
+    nmUtil: 'rapporto tra la tensione massima e quella ammissibile (≤ 1)',
+    nmX: 'posizione dall’estremo sinistro',
+    nmM: 'momento flettente (positivo quando tende la fibra inferiore)',
+    nmQ: 'taglio, Q = dM*/dx',
+    nmSa: 'tensione nella fibra superiore',
+    nmSu: 'tensione nella fibra inferiore',
+    nmSf: 'tensione nella fibra y scelta',
+    nmR: 'raggio di curvatura',
+    fmlLaw: 'Legge fondamentale:',
+    fmlCheck: 'Verifica:',
+    fmlNumeric: 'Con i numeri:',
+    footer: '<b>Ipotesi</b><br>Euler-Bernoulli, materiale elastico lineare<br>Flessione attorno all’asse principale z (sezioni con assi principali y, z)<br>L’asse y è diretto verso il basso dal baricentro<br>σ = M*·y/I<sub>z</sub>, con M* positivo quando tende la fibra inferiore<br>M* disegnato dal lato teso (positivo verso il basso)<br>Q positivo verso l’alto<br>Unità: m, cm, kN, kNm, MPa, GPa',
+    disclaimer: 'Strumento didattico. Sconsigliato per la progettazione o la verifica di strutture reali.'
+  },
+  ru: {
+    title: 'Плоский изгиб: нормальные напряжения',
+    theme_slate: 'Сланцевая',
+    theme_brick: 'Кирпичная',
+    theme_dark: 'Тёмная',
+    theme_blueprint: 'Синька (blueprint)',
+    course: 'Aristotelis E. Charalampakis · Кафедра гражданского строительства, Университет Западной Аттики',
+    grpSupports: 'Опоры и длина',
+    grpLoads: 'Нагрузки',
+    grpSection: 'Сечение',
+    grpMaterial: 'Материал и допускаемые напряжения',
+    grpShow: 'Отображение',
+    sup_ss: 'Двухопорная, с консолью',
+    sup_cl: 'Консоль, заделка слева',
+    sup_cr: 'Консоль, заделка справа',
+    lLabel: 'Длина <i>ℓ</i>',
+    xaLabel: 'Шарнир A в точке <i>x</i>',
+    xbLabel: 'Каток B в точке <i>x</i>',
+    nLoadLabel: 'Число нагрузок',
+    loadPick: 'Нагрузка',
+    typePick: 'Вид',
+    type_P: 'Сила',
+    type_M: 'Момент',
+    type_q: 'Распределённая',
+    aLabel: 'Положение <i>a</i>',
+    aLabelQ: 'Начало <i>a</i>',
+    bLabel: 'Конец <i>b</i>',
+    vLabelP: 'Сила <i>P</i>',
+    vLabelM: 'Момент <i>M</i>',
+    vLabelQ: 'Интенсивность <i>q</i><sub>1</sub> в <i>a</i>',
+    v2Label: 'Интенсивность <i>q</i><sub>2</sub> в <i>b</i>',
+    loadHint: 'Положительные: P и q вниз, M по часовой стрелке. При q₁ ≠ q₂ нагрузка трапециевидная или треугольная. Щелчок над балкой выбирает ближайшую нагрузку; перетаскивание вдоль балки перемещает положение x.',
+    shape_rect: 'Прямоугольник',
+    shape_I: 'Двутавр',
+    shape_T: 'Тавр',
+    shape_U: 'Швеллер (U)',
+    shape_box: 'Коробчатое',
+    shape_circle: 'Круг',
+    shape_ring: 'Кольцо',
+    par_b: 'Ширина <i>b</i>',
+    par_h: 'Высота <i>h</i>',
+    par_tf: 'Толщина полки <i>t</i><sub>f</sub>',
+    par_tw: 'Толщина стенки <i>t</i><sub>w</sub>',
+    par_t: 'Толщина <i>t</i>',
+    par_D: 'Диаметр <i>D</i>',
+    btnFlip: 'Повернуть на 180°',
+    yfLabel: 'Волокно <i>y</i> от ц.т.',
+    secHint: 'Нейтральная ось проходит через центр тяжести C. Ось y направлена вниз. Поворот на 180° вокруг x меняет местами верхнее и нижнее волокна.',
+    eLabel: 'Модуль упругости <i>E</i>',
+    stLabel: 'Допускаемое [σ] растяжения',
+    scLabel: 'Допускаемое [σ] сжатия',
+    matHint: 'Если оба равны пределу текучести σ<sub>Y</sub>, допускаемые моменты равны моментам начала текучести. E даёт радиус кривизны.',
+    tg_hatch: 'Штриховка',
+    btnFit: 'Автомасштаб',
+    fitHint: 'Масштабы чертежей не меняются при изменении нагрузок, чтобы было видно, как они растут или уменьшаются; когда чертёж достигает полного размера, он остаётся таким и меняются только значения. Кнопка заново подбирает масштабы.',
+    tg_shear: 'Эпюра Q',
+    capBeam: 'Балка, нагрузки и эпюры M*, Q',
+    capSection: 'Нормальные напряжения в сечении <i>x</i>',
+    lblNA: 'Н.О.',
+    msgMax: 'Наибольшие напряжения:',
+    msgOk: 'Напряжения не превышают допускаемых.',
+    msgNotOk: 'Напряжения превышают допускаемые.',
+    msgNoLoad: 'Нет нагрузки.',
+    msgClamped: 'Значение ограничено допустимым диапазоном.',
+    grpProps: 'Геометрические характеристики',
+    grpReactions: 'Опорные реакции',
+    grpExtremes: 'Наибольшие напряжения и моменты',
+    grpCheck: 'Проверка прочности',
+    grpCursor: 'В сечении x',
+    grpFormula: 'Формулы',
+    lblTop: 'верх',
+    lblBottom: 'низ',
+    lblTotal: 'Суммарная нагрузка ΣP + ∫q:',
+    supT: 'р',
+    supC: 'сж',
+    subAllow: 'доп',
+    lblUtil: 'Использование',
+    lblCheck: 'Проверка:',
+    lblOk: 'выполняется',
+    lblNotOk: 'не выполняется',
+    nmA: 'площадь',
+    nmIz: 'осевой момент инерции относительно центральной оси z',
+    nmYa: 'положение верхнего волокна от ц.т. (отрицательное)',
+    nmYu: 'положение нижнего волокна от ц.т.',
+    nmW: 'момент сопротивления',
+    nmV: 'вертикальная реакция (положительная вверх)',
+    nmMsup: 'момент в заделке, M* (положительный, если растянуто нижнее волокно)',
+    nmSt: 'наибольшее растягивающее напряжение в балке',
+    nmSc: 'наибольшее сжимающее напряжение в балке',
+    nmMpos: 'наибольший положительный момент (растяжение внизу)',
+    nmMneg: 'наибольший отрицательный момент (растяжение вверху)',
+    nmXm: 'положение момента',
+    nmAllowT: 'допускаемое напряжение при растяжении',
+    nmAllowC: 'допускаемое напряжение при сжатии, по абсолютной величине',
+    nmMallowP: 'наибольший положительный момент, допускаемый по напряжениям',
+    nmMallowN: 'наибольший по абсолютной величине отрицательный момент, допускаемый по напряжениям',
+    nmUtil: 'отношение наибольшего напряжения к допускаемому (≤ 1)',
+    nmX: 'расстояние от левого конца',
+    nmM: 'изгибающий момент (положительный, если растянуто нижнее волокно)',
+    nmQ: 'поперечная сила, Q = dM*/dx',
+    nmSa: 'напряжение в верхнем волокне',
+    nmSu: 'напряжение в нижнем волокне',
+    nmSf: 'напряжение в выбранном волокне y',
+    nmR: 'радиус кривизны',
+    fmlLaw: 'Основная формула:',
+    fmlCheck: 'Проверка:',
+    fmlNumeric: 'В числах:',
+    footer: '<b>Допущения</b><br>Балка Эйлера–Бернулли, линейно-упругий материал<br>Изгиб относительно главной оси z (сечения с главными осями y, z)<br>Ось y направлена вниз от центра тяжести<br>σ = M*·y/I<sub>z</sub>, M* положителен, если растянуто нижнее волокно<br>M* откладывается со стороны растяжения (положительный вниз)<br>Q положительна вверх<br>Единицы: m, cm, kN, kNm, MPa, GPa',
+    disclaimer: 'Учебное пособие. Не рекомендуется для проектирования или проверки реальных конструкций.'
+  },
+  zh: {
+    title: '平面弯曲：梁的正应力',
+    theme_slate: '石板蓝',
+    theme_brick: '砖红',
+    theme_dark: '深色',
+    theme_blueprint: '蓝图',
+    course: 'Aristotelis E. Charalampakis · 西阿提卡大学土木工程系',
+    grpSupports: '支座与长度',
+    grpLoads: '荷载',
+    grpSection: '截面',
+    grpMaterial: '材料与许用应力',
+    grpShow: '显示',
+    sup_ss: '简支梁或外伸梁',
+    sup_cl: '悬臂梁<br>左端固定',
+    sup_cr: '悬臂梁<br>右端固定',
+    lLabel: '长度 <i>ℓ</i>',
+    xaLabel: '铰支座 A 位置 <i>x</i>',
+    xbLabel: '滚动支座 B 位置 <i>x</i>',
+    nLoadLabel: '荷载数量',
+    loadPick: '荷载',
+    typePick: '类型',
+    type_P: '集中力',
+    type_M: '力偶',
+    type_q: '分布荷载',
+    aLabel: '位置 <i>a</i>',
+    aLabelQ: '起点 <i>a</i>',
+    bLabel: '终点 <i>b</i>',
+    vLabelP: '集中力 <i>P</i>',
+    vLabelM: '力偶矩 <i>M</i>',
+    vLabelQ: '<i>a</i> 处集度 <i>q</i><sub>1</sub>',
+    v2Label: '<i>b</i> 处集度 <i>q</i><sub>2</sub>',
+    loadHint: '正向：P 和 q 向下，M 顺时针。q₁ ≠ q₂ 时荷载为梯形或三角形分布。在梁上方单击可选中最近的荷载；沿梁拖动可移动位置 x。',
+    shape_rect: '矩形',
+    shape_I: '工字形',
+    shape_T: 'T 形',
+    shape_U: '槽形 (U)',
+    shape_box: '箱形',
+    shape_circle: '圆形',
+    shape_ring: '圆环',
+    par_b: '宽度 <i>b</i>',
+    par_h: '高度 <i>h</i>',
+    par_tf: '翼缘厚度 <i>t</i><sub>f</sub>',
+    par_tw: '腹板厚度 <i>t</i><sub>w</sub>',
+    par_t: '厚度 <i>t</i>',
+    par_D: '直径 <i>D</i>',
+    btnFlip: '旋转 180°',
+    yfLabel: '纤维 <i>y</i>（距形心）',
+    secHint: '中性轴通过形心 C。y 轴向下。绕 x 轴旋转 180° 后，上、下边缘纤维互换。',
+    eLabel: '弹性模量 <i>E</i>',
+    stLabel: '许用拉应力',
+    scLabel: '许用压应力',
+    matHint: '两者均取屈服应力 σ<sub>Y</sub> 时，许用弯矩即为屈服弯矩。E 用于计算曲率半径。',
+    tg_hatch: '阴影线',
+    btnFit: '自动比例',
+    fitHint: '荷载变化时图形比例保持不变，以便看出其增大或减小；图形达到满幅后保持该大小，仅数值变化。此按钮重新调整比例。',
+    tg_shear: '剪力图 Q',
+    capBeam: '梁、荷载及 M*、Q 图',
+    capSection: '位置 <i>x</i> 处的正应力',
+    lblNA: '中性轴',
+    msgMax: '最大应力：',
+    msgOk: '应力在许用范围内。',
+    msgNotOk: '应力超过许用值。',
+    msgNoLoad: '无荷载。',
+    msgClamped: '数值已限制在允许范围内。',
+    grpProps: '截面几何性质',
+    grpReactions: '支座反力',
+    grpExtremes: '最大应力与弯矩',
+    grpCheck: '强度验算',
+    grpCursor: '位置 x 处',
+    grpFormula: '公式',
+    lblTop: '上缘',
+    lblBottom: '下缘',
+    lblTotal: '总荷载 ΣP + ∫q：',
+    supT: 't',
+    supC: 'c',
+    subAllow: '许用',
+    lblUtil: '利用率',
+    lblCheck: '验算：',
+    lblOk: '满足',
+    lblNotOk: '不满足',
+    nmA: '面积',
+    nmIz: '对形心轴 z 的惯性矩',
+    nmYa: '上边缘纤维距形心的位置（负值）',
+    nmYu: '下边缘纤维距形心的位置',
+    nmW: '抗弯截面系数',
+    nmV: '竖向反力（向上为正）',
+    nmMsup: '固定端弯矩 M*（下缘受拉为正）',
+    nmSt: '梁内最大拉应力',
+    nmSc: '梁内最大压应力',
+    nmMpos: '最大正弯矩（下缘受拉）',
+    nmMneg: '最大负弯矩（上缘受拉）',
+    nmXm: '该弯矩所在位置',
+    nmAllowT: '许用拉应力',
+    nmAllowC: '许用压应力（绝对值）',
+    nmMallowP: '许用应力所允许的最大正弯矩',
+    nmMallowN: '许用应力所允许的最大负弯矩（绝对值）',
+    nmUtil: '最大应力与许用应力之比（≤ 1）',
+    nmX: '距左端的位置',
+    nmM: '弯矩（下缘受拉为正）',
+    nmQ: '剪力，Q = dM*/dx',
+    nmSa: '上边缘纤维的应力',
+    nmSu: '下边缘纤维的应力',
+    nmSf: '所选纤维 y 处的应力',
+    nmR: '曲率半径',
+    fmlLaw: '基本公式：',
+    fmlCheck: '验算：',
+    fmlNumeric: '代入数值：',
+    footer: '<b>基本假定</b><br>欧拉-伯努利梁，线弹性材料<br>绕主轴 z 弯曲（截面主轴为 y、z）<br>y 轴自形心向下<br>σ = M*·y/I<sub>z</sub>，下缘受拉时 M* 为正<br>M* 画在受拉一侧（向下为正）<br>Q 向上为正<br>单位：m, cm, kN, kNm, MPa, GPa',
+    disclaimer: '教学工具。不建议用于实际结构的设计或验算。'
+  },
+  ko: {
+    title: '단순 휨: 보의 수직응력',
+    theme_slate: '슬레이트',
+    theme_brick: '벽돌',
+    theme_dark: '다크',
+    theme_blueprint: '청사진 (blueprint)',
+    course: 'Aristotelis E. Charalampakis · 서아티카 대학교 토목공학과',
+    grpSupports: '지점과 길이',
+    grpLoads: '하중',
+    grpSection: '단면',
+    grpMaterial: '재료와 허용응력',
+    grpShow: '표시',
+    sup_ss: '단순보<br>내민보',
+    sup_cl: '캔틸레버<br>왼쪽 고정',
+    sup_cr: '캔틸레버<br>오른쪽 고정',
+    lLabel: '길이 <i>ℓ</i>',
+    xaLabel: '힌지 A 위치 <i>x</i>',
+    xbLabel: '롤러 B 위치 <i>x</i>',
+    nLoadLabel: '하중 개수',
+    loadPick: '하중',
+    typePick: '종류',
+    type_P: '집중하중',
+    type_M: '우력',
+    type_q: '분포하중',
+    aLabel: '위치 <i>a</i>',
+    aLabelQ: '시작점 <i>a</i>',
+    bLabel: '끝점 <i>b</i>',
+    vLabelP: '집중하중 <i>P</i>',
+    vLabelM: '우력 모멘트 <i>M</i>',
+    vLabelQ: '<i>a</i>에서의 강도 <i>q</i><sub>1</sub>',
+    v2Label: '<i>b</i>에서의 강도 <i>q</i><sub>2</sub>',
+    loadHint: '양의 방향: P와 q는 아래쪽, M은 시계 방향. q₁ ≠ q₂이면 하중은 사다리꼴 또는 삼각형 분포입니다. 보 위를 클릭하면 가장 가까운 하중이 선택되고, 보를 따라 드래그하면 위치 x가 이동합니다.',
+    shape_rect: '직사각형',
+    shape_I: 'I형',
+    shape_T: 'T형',
+    shape_U: '채널 (U)',
+    shape_box: '상자형',
+    shape_circle: '원형',
+    shape_ring: '원환',
+    par_b: '폭 <i>b</i>',
+    par_h: '높이 <i>h</i>',
+    par_tf: '플랜지 두께 <i>t</i><sub>f</sub>',
+    par_tw: '웨브 두께 <i>t</i><sub>w</sub>',
+    par_t: '두께 <i>t</i>',
+    par_D: '지름 <i>D</i>',
+    btnFlip: '180° 회전',
+    yfLabel: '도심으로부터의 섬유 위치 <i>y</i>',
+    secHint: '중립축은 도심 C를 지납니다. y는 아래쪽입니다. x축에 대해 180° 회전하면 상연과 하연이 바뀝니다.',
+    eLabel: '탄성계수 <i>E</i>',
+    stLabel: '허용 인장응력',
+    scLabel: '허용 압축응력',
+    matHint: '두 값을 항복응력 σ<sub>Y</sub>로 두면 허용 모멘트는 항복 모멘트가 됩니다. E로 곡률반경을 구합니다.',
+    tg_hatch: '해칭',
+    btnFit: '자동 축척',
+    fitHint: '하중이 바뀌어도 그림의 축척은 고정되어 그림이 커지거나 작아지는 것을 볼 수 있습니다. 그림이 최대 크기에 이르면 그 크기를 유지하고 값만 바뀝니다. 이 버튼으로 축척을 다시 맞춥니다.',
+    tg_shear: '전단력도 Q',
+    capBeam: '보, 하중, M*·Q도',
+    capSection: '위치 <i>x</i>의 수직응력',
+    lblNA: '중립축',
+    msgMax: '최대 응력:',
+    msgOk: '응력이 허용응력 이내입니다.',
+    msgNotOk: '응력이 허용응력을 초과합니다.',
+    msgNoLoad: '하중 없음.',
+    msgClamped: '값이 허용 범위로 제한되었습니다.',
+    grpProps: '단면 성질',
+    grpReactions: '지점 반력',
+    grpExtremes: '최대 응력과 모멘트',
+    grpCheck: '응력 검토',
+    grpCursor: '위치 x에서',
+    grpFormula: '공식',
+    lblTop: '상연',
+    lblBottom: '하연',
+    lblTotal: '전체 하중 ΣP + ∫q:',
+    supT: 't',
+    supC: 'c',
+    subAllow: '허용',
+    lblUtil: '응력비',
+    lblCheck: '검토:',
+    lblOk: '만족',
+    lblNotOk: '불만족',
+    nmA: '단면적',
+    nmIz: '도심축 z에 대한 단면 2차 모멘트',
+    nmYa: '도심에서 상연까지의 위치 (음수)',
+    nmYu: '도심에서 하연까지의 위치',
+    nmW: '단면계수',
+    nmV: '연직 반력 (위쪽이 양)',
+    nmMsup: '고정단의 휨모멘트 M* (하연 인장일 때 양)',
+    nmSt: '보의 최대 인장응력',
+    nmSc: '보의 최대 압축응력',
+    nmMpos: '최대 정모멘트 (하연 인장)',
+    nmMneg: '최대 부모멘트 (상연 인장)',
+    nmXm: '그 모멘트의 위치',
+    nmAllowT: '허용 인장응력',
+    nmAllowC: '허용 압축응력 (절댓값)',
+    nmMallowP: '허용응력이 허용하는 최대 정모멘트',
+    nmMallowN: '허용응력이 허용하는 최대 부모멘트 (절댓값)',
+    nmUtil: '최대 응력과 허용응력의 비 (≤ 1)',
+    nmX: '왼쪽 끝으로부터의 위치',
+    nmM: '휨모멘트 (하연 인장일 때 양)',
+    nmQ: '전단력, Q = dM*/dx',
+    nmSa: '상연의 응력',
+    nmSu: '하연의 응력',
+    nmSf: '선택한 섬유 y의 응력',
+    nmR: '곡률반경',
+    fmlLaw: '기본식:',
+    fmlCheck: '검토:',
+    fmlNumeric: '수치:',
+    footer: '<b>가정</b><br>오일러-베르누이 보, 선형 탄성 재료<br>주축 z에 대한 휨 (주축 y, z를 갖는 단면)<br>y축은 도심에서 아래쪽<br>σ = M*·y/I<sub>z</sub>, 하연 인장일 때 M*는 양<br>M*는 인장 쪽에 그림 (양은 아래쪽)<br>Q는 위쪽이 양<br>단위: m, cm, kN, kNm, MPa, GPa',
+    disclaimer: '교육용 도구입니다. 실제 구조물의 설계나 검토에는 권장되지 않습니다.'
+  },
+  ja: {
+    title: '単純曲げ：はりの垂直応力',
+    theme_slate: 'スレート',
+    theme_brick: 'レンガ',
+    theme_dark: 'ダーク',
+    theme_blueprint: '青図 (blueprint)',
+    course: 'Aristotelis E. Charalampakis · 西アッティカ大学 土木工学科',
+    grpSupports: '支点と長さ',
+    grpLoads: '荷重',
+    grpSection: '断面',
+    grpMaterial: '材料と許容応力度',
+    grpShow: '表示',
+    sup_ss: '単純ばり<br>張出しばり',
+    sup_cl: '片持ちばり<br>左端固定',
+    sup_cr: '片持ちばり<br>右端固定',
+    lLabel: '長さ <i>ℓ</i>',
+    xaLabel: 'ピン支点 A の位置 <i>x</i>',
+    xbLabel: 'ローラー支点 B の位置 <i>x</i>',
+    nLoadLabel: '荷重の数',
+    loadPick: '荷重',
+    typePick: '種類',
+    type_P: '集中荷重',
+    type_M: '偶力',
+    type_q: '分布荷重',
+    aLabel: '位置 <i>a</i>',
+    aLabelQ: '始点 <i>a</i>',
+    bLabel: '終点 <i>b</i>',
+    vLabelP: '集中荷重 <i>P</i>',
+    vLabelM: '偶力モーメント <i>M</i>',
+    vLabelQ: '<i>a</i> での強度 <i>q</i><sub>1</sub>',
+    v2Label: '<i>b</i> での強度 <i>q</i><sub>2</sub>',
+    loadHint: '正の向き：P と q は下向き、M は時計回り。q₁ ≠ q₂ のとき荷重は台形または三角形分布。はりの上をクリックすると最も近い荷重を選択し、はりに沿ってドラッグすると位置 x が移動します。',
+    shape_rect: '長方形',
+    shape_I: 'I 形',
+    shape_T: 'T 形',
+    shape_U: '溝形 (U)',
+    shape_box: '箱形',
+    shape_circle: '円形',
+    shape_ring: '円環',
+    par_b: '幅 <i>b</i>',
+    par_h: '高さ <i>h</i>',
+    par_tf: 'フランジ厚 <i>t</i><sub>f</sub>',
+    par_tw: 'ウェブ厚 <i>t</i><sub>w</sub>',
+    par_t: '板厚 <i>t</i>',
+    par_D: '直径 <i>D</i>',
+    btnFlip: '180° 回転',
+    yfLabel: '図心からの繊維位置 <i>y</i>',
+    secHint: '中立軸は図心 C を通ります。y は下向き。x 軸まわりに 180° 回転すると上縁と下縁が入れ替わります。',
+    eLabel: 'ヤング係数 <i>E</i>',
+    stLabel: '許容引張応力度',
+    scLabel: '許容圧縮応力度',
+    matHint: '両方を降伏応力 σ<sub>Y</sub> とすると、許容モーメントは降伏モーメントになります。E から曲率半径を求めます。',
+    tg_hatch: 'ハッチング',
+    btnFit: '自動スケール',
+    fitHint: '荷重を変えても図の縮尺は固定され、図の増減が見えます。図が最大の大きさに達するとその大きさを保ち、数値だけが変わります。このボタンで縮尺を合わせ直します。',
+    tg_shear: 'せん断力図 Q',
+    capBeam: 'はり、荷重、M*・Q 図',
+    capSection: '位置 <i>x</i> の垂直応力',
+    lblNA: '中立軸',
+    msgMax: '最大応力：',
+    msgOk: '応力は許容値以内です。',
+    msgNotOk: '応力が許容値を超えています。',
+    msgNoLoad: '荷重なし。',
+    msgClamped: '値は許容範囲に制限されました。',
+    grpProps: '断面性能',
+    grpReactions: '支点反力',
+    grpExtremes: '最大応力と最大モーメント',
+    grpCheck: '応力度の照査',
+    grpCursor: '位置 x にて',
+    grpFormula: '計算式',
+    lblTop: '上縁',
+    lblBottom: '下縁',
+    lblTotal: '全荷重 ΣP + ∫q：',
+    supT: 't',
+    supC: 'c',
+    subAllow: '許容',
+    lblUtil: '検定比',
+    lblCheck: '照査：',
+    lblOk: 'OK',
+    lblNotOk: 'NG',
+    nmA: '断面積',
+    nmIz: '図心軸 z まわりの断面二次モーメント',
+    nmYa: '図心から上縁までの位置（負）',
+    nmYu: '図心から下縁までの位置',
+    nmW: '断面係数',
+    nmV: '鉛直反力（上向き正）',
+    nmMsup: '固定端の曲げモーメント M*（下縁引張で正）',
+    nmSt: 'はり内の最大引張応力',
+    nmSc: 'はり内の最大圧縮応力',
+    nmMpos: '最大正曲げモーメント（下縁引張）',
+    nmMneg: '最大負曲げモーメント（上縁引張）',
+    nmXm: 'そのモーメントの位置',
+    nmAllowT: '許容引張応力度',
+    nmAllowC: '許容圧縮応力度（絶対値）',
+    nmMallowP: '許容応力度から決まる最大正曲げモーメント',
+    nmMallowN: '許容応力度から決まる最大負曲げモーメント（絶対値）',
+    nmUtil: '最大応力と許容応力度の比（≤ 1）',
+    nmX: '左端からの位置',
+    nmM: '曲げモーメント（下縁引張で正）',
+    nmQ: 'せん断力、Q = dM*/dx',
+    nmSa: '上縁の応力',
+    nmSu: '下縁の応力',
+    nmSf: '選んだ繊維 y の応力',
+    nmR: '曲率半径',
+    fmlLaw: '基本式：',
+    fmlCheck: '照査：',
+    fmlNumeric: '数値：',
+    footer: '<b>仮定</b><br>オイラー・ベルヌーイばり、線形弾性材料<br>主軸 z まわりの曲げ（主軸 y, z をもつ断面）<br>y 軸は図心から下向き<br>σ = M*·y/I<sub>z</sub>、下縁引張のとき M* は正<br>M* は引張側に描く（正は下向き）<br>Q は上向き正<br>単位：m, cm, kN, kNm, MPa, GPa',
+    disclaimer: '教育用ツールです。実際の構造物の設計や照査には推奨されません。'
   }
 };
 
 
 // Languages of the interface, in the order of their buttons
-const LANGS = ['en', 'el', 'fr', 'de', 'es'];
+const LANGS = ['en', 'us', 'el', 'fr', 'de', 'es', 'it', 'ru', 'zh', 'ko', 'ja'];
 // =====================================================================
 // (1) Catalogue of sections (dimensions in cm, local axes: y down from
 //     the top fibre, z right from the left fibre)
@@ -1940,6 +2644,82 @@ function svgText(out, x, y, content, opt = {}) {
   out.push(`<text x="${n1(x)}" y="${n1(y)}" font-size="${size}" text-anchor="${anchor}" class="${cls}">${content}</text>`);
 }
 
+// Collision avoidance of the labels (as section-rect-flexure.html does): the drawings keep a list of
+// obstacles, approximate boxes { x0, y0, x1, y1 } of the labels and marks already drawn and
+// segments { seg: [xa, ya, xb, yb] } of the lines to keep clear, and each label takes the first of
+// its candidate places [x, y, anchor] that hits none of them.
+function textWidth(content, size) {
+
+  const s = String(content).replace(/<tspan[^>]*font-size="72%"[^>]*>([^<]*)<\/tspan>/g, (m, a) => '\u0001'.repeat(a.length)).replace(/<[^>]*>/g, '');
+  let w = 0;
+
+  for (const ch of s) w += ch === '\u0001' ? 0.42 : /[\u2e80-\u9fff\uac00-\ud7af]/.test(ch) ? 1 : /[ .,:()]/.test(ch) ? 0.3 : /[0-9]/.test(ch) ? 0.56 : 0.62;
+
+  return w * size;
+}
+
+function labelBox(x, y, content, size, anchor) {
+
+  const w = textWidth(content, size);
+  const x0 = anchor === 'end' ? x - w : anchor === 'middle' ? x - w / 2 : x;
+  return { x0, x1: x0 + w, y0: y - size * 0.9, y1: y + size * 0.3 };
+}
+
+function segObstacle(xa, ya, xb, yb) {
+
+  return { seg: [xa, ya, xb, yb] };
+}
+
+function hitsObstacles(b, obs, pad = 2) {
+
+  const r = { x0: b.x0 - pad, y0: b.y0 - pad, x1: b.x1 + pad, y1: b.y1 + pad };
+
+  return obs.some(o => {
+
+    if (!o.seg) return r.x0 < o.x1 && r.x1 > o.x0 && r.y0 < o.y1 && r.y1 > o.y0;
+
+    // Liang–Barsky: does the segment enter the box?
+    const [xa, ya, xb, yb] = o.seg;
+    const dx = xb - xa, dy = yb - ya;
+    let t0 = 0, t1 = 1;
+
+    for (const [p, q] of [[-dx, xa - r.x0], [dx, r.x1 - xa], [-dy, ya - r.y0], [dy, r.y1 - ya]]) {
+      if (Math.abs(p) < 1e-12) {
+        if (q < 0) return false;
+      } else {
+        const t = q / p;
+
+        if (p < 0) t0 = Math.max(t0, t); else t1 = Math.min(t1, t);
+
+        if (t0 > t1) return false;
+      }
+    }
+
+    return true;
+  });
+}
+
+// The label at the first free candidate (the first one when none is free); its box joins obs
+function placeLabel(out, obs, cands, content, opt = {}, pad = 2) {
+
+  const size = opt.size || 15;
+  let pick = cands[0], box = labelBox(pick[0], pick[1], content, size, pick[2]);
+
+  for (const c of cands) {
+    const b = labelBox(c[0], c[1], content, size, c[2]);
+
+    if (!hitsObstacles(b, obs, pad)) {
+      pick = c;
+      box = b;
+      break;
+    }
+  }
+
+  obs.push(box);
+  svgText(out, pick[0], pick[1], content, Object.assign({}, opt, { anchor: pick[2] }));
+  return box;
+}
+
 function svgLine(out, x1, y1, x2, y2, stroke, width = 1, extra = '') {
 
   out.push(`<line x1="${n1(x1)}" y1="${n1(y1)}" x2="${n1(x2)}" y2="${n1(y2)}" stroke="${stroke}" stroke-width="${width}"${extra}/>`);
@@ -1955,93 +2735,79 @@ function arrowMarker(id, color, size) {
   return `<marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="${size}" markerHeight="${size}" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="${color}"/></marker>`;
 }
 
-// Diverging colours: compression blue, tension orange, neutral grey midpoint
+// Colours of the drawings, by role (the same roles in all the strength of materials apps):
+// primary = the line of a single-sign diagram (M*, Q), its values and hatch; primaryFill = its fill;
+// strong = neutral axis, the cut x, the fibre y, headings; comp / tens = the two signs of σ (colour map
+// compression -> neutral -> tension); tensInk = text of tension values; ink = loads, reactions, outlines;
+// dim = dimensions; guide = helper lines. Slate here, the other themes in THEMES.
 const COLOR = {
-  ink: '#1d2733',
-  muted: '#5f6b78',
-  navy: '#084168',
-  sky: '#009bd9',
-  comp: [42, 120, 214],
-  tens: [235, 104, 52],
-  neutral: [240, 239, 236],
-  compDark: '#1c5cab',
-  tensDark: '#b4501f',
-  kernel: '#8a6500',
-  kernelFill: 'rgba(242, 193, 78, 0.38)',
-  na: '#7b2d8e',
-  dim: '#4f5d6b',
-  axis: '#9aa8b5',
-  zero: '#6b6f75',
-  dd: '#33383e',
-  paper: '#ffffff',         // fill of small circles and marks
-  sectionFill: '#e9eef3',   // the section without the stress colours
-  solidBase: '#dbe4ec',     // base of the stress solid
-  inactive: '#e3e7eb',      // inactive zone on the section
-  hatch: '#8b939c',         // hatching of the inactive zone
-  inactiveSolid: '#7d8792', // inactive zone on the base of the solid
-  icon: '#7fa6c4',          // fill of the section icons
-  compArrow: '#3d4752'      // components of a moment vector
+  ink: '#1f2933',
+  primary: '#2f5d8a',
+  primaryFill: '#c3cedb',
+  strong: '#1f3f5f',
+  comp: '#2f5d8a',
+  tens: '#d40000',
+  tensInk: '#b00000',
+  neutral: '#e3e8ee',       // zero of the colour map, the beam and the section without stresses
+  dim: '#4a5562',
+  guide: '#9aa7b5',
+  paper: '#ffffff'          // fill of small circles and marks
 };
 
-// Colour themes, chosen with the round buttons at the top right. 'navy' is the default: white
-// panels and the colours of UniWA. The others follow the apps of the Structural Playground
-// (brick, dark, blueprint). A theme gives the CSS variables of the page (css) and the colours
-// of the drawings (svg, over the default ones). Compression stays blue and tension orange.
+// Colour themes, chosen with the round buttons at the top right. 'slate' is the default (the
+// CSS defaults and COLOR above). All four follow the apps of the Structural Playground
+// (slate, brick, dark, blueprint). A theme gives the CSS variables of the page (css) and the colours
+// of the drawings (svg, over the default ones). In brick, compression is a warm dark grey, so that
+// it does not look like the red of tension.
 const COLOR_DEFAULT = Object.assign({}, COLOR);
 
 const THEMES = {
-  navy: { css: {}, svg: {} },
+  slate: { css: {}, svg: {} },
   brick: {
     css: {
       '--page': '#fbf8f3', '--panel': '#ffffff', '--header': '#ffffff', '--ink': '#2b2421', '--muted': '#7a6c64',
-      '--navy': '#8a3420', '--sky': '#d08b5b', '--line': '#e4d6ca', '--btn-border': '#cdb9aa', '--input-border': '#cdb9aa',
-      '--hover': '#f3ede6', '--info-bg': '#f3ede6', '--comp-bg': '#edf1f7', '--mixed-bg': '#fbeee6', '--edge-bg': '#f8f1e0'
+      '--head': '#6e2a1c', '--navy': '#9c3b26', '--sky': '#d08b5b', '--line': '#e4d6ca', '--btn-border': '#cdb9aa', '--input-border': '#cdb9aa',
+      '--hover': '#f3ede6', '--info-bg': '#f3ede6', '--comp-bg': '#f3ede6', '--mixed-bg': '#fbeee6', '--edge-bg': '#f8f1e0',
+      '--comp': '#5b4d45', '--comp-ink': '#5b4d45', '--zero-ink': '#5b4d45', '--dim': '#5b4d45'
     },
     svg: {
-      ink: '#2b2421', muted: '#7a6c64', navy: '#8a3420', sky: '#d08b5b', neutral: [244, 238, 231], dim: '#5b4d45',
-      axis: '#b8a497', sectionFill: '#efe6dd', solidBase: '#e8ddd2', icon: '#d6a58c', compArrow: '#4a3d36'
+      ink: '#2b2421', primary: '#9c3b26', primaryFill: '#e3c2ab', strong: '#6e2a1c', comp: '#5b4d45',
+      neutral: '#f0e2d6', dim: '#5b4d45', guide: '#b8a497'
     }
   },
   dark: {
     css: {
       'color-scheme': 'dark', '--page': '#16181c', '--panel': '#1f2227', '--header': '#1f2227', '--ink': '#e6e9ee',
-      '--muted': '#9aa3ad', '--navy': '#9cc4ee', '--sky': '#5b9bd5', '--line': '#343941', '--comp': '#4a90e2',
-      '--tens': '#f08050', '--kernel': '#e0b040', '--na': '#d9a0e8', '--ok': '#6cc070', '--amber': '#e0a445',
+      '--muted': '#9aa3ad', '--head': '#9cc4ee', '--navy': '#7fb2e5', '--sky': '#5b9bd5', '--line': '#343941', '--comp': '#7fb2e5',
+      '--tens': '#ff5a4f', '--dim': '#b3bcc6', '--ok': '#6cc070', '--amber': '#e0a445',
       '--on-accent': '#10151b', '--btn': '#262a30', '--btn-border': '#4a515b', '--input-bg': '#16181c',
-      '--input-border': '#4a515b', '--hover': '#2c333c', '--bad-bg': '#3a3020', '--info-bg': '#22303d',
+      '--input-border': '#4a515b', '--hover': '#2c333c', '--bad-bg': '#3a3020', '--info-bg': '#2a2f36',
       '--comp-bg': '#1f2d3d', '--mixed-bg': '#3a2a22', '--edge-bg': '#352e1c', '--warn-bg': '#3a3020',
-      '--warn-ink': '#f0c680', '--readout-bg': 'rgba(31, 34, 39, 0.92)', '--comp-ink': '#8cbcf5', '--tens-ink': '#ffa77a',
-      '--zero-ink': '#a7adb4', '--dd-ink': '#e0e3e8', '--load-ink': '#e0b040', '--halo': '#1f2227', '--logo-bg': '#ffffff'
+      '--warn-ink': '#f0c680', '--readout-bg': 'rgba(31, 34, 39, 0.92)', '--comp-ink': '#7fb2e5', '--tens-ink': '#ff7a70',
+      '--zero-ink': '#b3bcc6', '--halo': '#1f2227', '--logo-bg': '#ffffff'
     },
     svg: {
-      ink: '#e6e9ee', muted: '#9aa3ad', navy: '#9cc4ee', sky: '#5b9bd5', comp: [74, 144, 226], tens: [240, 128, 80],
-      neutral: [58, 64, 72], compDark: '#8cbcf5', tensDark: '#ffa77a', kernel: '#e0b040', kernelFill: 'rgba(224, 176, 64, 0.28)',
-      na: '#d9a0e8', dim: '#b3bcc6', axis: '#5b636e', zero: '#a7adb4', dd: '#e0e3e8', paper: '#1f2227',
-      sectionFill: '#2c3138', solidBase: '#3a4048', inactive: '#353a41', hatch: '#8b939c', inactiveSolid: '#9aa3ad',
-      icon: '#5f86a8', compArrow: '#c4ccd6'
+      ink: '#e6e9ee', primary: '#7fb2e5', primaryFill: '#56606c', strong: '#9cc4ee', comp: '#7fb2e5', tens: '#ff5a4f',
+      tensInk: '#ff7a70', neutral: '#3a4048', dim: '#b3bcc6', guide: '#5b636e', paper: '#1f2227'
     }
   },
   blueprint: {
     css: {
       'color-scheme': 'dark', '--page': '#0c2238', '--panel': '#0f2a44', '--header': '#0f2a44', '--ink': '#eaf4ff',
-      '--muted': '#9bb8d3', '--navy': '#bfe0ff', '--sky': '#6fb4f0', '--line': '#1f4567', '--comp': '#6eb4ff',
-      '--tens': '#ff9a5a', '--kernel': '#ffd27a', '--na': '#f0a8ff', '--ok': '#7fd68a', '--amber': '#ffc66b',
+      '--muted': '#9bb8d3', '--head': '#bfe0ff', '--navy': '#9fd0ff', '--sky': '#6fb4f0', '--line': '#1f4567', '--comp': '#9fd0ff',
+      '--tens': '#ff7b6b', '--dim': '#b9d3ea', '--ok': '#7fd68a', '--amber': '#ffc66b',
       '--on-accent': '#0c2238', '--btn': '#12314f', '--btn-border': '#3a638a', '--input-bg': '#0c2238',
       '--input-border': '#3a638a', '--hover': '#1a3d60', '--bad-bg': '#3b3a2a', '--info-bg': '#163656',
       '--comp-bg': '#16385a', '--mixed-bg': '#3a2f36', '--edge-bg': '#33392a', '--warn-bg': '#3b3a2a',
-      '--warn-ink': '#ffd899', '--readout-bg': 'rgba(15, 42, 68, 0.92)', '--comp-ink': '#a8d4ff', '--tens-ink': '#ffb38a',
-      '--zero-ink': '#9bb8d3', '--dd-ink': '#eaf4ff', '--load-ink': '#ffd27a', '--halo': '#0f2a44', '--logo-bg': '#ffffff'
+      '--warn-ink': '#ffd899', '--readout-bg': 'rgba(15, 42, 68, 0.92)', '--comp-ink': '#9fd0ff', '--tens-ink': '#ff9a8c',
+      '--zero-ink': '#b9d3ea', '--halo': '#0f2a44', '--logo-bg': '#ffffff'
     },
     svg: {
-      ink: '#eaf4ff', muted: '#9bb8d3', navy: '#bfe0ff', sky: '#6fb4f0', comp: [110, 180, 255], tens: [255, 150, 90],
-      neutral: [29, 68, 104], compDark: '#a8d4ff', tensDark: '#ffb38a', kernel: '#ffd27a', kernelFill: 'rgba(255, 210, 122, 0.25)',
-      na: '#f0a8ff', dim: '#b9d3ea', axis: '#3f6a92', zero: '#9bb8d3', dd: '#eaf4ff', paper: '#0f2a44',
-      sectionFill: '#1d4468', solidBase: '#1d4468', inactive: '#22466a', hatch: '#7f9fbf', inactiveSolid: '#9bb8d3',
-      icon: '#6fa3d6', compArrow: '#cfe3f7'
+      ink: '#eaf4ff', primary: '#9fd0ff', primaryFill: '#2f6394', strong: '#bfe0ff', comp: '#9fd0ff', tens: '#ff7b6b',
+      tensInk: '#ff9a8c', neutral: '#1d4468', dim: '#b9d3ea', guide: '#3f6a92', paper: '#0f2a44'
     }
   }
 };
-
 function isTheme(name) {
 
   return Object.keys(THEMES).includes(name);
@@ -2050,7 +2816,7 @@ function isTheme(name) {
 // The colours of a theme into COLOR (the user interface themes the page itself)
 function setThemeColors(name) {
 
-  Object.assign(COLOR, COLOR_DEFAULT, THEMES[isTheme(name) ? name : 'navy'].svg);
+  Object.assign(COLOR, COLOR_DEFAULT, THEMES[isTheme(name) ? name : 'slate'].svg);
 }
 
 // A stress below this (MPa) rounds to 0.00: it prints in neutral grey, so that a value
@@ -2064,21 +2830,23 @@ function signCls(v) {
 
 function signColor(v) {
 
-  return Math.abs(v) < ZERO_STRESS ? COLOR.zero : v > 0 ? COLOR.tensDark : COLOR.compDark;
+  return Math.abs(v) < ZERO_STRESS ? COLOR.dim : v > 0 ? COLOR.tens : COLOR.comp;
 }
 
-function rgb(c) {
+function hexRgb(h) {
 
-  return `rgb(${Math.round(c[0])},${Math.round(c[1])},${Math.round(c[2])})`;
+  return [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
 }
 
+// Colour map of σ: compression -> neutral -> tension, full at |s| = S
 function stressColor(s, S) {
 
-  if (!(S > 0)) return rgb(COLOR.neutral);
+  if (!(S > 0)) return COLOR.neutral;
 
   const k = Math.min(1, Math.abs(s) / S);
-  const pole = s < 0 ? COLOR.comp : COLOR.tens;
-  return rgb(COLOR.neutral.map((c, i) => c + (pole[i] - c) * k));
+  const n = hexRgb(COLOR.neutral), pole = hexRgb(s < 0 ? COLOR.comp : COLOR.tens);
+  const c = n.map((v, i) => Math.round(v + (pole[i] - v) * k));
+  return `rgb(${c[0]},${c[1]},${c[2]})`;
 }
 
 // =====================================================================
@@ -2108,7 +2876,7 @@ const state = {
   scales: {},          // scales of the drawings, see drawScale
   show: { hatch: true, shear: true },
   lang: 'en',
-  theme: 'navy'
+  theme: 'slate'
 };
 
 const L_RANGE = { min: 0.5, max: 20, step: 0.05 };
@@ -2267,22 +3035,28 @@ function drawSupportAt(out, kind, x, side) {
   }
 }
 
-// Reactions: forces below the supports, the moment of a fixed end as an arc
-function drawReactions(out, sol, X) {
+// Reactions: forces below the supports, the moment of a fixed end as an arc. The labels go on
+// the side of the span (on the outer side when they would meet), the moment of a fixed end
+// below the beam, above the label of its force
+function drawReactions(out, sol, X, obs) {
 
   const names = nodeNames();
   const yB = BM.yB;
   const list = sol.kind === 'ss'
     ? [{ x: X(sol.xA), V: sol.VA, name: names[0] }, { x: X(sol.xB), V: sol.VB, name: names[1] }]
     : [{ x: X(sol.kind === 'cl' ? 0 : sol.L), V: sol.kind === 'cl' ? sol.VA : sol.VB, name: names[0] }];
+  const shown = list.filter(r => Math.abs(r.V) >= 1e-9);
 
-  for (const r of list) {
-    if (Math.abs(r.V) < 1e-9) continue;
-
+  for (const r of shown) {
     const up = r.V > 0;
-    arrowLine(out, r.x, up ? yB + 96 : yB + 40, r.x, up ? yB + 40 : yB + 96, COLOR.kernel, 2.4);
-    const right = r.x < (BM.x0 + BM.x1) / 2;
-    svgText(out, r.x + (right ? 10 : -10), yB + 84, `${ss(svgIt('V'), r.name)} = ${fmt(Math.abs(r.V), 2)} kN`, { size: 14, cls: 'kern', anchor: right ? 'start' : 'end' });
+    arrowLine(out, r.x, up ? yB + 96 : yB + 40, r.x, up ? yB + 40 : yB + 96, COLOR.ink, 2.4);
+    obs.push(segObstacle(r.x, yB + 38, r.x, yB + 98));
+  }
+
+  for (const r of shown) {
+    const inward = r.x < (BM.x0 + BM.x1) / 2 ? 1 : -1;
+    const at = (side, y) => [r.x + side * 10, y, side > 0 ? 'start' : 'end'];
+    placeLabel(out, obs, [at(inward, yB + 84), at(-inward, yB + 84), at(inward, yB + 64), at(-inward, yB + 64)], `${ss(svgIt('V'), r.name)} = ${fmt(Math.abs(r.V), 2)} kN`, { size: 14, cls: 'load' });
   }
 
   if (sol.kind !== 'ss') {
@@ -2291,30 +3065,54 @@ function drawReactions(out, sol, X) {
 
     if (Math.abs(M) > 1e-9) {
       const x = X(left ? 0 : sol.L), side = left ? -1 : 1;
-      coupleArc(out, x, yB, 30, left ? 110 : -70, left ? 250 : 70, left ? M > 0 : M < 0, COLOR.kernel);
-      svgText(out, x - side * 10, yB - 46, `${ss(svgIt('M'), names[0])} = ${fmt(Math.abs(M), 2)} kNm`, { size: 14, cls: 'kern', anchor: left ? 'start' : 'end' });
+      coupleArc(out, x, yB, 30, left ? 110 : -70, left ? 250 : 70, left ? M > 0 : M < 0, COLOR.ink);
+      obs.push({ x0: x + (left ? -36 : -2), x1: x + (left ? 2 : 36), y0: yB - 36, y1: yB + 36 });
+      const inner = left ? 'start' : 'end';
+      placeLabel(out, obs, [[x - side * 10, yB + 62, inner], [x - side * 10, yB + 44, inner], [x - side * 10, yB + 104, inner]], `${ss(svgIt('M'), names[0])} = ${fmt(Math.abs(M), 2)} kNm`, { size: 14, cls: 'load' });
     }
   }
 }
 
-// Values on a diagram, skipping those that would sit on top of each other
-function diagramValues(out, marks, yOf, dec, dir) {
-
-  const placed = [];
+// Values on a diagram: on the free side of the line, clear of the outline and of the labels
+// already placed; at a jump, on the side of their own interval. The soft obstacles (the cut x)
+// are avoided when possible: the halo of the label covers them otherwise.
+function diagramValues(out, marks, yOf, dec, dir, obs, soft = []) {
 
   for (const m of marks) {
     const below = m.v * dir >= 0;
-    const y = below ? yOf(m.v) + 16 : yOf(m.v) - 7;
+    const yFree = below ? yOf(m.v) + 16 : yOf(m.v) - 7;
+    const step = below ? 12 : -12;
+    const anchor = m.anchor || 'middle';
+    const cands = [];
 
-    if (placed.some(p => Math.abs(p.x - m.x) < 46 && Math.abs(p.y - y) < 14)) continue;
+    for (const k of [0, 1, 2, 3]) {
+      const y = yFree + k * step;
 
-    placed.push({ x: m.x, y });
-    out.push(`<text x="${n1(m.x)}" y="${n1(y)}" font-size="13" text-anchor="${m.anchor || 'middle'}" class="lbl bold">${fmt(m.v, dec)}</text>`);
+      if (anchor === 'middle') {
+        const sides = m.side ? [m.side, -m.side] : [1, -1];
+
+        cands.push([m.x, y, 'middle']);
+        for (const s of sides) cands.push([m.x + s * 4, y, s > 0 ? 'start' : 'end']);
+      } else {
+        cands.push([m.x, y, anchor]);
+      }
+    }
+
+    const content = fmt(m.v, dec);
+    const free = list => cands.find(c => !hitsObstacles(labelBox(c[0], c[1], content, 13, c[2]), list));
+    const ok = free(obs.concat(soft)) || free(obs);
+
+    // A value that finds no place is left out, as before (it is next to an equal one)
+    if (!ok) continue;
+
+    obs.push(labelBox(ok[0], ok[1], content, 13, ok[2]));
+    out.push(`<text x="${n1(ok[0])}" y="${n1(ok[1])}" font-size="13" text-anchor="${ok[2]}" class="lbl navy bold">${content}</text>`);
   }
 }
 
-// A diagram in a band: positive downwards (dir = 1, the side of the tension for M*) or upwards
-function drawBand(out, sol, X, yb, amp, ref, key, color, dir) {
+// A diagram in a band: positive downwards (dir = 1, the side of the tension for M*) or upwards.
+// Its outline joins obs, as segments.
+function drawBand(out, sol, X, yb, amp, ref, key, color, dir, obs) {
 
   const Y = v => ref > 0 ? yb + dir * amp * v / ref : yb;
   const outline = [];
@@ -2336,7 +3134,7 @@ function drawBand(out, sol, X, yb, amp, ref, key, color, dir) {
 
         if (Math.abs(vm) > ref * 1e-9) {
           const pg = [[X(run[0][0]), yb]].concat(run.map(p => [X(p[0]), Y(p[1])]), [[X(run[run.length - 1][0]), yb]]);
-          svgPolygon(out, pg, rgb(vm > 0 ? COLOR.tens : COLOR.comp), 'none', 0, ' fill-opacity="0.14"');
+          svgPolygon(out, pg, COLOR.primaryFill, 'none', 0, ' fill-opacity="0.6"');
         }
       }
     };
@@ -2366,8 +3164,15 @@ function drawBand(out, sol, X, yb, amp, ref, key, color, dir) {
     outline.push(...pts.map(p => [X(p[0]), Y(p[1])]));
   }
 
-  out.push(`<polyline points="${[[X(0), yb]].concat(outline, [[X(sol.L), yb]]).map(q => n1(q[0]) + ',' + n1(q[1])).join(' ')}" fill="none" stroke="${color}" stroke-width="1.8" stroke-linejoin="round"/>`);
+  const line = [[X(0), yb]].concat(outline, [[X(sol.L), yb]]);
+  out.push(`<polyline points="${line.map(q => n1(q[0]) + ',' + n1(q[1])).join(' ')}" fill="none" stroke="${color}" stroke-width="1.8" stroke-linejoin="round"/>`);
   svgLine(out, X(0), yb, X(sol.L), yb, COLOR.ink, 1.4);
+
+  for (let i = 1; i < line.length; i++) {
+    if (Math.hypot(line[i][0] - line[i - 1][0], line[i][1] - line[i - 1][1]) > 0.05) obs.push(segObstacle(line[i - 1][0], line[i - 1][1], line[i][0], line[i][1]));
+  }
+
+  obs.push(segObstacle(X(0), yb, X(sol.L), yb));
   return Y;
 }
 
@@ -2375,29 +3180,42 @@ function renderBeam(sol) {
 
   const { W, x0, x1, yB, top, zone } = BM;
   const out = [];
+  // Obstacles of the labels (see placeLabel), starting with the left and right edges of the view
+  const obs = [{ x0: -1e4, x1: 2, y0: -1e4, y1: 1e4 }, { x0: W - 2, x1: 1e4, y0: -1e4, y1: 1e4 }];
   const names = nodeNames();
   const X = x => x0 + (x1 - x0) * x / sol.L;
   const bands = state.show.shear ? 2 : 1;
   const H = top + zone * bands + 30;
   const supportXs = sol.kind === 'ss' ? [sol.xA, sol.xB] : [sol.kind === 'cl' ? 0 : sol.L];
 
-  for (const x of supportXs) svgLine(out, X(x), top - 4, X(x), H - 30, COLOR.axis, 0.8, ' stroke-dasharray="3 4"');
+  for (const x of supportXs) svgLine(out, X(x), top - 4, X(x), H - 30, COLOR.guide, 0.8, ' stroke-dasharray="3 4"');
 
-  out.push(`<rect x="${n1(X(0))}" y="${n1(yB - 6)}" width="${n1(X(sol.L) - X(0))}" height="12" fill="${COLOR.sectionFill}" stroke="${COLOR.ink}" stroke-width="1.4"/>`);
+  // The cut x first, under everything else, so that the halos of the labels cover it
+  const xc = X(Math.min(state.xc, sol.L));
+  const cutLine = segObstacle(xc, yB - 4, xc, H - 26);
+  svgLine(out, xc, yB - 4, xc, H - 26, COLOR.strong, 1.5, ' stroke-dasharray="6 4"');
+  svgPolygon(out, [[xc, H - 26], [xc - 6, H - 16], [xc + 6, H - 16]], COLOR.strong, 'none', 0);
+
+  out.push(`<rect x="${n1(X(0))}" y="${n1(yB - 6)}" width="${n1(X(sol.L) - X(0))}" height="12" fill="${COLOR.neutral}" stroke="${COLOR.ink}" stroke-width="1.4"/>`);
+  obs.push({ x0: X(0), x1: X(sol.L), y0: yB - 6, y1: yB + 6 });
 
   if (sol.kind === 'ss') {
     drawSupportAt(out, 'pin', X(sol.xA), -1);
     drawSupportAt(out, 'roller', X(sol.xB), 1);
+    obs.push({ x0: X(sol.xA) - 20, x1: X(sol.xA) + 20, y0: yB + 4, y1: yB + 36 }, { x0: X(sol.xB) - 20, x1: X(sol.xB) + 20, y0: yB + 4, y1: yB + 44 });
   } else {
-    drawSupportAt(out, 'fixed', X(sol.kind === 'cl' ? 0 : sol.L), sol.kind === 'cl' ? -1 : 1);
+    const xf = X(sol.kind === 'cl' ? 0 : sol.L), side = sol.kind === 'cl' ? -1 : 1;
+    drawSupportAt(out, 'fixed', xf, side);
+    obs.push({ x0: Math.min(xf, xf + side * 12), x1: Math.max(xf, xf + side * 12), y0: yB - 44, y1: yB + 35 });
   }
 
-  // Loads
+  // Loads; their labels after all of them, stacked upwards where they would meet
   const qRef = Math.max(1e-9, ...sol.loads.filter(ld => ld.type === 'q').map(ld => Math.max(Math.abs(ld.q1), Math.abs(ld.q2))));
+  const labels = [];
 
   sol.loads.forEach((ld, i) => {
 
-    const color = COLOR.na;
+    const color = COLOR.ink;
     const w = i === state.loadSel ? 2.8 : 2;
 
     if (ld.type === 'P') {
@@ -2407,12 +3225,17 @@ function renderBeam(sol) {
 
       if (ld.P > 0) arrowLine(out, xa, yB - 78, xa, yB - 9, color, w); else arrowLine(out, xa, yB - 9, xa, yB - 78, color, w);
 
-      svgText(out, xa, yB - 84, `${svgIt('P')} = ${fmt(Math.abs(ld.P), 2)} kN`, { size: 14, cls: 'na', anchor: 'middle' });
+      obs.push({ x0: xa - 6, x1: xa + 6, y0: yB - 74, y1: yB - 8 });
+      const rows = [0, 1, 2, 3, 4, 5].map(k => [xa, yB - 84 - 20 * k, 'middle']);
+      labels.push({ order: 0, cands: rows, content: `${svgIt('P')} = ${fmt(Math.abs(ld.P), 2)} kN` });
     } else if (ld.type === 'M') {
       if (Math.abs(ld.M) < EPS) return;
 
-      coupleArc(out, X(ld.a), yB, 22, 30, 150, ld.M > 0, color);
-      svgText(out, X(ld.a), yB - 32, `${svgIt('M')} = ${fmt(Math.abs(ld.M), 2)} kNm`, { size: 14, cls: 'na', anchor: 'middle' });
+      const xm = X(ld.a);
+      coupleArc(out, xm, yB, 22, 30, 150, ld.M > 0, color);
+      obs.push({ x0: xm - 26, x1: xm + 26, y0: yB - 30, y1: yB - 6 });
+      const cands = [[xm, yB - 32, 'middle'], [xm + 30, yB - 13, 'start'], [xm - 30, yB - 13, 'end']].concat([1, 2, 3, 4, 5, 6, 7].map(k => [xm, yB - 32 - 20 * k, 'middle']));
+      labels.push({ order: 2, cands, content: `${svgIt('M')} = ${fmt(Math.abs(ld.M), 2)} kNm` });
     } else {
       if (ld.b - ld.a < EPS || (Math.abs(ld.q1) < EPS && Math.abs(ld.q2) < EPS)) return;
 
@@ -2425,8 +3248,9 @@ function renderBeam(sol) {
         : [[ld.a, ld.b, ld.q1, ld.q2]];
 
       for (const [pa, pb, qa, qb] of parts) {
-        svgPolygon(out, [[X(pa), base], [X(pa), base - hq(qa)], [X(pb), base - hq(qb)], [X(pb), base]], rgb(COLOR.comp), 'none', 0, ' fill-opacity="0.10"');
+        svgPolygon(out, [[X(pa), base], [X(pa), base - hq(qa)], [X(pb), base - hq(qb)], [X(pb), base]], COLOR.ink, 'none', 0, ' fill-opacity="0.07"');
         svgLine(out, X(pa), base - hq(qa), X(pb), base - hq(qb), color, w);
+        obs.push({ x0: X(pa) - 1, x1: X(pb) + 1, y0: base - Math.max(hq(qa), hq(qb)) - 1, y1: base });
       }
       const n = Math.max(2, Math.round((xb - xa) / 22));
 
@@ -2442,33 +3266,50 @@ function renderBeam(sol) {
       }
 
       const same = Math.abs(ld.q1 - ld.q2) < EPS;
-      svgText(out, (xa + xb) / 2, base - Math.max(hq(ld.q1), hq(ld.q2)) - 8, `${svgIt('q')} = ${same ? fmt(Math.abs(ld.q1), 2) : fmt(ld.q1, 2) + ' … ' + fmt(ld.q2, 2)} kN/m`, { size: 14, cls: 'na', anchor: 'middle' });
+      const yq = base - Math.max(hq(ld.q1), hq(ld.q2)) - 8, xmid = (xa + xb) / 2, half = (xb - xa) / 2;
+      const cands = [];
+
+      for (let k = 0; k < 6; k++) {
+        for (const dx of [0, -0.5, 0.5, -1, 1]) cands.push([xmid + dx * half, yq - 20 * k, 'middle']);
+      }
+
+      labels.push({ order: 1, cands, content: `${svgIt('q')} = ${same ? fmt(Math.abs(ld.q1), 2) : fmt(ld.q1, 2) + ' … ' + fmt(ld.q2, 2)} kN/m` });
     }
   });
 
-  if (!LITE) drawReactions(out, sol, X);
+  labels.sort((p, q) => p.order - q.order).forEach(lb => placeLabel(out, obs, lb.cands, lb.content, { size: 14, cls: 'load' }));
+
+  if (!LITE) drawReactions(out, sol, X, obs);
 
   // Names of the supports and the length
-  supportXs.forEach((x, k) => svgText(out, X(x), yB + 116, svgIt(names[k]), { size: 16, cls: 'bold', anchor: 'middle' }));
+  supportXs.forEach((x, k) => placeLabel(out, obs, [[X(x), yB + 116, 'middle']], svgIt(names[k]), { size: 16, cls: 'bold' }, 1));
 
   const yd = yB + 134;
   const ticks = [0, sol.L].concat(sol.kind === 'ss' ? [sol.xA, sol.xB] : []).sort((p, q) => p - q).filter((x, i, a) => i === 0 || x - a[i - 1] > 1e-7);
 
-  for (let i = 0; i + 1 < ticks.length; i++) {
-    svgLine(out, X(ticks[i]), yd, X(ticks[i + 1]), yd, COLOR.dim, 1);
-    svgText(out, (X(ticks[i]) + X(ticks[i + 1])) / 2, yd - 6, `${fmt(ticks[i + 1] - ticks[i], 2)} m`, { size: 13, cls: 'muted', anchor: 'middle' });
+  for (let i = 0; i + 1 < ticks.length; i++) svgLine(out, X(ticks[i]), yd, X(ticks[i + 1]), yd, COLOR.dim, 1);
+
+  for (const x of ticks) {
+    svgLine(out, X(x), yd - 7, X(x), yd + 7, COLOR.dim, 1);
+    obs.push(segObstacle(X(x), yd - 7, X(x), yd + 7));
   }
 
-  for (const x of ticks) svgLine(out, X(x), yd - 7, X(x), yd + 7, COLOR.dim, 1);
+  obs.push(segObstacle(X(0), yd, X(sol.L), yd));
 
-  // Diagrams: M* on the side of the tension (positive downwards), Q positive upwards
-  const list = [{ key: 'M', color: COLOR.navy, name: `${svgIt('M')}*`, unit: 'kNm', dir: 1 }];
+  for (let i = 0; i + 1 < ticks.length; i++) {
+    const xa = X(ticks[i]), xb = X(ticks[i + 1]), xm = (xa + xb) / 2;
+    obs.push(placeLabel(out, obs.slice(), [[xm, yd - 6, 'middle'], [xm, yd + 15, 'middle'], [xb + 4, yd - 6, 'start'], [xa - 4, yd - 6, 'end'], [xb + 4, yd + 15, 'start'], [xa - 4, yd + 15, 'end']], `${fmt(ticks[i + 1] - ticks[i], 2)} m`, { size: 13, cls: 'dim' }, 1));
+  }
 
-  if (state.show.shear) list.push({ key: 'Q', color: COLOR.kernel, name: `${svgIt('Q')}`, unit: 'kN', dir: -1 });
+  // Diagrams: M* on the side of the tension (positive downwards), Q positive upwards; first all
+  // the diagrams, then their values, which keep clear of all the outlines
+  // In American English (us) the moments are plotted the American way, positive upwards
+  const list = [{ key: 'M', color: COLOR.primary, name: `${svgIt('M')}*`, unit: 'kNm', dir: state.lang === 'us' ? -1 : 1 }];
+
+  if (state.show.shear) list.push({ key: 'Q', color: COLOR.primary, name: `${svgIt('Q')}`, unit: 'kN', dir: -1 });
 
   const amp = zone / 2 - 24;
-
-  list.forEach((b, i) => {
+  const drawn = list.map((b, i) => {
 
     const yb = top + zone * i + zone / 2 - 6;
     let ref = 0;
@@ -2477,11 +3318,18 @@ function renderBeam(sol) {
       for (let k = 0; k <= 40; k++) ref = Math.max(ref, Math.abs(poly.ev(iv[b.key], iv.xl + (iv.xr - iv.xl) * k / 40)));
     }
 
-    const Y = drawBand(out, sol, X, yb, amp, drawScale(b.key, ref), b.key, b.color, b.dir);
-    svgText(out, x1 + 24, yb - 2, `[${b.name}]`, { size: 16, cls: 'bold' });
-    svgText(out, x1 + 24, yb + 16, b.unit, { size: 12, cls: 'muted' });
+    const Y = drawBand(out, sol, X, yb, amp, drawScale(b.key, ref), b.key, b.color, b.dir, obs);
+    placeLabel(out, obs, [[x1 + 24, yb - 2, 'start']], `[${b.name}]`, { size: 16, cls: 'strong bold' });
+    placeLabel(out, obs, [[x1 + 24, yb + 16, 'start']], b.unit, { size: 12, cls: 'dim' });
+    return { b, Y, ref };
+  });
 
-    if (!LITE && ref > 0) {
+  if (!LITE) {
+    const valueObs = obs.slice();
+
+    for (const { b, Y, ref } of drawn) {
+      if (!(ref > 0)) continue;
+
       const marks = [];
       const f = (iv, x) => poly.ev(iv[b.key], x);
 
@@ -2496,20 +3344,21 @@ function renderBeam(sol) {
         const vl = f(iv, iv.xl), vr = f(iv, iv.xr);
         const prev = k > 0 ? f(sol.ivs[k - 1], iv.xl) : null;
 
-        if (prev === null || Math.abs(prev - vl) > ref * 1e-6) marks.push({ x: X(iv.xl), v: vl, anchor: k === 0 ? 'start' : 'middle' });
+        if (prev === null || Math.abs(prev - vl) > ref * 1e-6) marks.push({ x: X(iv.xl), v: vl, anchor: k === 0 ? 'start' : 'middle', side: 1 });
 
-        if (k === sol.ivs.length - 1 || Math.abs(f(sol.ivs[k + 1], iv.xr) - vr) > ref * 1e-6) marks.push({ x: X(iv.xr), v: vr, anchor: k === sol.ivs.length - 1 ? 'end' : 'middle' });
+        if (k === sol.ivs.length - 1 || Math.abs(f(sol.ivs[k + 1], iv.xr) - vr) > ref * 1e-6) marks.push({ x: X(iv.xr), v: vr, anchor: k === sol.ivs.length - 1 ? 'end' : 'middle', side: -1 });
       });
 
-      diagramValues(out, marks.filter(m => Math.abs(m.v) > ref * 1e-6), Y, 2, b.dir);
+      diagramValues(out, marks.filter(m => Math.abs(m.v) > ref * 1e-6), Y, 2, b.dir, valueObs, [cutLine]);
     }
-  });
+  }
 
-  const xc = X(Math.min(state.xc, sol.L));
-  svgLine(out, xc, yB - 4, xc, H - 26, COLOR.sky, 1.5, ' stroke-dasharray="6 4"');
-  svgPolygon(out, [[xc, H - 26], [xc - 6, H - 16], [xc + 6, H - 16]], COLOR.sky, 'none', 0);
-  svgText(out, Math.min(x1, Math.max(x0, xc)), H - 2, `${svgIt('x')} = ${fmt(state.xc, 2)} m`, { size: 13, cls: 'muted', anchor: 'middle' });
-  return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img">${out.join('')}</svg>`;
+  const xBox = placeLabel(out, obs, [[Math.min(x1, Math.max(x0, xc)), H - 2, 'middle']], `${svgIt('x')} = ${fmt(state.xc, 2)} m`, { size: 13, cls: 'dim' });
+  // The view grows upwards when the labels of the loads are stacked high
+  const tops = obs.filter(o => !o.seg && o.y0 > -1e3).map(o => o.y0);
+  const vy = Math.min(0, Math.floor(Math.min(...tops) - 4));
+  const vh = Math.ceil(Math.max(H + 4, xBox.y1 + 3)) - vy;
+  return `<svg viewBox="0 ${vy} ${W} ${vh}" xmlns="http://www.w3.org/2000/svg" role="img">${out.join('')}</svg>`;
 }
 
 // =====================================================================
@@ -2517,6 +3366,26 @@ function renderBeam(sol) {
 // =====================================================================
 
 const SC = { W: 540, H: 520 };
+
+// Outline of the section on the screen, as segments (obstacles of the labels)
+function sectionSegments(sec, X, Y) {
+
+  const segs = [];
+
+  for (const r of sec.regions) {
+    const pts = r.kind === 'poly'
+      ? r.pts.map(([y, z]) => [X(z), Y(y)])
+      : Array.from({ length: 32 }, (_, k) => [X(r.zc + r.r * Math.cos(k * Math.PI / 16)), Y(r.yc + r.r * Math.sin(k * Math.PI / 16))]);
+
+    pts.forEach((p, k) => {
+
+      const q = pts[(k + 1) % pts.length];
+      segs.push(segObstacle(p[0], p[1], q[0], q[1]));
+    });
+  }
+
+  return segs;
+}
 
 function renderStressSection(sol, sec, bs) {
 
@@ -2528,32 +3397,38 @@ function renderStressSection(sol, sec, bs) {
   const Sref = Sfull / 2;
   const bb = sec.bbox;
   const s = Math.min(240 / (bb.zmax - bb.zmin), 400 / (bb.ymax - bb.ymin));
-  const cx = 165, cy = 250;
+  // The box of the section centred on (165, 250): the centroid may lie off its middle
+  const cx = 165 - s * (bb.zmin + bb.zmax) / 2, cy = 250 - s * (bb.ymin + bb.ymax) / 2;
   const X = z => cx + s * z, Y = y => cy + s * y;
+  const obs = sectionSegments(sec, X, Y).concat([{ x0: -1e4, x1: 2, y0: -1e4, y1: 1e4 }, { x0: SC.W - 2, x1: 1e4, y0: -1e4, y1: 1e4 }]);
 
   // Colour by σ, linear from the top fibre to the bottom one
   const stops = [[0, stressColor(sT, Sref)]];
 
-  if (sT * sB < 0) stops.push([sT / (sT - sB), rgb(COLOR.neutral)]);
+  if (sT * sB < 0) stops.push([sT / (sT - sB), COLOR.neutral]);
 
   stops.push([1, stressColor(sB, Sref)]);
   out.push(`<defs><linearGradient id="sigGrad" gradientUnits="userSpaceOnUse" x1="0" y1="${n1(Y(bs.yT))}" x2="0" y2="${n1(Y(bs.yB))}">${stops.map(([o, c]) => `<stop offset="${o.toFixed(4)}" stop-color="${c}"/>`).join('')}</linearGradient>${arrowMarker('ahA', COLOR.ink, 9)}</defs>`);
   out.push(`<path d="${sectionPath(sec, X, Y)}" fill="url(#sigGrad)" fill-rule="evenodd" stroke="${COLOR.ink}" stroke-width="1.6"/>`);
 
-  // Axes through the centroid: z to the right (the neutral axis), y down
-  svgLine(out, X(bb.zmin) - 26, cy, X(bb.zmax) + 34, cy, COLOR.na, 1.6, ' stroke-dasharray="10 4 2 4"');
-  svgText(out, X(bb.zmax) + 38, cy + 5, svgIt('z'), { size: 15, cls: 'bold' });
-  svgText(out, X(bb.zmax) + 30, cy - 8, t('lblNA'), { size: 13, cls: 'na', anchor: 'end' });
-  svgLine(out, cx, Y(bb.ymin) - 22, cx, Y(bb.ymax) + 30, COLOR.axis, 1.2, ' marker-end="url(#ahA)"');
-  svgText(out, cx + 8, Y(bb.ymax) + 30, svgIt('y'), { size: 15, cls: 'bold' });
-  out.push(`<circle cx="${cx}" cy="${cy}" r="3" fill="${COLOR.ink}"/>`);
-  svgText(out, cx + 7, cy - 7, svgIt('C'), { size: 13, cls: 'muted' });
-
-  // The fibre y of the readings
+  // The fibre y of the readings, under the axes and the labels
   const yf = Math.min(Math.max(state.yf, bs.yT), bs.yB);
-  svgLine(out, X(bb.zmin) - 14, Y(yf), 500, Y(yf), COLOR.sky, 1.3, ' stroke-dasharray="5 4"');
+  svgLine(out, X(bb.zmin) - 14, Y(yf), 500, Y(yf), COLOR.strong, 1.3, ' stroke-dasharray="5 4"');
+  obs.push(segObstacle(X(bb.zmin) - 14, Y(yf), 500, Y(yf)));
 
-  // Diagram of σ at the right: zero line at xs, the top and bottom values at the ends
+  // Axes through the centroid: z to the right (the neutral axis), y down
+  const xz = X(bb.zmax);
+  svgLine(out, X(bb.zmin) - 26, cy, xz + 34, cy, COLOR.strong, 1.6, ' stroke-dasharray="10 4 2 4"');
+  svgLine(out, cx, Y(bb.ymin) - 22, cx, Y(bb.ymax) + 30, COLOR.guide, 1.2, ' marker-end="url(#ahA)"');
+  out.push(`<circle cx="${n1(cx)}" cy="${n1(cy)}" r="3" fill="${COLOR.ink}"/>`);
+  obs.push(segObstacle(X(bb.zmin) - 26, cy, xz + 34, cy), segObstacle(cx, Y(bb.ymin) - 22, cx, Y(bb.ymax) + 30), { x0: cx - 4, x1: cx + 4, y0: cy - 4, y1: cy + 4 });
+  placeLabel(out, obs, [[xz + 38, cy + 5, 'start'], [xz + 38, cy + 19, 'start'], [xz + 38, cy - 9, 'start']], svgIt('z'), { size: 15, cls: 'bold' });
+  placeLabel(out, obs, [[xz + 30, cy - 8, 'end'], [xz + 30, cy + 18, 'end'], [xz + 30, cy - 22, 'end'], [xz + 30, cy + 32, 'end']], t('lblNA'), { size: 13, cls: 'strong' });
+  placeLabel(out, obs, [[cx + 8, Y(bb.ymax) + 30, 'start']], svgIt('y'), { size: 15, cls: 'bold' });
+  placeLabel(out, obs, [7, 16, 28].flatMap(dx => [[cx + dx, cy - 7, 'start'], [cx - dx, cy - 7, 'end'], [cx + dx, cy + 17, 'start'], [cx - dx, cy + 17, 'end']]), svgIt('C'), { size: 13, cls: 'dim' });
+
+  // Diagram of σ at the right: zero line at xs, the top and bottom values at the ends, on the
+  // side of their sign, clear of the zero line
   const xs = 420, k = 90 / Sfull;
   svgLine(out, xs, Y(bs.yT) - 10, xs, Y(bs.yB) + 10, COLOR.ink, 1.3);
 
@@ -2563,17 +3438,17 @@ function renderStressSection(sol, sec, bs) {
     svgPolygon(out, [[xs, cy], [xs + k * sa, Y(ya)], [xs, Y(ya)]], stressColor(sa, Sref), signColor(sa), 1.4, ' fill-opacity="0.85"');
   }
 
-  svgText(out, xs, Y(bs.yT) - 26, 'σ (MPa)', { size: 13, cls: 'muted', anchor: 'middle' });
+  svgText(out, xs, Y(bs.yT) - 26, 'σ (MPa)', { size: 13, cls: 'strong', anchor: 'middle' });
   if (!LITE) {
     for (const [ya, sa] of [[bs.yT, sT], [bs.yB, sB]]) {
-      svgText(out, xs + k * sa + (sa >= 0 ? 0 : -6), Y(ya) + (ya < 0 ? -6 : 17), fmt(sa, 2), { size: 13, cls: signCls(sa), anchor: 'end' });
+      svgText(out, xs + (sa >= 0 ? 4 : -4), Y(ya) + (ya < 0 ? -6 : 17), fmt(sa, 2), { size: 13, cls: signCls(sa), anchor: sa >= 0 ? 'start' : 'end' });
     }
 
     const sf = bs.sig(M, yf);
     svgText(out, SC.W - 14, SC.H - 12, `σ(${svgIt('y')} = ${fmt(yf, 2)} cm) = ${fmt(sf, 2)} MPa`, { size: 14, cls: signCls(sf), anchor: 'end' });
   }
 
-  svgText(out, 14, SC.H - 12, `${svgIt('x')} = ${fmt(state.xc, 2)} m`, { size: 14, cls: 'muted' });
+  svgText(out, 14, SC.H - 12, `${svgIt('x')} = ${fmt(state.xc, 2)} m`, { size: 14, cls: 'dim' });
   return `<svg viewBox="0 0 ${SC.W} ${SC.H}" xmlns="http://www.w3.org/2000/svg" role="img">${out.join('')}</svg>`;
 }
 // =====================================================================
@@ -2806,11 +3681,11 @@ if (typeof document !== 'undefined') {
   // Supports: three buttons with small icons
   const supportIcon = id => {
 
-    const ink = COLOR.ink, nv = COLOR.navy;
+    const ink = COLOR.ink, nv = COLOR.primary;
     const tri = (x, roller) => `<path d="M${x} 17 L${x - 4} 24 L${x + 4} 24 Z" fill="none" stroke="${ink}" stroke-width="1.2"/>` + (roller ? `<path d="M${x - 5} 27 L${x + 5} 27" stroke="${ink}" stroke-width="1.2"/>` : '');
     const wall = (x, side) => `<path d="M${x} 9 L${x} 23" stroke="${ink}" stroke-width="2"/>` + [11, 15, 19, 23].map(y => `<path d="M${x} ${y} L${x + side * 3.5} ${y - 3.5}" stroke="${COLOR.dim}" stroke-width="1"/>`).join('');
     const parts = id === 'ss' ? tri(8, false) + tri(27, true) : id === 'cl' ? wall(5, -1) : wall(35, 1);
-    return `<svg viewBox="0 0 40 32"><rect x="5" y="14" width="30" height="3" fill="${COLOR.icon}" stroke="${nv}" stroke-width="0.8"/>${parts}</svg>`;
+    return `<svg viewBox="0 0 40 32"><rect x="5" y="14" width="30" height="3" fill="${COLOR.primaryFill}" stroke="${nv}" stroke-width="0.8"/>${parts}</svg>`;
   };
 
   const buildSupportButtons = () => {
@@ -2896,8 +3771,8 @@ if (typeof document !== 'undefined') {
 
     const r = svg.getBoundingClientRect();
     const vb = svg.viewBox.baseVal;
-    const vx = (e.clientX - r.left) / r.width * vb.width;
-    const vy = (e.clientY - r.top) / r.height * vb.height;
+    const vx = vb.x + (e.clientX - r.left) / r.width * vb.width;
+    const vy = vb.y + (e.clientY - r.top) / r.height * vb.height;
     const sol = currentSolution();
     const X = x => BM.x0 + (BM.x1 - BM.x0) * x / sol.L;
     let xm = clamp((vx - BM.x0) / (BM.x1 - BM.x0) * sol.L, 0, sol.L);
@@ -3055,7 +3930,7 @@ if (typeof document !== 'undefined') {
     const s = Math.min(36 / (bb.zmax - bb.zmin), 28 / (bb.ymax - bb.ymin));
     const X = z => 20 + s * (z - (bb.zmin + bb.zmax) / 2);
     const Y = y => 16 + s * (y - (bb.ymin + bb.ymax) / 2);
-    return `<svg viewBox="0 0 40 32"><path d="${sectionPath(sec, X, Y)}" fill="${COLOR.icon}" fill-rule="evenodd" stroke="${COLOR.navy}" stroke-width="1"/></svg>`;
+    return `<svg viewBox="0 0 40 32"><path d="${sectionPath(sec, X, Y)}" fill="${COLOR.primaryFill}" fill-rule="evenodd" stroke="${COLOR.primary}" stroke-width="1"/></svg>`;
   };
 
   const buildShapeButtons = () => {
@@ -3138,7 +4013,7 @@ if (typeof document !== 'undefined') {
 
     state.theme = btn.dataset.theme;
 
-    try { localStorage.setItem('simpleBending.theme', state.theme); } catch (e) { /* storage unavailable */ }
+    try { localStorage.setItem('structuralPlayground.theme', state.theme); } catch (e) { /* storage unavailable */ }
 
     applyTheme();
     buildSupportButtons();
@@ -3149,7 +4024,7 @@ if (typeof document !== 'undefined') {
   // Language
   const applyLanguage = () => {
 
-    document.documentElement.lang = state.lang;
+    document.documentElement.lang = { en: 'en-GB', us: 'en-US', zh: 'zh-Hans' }[state.lang] || state.lang;
     document.querySelectorAll('[data-i18n]').forEach(node => { node.innerHTML = t(node.dataset.i18n); });
     document.title = t('title');
     el.langButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.lang === state.lang));
@@ -3169,7 +4044,7 @@ if (typeof document !== 'undefined') {
 
     state.lang = lang;
 
-    try { localStorage.setItem('simpleBending.lang', lang); } catch (e) { /* storage unavailable */ }
+    try { localStorage.setItem('structuralPlayground.lang', lang); } catch (e) { /* storage unavailable */ }
 
     applyLanguage();
     syncControls();
@@ -3179,11 +4054,11 @@ if (typeof document !== 'undefined') {
   el.langButtons.forEach(btn => btn.addEventListener('click', () => setLanguage(btn.dataset.lang)));
 
   try {
-    const saved = localStorage.getItem('simpleBending.lang');
+    const saved = localStorage.getItem('structuralPlayground.lang');
 
     if (LANGS.includes(saved)) state.lang = saved;
 
-    const savedTheme = localStorage.getItem('simpleBending.theme');
+    const savedTheme = localStorage.getItem('structuralPlayground.theme');
 
     if (isTheme(savedTheme)) state.theme = savedTheme;
   } catch (e) {
@@ -3214,6 +4089,15 @@ if (typeof document !== 'undefined') {
   syncControls();
   update();
 }
+
+// Suite-wide : a language or theme chosen in another open Structural Playground app is applied here too
+window.addEventListener('storage', event => {
+  if (!event.newValue) return;
+  const selector = event.key === 'structuralPlayground.lang' ? '.lang-switch [data-lang="' + event.newValue + '"]'
+    : event.key === 'structuralPlayground.theme' ? '#themeButtons [data-theme="' + event.newValue + '"]' : null;
+  const button = selector && document.querySelector(selector);
+  if (button && !button.classList.contains('active')) button.click();
+});
 </script>
 </body>
 </html>

@@ -1,45 +1,42 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="v1.1 (29/11/2026)">
+<meta name="version" content="v1.2 (29/11/2026)">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Λυγισμός</title>
 <style>
   :root {
-    --page: #f3f6f9;
+    --page: #f4f6f9;
     --panel: #ffffff;
-    --ink: #1d2733;
-    --muted: #5f6b78;
-    --navy: #084168;
-    --sky: #009bd9;
-    --line: #d8e1e9;
+    --ink: #1f2933;
+    --muted: #66727f;
+    --navy: #2f5d8a;
+    --head: #1f3f5f;
+    --sky: #7fa6cc;
+    --line: #d5dde6;
     --comp: #2a78d6;
     --tens: #eb6834;
     --kernel: #8a6500;
-    --na: #7b2d8e;
+    --dim: #4a5562;
     --ok: #2e7d32;
     --amber: #b26a00;
     --header: #ffffff;
     --on-accent: #ffffff;
     --btn: #ffffff;
-    --btn-border: #c9d5df;
+    --btn-border: #b9c4d0;
     --input-bg: #ffffff;
-    --input-border: #b9c7d3;
-    --hover: #e8f1f8;
+    --input-border: #b9c4d0;
+    --hover: #eaeff4;
     --bad-bg: #fff7e8;
-    --info-bg: #eaf2f8;
+    --info-bg: #eaeff4;
     --comp-bg: #eaf1fb;
     --mixed-bg: #fdf0e9;
     --edge-bg: #fbf5e3;
     --warn-bg: #fff4e0;
     --warn-ink: #6b4000;
     --readout-bg: rgba(255, 255, 255, 0.92);
-    --comp-ink: #1c5cab;
     --tens-ink: #b4501f;
-    --zero-ink: #6b6f75;
-    --dd-ink: #33383e;
-    --load-ink: #6d4c00;
     --halo: #ffffff;
     --logo-bg: transparent;
   }
@@ -55,9 +52,12 @@
   }
 
   header {
-    display: flex;
+    /* Grid: the logo over both rows | title over the author line | dots and flags over the version line */
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    column-gap: 16px;
     align-items: center;
-    gap: 16px;
     padding: 10px 18px 10px 14px;
     background: var(--header);
     border-bottom: 3px solid var(--navy);
@@ -65,20 +65,22 @@
     margin-bottom: 2px;
   }
 
-  header .logo { width: 72px; height: 72px; flex-shrink: 0; background: var(--logo-bg); border-radius: 50%; }
+  header .logo { grid-row: 1 / 3; width: 72px; height: 72px; flex-shrink: 0; background: var(--logo-bg); border-radius: 50%; }
 
-  header .titles { flex: 1; min-width: 0; }
+  header .titles { display: contents; }
+  header h1 { grid-column: 2; grid-row: 1; align-self: end; min-width: 0; white-space: nowrap; }
+  header .course { grid-column: 2; grid-row: 2; align-self: baseline; min-width: 0; }
 
   header h1 {
     margin: 0;
     font-size: 24px;
-    color: var(--navy);
+    color: var(--head);
     font-weight: 700;
     letter-spacing: 0.1px;
   }
 
   header .course { margin-top: 3px; font-size: 14px; color: var(--muted); }
-  header .author { margin-top: 2px; font-size: 14px; color: var(--navy); font-weight: 600; }
+  header .author { margin-top: 2px; font-size: 14px; color: var(--head); font-weight: 600; }
 
   .lang-switch {
     display: flex;
@@ -102,7 +104,9 @@
 
   .lang-switch button.active { background: var(--navy); color: var(--on-accent); }
 
-  .top-right { display: flex; align-items: center; gap: 12px; flex-shrink: 0; align-self: flex-start; margin-top: 4px; }
+  /* Right column of the header: theme dots and flags on the title's row, the version line on the author line's baseline */
+  .top-right { display: contents; }
+  .top-controls { grid-column: 3; grid-row: 1; justify-self: end; align-self: end; display: flex; align-items: center; gap: 12px; }
   .top-right .lang-switch { margin-top: 0; }
 
   .theme-switch { display: flex; gap: 8px; }
@@ -112,17 +116,26 @@
     height: 20px;
     padding: 0;
     border-radius: 50%;
-    border: 2px solid var(--btn-border);
+    border: 2px solid #000000;
     cursor: pointer;
   }
 
-  .theme-switch button.active { border-color: var(--panel); outline: 2px solid var(--ink); }
+  .theme-switch button.active { border-color: #ffffff; outline: 2px solid #000000; outline-offset: 0; }
 
   .app {
     display: grid;
     grid-template-columns: 318px minmax(0, 1fr);
     gap: 14px;
     padding: 12px 18px;
+  }
+
+  .side { align-self: start; min-width: 0; }
+
+  .assumptions {
+    padding: 8px 4px 0 4px;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--muted);
   }
 
   .controls {
@@ -135,7 +148,7 @@
 
   .controls h2 {
     font-size: 15px;
-    color: var(--navy);
+    color: var(--head);
     margin: 14px 0 6px 0;
     padding-bottom: 3px;
     border-bottom: 1px solid var(--line);
@@ -297,7 +310,7 @@
     padding: 0 4px;
   }
 
-  .panel-head .cap { font-weight: 700; color: var(--navy); font-size: 15.5px; }
+  .panel-head .cap { font-weight: 700; color: var(--head); font-size: 15.5px; }
   .panel-head .cap-hint { font-weight: 400; color: var(--muted); font-size: 13px; margin-left: 6px; }
 
   .panel svg { display: block; width: 100%; height: auto; touch-action: none; user-select: none; }
@@ -341,7 +354,7 @@
     padding: 6px 10px 8px 10px;
   }
 
-  .card h3 { margin: 0 0 4px 0; font-size: 14px; color: var(--navy); }
+  .card h3 { margin: 0 0 4px 0; font-size: 14px; color: var(--head); }
 
   .card table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
   .card td { padding: 1px 0; font-size: 14px; vertical-align: baseline; }
@@ -361,11 +374,6 @@
   .pos-edge { color: var(--kernel); font-weight: 600; }
   .pos-out { color: var(--tens-ink); font-weight: 600; }
 
-  footer {
-    padding: 4px 18px 14px 18px;
-    font-size: 13px;
-    color: var(--muted);
-  }
 
 
   svg text { font-family: system-ui, "Segoe UI", Roboto, Arial, sans-serif; }
@@ -378,13 +386,13 @@
     stroke-linejoin: round;
   }
 
-  svg .lbl.na { fill: var(--na); font-weight: 600; }
-  svg .lbl.kern { fill: var(--kernel); font-weight: 600; }
-  svg .lbl.comp { fill: var(--comp-ink); font-weight: 600; }
-  svg .lbl.tens { fill: var(--tens-ink); font-weight: 600; }
-  svg .lbl.navy { fill: var(--navy); font-weight: 600; }
-  svg .lbl.zero { fill: var(--zero-ink); font-weight: 600; }
-  svg .lbl.dd { fill: var(--dd-ink); font-weight: 700; }
+  /* Labels of the drawings by colour role (the same in every app of the Structural Playground):
+     primary = the main quantity (--navy), strong = axis of buckling, points, Tetmajer (--head),
+     ink = loads and axes (--ink), dim = dimensions and scale values (--dim) */
+  svg .lbl.primary { fill: var(--navy); font-weight: 600; }
+  svg .lbl.strong { fill: var(--head); font-weight: 600; }
+  svg .lbl.ink { font-weight: 600; }
+  svg .lbl.dim { fill: var(--dim); }
   svg .lbl.muted { fill: var(--muted); }
   svg .lbl.bold { font-weight: 700; }
 
@@ -421,11 +429,37 @@
   .lang-switch button svg { display: block; width: 24px; height: 16px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25); }
   .lang-switch button:not(.active) svg { opacity: 0.5; filter: saturate(0.55); }
   .lang-switch button:hover svg { opacity: 1; filter: none; }
-  .build-version { text-align: left; font-size: 12px; color: var(--muted); margin-top: 6px; }
-  .build-stamp { font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .build-disclaimer { display: none; }
-  html[lang="en"] .build-disclaimer[lang="en"], html[lang="el"] .build-disclaimer[lang="el"], html[lang="fr"] .build-disclaimer[lang="fr"],
-  html[lang="de"] .build-disclaimer[lang="de"], html[lang="es"] .build-disclaimer[lang="es"] { display: inline; }
+  .build-version { grid-column: 3; grid-row: 2; justify-self: end; align-self: baseline; text-align: right; font-size: 12px; line-height: 1.35; color: var(--muted); white-space: nowrap; }
+  .build-stamp { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  /* Single-column layout: the dots, the flags and the version line go under the titles, the version line may wrap */
+  @media (max-width: 980px) {
+    header { grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto auto auto; row-gap: 4px; }
+    header h1 { white-space: normal; }
+    .top-controls { grid-column: 1 / -1; grid-row: 3; margin-top: 6px; }
+    .build-version { grid-column: 1 / -1; grid-row: 4; white-space: normal; }
+  }
+  /* Structural Playground suite : header, flags and hints identical in every app (keep in sync across files) */
+  header { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto auto; column-gap: 16px; row-gap: 0; align-items: center; padding: 10px 18px 8px 14px; background: transparent; border-bottom: 2px solid var(--head); box-shadow: none; margin-bottom: 0; }
+  header .logo { grid-column: 1; grid-row: 1 / 3; width: 72px; height: 72px; }
+  header .titles { display: contents; }
+  header h1 { grid-column: 2; grid-row: 1; align-self: end; min-width: 0; white-space: nowrap; margin: 0; font-size: 24px; font-weight: 700; letter-spacing: normal; color: var(--head); }
+  header .subtitle, header .course { grid-column: 2; grid-row: 2; align-self: baseline; min-width: 0; margin: 2px 0 0 0; font-size: 13px; font-weight: 400; color: var(--muted); }
+  header .top-right { display: contents; }
+  header .top-controls { grid-column: 3; grid-row: 1; justify-self: end; align-self: center; display: flex; align-items: center; gap: 12px; margin: 0; }
+  header .build-version { grid-column: 3; grid-row: 2; justify-self: end; align-self: baseline; text-align: right; font-size: 12px; line-height: 1.35; color: var(--muted); white-space: nowrap; margin: 0; }
+  .build-stamp { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .lang-switch { display: flex; gap: 2px; padding: 1px; border-radius: 6px; overflow: hidden; flex-shrink: 0; margin: 0; }
+  .lang-switch button { border: 0; background: transparent; padding: 3px; border-radius: 4px; line-height: 0; cursor: pointer; }
+  .lang-switch button svg { display: block; width: 24px; height: 16px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25); }
+  .lang-switch button:not(.active) svg { opacity: 0.5; filter: saturate(0.55); }
+  .lang-switch button:hover svg { opacity: 1; filter: none; }
+  @media (max-width: 1100px) {
+    header h1 { white-space: normal; }
+    header .top-controls { grid-column: 1 / -1; grid-row: 3; justify-self: end; flex-wrap: wrap; justify-content: flex-end; margin-top: 8px; }
+    header .build-version { grid-column: 1 / -1; grid-row: 4; white-space: normal; margin-top: 4px; }
+  }
+  .ctl-hint { margin-top: 6px; }
 </style>
 </head>
 <body>
@@ -437,23 +471,33 @@
     <div class="course" data-i18n="course"></div>
   </div>
   <div class="top-right">
-    <div class="theme-switch" id="themeButtons">
-      <button type="button" data-theme="navy" style="background: linear-gradient(135deg, #ffffff 50%, #084168 50%)"></button>
-      <button type="button" data-theme="brick" style="background: #9c3b26"></button>
-      <button type="button" data-theme="dark" style="background: #1f2227"></button>
-      <button type="button" data-theme="blueprint" style="background: #0f2a44"></button>
+    <div class="top-controls">
+      <div class="theme-switch" id="themeButtons">
+        <button type="button" data-theme="slate" style="background: #2f5d8a"></button>
+        <button type="button" data-theme="brick" style="background: #9c3b26"></button>
+        <button type="button" data-theme="dark" style="background: #1f2227"></button>
+        <button type="button" data-theme="blueprint" style="background: #0f2a44"></button>
+      </div>
+      <div class="lang-switch">
+        <button type="button" data-lang="en" title="English (UK)" aria-label="English (UK)"><svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><clipPath id="flagUkClip"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#flagUkClip)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg></button>
+        <button type="button" data-lang="us" title="English (US)" aria-label="English (US)"><svg viewBox="0 0 7410 3900" preserveAspectRatio="none" aria-hidden="true"><rect width="7410" height="3900" fill="#B22234"/><path d="M0,450H7410M0,1050H7410M0,1650H7410M0,2250H7410M0,2850H7410M0,3450H7410" stroke="#fff" stroke-width="300"/><rect width="2964" height="2100" fill="#3C3B6E"/></svg></button>
+        <button type="button" data-lang="el" title="Ελληνικά" aria-label="Ελληνικά"><svg viewBox="0 0 27 18" preserveAspectRatio="none" aria-hidden="true"><rect width="27" height="18" fill="#0D5EAF"/><path d="M0 3h27M0 7h27M0 11h27M0 15h27" stroke="#fff" stroke-width="2"/><rect width="10" height="10" fill="#0D5EAF"/><path d="M0 5h10M5 0v10" stroke="#fff" stroke-width="2"/></svg></button>
+        <button type="button" data-lang="fr" title="Français" aria-label="Français"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="1" height="2" fill="#0055A4"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#EF4135"/></svg></button>
+        <button type="button" data-lang="de" title="Deutsch" aria-label="Deutsch"><svg viewBox="0 0 5 3" preserveAspectRatio="none" aria-hidden="true"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#DD0000"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg></button>
+        <button type="button" data-lang="es" title="Español" aria-label="Español"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="3" height="2" fill="#AA151B"/><rect y="0.5" width="3" height="1" fill="#F1BF00"/></svg></button>
+        <button type="button" data-lang="it" title="Italiano" aria-label="Italiano"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#CE2B37"/></svg></button>
+        <button type="button" data-lang="ru" title="Русский" aria-label="Русский"><svg viewBox="0 0 9 6" preserveAspectRatio="none" aria-hidden="true"><rect width="9" height="2" fill="#fff"/><rect y="2" width="9" height="2" fill="#0039A6"/><rect y="4" width="9" height="2" fill="#D52B1E"/></svg></button>
+        <button type="button" data-lang="zh" title="简体中文" aria-label="简体中文"><svg viewBox="0 0 30 20" preserveAspectRatio="none" aria-hidden="true"><defs><path id="flagCnStar" d="M0,-1 L0.588,0.809 L-0.951,-0.309 L0.951,-0.309 L-0.588,0.809 Z" fill="#FFDE00"/></defs><rect width="30" height="20" fill="#EE1C25"/><use href="#flagCnStar" transform="translate(5,5) scale(3)"/><use href="#flagCnStar" transform="translate(10,2) rotate(23.036)"/><use href="#flagCnStar" transform="translate(12,4) rotate(45.87)"/><use href="#flagCnStar" transform="translate(12,7) rotate(69.945)"/><use href="#flagCnStar" transform="translate(10,9) rotate(20.66)"/></svg></button>
+        <button type="button" data-lang="ko" title="한국어" aria-label="한국어"><svg viewBox="0 0 36 24" preserveAspectRatio="none" aria-hidden="true"><rect width="36" height="24" fill="#fff"/><g transform="translate(18 12) rotate(33.69)"><circle r="6" fill="#0047A0"/><path d="M-6,0A6,6 0 0 1 6,0A3,3 0 0 1 0,0A3,3 0 0 0 -6,0Z" fill="#CD2E3A"/><g fill="#000"><rect x="-12" y="-3" width="1" height="6"/><rect x="-10.5" y="-3" width="1" height="6"/><rect x="-9" y="-3" width="1" height="6"/><rect x="8" y="-3" width="1" height="6"/><rect x="9.5" y="-3" width="1" height="6"/><rect x="11" y="-3" width="1" height="6"/></g></g><g transform="translate(18 12) rotate(-33.69)" fill="#000"><rect x="-12" y="-3" width="1" height="6"/><rect x="-10.5" y="-3" width="1" height="6"/><rect x="-9" y="-3" width="1" height="6"/><rect x="8" y="-3" width="1" height="6"/><rect x="9.5" y="-3" width="1" height="6"/><rect x="11" y="-3" width="1" height="6"/></g></svg></button>
+        <button type="button" data-lang="ja" title="日本語" aria-label="日本語"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="3" height="2" fill="#fff"/><circle cx="1.5" cy="1" r="0.6" fill="#BC002D"/></svg></button>
+      </div>
     </div>
-    <div class="lang-switch">
-      <button type="button" data-lang="en" title="English" aria-label="English"><svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><clipPath id="flagUkClip"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#flagUkClip)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg></button>
-      <button type="button" data-lang="el" title="Ελληνικά" aria-label="Ελληνικά"><svg viewBox="0 0 27 18" preserveAspectRatio="none" aria-hidden="true"><rect width="27" height="18" fill="#0D5EAF"/><path d="M0 3h27M0 7h27M0 11h27M0 15h27" stroke="#fff" stroke-width="2"/><rect width="10" height="10" fill="#0D5EAF"/><path d="M0 5h10M5 0v10" stroke="#fff" stroke-width="2"/></svg></button>
-      <button type="button" data-lang="fr" title="Français" aria-label="Français"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="1" height="2" fill="#0055A4"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#EF4135"/></svg></button>
-      <button type="button" data-lang="de" title="Deutsch" aria-label="Deutsch"><svg viewBox="0 0 5 3" preserveAspectRatio="none" aria-hidden="true"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#DD0000"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg></button>
-      <button type="button" data-lang="es" title="Español" aria-label="Español"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="3" height="2" fill="#AA151B"/><rect y="0.5" width="3" height="1" fill="#F1BF00"/></svg></button>
-    </div>
+    <div class="build-version"><span class="build-stamp">v1.2 (29/11/2026)</span> · <span data-i18n="disclaimer"></span></div>
   </div>
 </header>
 
 <div class="app">
+  <div class="side">
   <aside class="controls">
     <h2 data-i18n="grpSupports"></h2>
     <div class="shape-grid support-grid" id="supportButtons"></div>
@@ -507,6 +551,8 @@
     <div class="ctl-hint" data-i18n="fitHint"></div>
 
   </aside>
+  <div class="assumptions" data-i18n="footer"></div>
+  </div>
 
   <main class="main">
     <div class="status-bar" id="statusBar"></div>
@@ -528,18 +574,6 @@
   </main>
 </div>
 
-<footer>
-  <div data-i18n="footer"></div>
-  <div class="build-version">
-    <span class="build-stamp">v1.1 (29/11/2026) ·</span>
-    <span class="build-disclaimer" lang="en">This application is a teaching aid and must not be used for the design or assessment of real structures.</span>
-    <span class="build-disclaimer" lang="el">Η παρούσα εφαρμογή αποτελεί εκπαιδευτικό εργαλείο και δεν πρέπει να χρησιμοποιείται για την εκπόνηση μελετών ή τον έλεγχο πραγματικών κατασκευών.</span>
-    <span class="build-disclaimer" lang="fr">La présente application est un outil pédagogique et ne doit pas être utilisée pour le dimensionnement ou la vérification d’ouvrages réels.</span>
-    <span class="build-disclaimer" lang="de">Diese Anwendung ist ein Lehrmittel und darf nicht für die Bemessung oder Überprüfung realer Tragwerke verwendet werden.</span>
-    <span class="build-disclaimer" lang="es">La presente aplicación es una herramienta didáctica y no debe utilizarse para el cálculo o la comprobación de estructuras reales.</span>
-  </div>
-</footer>
-
 <script>
 'use strict';
 
@@ -557,121 +591,9 @@ const LITE = false;
 // =====================================================================
 
 const I18N = {
-  el: {
-    title: 'Λυγισμός: κρίσιμο φορτίο κατά Euler και Tetmajer',
-    theme_navy: 'Λευκό και μπλε (προεπιλογή)',
-    theme_brick: 'Κεραμιδί',
-    theme_dark: 'Σκούρο',
-    theme_blueprint: 'Μπλε σχεδίου (blueprint)',
-    course: 'Αριστοτέλης Ε. Χαραλαμπάκης · Τμήμα Πολιτικών Μηχανικών, Πανεπιστήμιο Δυτικής Αττικής',
-    grpSupports: 'Στήριξη και μήκος',
-    grpSection: 'Διατομή',
-    grpMaterialSel: 'Υλικό',
-    grpLoad: 'Φορτίο',
-    grpShow: 'Εμφάνιση',
-    sup_pp: 'Αμφιαρθρωτός (β = 1)',
-    sup_ff: 'Πρόβολος (β = 2)',
-    sup_fp: 'Πάκτωση-άρθρωση (β = 0.7)',
-    sup_fx: 'Αμφίπακτος (β = 0.5)',
-    lLabel: 'Μήκος <i>ℓ</i>',
-    shape_rect: 'Ορθογωνική',
-    shape_I: 'Διπλό ταυ',
-    shape_T: 'Ταυ',
-    shape_U: 'Π (U)',
-    shape_L: 'Γωνιακό (L)',
-    shape_Z: 'Ζ',
-    shape_box: 'Κοιλοδοκός',
-    shape_circle: 'Κυκλική',
-    shape_ring: 'Δακτύλιος',
-    par_bf: 'Πρόβολος πέλματος <i>b</i>',
-    par_b: 'Πλάτος <i>b</i>',
-    par_h: 'Ύψος <i>h</i>',
-    par_tf: 'Πάχος πέλματος <i>t</i><sub>f</sub>',
-    par_tw: 'Πάχος κορμού <i>t</i><sub>w</sub>',
-    par_t: 'Πάχος <i>t</i>',
-    par_D: 'Διάμετρος <i>D</i>',
-    mat_St37: 'Χάλυβας St 37 (≈ S235)',
-    mat_St48: 'Χάλυβας St 48',
-    mat_St52: 'Χάλυβας St 52 (≈ S355)',
-    mat_Ni: 'Νικελιούχος χάλυβας (5%)',
-    mat_WI: 'Ρευστοπαγής σίδηρος',
-    mat_CI: 'Χυτοσίδηρος',
-    mat_Al: 'Κράματα αργιλίου',
-    mat_W1: 'Ξύλο (a = 30, b = 0.2)',
-    mat_W2: 'Ξύλο (a = 29.3, b = 0.194)',
-    mat_W3: 'Ξύλο (a = 37.5, b = 0.275)',
-    mat_S235: 'Χάλυβας S235',
-    mat_S275: 'Χάλυβας S275',
-    mat_S355: 'Χάλυβας S355',
-    mat_S420: 'Χάλυβας S420',
-    mat_S460: 'Χάλυβας S460',
-    grpSteelsEN: 'Δομικοί χάλυβες EN 10025',
-    grpTetmajer: 'Κλασικός πίνακας Tetmajer',
-    matHint: 'Οι σταθερές <i>a</i>, <i>b</i> του Tetmajer είναι από πίνακες· το <i>E</i> προκύπτει από τη συνέχεια με την καμπύλη Euler στο λ<sub>A</sub>. Για τους χάλυβες S235–S460, που δεν υπάρχουν στους κλασικούς πίνακες, η ευθεία ακολουθεί τον κανόνα των χαλύβων του πίνακα: σ = <i>f</i><sub>y</sub> στο λ<sub>Δ</sub> = 60 και συνέχεια με την Euler στο λ<sub>A</sub> = 100 (<i>E</i> = 210 GPa).',
-    pLabel: 'Θλιπτικό φορτίο <i>P</i>',
-    kLabel: 'Συντελεστής ασφαλείας <i>k</i>',
-    aLabel: 'Θερμική διαστολή α',
-    loadHint: 'Ο στύλος είναι ασφαλής όταν <i>k</i>·<i>P</i> ≤ <i>P</i><sub>cr</sub>. Με το α βρίσκουμε την αύξηση θερμοκρασίας που λυγίζει έναν στύλο με εμποδιζόμενη διαστολή.',
-    tg_shape: 'Μορφή λυγισμού',
-    tg_inflect: 'Σημεία καμπής και ℓₐ',
-    tg_euler: 'Euler εκτός ορίων',
-    btnFit: 'Αυτόματη κλίμακα',
-    fitHint: 'Οι άξονες των διαγραμμάτων μένουν σταθεροί όταν αλλάζουν το φορτίο, το μήκος ή το υλικό, ώστε να φαίνεται η μεταβολή· μεγαλώνουν μόνο όταν κάτι θα έβγαινε έξω. Το κουμπί τους ξαναπροσαρμόζει.',
-    capColumn: 'Στύλος, στήριξη και μορφή λυγισμού',
-    capSL: 'Κρίσιμη τάση σ<sub>cr</sub> και λυγηρότητα λ',
-    capPL: 'Κρίσιμο φορτίο <i>P</i><sub>cr</sub> και μήκος <i>ℓ</i>',
-    lblWeakNote: 'λυγίζει γύρω από τον άξονα της I_min',
-    lblShort: 'βραχύς',
-    lblMedium: 'μέσος',
-    lblSlender: 'λεπτός',
-    lblRange: 'Στύλος:',
-    lblCheck: 'Έλεγχος <i>k</i>·<i>P</i> ≤ <i>P</i><sub>cr</sub>:',
-    lblSafe: 'επαρκής',
-    lblUnsafe: 'ανεπαρκής',
-    msgEuler: 'Λεπτός στύλος (λ ≥ λ<sub>A</sub>): ελαστικός λυγισμός, ισχύει η καμπύλη του Euler.',
-    msgTetmajer: 'Μέσος στύλος (λ<sub>Δ</sub> ≤ λ < λ<sub>A</sub>): ανελαστικός λυγισμός, ισχύει η ευθεία του Tetmajer.',
-    msgYield: 'Βραχύς στύλος (λ < λ<sub>Δ</sub>): η αντοχή καθορίζεται από το υλικό, σ<sub>cr</sub> = σ<sub>Δ</sub>.',
-    msgSafe: '<i>k</i>·<i>P</i> ≤ <i>P</i><sub>cr</sub>: ο στύλος είναι ασφαλής έναντι λυγισμού.',
-    msgUnsafe: '<i>k</i>·<i>P</i> > <i>P</i><sub>cr</sub>: ο στύλος δεν είναι ασφαλής έναντι λυγισμού.',
-    msgPrincipal: 'Οι άξονες <i>y</i>, <i>z</i> δεν είναι κύριοι: ο στύλος λυγίζει γύρω από τον κύριο άξονα με την ελάχιστη ροπή αδράνειας.',
-    msgClamped: 'Η τιμή περιορίστηκε στο επιτρεπτό όριο.',
-    grpProps: 'Χαρακτηριστικά διατομής',
-    grpColumnC: 'Στύλος',
-    grpMaterial: 'Υλικό',
-    grpCritical: 'Κρίσιμη τάση και κρίσιμο φορτίο',
-    grpThermal: 'Θερμοκρασία',
-    grpFormula: 'Σχέσεις',
-    nmA: 'εμβαδόν',
-    nmIy: 'ροπή αδράνειας ως προς τον (κύριο) άξονα y',
-    nmIz: 'ροπή αδράνειας ως προς τον (κύριο) άξονα z',
-    nmImin: 'ελάχιστη ροπή αδράνειας: γύρω από αυτόν τον άξονα λυγίζει ο στύλος',
-    nmImin2: 'ελάχιστη ακτίνα αδράνειας',
-    nmBeta: 'συντελεστής μήκους λυγισμού',
-    nmL: 'μήκος του στύλου',
-    nmLa: 'ανηγμένο μήκος λυγισμού: η απόσταση δύο διαδοχικών σημείων καμπής',
-    nmLam: 'λυγηρότητα',
-    nmE: 'μέτρο ελαστικότητας',
-    nmTa: 'σταθερά a του Tetmajer',
-    nmTb: 'σταθερά b του Tetmajer',
-    nmTc: 'σταθερά c (παραβολική σχέση του χυτοσιδήρου)',
-    nmLamD: 'αρχή της ευθείας Tetmajer',
-    nmLamA: 'όριο της καμπύλης Euler (όριο αναλογίας)',
-    nmSigD: 'κρίσιμη τάση των βραχέων στύλων',
-    nmSigCr: 'κρίσιμη τάση λυγισμού',
-    nmPcr: 'κρίσιμο φορτίο λυγισμού',
-    nmPallow: 'επιτρεπόμενο φορτίο',
-    nmAlpha: 'συντελεστής θερμικής διαστολής',
-    nmDT: 'αύξηση θερμοκρασίας που λυγίζει τον στύλο, όταν η διαστολή του εμποδίζεται',
-    fmlEuler: 'Euler:',
-    fmlValid: 'για',
-    fmlTetmajer: 'Tetmajer:',
-    fmlBelow: 'για λ <',
-    fmlNumeric: 'Με αριθμούς:',
-    footer: 'Παραδοχές: ευθύγραμμος στύλος με κεντρικό θλιπτικό φορτίο, γραμμικά ελαστικό υλικό στην περιοχή Euler, μικρές παραμορφώσεις. Ο στύλος λυγίζει γύρω από τον κύριο άξονα με την ελάχιστη ροπή αδράνειας, με την ίδια στήριξη και στα δύο επίπεδα. Ανηγμένο μήκος ℓ<sub>a</sub> = βℓ: η απόσταση δύο διαδοχικών σημείων καμπής (β = 1, 2, 0.7, 0.5· ακριβέστερα 0.699 για πάκτωση-άρθρωση). Η μορφή λυγισμού σχεδιάζεται με αυθαίρετο πλάτος. Μονάδες: m, cm, kN, MPa.'
-  },
   en: {
     title: 'Buckling: critical load after Euler and Tetmajer',
-    theme_navy: 'White and navy (default)',
+    theme_slate: 'Slate',
     theme_brick: 'Brick',
     theme_dark: 'Dark',
     theme_blueprint: 'Blueprint',
@@ -779,11 +701,238 @@ const I18N = {
     fmlTetmajer: 'Tetmajer:',
     fmlBelow: 'for λ <',
     fmlNumeric: 'With numbers:',
-    footer: 'Assumptions: straight column under a centric compressive load, linear elastic material in the Euler range, small deformations. The column buckles about the principal axis with the smallest second moment of area, with the same supports in both planes. Buckling length ℓ<sub>a</sub> = βℓ: the distance of two successive points of contraflexure (β = 1, 2, 0.7, 0.5; more precisely 0.699 for fixed-pinned). The buckled shape is drawn with an arbitrary amplitude. Units: m, cm, kN, MPa.'
+    footer: '<b>Assumptions</b><br>Straight column, centric compressive load<br>Linear elastic material in the Euler range<br>Small deformations<br>Buckling about the principal axis with the smallest second moment of area<br>Same supports in both planes<br>Buckling length ℓ<sub>a</sub> = βℓ: the distance of two successive points of contraflexure<br>β = 1, 2, 0.7, 0.5 (more precisely 0.699 for fixed-pinned)<br>The buckled shape is drawn with an arbitrary amplitude<br>Units: m, cm, kN, MPa',
+    disclaimer: 'Teaching aid. Not intended for the design or assessment of real structures.'
+  },
+  us: {
+    title: 'Buckling: critical load after Euler and Tetmajer',
+    theme_slate: 'Slate',
+    theme_brick: 'Brick',
+    theme_dark: 'Dark',
+    theme_blueprint: 'Blueprint',
+    course: 'Aristotelis E. Charalampakis · Department of Civil Engineering, University of West Attica',
+    grpSupports: 'Supports and length',
+    grpSection: 'Section',
+    grpMaterialSel: 'Material',
+    grpLoad: 'Load',
+    grpShow: 'Display',
+    sup_pp: 'Pinned-pinned (β = 1)',
+    sup_ff: 'Cantilever (β = 2)',
+    sup_fp: 'Fixed-pinned (β = 0.7)',
+    sup_fx: 'Fixed-fixed (β = 0.5)',
+    lLabel: 'Length <i>ℓ</i>',
+    shape_rect: 'Rectangle',
+    shape_I: 'I-section',
+    shape_T: 'T-section',
+    shape_U: 'Channel (U)',
+    shape_L: 'Angle (L)',
+    shape_Z: 'Z-section',
+    shape_box: 'Box',
+    shape_circle: 'Circle',
+    shape_ring: 'Ring',
+    par_bf: 'Flange overhang <i>b</i>',
+    par_b: 'Width <i>b</i>',
+    par_h: 'Height <i>h</i>',
+    par_tf: 'Flange thickness <i>t</i><sub>f</sub>',
+    par_tw: 'Web thickness <i>t</i><sub>w</sub>',
+    par_t: 'Thickness <i>t</i>',
+    par_D: 'Diameter <i>D</i>',
+    mat_St37: 'Steel St 37 (≈ S235)',
+    mat_St48: 'Steel St 48',
+    mat_St52: 'Steel St 52 (≈ S355)',
+    mat_Ni: 'Nickel steel (5%)',
+    mat_WI: 'Wrought iron',
+    mat_CI: 'Cast iron',
+    mat_Al: 'Aluminum alloys',
+    mat_W1: 'Wood (a = 30, b = 0.2)',
+    mat_W2: 'Wood (a = 29.3, b = 0.194)',
+    mat_W3: 'Wood (a = 37.5, b = 0.275)',
+    mat_S235: 'Steel S235',
+    mat_S275: 'Steel S275',
+    mat_S355: 'Steel S355',
+    mat_S420: 'Steel S420',
+    mat_S460: 'Steel S460',
+    grpSteelsEN: 'Structural steels EN 10025',
+    grpTetmajer: 'Classical Tetmajer table',
+    matHint: 'The Tetmajer constants <i>a</i>, <i>b</i> come from tables; <i>E</i> follows from continuity with the Euler curve at λ<sub>A</sub>. For the steels S235–S460, which the classical tables do not list, the line follows the rule of the steels of the table: σ = <i>f</i><sub>y</sub> at λ<sub>Δ</sub> = 60 and continuity with Euler at λ<sub>A</sub> = 100 (<i>E</i> = 210 GPa).',
+    pLabel: 'Compressive load <i>P</i>',
+    kLabel: 'Factor of safety <i>k</i>',
+    aLabel: 'Thermal expansion α',
+    loadHint: 'The column is safe when <i>k</i>·<i>P</i> ≤ <i>P</i><sub>cr</sub>. With α we find the temperature rise that buckles a column whose expansion is restrained.',
+    tg_shape: 'Buckled shape',
+    tg_inflect: 'Inflection points and ℓₐ',
+    tg_euler: 'Euler outside its range',
+    btnFit: 'Automatic scale',
+    fitHint: 'The axes of the charts stay fixed while the load, the length or the material change, so the change shows; they widen only when something would fall outside. The button fits them again.',
+    capColumn: 'Column, supports and buckled shape',
+    capSL: 'Critical stress σ<sub>cr</sub> and slenderness λ',
+    capPL: 'Critical load <i>P</i><sub>cr</sub> and length <i>ℓ</i>',
+    lblWeakNote: 'it buckles about the axis of I_min',
+    lblShort: 'short',
+    lblMedium: 'intermediate',
+    lblSlender: 'slender',
+    lblRange: 'Column:',
+    lblCheck: 'Check <i>k</i>·<i>P</i> ≤ <i>P</i><sub>cr</sub>:',
+    lblSafe: 'adequate',
+    lblUnsafe: 'inadequate',
+    msgEuler: 'Slender column (λ ≥ λ<sub>A</sub>): elastic buckling, the Euler curve applies.',
+    msgTetmajer: 'Intermediate column (λ<sub>Δ</sub> ≤ λ < λ<sub>A</sub>): inelastic buckling, the Tetmajer line applies.',
+    msgYield: 'Short column (λ < λ<sub>Δ</sub>): the material governs, σ<sub>cr</sub> = σ<sub>Δ</sub>.',
+    msgSafe: '<i>k</i>·<i>P</i> ≤ <i>P</i><sub>cr</sub>: the column is safe against buckling.',
+    msgUnsafe: '<i>k</i>·<i>P</i> > <i>P</i><sub>cr</sub>: the column is not safe against buckling.',
+    msgPrincipal: 'The axes <i>y</i>, <i>z</i> are not principal: the column buckles about the principal axis with the smallest moment of inertia.',
+    msgClamped: 'The value was limited to the allowed range.',
+    grpProps: 'Section properties',
+    grpColumnC: 'Column',
+    grpMaterial: 'Material',
+    grpCritical: 'Critical stress and critical load',
+    grpThermal: 'Temperature',
+    grpFormula: 'Formulas',
+    nmA: 'area',
+    nmIy: 'moment of inertia about the (principal) y axis',
+    nmIz: 'moment of inertia about the (principal) z axis',
+    nmImin: 'smallest moment of inertia: the column buckles about this axis',
+    nmImin2: 'smallest radius of gyration',
+    nmBeta: 'effective length factor',
+    nmL: 'length of the column',
+    nmLa: 'effective length: the distance between two successive inflection points',
+    nmLam: 'slenderness',
+    nmE: 'modulus of elasticity',
+    nmTa: 'Tetmajer constant a',
+    nmTb: 'Tetmajer constant b',
+    nmTc: 'constant c (parabolic formula of cast iron)',
+    nmLamD: 'start of the Tetmajer line',
+    nmLamA: 'limit of the Euler curve (proportional limit)',
+    nmSigD: 'critical stress of short columns',
+    nmSigCr: 'critical buckling stress',
+    nmPcr: 'critical buckling load',
+    nmPallow: 'allowable load',
+    nmAlpha: 'coefficient of thermal expansion',
+    nmDT: 'temperature rise that buckles the column when its expansion is restrained',
+    fmlEuler: 'Euler:',
+    fmlValid: 'for',
+    fmlTetmajer: 'Tetmajer:',
+    fmlBelow: 'for λ <',
+    fmlNumeric: 'With numbers:',
+    footer: '<b>Assumptions</b><br>Straight column, concentric axial load<br>Linear elastic material in the Euler range<br>Small deformations<br>Buckling about the principal axis with the smallest moment of inertia<br>Same supports in both planes<br>Effective length ℓ<sub>a</sub> = βℓ: the distance between two successive inflection points<br>β = 1, 2, 0.7, 0.5 (more precisely 0.699 for fixed-pinned)<br>The buckled shape is drawn with an arbitrary amplitude<br>Units: m, cm, kN, MPa',
+    disclaimer: 'Teaching aid. Not intended for the design or assessment of real structures.'
+  },
+  el: {
+    title: 'Λυγισμός: κρίσιμο φορτίο Euler και Tetmajer',
+    theme_slate: 'Γκρι μπλε',
+    theme_brick: 'Κεραμιδί',
+    theme_dark: 'Σκούρο',
+    theme_blueprint: 'Μπλε σχεδίου (blueprint)',
+    course: 'Αριστοτέλης Ε. Χαραλαμπάκης · Τμήμα Πολιτικών Μηχανικών, Πανεπιστήμιο Δυτικής Αττικής',
+    grpSupports: 'Στήριξη και μήκος',
+    grpSection: 'Διατομή',
+    grpMaterialSel: 'Υλικό',
+    grpLoad: 'Φορτίο',
+    grpShow: 'Εμφάνιση',
+    sup_pp: 'Αμφιαρθρωτός (β = 1)',
+    sup_ff: 'Πρόβολος (β = 2)',
+    sup_fp: 'Πάκτωση-άρθρωση (β = 0.7)',
+    sup_fx: 'Αμφίπακτος (β = 0.5)',
+    lLabel: 'Μήκος <i>ℓ</i>',
+    shape_rect: 'Ορθογωνική',
+    shape_I: 'Διπλό ταυ',
+    shape_T: 'Ταυ',
+    shape_U: 'Π (U)',
+    shape_L: 'Γωνιακό (L)',
+    shape_Z: 'Ζ',
+    shape_box: 'Κοιλοδοκός',
+    shape_circle: 'Κυκλική',
+    shape_ring: 'Δακτύλιος',
+    par_bf: 'Πρόβολος πέλματος <i>b</i>',
+    par_b: 'Πλάτος <i>b</i>',
+    par_h: 'Ύψος <i>h</i>',
+    par_tf: 'Πάχος πέλματος <i>t</i><sub>f</sub>',
+    par_tw: 'Πάχος κορμού <i>t</i><sub>w</sub>',
+    par_t: 'Πάχος <i>t</i>',
+    par_D: 'Διάμετρος <i>D</i>',
+    mat_St37: 'Χάλυβας St 37 (≈ S235)',
+    mat_St48: 'Χάλυβας St 48',
+    mat_St52: 'Χάλυβας St 52 (≈ S355)',
+    mat_Ni: 'Νικελιούχος χάλυβας (5%)',
+    mat_WI: 'Ρευστοπαγής σίδηρος',
+    mat_CI: 'Χυτοσίδηρος',
+    mat_Al: 'Κράματα αργιλίου',
+    mat_W1: 'Ξύλο (a = 30, b = 0.2)',
+    mat_W2: 'Ξύλο (a = 29.3, b = 0.194)',
+    mat_W3: 'Ξύλο (a = 37.5, b = 0.275)',
+    mat_S235: 'Χάλυβας S235',
+    mat_S275: 'Χάλυβας S275',
+    mat_S355: 'Χάλυβας S355',
+    mat_S420: 'Χάλυβας S420',
+    mat_S460: 'Χάλυβας S460',
+    grpSteelsEN: 'Δομικοί χάλυβες EN 10025',
+    grpTetmajer: 'Κλασικός πίνακας Tetmajer',
+    matHint: 'Οι σταθερές <i>a</i>, <i>b</i> του Tetmajer είναι από πίνακες· το <i>E</i> προκύπτει από τη συνέχεια με την καμπύλη Euler στο λ<sub>A</sub>. Για τους χάλυβες S235–S460, που δεν υπάρχουν στους κλασικούς πίνακες, η ευθεία ακολουθεί τον κανόνα των χαλύβων του πίνακα: σ = <i>f</i><sub>y</sub> στο λ<sub>Δ</sub> = 60 και συνέχεια με την Euler στο λ<sub>A</sub> = 100 (<i>E</i> = 210 GPa).',
+    pLabel: 'Θλιπτικό φορτίο <i>P</i>',
+    kLabel: 'Συντελεστής ασφαλείας <i>k</i>',
+    aLabel: 'Θερμική διαστολή α',
+    loadHint: 'Ο στύλος είναι ασφαλής όταν <i>k</i>·<i>P</i> ≤ <i>P</i><sub>cr</sub>. Με το α βρίσκουμε την αύξηση θερμοκρασίας που λυγίζει έναν στύλο με εμποδιζόμενη διαστολή.',
+    tg_shape: 'Μορφή λυγισμού',
+    tg_inflect: 'Σημεία καμπής και ℓₐ',
+    tg_euler: 'Euler εκτός ορίων',
+    btnFit: 'Αυτόματη κλίμακα',
+    fitHint: 'Οι άξονες των διαγραμμάτων μένουν σταθεροί όταν αλλάζουν το φορτίο, το μήκος ή το υλικό, ώστε να φαίνεται η μεταβολή· μεγαλώνουν μόνο όταν κάτι θα έβγαινε έξω. Το κουμπί τους ξαναπροσαρμόζει.',
+    capColumn: 'Στύλος, στήριξη και μορφή λυγισμού',
+    capSL: 'Κρίσιμη τάση σ<sub>cr</sub> και λυγηρότητα λ',
+    capPL: 'Κρίσιμο φορτίο <i>P</i><sub>cr</sub> και μήκος <i>ℓ</i>',
+    lblWeakNote: 'λυγίζει γύρω από τον άξονα της I_min',
+    lblShort: 'βραχύς',
+    lblMedium: 'μέσος',
+    lblSlender: 'λεπτός',
+    lblRange: 'Στύλος:',
+    lblCheck: 'Έλεγχος <i>k</i>·<i>P</i> ≤ <i>P</i><sub>cr</sub>:',
+    lblSafe: 'επαρκής',
+    lblUnsafe: 'ανεπαρκής',
+    msgEuler: 'Λεπτός στύλος (λ ≥ λ<sub>A</sub>): ελαστικός λυγισμός, ισχύει η καμπύλη του Euler.',
+    msgTetmajer: 'Μέσος στύλος (λ<sub>Δ</sub> ≤ λ < λ<sub>A</sub>): ανελαστικός λυγισμός, ισχύει η ευθεία του Tetmajer.',
+    msgYield: 'Βραχύς στύλος (λ < λ<sub>Δ</sub>): η αντοχή καθορίζεται από το υλικό, σ<sub>cr</sub> = σ<sub>Δ</sub>.',
+    msgSafe: '<i>k</i>·<i>P</i> ≤ <i>P</i><sub>cr</sub>: ο στύλος είναι ασφαλής έναντι λυγισμού.',
+    msgUnsafe: '<i>k</i>·<i>P</i> > <i>P</i><sub>cr</sub>: ο στύλος δεν είναι ασφαλής έναντι λυγισμού.',
+    msgPrincipal: 'Οι άξονες <i>y</i>, <i>z</i> δεν είναι κύριοι: ο στύλος λυγίζει γύρω από τον κύριο άξονα με την ελάχιστη ροπή αδράνειας.',
+    msgClamped: 'Η τιμή περιορίστηκε στο επιτρεπτό όριο.',
+    grpProps: 'Χαρακτηριστικά διατομής',
+    grpColumnC: 'Στύλος',
+    grpMaterial: 'Υλικό',
+    grpCritical: 'Κρίσιμη τάση και κρίσιμο φορτίο',
+    grpThermal: 'Θερμοκρασία',
+    grpFormula: 'Σχέσεις',
+    nmA: 'εμβαδόν',
+    nmIy: 'ροπή αδράνειας ως προς τον (κύριο) άξονα y',
+    nmIz: 'ροπή αδράνειας ως προς τον (κύριο) άξονα z',
+    nmImin: 'ελάχιστη ροπή αδράνειας: γύρω από αυτόν τον άξονα λυγίζει ο στύλος',
+    nmImin2: 'ελάχιστη ακτίνα αδράνειας',
+    nmBeta: 'συντελεστής μήκους λυγισμού',
+    nmL: 'μήκος του στύλου',
+    nmLa: 'ανηγμένο μήκος λυγισμού: η απόσταση δύο διαδοχικών σημείων καμπής',
+    nmLam: 'λυγηρότητα',
+    nmE: 'μέτρο ελαστικότητας',
+    nmTa: 'σταθερά a του Tetmajer',
+    nmTb: 'σταθερά b του Tetmajer',
+    nmTc: 'σταθερά c (παραβολική σχέση του χυτοσιδήρου)',
+    nmLamD: 'αρχή της ευθείας Tetmajer',
+    nmLamA: 'όριο της καμπύλης Euler (όριο αναλογίας)',
+    nmSigD: 'κρίσιμη τάση των βραχέων στύλων',
+    nmSigCr: 'κρίσιμη τάση λυγισμού',
+    nmPcr: 'κρίσιμο φορτίο λυγισμού',
+    nmPallow: 'επιτρεπόμενο φορτίο',
+    nmAlpha: 'συντελεστής θερμικής διαστολής',
+    nmDT: 'αύξηση θερμοκρασίας που λυγίζει τον στύλο, όταν η διαστολή του εμποδίζεται',
+    fmlEuler: 'Euler:',
+    fmlValid: 'για',
+    fmlTetmajer: 'Tetmajer:',
+    fmlBelow: 'για λ <',
+    fmlNumeric: 'Με αριθμούς:',
+    footer: '<b>Παραδοχές</b><br>Ευθύγραμμος στύλος, κεντρικό θλιπτικό φορτίο<br>Γραμμικά ελαστικό υλικό στην περιοχή Euler<br>Μικρές παραμορφώσεις<br>Λυγισμός γύρω από τον κύριο άξονα με την ελάχιστη ροπή αδράνειας<br>Ίδια στήριξη και στα δύο επίπεδα<br>Ανηγμένο μήκος ℓ<sub>a</sub> = βℓ: η απόσταση δύο διαδοχικών σημείων καμπής<br>β = 1, 2, 0.7, 0.5 (ακριβέστερα 0.699 για πάκτωση-άρθρωση)<br>Η μορφή λυγισμού σχεδιάζεται με αυθαίρετο πλάτος<br>Μονάδες: m, cm, kN, MPa',
+    disclaimer: 'Εκπαιδευτικό εργαλείο. Δεν συνιστάται για εκπόνηση μελετών ή έλεγχο πραγματικών κατασκευών.'
   },
   fr: {
     title: 'Flambement : charge critique selon Euler et Tetmajer',
-    theme_navy: 'Blanc et bleu marine (par défaut)',
+    theme_slate: 'Ardoise',
     theme_brick: 'Brique',
     theme_dark: 'Sombre',
     theme_blueprint: 'Plan (blueprint)',
@@ -891,11 +1040,12 @@ const I18N = {
     fmlTetmajer: 'Tetmajer :',
     fmlBelow: 'pour λ <',
     fmlNumeric: 'En chiffres :',
-    footer: 'Hypothèses : poteau rectiligne sous charge de compression centrée, matériau élastique linéaire dans le domaine d’Euler, petites déformations. Le poteau flambe autour de l’axe principal de plus petit moment quadratique, avec les mêmes appuis dans les deux plans. Longueur de flambement ℓ<sub>a</sub> = βℓ : la distance de deux points d’inflexion successifs (β = 1, 2, 0.7, 0.5 ; plus précisément 0.699 pour encastré-articulé). La forme de flambement est dessinée avec une amplitude arbitraire. Unités : m, cm, kN, MPa.'
+    footer: '<b>Hypothèses</b><br>Poteau rectiligne, charge de compression centrée<br>Matériau élastique linéaire dans le domaine d’Euler<br>Petites déformations<br>Flambement autour de l’axe principal de plus petit moment quadratique<br>Mêmes appuis dans les deux plans<br>Longueur de flambement ℓ<sub>a</sub> = βℓ : la distance de deux points d’inflexion successifs<br>β = 1, 2, 0.7, 0.5 (plus précisément 0.699 pour encastré-articulé)<br>La forme de flambement est dessinée avec une amplitude arbitraire<br>Unités : m, cm, kN, MPa',
+    disclaimer: 'Outil pédagogique. Déconseillé pour le dimensionnement ou la vérification d’ouvrages réels.'
   },
   de: {
     title: 'Knicken: kritische Last nach Euler und Tetmajer',
-    theme_navy: 'Weiß und Marineblau (Standard)',
+    theme_slate: 'Schiefergrau',
     theme_brick: 'Ziegelrot',
     theme_dark: 'Dunkel',
     theme_blueprint: 'Blaupause',
@@ -1003,11 +1153,12 @@ const I18N = {
     fmlTetmajer: 'Tetmajer:',
     fmlBelow: 'für λ <',
     fmlNumeric: 'Mit Zahlen:',
-    footer: 'Annahmen: gerade Stütze unter mittiger Druckkraft, linear-elastischer Werkstoff im Euler-Bereich, kleine Verformungen. Die Stütze knickt um die Hauptachse mit dem kleinsten Flächenträgheitsmoment, mit gleicher Lagerung in beiden Ebenen. Knicklänge ℓ<sub>a</sub> = βℓ: der Abstand zweier aufeinanderfolgender Wendepunkte (β = 1, 2, 0.7, 0.5; genauer 0.699 für eingespannt-gelenkig). Die Knickfigur ist mit willkürlicher Amplitude gezeichnet. Einheiten: m, cm, kN, MPa.'
+    footer: '<b>Annahmen</b><br>Gerade Stütze, mittige Druckkraft<br>Linear-elastischer Werkstoff im Euler-Bereich<br>Kleine Verformungen<br>Knicken um die Hauptachse mit dem kleinsten Flächenträgheitsmoment<br>Gleiche Lagerung in beiden Ebenen<br>Knicklänge ℓ<sub>a</sub> = βℓ: der Abstand zweier aufeinanderfolgender Wendepunkte<br>β = 1, 2, 0.7, 0.5 (genauer 0.699 für eingespannt-gelenkig)<br>Die Knickfigur ist mit willkürlicher Amplitude gezeichnet<br>Einheiten: m, cm, kN, MPa',
+    disclaimer: 'Lehrmittel. Nicht empfohlen für die Bemessung oder Überprüfung realer Tragwerke.'
   },
   es: {
     title: 'Pandeo: carga crítica según Euler y Tetmajer',
-    theme_navy: 'Blanco y azul marino (predeterminado)',
+    theme_slate: 'Pizarra',
     theme_brick: 'Ladrillo',
     theme_dark: 'Oscuro',
     theme_blueprint: 'Plano (blueprint)',
@@ -1115,13 +1266,582 @@ const I18N = {
     fmlTetmajer: 'Tetmajer:',
     fmlBelow: 'para λ <',
     fmlNumeric: 'Con números:',
-    footer: 'Hipótesis: pilar recto con carga de compresión centrada, material elástico lineal en el rango de Euler, pequeñas deformaciones. El pilar pandea alrededor del eje principal de menor momento de inercia, con los mismos apoyos en ambos planos. Longitud de pandeo ℓ<sub>a</sub> = βℓ: la distancia entre dos puntos de inflexión consecutivos (β = 1, 2, 0.7, 0.5; con más precisión 0.699 para empotrado-articulado). La forma de pandeo se dibuja con una amplitud arbitraria. Unidades: m, cm, kN, MPa.'
+    footer: '<b>Hipótesis</b><br>Pilar recto, carga de compresión centrada<br>Material elástico lineal en el rango de Euler<br>Pequeñas deformaciones<br>Pandeo alrededor del eje principal de menor momento de inercia<br>Mismos apoyos en ambos planos<br>Longitud de pandeo ℓ<sub>a</sub> = βℓ: la distancia entre dos puntos de inflexión consecutivos<br>β = 1, 2, 0.7, 0.5 (con más precisión 0.699 para empotrado-articulado)<br>La forma de pandeo se dibuja con una amplitud arbitraria<br>Unidades: m, cm, kN, MPa',
+    disclaimer: 'Herramienta didáctica. No se recomienda para el cálculo o la comprobación de estructuras reales.'
+  },
+  it: {
+    title: 'Carico di punta: carico critico secondo Eulero e Tetmajer',
+    theme_slate: 'Ardesia',
+    theme_brick: 'Mattone',
+    theme_dark: 'Scuro',
+    theme_blueprint: 'Cianografia (blueprint)',
+    course: 'Aristotelis E. Charalampakis · Dipartimento di Ingegneria Civile, Università dell’Attica Occidentale',
+    grpSupports: 'Vincoli e lunghezza',
+    grpSection: 'Sezione',
+    grpMaterialSel: 'Materiale',
+    grpLoad: 'Carico',
+    grpShow: 'Visualizzazione',
+    sup_pp: 'Cerniera-cerniera (β = 1)',
+    sup_ff: 'Mensola (β = 2)',
+    sup_fp: 'Incastro-cerniera (β = 0.7)',
+    sup_fx: 'Incastro-incastro (β = 0.5)',
+    lLabel: 'Lunghezza <i>ℓ</i>',
+    shape_rect: 'Rettangolo',
+    shape_I: 'Profilo a I',
+    shape_T: 'Profilo a T',
+    shape_U: 'Profilo a U',
+    shape_L: 'Angolare (L)',
+    shape_Z: 'Profilo a Z',
+    shape_box: 'Cassone',
+    shape_circle: 'Cerchio',
+    shape_ring: 'Anello',
+    par_bf: 'Sbalzo dell’ala <i>b</i>',
+    par_b: 'Larghezza <i>b</i>',
+    par_h: 'Altezza <i>h</i>',
+    par_tf: 'Spessore dell’ala <i>t</i><sub>f</sub>',
+    par_tw: 'Spessore dell’anima <i>t</i><sub>w</sub>',
+    par_t: 'Spessore <i>t</i>',
+    par_D: 'Diametro <i>D</i>',
+    mat_St37: 'Acciaio St 37 (≈ S235)',
+    mat_St48: 'Acciaio St 48',
+    mat_St52: 'Acciaio St 52 (≈ S355)',
+    mat_Ni: 'Acciaio al nichel (5%)',
+    mat_WI: 'Ferro pudellato',
+    mat_CI: 'Ghisa',
+    mat_Al: 'Leghe di alluminio',
+    mat_W1: 'Legno (a = 30, b = 0.2)',
+    mat_W2: 'Legno (a = 29.3, b = 0.194)',
+    mat_W3: 'Legno (a = 37.5, b = 0.275)',
+    mat_S235: 'Acciaio S235',
+    mat_S275: 'Acciaio S275',
+    mat_S355: 'Acciaio S355',
+    mat_S420: 'Acciaio S420',
+    mat_S460: 'Acciaio S460',
+    grpSteelsEN: 'Acciai da costruzione EN 10025',
+    grpTetmajer: 'Tabella classica di Tetmajer',
+    matHint: 'Le costanti <i>a</i>, <i>b</i> di Tetmajer provengono da tabelle; <i>E</i> deriva dalla continuità con la curva di Eulero in λ<sub>A</sub>. Per gli acciai S235–S460, assenti dalle tabelle classiche, la retta segue la regola degli acciai della tabella: σ = <i>f</i><sub>y</sub> in λ<sub>Δ</sub> = 60 e continuità con Eulero in λ<sub>A</sub> = 100 (<i>E</i> = 210 GPa).',
+    pLabel: 'Carico di compressione <i>P</i>',
+    kLabel: 'Coeff. di sicurezza <i>k</i>',
+    aLabel: 'Dilatazione termica α',
+    loadHint: 'L’asta è sicura quando <i>k</i>·<i>P</i> ≤ <i>P</i><sub>cr</sub>. Con α si trova l’aumento di temperatura che fa sbandare un’asta con dilatazione impedita.',
+    tg_shape: 'Deformata critica',
+    tg_inflect: 'Punti di flesso e ℓₐ',
+    tg_euler: 'Eulero fuori campo',
+    btnFit: 'Scala automatica',
+    fitHint: 'Gli assi dei diagrammi restano fissi quando cambiano il carico, la lunghezza o il materiale, così che la variazione si veda; si allargano solo quando qualcosa uscirebbe dal campo. Il pulsante li riadatta.',
+    capColumn: 'Asta, vincoli e deformata critica',
+    capSL: 'Tensione critica σ<sub>cr</sub> e snellezza λ',
+    capPL: 'Carico critico <i>P</i><sub>cr</sub> e lunghezza <i>ℓ</i>',
+    lblWeakNote: 'sbanda attorno all’asse di I_min',
+    lblShort: 'tozza',
+    lblMedium: 'intermedia',
+    lblSlender: 'snella',
+    lblRange: 'Asta:',
+    lblCheck: 'Verifica <i>k</i>·<i>P</i> ≤ <i>P</i><sub>cr</sub>:',
+    lblSafe: 'soddisfatta',
+    lblUnsafe: 'non soddisfatta',
+    msgEuler: 'Asta snella (λ ≥ λ<sub>A</sub>): instabilità elastica, vale la curva di Eulero.',
+    msgTetmajer: 'Asta di media snellezza (λ<sub>Δ</sub> ≤ λ < λ<sub>A</sub>): instabilità anelastica, vale la retta di Tetmajer.',
+    msgYield: 'Asta tozza (λ < λ<sub>Δ</sub>): governa il materiale, σ<sub>cr</sub> = σ<sub>Δ</sub>.',
+    msgSafe: '<i>k</i>·<i>P</i> ≤ <i>P</i><sub>cr</sub>: l’asta è sicura nei confronti dell’instabilità.',
+    msgUnsafe: '<i>k</i>·<i>P</i> > <i>P</i><sub>cr</sub>: l’asta non è sicura nei confronti dell’instabilità.',
+    msgPrincipal: 'Gli assi <i>y</i>, <i>z</i> non sono principali: l’asta sbanda attorno all’asse principale di minimo momento d’inerzia.',
+    msgClamped: 'Il valore è stato limitato all’intervallo ammesso.',
+    grpProps: 'Caratteristiche della sezione',
+    grpColumnC: 'Asta',
+    grpMaterial: 'Materiale',
+    grpCritical: 'Tensione critica e carico critico',
+    grpThermal: 'Temperatura',
+    grpFormula: 'Formule',
+    nmA: 'area',
+    nmIy: 'momento d’inerzia rispetto all’asse (principale) y',
+    nmIz: 'momento d’inerzia rispetto all’asse (principale) z',
+    nmImin: 'momento d’inerzia minimo: l’asta sbanda attorno a questo asse',
+    nmImin2: 'raggio d’inerzia minimo',
+    nmBeta: 'coefficiente di lunghezza libera d’inflessione',
+    nmL: 'lunghezza dell’asta',
+    nmLa: 'lunghezza libera d’inflessione: la distanza tra due punti di flesso consecutivi',
+    nmLam: 'snellezza',
+    nmE: 'modulo di elasticità',
+    nmTa: 'costante a di Tetmajer',
+    nmTb: 'costante b di Tetmajer',
+    nmTc: 'costante c (formula parabolica della ghisa)',
+    nmLamD: 'inizio della retta di Tetmajer',
+    nmLamA: 'limite della curva di Eulero (limite di proporzionalità)',
+    nmSigD: 'tensione critica delle aste tozze',
+    nmSigCr: 'tensione critica di instabilità',
+    nmPcr: 'carico critico di instabilità',
+    nmPallow: 'carico ammissibile',
+    nmAlpha: 'coefficiente di dilatazione termica',
+    nmDT: 'aumento di temperatura che fa sbandare l’asta quando la sua dilatazione è impedita',
+    fmlEuler: 'Eulero:',
+    fmlValid: 'per',
+    fmlTetmajer: 'Tetmajer:',
+    fmlBelow: 'per λ <',
+    fmlNumeric: 'Con i numeri:',
+    footer: '<b>Ipotesi</b><br>Asta rettilinea, carico di compressione centrato<br>Materiale elastico lineare nel campo di Eulero<br>Piccole deformazioni<br>Sbandamento attorno all’asse principale di minimo momento d’inerzia<br>Stessi vincoli nei due piani<br>Lunghezza libera d’inflessione ℓ<sub>a</sub> = βℓ: la distanza tra due punti di flesso consecutivi<br>β = 1, 2, 0.7, 0.5 (più precisamente 0.699 per incastro-cerniera)<br>La deformata critica è disegnata con ampiezza arbitraria<br>Unità: m, cm, kN, MPa',
+    disclaimer: 'Strumento didattico. Sconsigliato per la progettazione o la verifica di strutture reali.'
+  },
+  ru: {
+    title: 'Продольный изгиб: Эйлер и Тетмайер',
+    theme_slate: 'Сланцевая',
+    theme_brick: 'Кирпичная',
+    theme_dark: 'Тёмная',
+    theme_blueprint: 'Синька (blueprint)',
+    course: 'Aristotelis E. Charalampakis · Факультет гражданского строительства, Университет Западной Аттики',
+    grpSupports: 'Закрепление и длина',
+    grpSection: 'Сечение',
+    grpMaterialSel: 'Материал',
+    grpLoad: 'Нагрузка',
+    grpShow: 'Отображение',
+    sup_pp: 'Шарнир-шарнир (β = 1)',
+    sup_ff: 'Консоль (β = 2)',
+    sup_fp: 'Заделка-шарнир (β = 0.7)',
+    sup_fx: 'Заделка-заделка (β = 0.5)',
+    lLabel: 'Длина <i>ℓ</i>',
+    shape_rect: 'Прямоуг.',
+    shape_I: 'Двутавр',
+    shape_T: 'Тавр',
+    shape_U: 'Швеллер (U)',
+    shape_L: 'Уголок (L)',
+    shape_Z: 'Z-профиль',
+    shape_box: 'Коробчатое',
+    shape_circle: 'Круг',
+    shape_ring: 'Кольцо',
+    par_bf: 'Свес полки <i>b</i>',
+    par_b: 'Ширина <i>b</i>',
+    par_h: 'Высота <i>h</i>',
+    par_tf: 'Толщина полки <i>t</i><sub>f</sub>',
+    par_tw: 'Толщина стенки <i>t</i><sub>w</sub>',
+    par_t: 'Толщина <i>t</i>',
+    par_D: 'Диаметр <i>D</i>',
+    mat_St37: 'Сталь St 37 (≈ S235)',
+    mat_St48: 'Сталь St 48',
+    mat_St52: 'Сталь St 52 (≈ S355)',
+    mat_Ni: 'Никелевая сталь (5%)',
+    mat_WI: 'Сварочное железо',
+    mat_CI: 'Чугун',
+    mat_Al: 'Алюминиевые сплавы',
+    mat_W1: 'Древесина (a = 30, b = 0.2)',
+    mat_W2: 'Древесина (a = 29.3, b = 0.194)',
+    mat_W3: 'Древесина (a = 37.5, b = 0.275)',
+    mat_S235: 'Сталь S235',
+    mat_S275: 'Сталь S275',
+    mat_S355: 'Сталь S355',
+    mat_S420: 'Сталь S420',
+    mat_S460: 'Сталь S460',
+    grpSteelsEN: 'Строительные стали EN 10025',
+    grpTetmajer: 'Классическая таблица Тетмайера',
+    matHint: 'Константы Тетмайера <i>a</i>, <i>b</i> взяты из таблиц; <i>E</i> следует из непрерывности с кривой Эйлера при λ<sub>A</sub>. Для сталей S235–S460, которых нет в классических таблицах, прямая строится по правилу для сталей таблицы: σ = <i>f</i><sub>y</sub> при λ<sub>Δ</sub> = 60 и непрерывность с кривой Эйлера при λ<sub>A</sub> = 100 (<i>E</i> = 210 GPa).',
+    pLabel: 'Сжимающая сила <i>P</i>',
+    kLabel: 'Коэффициент запаса <i>k</i>',
+    aLabel: 'Расширение α',
+    loadHint: 'Стержень устойчив, если <i>k</i>·<i>P</i> ≤ <i>P</i><sub>cr</sub>. По α находим повышение температуры, при котором теряет устойчивость стержень со стеснённым расширением.',
+    tg_shape: 'Форма изгиба',
+    tg_inflect: 'Точки перегиба и ℓₐ',
+    tg_euler: 'Эйлер вне области',
+    btnFit: 'Автомасштаб',
+    fitHint: 'Оси графиков остаются неизменными при изменении нагрузки, длины или материала, чтобы изменение было видно; они расширяются, только если что-то вышло бы за пределы. Кнопка подгоняет их заново.',
+    capColumn: 'Стержень, закрепление и форма потери устойчивости',
+    capSL: 'Критическое напряжение σ<sub>cr</sub> и гибкость λ',
+    capPL: 'Критическая сила <i>P</i><sub>cr</sub> и длина <i>ℓ</i>',
+    lblWeakNote: 'изгибается относительно оси I_min',
+    lblShort: 'малой гибкости',
+    lblMedium: 'средней гибкости',
+    lblSlender: 'большой гибкости',
+    lblRange: 'Стержень:',
+    lblCheck: 'Проверка <i>k</i>·<i>P</i> ≤ <i>P</i><sub>cr</sub>:',
+    lblSafe: 'выполняется',
+    lblUnsafe: 'не выполняется',
+    msgEuler: 'Стержень большой гибкости (λ ≥ λ<sub>A</sub>): упругая потеря устойчивости, применима кривая Эйлера.',
+    msgTetmajer: 'Стержень средней гибкости (λ<sub>Δ</sub> ≤ λ < λ<sub>A</sub>): неупругая потеря устойчивости, применима прямая Тетмайера.',
+    msgYield: 'Стержень малой гибкости (λ < λ<sub>Δ</sub>): определяющим является материал, σ<sub>cr</sub> = σ<sub>Δ</sub>.',
+    msgSafe: '<i>k</i>·<i>P</i> ≤ <i>P</i><sub>cr</sub>: устойчивость стержня обеспечена.',
+    msgUnsafe: '<i>k</i>·<i>P</i> > <i>P</i><sub>cr</sub>: устойчивость стержня не обеспечена.',
+    msgPrincipal: 'Оси <i>y</i>, <i>z</i> не являются главными: стержень теряет устойчивость относительно главной оси с наименьшим моментом инерции.',
+    msgClamped: 'Значение ограничено допустимым диапазоном.',
+    grpProps: 'Характеристики сечения',
+    grpColumnC: 'Стержень',
+    grpMaterial: 'Материал',
+    grpCritical: 'Критическое напряжение и критическая сила',
+    grpThermal: 'Температура',
+    grpFormula: 'Формулы',
+    nmA: 'площадь',
+    nmIy: 'момент инерции относительно (главной) оси y',
+    nmIz: 'момент инерции относительно (главной) оси z',
+    nmImin: 'наименьший момент инерции: относительно этой оси стержень теряет устойчивость',
+    nmImin2: 'наименьший радиус инерции',
+    nmBeta: 'коэффициент приведения длины',
+    nmL: 'длина стержня',
+    nmLa: 'приведённая длина: расстояние между двумя соседними точками перегиба',
+    nmLam: 'гибкость',
+    nmE: 'модуль упругости',
+    nmTa: 'константа a Тетмайера',
+    nmTb: 'константа b Тетмайера',
+    nmTc: 'константа c (параболическая формула для чугуна)',
+    nmLamD: 'начало прямой Тетмайера',
+    nmLamA: 'граница кривой Эйлера (предел пропорциональности)',
+    nmSigD: 'критическое напряжение коротких стержней',
+    nmSigCr: 'критическое напряжение',
+    nmPcr: 'критическая сила',
+    nmPallow: 'допускаемая нагрузка',
+    nmAlpha: 'коэффициент температурного расширения',
+    nmDT: 'повышение температуры, при котором стержень со стеснённым расширением теряет устойчивость',
+    fmlEuler: 'Эйлер:',
+    fmlValid: 'при',
+    fmlTetmajer: 'Тетмайер:',
+    fmlBelow: 'при λ <',
+    fmlNumeric: 'В числах:',
+    footer: '<b>Допущения</b><br>Прямой стержень, центральное сжатие<br>Линейно-упругий материал в области Эйлера<br>Малые деформации<br>Потеря устойчивости относительно главной оси с наименьшим моментом инерции<br>Одинаковое закрепление в обеих плоскостях<br>Приведённая длина ℓ<sub>a</sub> = βℓ: расстояние между двумя соседними точками перегиба<br>β = 1, 2, 0.7, 0.5 (точнее 0.699 для заделки-шарнира)<br>Форма потери устойчивости показана с произвольной амплитудой<br>Единицы: m, cm, kN, MPa',
+    disclaimer: 'Учебное пособие. Не рекомендуется для проектирования или проверки реальных конструкций.'
+  },
+  zh: {
+    title: '压杆稳定：按欧拉与 Tetmajer 公式求临界力',
+    theme_slate: '石板蓝',
+    theme_brick: '砖红',
+    theme_dark: '深色',
+    theme_blueprint: '蓝图',
+    course: 'Aristotelis E. Charalampakis · 西阿提卡大学土木工程系',
+    grpSupports: '约束与长度',
+    grpSection: '截面',
+    grpMaterialSel: '材料',
+    grpLoad: '荷载',
+    grpShow: '显示',
+    sup_pp: '两端铰支 (β = 1)',
+    sup_ff: '固定-自由 (β = 2)',
+    sup_fp: '固定-铰支 (β = 0.7)',
+    sup_fx: '两端固定 (β = 0.5)',
+    lLabel: '长度 <i>ℓ</i>',
+    shape_rect: '矩形',
+    shape_I: '工字形',
+    shape_T: 'T 形',
+    shape_U: '槽形 (U)',
+    shape_L: '角形 (L)',
+    shape_Z: 'Z 形',
+    shape_box: '箱形',
+    shape_circle: '圆形',
+    shape_ring: '圆环',
+    par_bf: '翼缘外伸 <i>b</i>',
+    par_b: '宽度 <i>b</i>',
+    par_h: '高度 <i>h</i>',
+    par_tf: '翼缘厚度 <i>t</i><sub>f</sub>',
+    par_tw: '腹板厚度 <i>t</i><sub>w</sub>',
+    par_t: '厚度 <i>t</i>',
+    par_D: '直径 <i>D</i>',
+    mat_St37: '钢 St 37 (≈ S235)',
+    mat_St48: '钢 St 48',
+    mat_St52: '钢 St 52 (≈ S355)',
+    mat_Ni: '镍钢 (5%)',
+    mat_WI: '熟铁',
+    mat_CI: '铸铁',
+    mat_Al: '铝合金',
+    mat_W1: '木材 (a = 30, b = 0.2)',
+    mat_W2: '木材 (a = 29.3, b = 0.194)',
+    mat_W3: '木材 (a = 37.5, b = 0.275)',
+    mat_S235: '钢 S235',
+    mat_S275: '钢 S275',
+    mat_S355: '钢 S355',
+    mat_S420: '钢 S420',
+    mat_S460: '钢 S460',
+    grpSteelsEN: 'EN 10025 结构钢',
+    grpTetmajer: '经典 Tetmajer 表',
+    matHint: 'Tetmajer 常数 <i>a</i>、<i>b</i> 取自表格；<i>E</i> 由在 λ<sub>A</sub> 处与欧拉曲线连续的条件得出。经典表格中没有的 S235–S460 钢，其直线按表中钢材的规则确定：在 λ<sub>Δ</sub> = 60 处 σ = <i>f</i><sub>y</sub>，在 λ<sub>A</sub> = 100 处与欧拉曲线连续 (<i>E</i> = 210 GPa)。',
+    pLabel: '轴向压力 <i>P</i>',
+    kLabel: '稳定安全因数 <i>k</i>',
+    aLabel: '线膨胀系数 α',
+    loadHint: '当 <i>k</i>·<i>P</i> ≤ <i>P</i><sub>cr</sub> 时压杆安全。由 α 可求出膨胀受约束的压杆发生失稳时的温升。',
+    tg_shape: '失稳形状',
+    tg_inflect: '拐点与 ℓₐ',
+    tg_euler: '欧拉曲线延长段',
+    btnFit: '自动比例',
+    fitHint: '荷载、长度或材料改变时，图表的坐标轴保持不变，以便看出变化；只有当图形将超出范围时才会扩大。此按钮重新调整坐标轴。',
+    capColumn: '压杆、约束与失稳形状',
+    capSL: '临界应力 σ<sub>cr</sub> 与柔度 λ',
+    capPL: '临界力 <i>P</i><sub>cr</sub> 与长度 <i>ℓ</i>',
+    lblWeakNote: '绕 I_min 所在轴失稳',
+    lblShort: '小柔度杆',
+    lblMedium: '中柔度杆',
+    lblSlender: '大柔度杆',
+    lblRange: '压杆类型：',
+    lblCheck: '验算 <i>k</i>·<i>P</i> ≤ <i>P</i><sub>cr</sub>：',
+    lblSafe: '满足',
+    lblUnsafe: '不满足',
+    msgEuler: '大柔度杆 (λ ≥ λ<sub>A</sub>)：弹性失稳，适用欧拉曲线。',
+    msgTetmajer: '中柔度杆 (λ<sub>Δ</sub> ≤ λ < λ<sub>A</sub>)：非弹性失稳，适用 Tetmajer 直线公式。',
+    msgYield: '小柔度杆 (λ < λ<sub>Δ</sub>)：由材料强度控制，σ<sub>cr</sub> = σ<sub>Δ</sub>。',
+    msgSafe: '<i>k</i>·<i>P</i> ≤ <i>P</i><sub>cr</sub>：压杆满足稳定要求。',
+    msgUnsafe: '<i>k</i>·<i>P</i> > <i>P</i><sub>cr</sub>：压杆不满足稳定要求。',
+    msgPrincipal: '<i>y</i>、<i>z</i> 轴不是主轴：压杆绕惯性矩最小的主轴失稳。',
+    msgClamped: '该值已限制在允许范围内。',
+    grpProps: '截面几何性质',
+    grpColumnC: '压杆',
+    grpMaterial: '材料',
+    grpCritical: '临界应力与临界力',
+    grpThermal: '温度',
+    grpFormula: '公式',
+    nmA: '面积',
+    nmIy: '对 (主) 轴 y 的惯性矩',
+    nmIz: '对 (主) 轴 z 的惯性矩',
+    nmImin: '最小惯性矩：压杆绕此轴失稳',
+    nmImin2: '最小惯性半径',
+    nmBeta: '长度因数',
+    nmL: '压杆长度',
+    nmLa: '相当长度：相邻两拐点之间的距离',
+    nmLam: '柔度',
+    nmE: '弹性模量',
+    nmTa: 'Tetmajer 常数 a',
+    nmTb: 'Tetmajer 常数 b',
+    nmTc: '常数 c (铸铁的抛物线公式)',
+    nmLamD: 'Tetmajer 直线的起点',
+    nmLamA: '欧拉曲线的界限 (比例极限)',
+    nmSigD: '小柔度杆的临界应力',
+    nmSigCr: '临界应力',
+    nmPcr: '临界力',
+    nmPallow: '许用荷载',
+    nmAlpha: '线膨胀系数',
+    nmDT: '膨胀受约束时使压杆失稳的温升',
+    fmlEuler: '欧拉：',
+    fmlValid: '适用于',
+    fmlTetmajer: 'Tetmajer：',
+    fmlBelow: '适用于 λ <',
+    fmlNumeric: '代入数值：',
+    footer: '<b>基本假定</b><br>直杆，轴心受压<br>欧拉范围内材料为线弹性<br>小变形<br>绕惯性矩最小的主轴失稳<br>两个平面内的约束相同<br>相当长度 ℓ<sub>a</sub> = βℓ：相邻两拐点之间的距离<br>β = 1, 2, 0.7, 0.5 (固定-铰支更精确为 0.699)<br>失稳形状按任意幅值绘制<br>单位：m, cm, kN, MPa',
+    disclaimer: '教学工具。不建议用于实际结构的设计或验算。'
+  },
+  ko: {
+    title: '좌굴: 오일러 식과 테트마이어 식에 의한 임계하중',
+    theme_slate: '슬레이트',
+    theme_brick: '벽돌',
+    theme_dark: '다크',
+    theme_blueprint: '청사진 (blueprint)',
+    course: 'Aristotelis E. Charalampakis · 서아티카 대학교 토목공학과',
+    grpSupports: '지지 조건과 길이',
+    grpSection: '단면',
+    grpMaterialSel: '재료',
+    grpLoad: '하중',
+    grpShow: '표시',
+    sup_pp: '양단 힌지 (β = 1)',
+    sup_ff: '캔틸레버 (β = 2)',
+    sup_fp: '일단 고정·타단 힌지 (β = 0.7)',
+    sup_fx: '양단 고정 (β = 0.5)',
+    lLabel: '길이 <i>ℓ</i>',
+    shape_rect: '직사각형',
+    shape_I: 'I형',
+    shape_T: 'T형',
+    shape_U: '채널 (U)',
+    shape_L: 'ㄱ형강 (L)',
+    shape_Z: 'Z형',
+    shape_box: '박스형',
+    shape_circle: '원형',
+    shape_ring: '원환',
+    par_bf: '플랜지 돌출폭 <i>b</i>',
+    par_b: '폭 <i>b</i>',
+    par_h: '높이 <i>h</i>',
+    par_tf: '플랜지 두께 <i>t</i><sub>f</sub>',
+    par_tw: '웨브 두께 <i>t</i><sub>w</sub>',
+    par_t: '두께 <i>t</i>',
+    par_D: '지름 <i>D</i>',
+    mat_St37: '강재 St 37 (≈ S235)',
+    mat_St48: '강재 St 48',
+    mat_St52: '강재 St 52 (≈ S355)',
+    mat_Ni: '니켈강 (5%)',
+    mat_WI: '연철',
+    mat_CI: '주철',
+    mat_Al: '알루미늄 합금',
+    mat_W1: '목재 (a = 30, b = 0.2)',
+    mat_W2: '목재 (a = 29.3, b = 0.194)',
+    mat_W3: '목재 (a = 37.5, b = 0.275)',
+    mat_S235: '강재 S235',
+    mat_S275: '강재 S275',
+    mat_S355: '강재 S355',
+    mat_S420: '강재 S420',
+    mat_S460: '강재 S460',
+    grpSteelsEN: '구조용 강재 EN 10025',
+    grpTetmajer: '테트마이어의 고전적인 표',
+    matHint: '테트마이어 상수 <i>a</i>, <i>b</i>는 표에서 취하고, <i>E</i>는 λ<sub>A</sub>에서 오일러 곡선과 연속이 되는 조건으로 정합니다. 고전적인 표에 없는 강재 S235–S460은 표의 강재와 같은 규칙으로 직선을 정합니다: λ<sub>Δ</sub> = 60에서 σ = <i>f</i><sub>y</sub>, λ<sub>A</sub> = 100에서 오일러 곡선과 연속 (<i>E</i> = 210 GPa).',
+    pLabel: '압축하중 <i>P</i>',
+    kLabel: '안전율 <i>k</i>',
+    aLabel: '선팽창계수 α',
+    loadHint: '<i>k</i>·<i>P</i> ≤ <i>P</i><sub>cr</sub>이면 기둥은 좌굴에 대해 안전합니다. α로부터 팽창이 구속된 기둥이 좌굴하는 온도 상승을 구합니다.',
+    tg_shape: '좌굴 형상',
+    tg_inflect: '변곡점과 ℓₐ',
+    tg_euler: '적용 범위 밖의 오일러 곡선',
+    btnFit: '자동 축척',
+    fitHint: '하중, 길이 또는 재료를 바꾸어도 그래프의 축은 고정되어 변화가 보이도록 합니다. 그림이 범위를 벗어날 때에만 축을 넓힙니다. 이 버튼으로 축을 다시 맞춥니다.',
+    capColumn: '기둥, 지지 조건과 좌굴 형상',
+    capSL: '임계응력 σ<sub>cr</sub>와 세장비 λ',
+    capPL: '임계하중 <i>P</i><sub>cr</sub>와 길이 <i>ℓ</i>',
+    lblWeakNote: 'I_min 축에 대해 좌굴',
+    lblShort: '단주',
+    lblMedium: '중간주',
+    lblSlender: '장주',
+    lblRange: '기둥:',
+    lblCheck: '검토 <i>k</i>·<i>P</i> ≤ <i>P</i><sub>cr</sub>:',
+    lblSafe: '만족',
+    lblUnsafe: '불만족',
+    msgEuler: '장주 (λ ≥ λ<sub>A</sub>): 탄성 좌굴, 오일러 곡선을 적용합니다.',
+    msgTetmajer: '중간주 (λ<sub>Δ</sub> ≤ λ < λ<sub>A</sub>): 비탄성 좌굴, 테트마이어 직선식을 적용합니다.',
+    msgYield: '단주 (λ < λ<sub>Δ</sub>): 재료 강도로 정해지며, σ<sub>cr</sub> = σ<sub>Δ</sub>.',
+    msgSafe: '<i>k</i>·<i>P</i> ≤ <i>P</i><sub>cr</sub>: 기둥은 좌굴에 대해 안전합니다.',
+    msgUnsafe: '<i>k</i>·<i>P</i> > <i>P</i><sub>cr</sub>: 기둥은 좌굴에 대해 안전하지 않습니다.',
+    msgPrincipal: '<i>y</i>, <i>z</i> 축은 주축이 아닙니다: 기둥은 단면2차모멘트가 가장 작은 주축에 대해 좌굴합니다.',
+    msgClamped: '값을 허용 범위로 제한했습니다.',
+    grpProps: '단면 성질',
+    grpColumnC: '기둥',
+    grpMaterial: '재료',
+    grpCritical: '임계응력과 임계하중',
+    grpThermal: '온도',
+    grpFormula: '계산식',
+    nmA: '단면적',
+    nmIy: '(주)축 y에 대한 단면2차모멘트',
+    nmIz: '(주)축 z에 대한 단면2차모멘트',
+    nmImin: '최소 단면2차모멘트: 기둥은 이 축에 대해 좌굴합니다',
+    nmImin2: '최소 단면2차반지름',
+    nmBeta: '유효좌굴길이 계수',
+    nmL: '기둥의 길이',
+    nmLa: '유효좌굴길이: 이웃한 두 변곡점 사이의 거리',
+    nmLam: '세장비',
+    nmE: '탄성계수',
+    nmTa: '테트마이어 상수 a',
+    nmTb: '테트마이어 상수 b',
+    nmTc: '상수 c (주철의 포물선식)',
+    nmLamD: '테트마이어 직선의 시작점',
+    nmLamA: '오일러 곡선의 한계 (비례한도)',
+    nmSigD: '단주의 임계응력',
+    nmSigCr: '임계좌굴응력',
+    nmPcr: '임계좌굴하중',
+    nmPallow: '허용하중',
+    nmAlpha: '선팽창계수',
+    nmDT: '팽창이 구속될 때 기둥을 좌굴시키는 온도 상승',
+    fmlEuler: '오일러:',
+    fmlValid: '적용 범위',
+    fmlTetmajer: '테트마이어:',
+    fmlBelow: '적용 범위 λ <',
+    fmlNumeric: '수치 대입:',
+    footer: '<b>가정</b><br>곧은 기둥, 중심 압축하중<br>오일러 범위에서 선형 탄성 재료<br>미소 변형<br>단면2차모멘트가 가장 작은 주축에 대한 좌굴<br>두 평면에서 같은 지지 조건<br>유효좌굴길이 ℓ<sub>a</sub> = βℓ: 이웃한 두 변곡점 사이의 거리<br>β = 1, 2, 0.7, 0.5 (일단 고정·타단 힌지는 더 정확히 0.699)<br>좌굴 형상은 임의의 진폭으로 그렸습니다<br>단위: m, cm, kN, MPa',
+    disclaimer: '교육용 도구입니다. 실제 구조물의 설계나 검토에는 권장되지 않습니다.'
+  },
+  ja: {
+    title: '座屈：オイラー式とテトマイヤー式による座屈荷重',
+    theme_slate: 'スレート',
+    theme_brick: 'れんが',
+    theme_dark: 'ダーク',
+    theme_blueprint: '青図 (blueprint)',
+    course: 'Aristotelis E. Charalampakis · 西アッティカ大学 土木工学科',
+    grpSupports: '支持条件と長さ',
+    grpSection: '断面',
+    grpMaterialSel: '材料',
+    grpLoad: '荷重',
+    grpShow: '表示',
+    sup_pp: '両端ピン (β = 1)',
+    sup_ff: '片持ち (β = 2)',
+    sup_fp: '一端固定・他端ピン (β = 0.7)',
+    sup_fx: '両端固定 (β = 0.5)',
+    lLabel: '長さ <i>ℓ</i>',
+    shape_rect: '長方形',
+    shape_I: 'I 形',
+    shape_T: 'T 形',
+    shape_U: '溝形 (U)',
+    shape_L: '山形 (L)',
+    shape_Z: 'Z 形',
+    shape_box: '箱形',
+    shape_circle: '円形',
+    shape_ring: '円環',
+    par_bf: 'フランジ突出幅 <i>b</i>',
+    par_b: '幅 <i>b</i>',
+    par_h: '高さ <i>h</i>',
+    par_tf: 'フランジ厚 <i>t</i><sub>f</sub>',
+    par_tw: 'ウェブ厚 <i>t</i><sub>w</sub>',
+    par_t: '板厚 <i>t</i>',
+    par_D: '直径 <i>D</i>',
+    mat_St37: '鋼 St 37 (≈ S235)',
+    mat_St48: '鋼 St 48',
+    mat_St52: '鋼 St 52 (≈ S355)',
+    mat_Ni: 'ニッケル鋼 (5%)',
+    mat_WI: '錬鉄',
+    mat_CI: '鋳鉄',
+    mat_Al: 'アルミニウム合金',
+    mat_W1: '木材 (a = 30, b = 0.2)',
+    mat_W2: '木材 (a = 29.3, b = 0.194)',
+    mat_W3: '木材 (a = 37.5, b = 0.275)',
+    mat_S235: '鋼 S235',
+    mat_S275: '鋼 S275',
+    mat_S355: '鋼 S355',
+    mat_S420: '鋼 S420',
+    mat_S460: '鋼 S460',
+    grpSteelsEN: '構造用鋼 EN 10025',
+    grpTetmajer: 'テトマイヤーの古典的な表',
+    matHint: 'テトマイヤー定数 <i>a</i>、<i>b</i> は表から取り、<i>E</i> は λ<sub>A</sub> でオイラー曲線と連続する条件から定めます。古典的な表にない鋼 S235～S460 では、表の鋼と同じ規則で直線を定めます：λ<sub>Δ</sub> = 60 で σ = <i>f</i><sub>y</sub>、λ<sub>A</sub> = 100 でオイラー曲線と連続 (<i>E</i> = 210 GPa)。',
+    pLabel: '圧縮荷重 <i>P</i>',
+    kLabel: '安全率 <i>k</i>',
+    aLabel: '線膨張係数 α',
+    loadHint: '<i>k</i>·<i>P</i> ≤ <i>P</i><sub>cr</sub> のとき柱は座屈に対して安全です。α から、伸びを拘束された柱が座屈する温度上昇を求めます。',
+    tg_shape: '座屈形状',
+    tg_inflect: '変曲点と ℓₐ',
+    tg_euler: '適用範囲外のオイラー曲線',
+    btnFit: '自動スケール',
+    fitHint: '荷重・長さ・材料を変えてもグラフの軸は固定され、変化が見えるようになっています。図が範囲外に出るときだけ軸を広げます。このボタンで軸を合わせ直します。',
+    capColumn: '柱、支持条件と座屈形状',
+    capSL: '座屈応力 σ<sub>cr</sub> と細長比 λ',
+    capPL: '座屈荷重 <i>P</i><sub>cr</sub> と長さ <i>ℓ</i>',
+    lblWeakNote: 'I_min の軸まわりに座屈',
+    lblShort: '短柱',
+    lblMedium: '中間柱',
+    lblSlender: '長柱',
+    lblRange: '柱：',
+    lblCheck: '照査 <i>k</i>·<i>P</i> ≤ <i>P</i><sub>cr</sub>：',
+    lblSafe: 'OK',
+    lblUnsafe: 'NG',
+    msgEuler: '長柱 (λ ≥ λ<sub>A</sub>)：弾性座屈、オイラー曲線を適用します。',
+    msgTetmajer: '中間柱 (λ<sub>Δ</sub> ≤ λ < λ<sub>A</sub>)：非弾性座屈、テトマイヤーの直線式を適用します。',
+    msgYield: '短柱 (λ < λ<sub>Δ</sub>)：材料強度で決まり、σ<sub>cr</sub> = σ<sub>Δ</sub>。',
+    msgSafe: '<i>k</i>·<i>P</i> ≤ <i>P</i><sub>cr</sub>：柱は座屈に対して安全です。',
+    msgUnsafe: '<i>k</i>·<i>P</i> > <i>P</i><sub>cr</sub>：柱は座屈に対して安全ではありません。',
+    msgPrincipal: '<i>y</i>、<i>z</i> 軸は主軸ではありません：柱は断面二次モーメントが最小の主軸まわりに座屈します。',
+    msgClamped: '値を許容範囲内に制限しました。',
+    grpProps: '断面性能',
+    grpColumnC: '柱',
+    grpMaterial: '材料',
+    grpCritical: '座屈応力と座屈荷重',
+    grpThermal: '温度',
+    grpFormula: '計算式',
+    nmA: '断面積',
+    nmIy: '(主) 軸 y まわりの断面二次モーメント',
+    nmIz: '(主) 軸 z まわりの断面二次モーメント',
+    nmImin: '最小断面二次モーメント：柱はこの軸まわりに座屈します',
+    nmImin2: '最小断面二次半径',
+    nmBeta: '座屈長さ係数',
+    nmL: '柱の長さ',
+    nmLa: '座屈長さ：隣り合う二つの変曲点の間の距離',
+    nmLam: '細長比',
+    nmE: '弾性係数',
+    nmTa: 'テトマイヤー定数 a',
+    nmTb: 'テトマイヤー定数 b',
+    nmTc: '定数 c (鋳鉄の放物線式)',
+    nmLamD: 'テトマイヤー直線の始点',
+    nmLamA: 'オイラー曲線の限界 (比例限度)',
+    nmSigD: '短柱の座屈応力',
+    nmSigCr: '座屈応力',
+    nmPcr: '座屈荷重',
+    nmPallow: '許容荷重',
+    nmAlpha: '線膨張係数',
+    nmDT: '伸びを拘束したとき柱が座屈する温度上昇',
+    fmlEuler: 'オイラー：',
+    fmlValid: '適用範囲',
+    fmlTetmajer: 'テトマイヤー：',
+    fmlBelow: '適用範囲 λ <',
+    fmlNumeric: '数値を代入：',
+    footer: '<b>仮定</b><br>真っ直ぐな柱、中心圧縮荷重<br>オイラー範囲では線形弾性材料<br>微小変形<br>断面二次モーメントが最小の主軸まわりの座屈<br>両方の面で同じ支持条件<br>座屈長さ ℓ<sub>a</sub> = βℓ：隣り合う二つの変曲点の間の距離<br>β = 1, 2, 0.7, 0.5 (一端固定・他端ピンはより正確には 0.699)<br>座屈形状は任意の振幅で描いています<br>単位：m, cm, kN, MPa',
+    disclaimer: '教育用ツールです。実際の構造物の設計や照査には推奨されません。'
   }
 };
 
 
 // Languages of the interface, in the order of their buttons
-const LANGS = ['en', 'el', 'fr', 'de', 'es'];
+const LANGS = ['en', 'us', 'el', 'fr', 'de', 'es', 'it', 'ru', 'zh', 'ko', 'ja'];
+
+// Language of the html element for each code
+const HTML_LANG = { en: 'en-GB', us: 'en-US', zh: 'zh-Hans' };
 
 // =====================================================================
 // (1) Catalogue of sections (dimensions in cm, local axes: y down from
@@ -1732,6 +2452,96 @@ function svgText(out, x, y, content, opt = {}) {
   out.push(`<text x="${n1(x)}" y="${n1(y)}" font-size="${size}" text-anchor="${anchor}" class="${cls}">${content}</text>`);
 }
 
+// Approximate width of a label (subscripts at 72 %, wide CJK and capital letters, narrow spaces)
+function labelWidth(content, size) {
+
+  const plain = content.replace(/<tspan[^>]*font-size="72%"[^>]*>([^<]*)<\/tspan>/g, (all, s) => '\u0001'.repeat(s.length))
+    .replace(/<[^>]*>/g, '').replace(/&[a-z]+;/g, 'x');
+  let w = 0;
+
+  for (const ch of plain) {
+    w += ch === '\u0001' ? 0.42 : /[⺀-鿿＀-￯]/.test(ch) ? 1 : /[A-ZΑ-ΩА-ЯЁ]/.test(ch) ? 0.66 : /[\s.,·:;()/|′]/.test(ch) ? 0.3 : 0.56;
+  }
+
+  return w * size;
+}
+
+// Approximate box of a label, with its subscripts and the halo around it
+function labelBox(x, y, content, size, anchor) {
+
+  const w = labelWidth(content, size);
+  const x1 = anchor === 'start' ? x : anchor === 'middle' ? x - w / 2 : x - w;
+  return { x1: x1 - 2, x2: x1 + w + 2, y1: y - 0.78 * size - 1, y2: y + 0.3 * size + 1 };
+}
+
+// Placement of the labels of a chart without overlaps: the boxes of the labels already placed and
+// the lines that a label should not cross. A label takes the first of its candidate positions that
+// is free, otherwise the one that collides least (a line costs little, another label a lot).
+function makePlacer(W, H) {
+
+  const boxes = [], segs = [];
+  const hits = (s, b) => {
+
+    // Liang–Barsky: does the segment s pass through the box b?
+    let t0 = 0, t1 = 1;
+    const dx = s[2] - s[0], dy = s[3] - s[1];
+
+    for (const [p, q] of [[-dx, s[0] - b.x1], [dx, b.x2 - s[0]], [-dy, s[1] - b.y1], [dy, b.y2 - s[1]]]) {
+      if (Math.abs(p) < 1e-9) {
+        if (q < 0) return false;
+      } else {
+        const r = q / p;
+
+        if (p < 0) t0 = Math.max(t0, r); else t1 = Math.min(t1, r);
+
+        if (t0 > t1) return false;
+      }
+    }
+
+    return true;
+  };
+  const cost = b => {
+
+    let c = b.x1 < 0 || b.y1 < 0 || b.x2 > W || b.y2 > H ? 10000 : 0;
+
+    for (const o of boxes) {
+      const ox = Math.min(b.x2, o.x2) - Math.max(b.x1, o.x1), oy = Math.min(b.y2, o.y2) - Math.max(b.y1, o.y1);
+
+      if (ox > 0 && oy > 0) c += 1000 + ox * oy;
+    }
+
+    for (const s of segs) if (hits(s, b)) c += s[4];
+
+    return c;
+  };
+
+  return {
+    line(x1, y1, x2, y2, weight = 10) { segs.push([x1, y1, x2, y2, weight]); },
+    poly(pts, weight = 10) { for (let i = 1; i < pts.length; i++) segs.push([pts[i - 1][0], pts[i - 1][1], pts[i][0], pts[i][1], weight]); },
+    box(b) { boxes.push(b); },
+    // cands: [x, y, anchor]; opt.optional: leave the label out rather than on another label
+    place(out, cands, content, opt = {}) {
+
+      let best = null;
+
+      for (const [x, y, anchor] of cands) {
+        const b = labelBox(x, y, content, opt.size || 15, anchor);
+        const c = cost(b);
+
+        if (!best || c < best.c) best = { x, y, anchor, b, c };
+
+        if (c === 0) break;
+      }
+
+      if (!best || (opt.optional && best.c >= 1000)) return null;
+
+      svgText(out, best.x, best.y, content, Object.assign({}, opt, { anchor: best.anchor }));
+      boxes.push(best.b);
+      return best;
+    }
+  };
+}
+
 function svgLine(out, x1, y1, x2, y2, stroke, width = 1, extra = '') {
 
   out.push(`<line x1="${n1(x1)}" y1="${n1(y1)}" x2="${n1(x2)}" y2="${n1(y2)}" stroke="${stroke}" stroke-width="${width}"${extra}/>`);
@@ -1747,89 +2557,72 @@ function arrowMarker(id, color, size) {
   return `<marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="${size}" markerHeight="${size}" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="${color}"/></marker>`;
 }
 
-// Diverging colours: compression blue, tension orange, neutral grey midpoint
+// Colours of the drawings by role, the same roles in every app of the Structural Playground:
+// primary = the main quantity (buckled shape, Euler branch, critical-load curve), primaryFill = its
+// pale fill (the area under the critical curves), strong = axis of buckling (dash-dot), points of
+// contraflexure and the point of the column, σΔ and Tetmajer branches, ink = load, supports, section
+// outline and axes, dim / axis = dimensions and helper lines, neutral = the section without stresses
 const COLOR = {
-  ink: '#1d2733',
-  muted: '#5f6b78',
-  navy: '#084168',
-  sky: '#009bd9',
-  comp: [42, 120, 214],
-  tens: [235, 104, 52],
-  neutral: [240, 239, 236],
-  compDark: '#1c5cab',
-  tensDark: '#b4501f',
-  kernel: '#8a6500',
-  kernelFill: 'rgba(242, 193, 78, 0.38)',
-  na: '#7b2d8e',
-  dim: '#4f5d6b',
-  axis: '#9aa8b5',
-  zero: '#6b6f75',
-  dd: '#33383e',
+  ink: '#1f2933',
+  primary: '#2f5d8a',
+  primaryFill: '#c3cedb',
+  strong: '#1f3f5f',
+  neutral: '#e3e8ee',       // the section
+  dim: '#4a5562',
+  axis: '#9aa7b5',          // guide lines
   paper: '#ffffff',         // fill of small circles and marks
-  sectionFill: '#e9eef3',   // the section without the stress colours
-  solidBase: '#dbe4ec',     // base of the stress solid
-  inactive: '#e3e7eb',      // inactive zone on the section
-  hatch: '#8b939c',         // hatching of the inactive zone
-  inactiveSolid: '#7d8792', // inactive zone on the base of the solid
-  icon: '#7fa6c4',          // fill of the section icons
-  compArrow: '#3d4752'      // components of a moment vector
+  icon: '#7fa6cc'           // fill of the section icons
 };
 
-// Colour themes, chosen with the round buttons at the top right. 'navy' is the default: white
-// panels and the colours of UniWA. The others follow the apps of the Structural Playground
-// (brick, dark, blueprint). A theme gives the CSS variables of the page (css) and the colours
-// of the drawings (svg, over the default ones). Compression stays blue and tension orange.
+// Colour themes, chosen with the round buttons at the top right. 'slate' is the default (the
+// CSS and COLOR defaults above). The four are the same in every app of the Structural Playground
+// (slate, brick, dark, blueprint), with the palettes of section-rect-flexure.html. A theme gives the CSS variables of the page (css) and the colours
+// of the drawings (svg, over the default ones), by role as above: no fixed hues in the drawings.
 const COLOR_DEFAULT = Object.assign({}, COLOR);
 
 const THEMES = {
-  navy: { css: {}, svg: {} },
+  slate: { css: {}, svg: {} },
   brick: {
     css: {
       '--page': '#fbf8f3', '--panel': '#ffffff', '--header': '#ffffff', '--ink': '#2b2421', '--muted': '#7a6c64',
-      '--navy': '#8a3420', '--sky': '#d08b5b', '--line': '#e4d6ca', '--btn-border': '#cdb9aa', '--input-border': '#cdb9aa',
-      '--hover': '#f3ede6', '--info-bg': '#f3ede6', '--comp-bg': '#edf1f7', '--mixed-bg': '#fbeee6', '--edge-bg': '#f8f1e0'
+      '--navy': '#9c3b26', '--head': '#6e2a1c', '--sky': '#d08b5b', '--line': '#e4d6ca', '--btn-border': '#cdb9aa', '--input-border': '#cdb9aa',
+      '--hover': '#f3ede6', '--info-bg': '#f3ede6', '--comp-bg': '#edf1f7', '--mixed-bg': '#fbeee6', '--edge-bg': '#f8f1e0', '--dim': '#5b4d45'
     },
     svg: {
-      ink: '#2b2421', muted: '#7a6c64', navy: '#8a3420', sky: '#d08b5b', neutral: [244, 238, 231], dim: '#5b4d45',
-      axis: '#b8a497', sectionFill: '#efe6dd', solidBase: '#e8ddd2', icon: '#d6a58c', compArrow: '#4a3d36'
+      ink: '#2b2421', primary: '#9c3b26', primaryFill: '#e3c2ab', strong: '#6e2a1c', neutral: '#f0e2d6', dim: '#5b4d45',
+      axis: '#b8a497', icon: '#d6a58c'
     }
   },
   dark: {
     css: {
       'color-scheme': 'dark', '--page': '#16181c', '--panel': '#1f2227', '--header': '#1f2227', '--ink': '#e6e9ee',
-      '--muted': '#9aa3ad', '--navy': '#9cc4ee', '--sky': '#5b9bd5', '--line': '#343941', '--comp': '#4a90e2',
-      '--tens': '#f08050', '--kernel': '#e0b040', '--na': '#d9a0e8', '--ok': '#6cc070', '--amber': '#e0a445',
+      '--muted': '#9aa3ad', '--navy': '#7fb2e5', '--head': '#9cc4ee', '--sky': '#5b9bd5', '--line': '#343941', '--comp': '#4a90e2',
+      '--tens': '#f08050', '--kernel': '#e0b040', '--dim': '#b3bcc6', '--ok': '#6cc070', '--amber': '#e0a445',
       '--on-accent': '#10151b', '--btn': '#262a30', '--btn-border': '#4a515b', '--input-bg': '#16181c',
-      '--input-border': '#4a515b', '--hover': '#2c333c', '--bad-bg': '#3a3020', '--info-bg': '#22303d',
+      '--input-border': '#4a515b', '--hover': '#2c333c', '--bad-bg': '#3a3020', '--info-bg': '#2a2f36',
       '--comp-bg': '#1f2d3d', '--mixed-bg': '#3a2a22', '--edge-bg': '#352e1c', '--warn-bg': '#3a3020',
-      '--warn-ink': '#f0c680', '--readout-bg': 'rgba(31, 34, 39, 0.92)', '--comp-ink': '#8cbcf5', '--tens-ink': '#ffa77a',
-      '--zero-ink': '#a7adb4', '--dd-ink': '#e0e3e8', '--load-ink': '#e0b040', '--halo': '#1f2227', '--logo-bg': '#ffffff'
+      '--warn-ink': '#f0c680', '--readout-bg': 'rgba(31, 34, 39, 0.92)', '--tens-ink': '#ffa77a',
+      '--halo': '#1f2227', '--logo-bg': '#ffffff'
     },
     svg: {
-      ink: '#e6e9ee', muted: '#9aa3ad', navy: '#9cc4ee', sky: '#5b9bd5', comp: [74, 144, 226], tens: [240, 128, 80],
-      neutral: [58, 64, 72], compDark: '#8cbcf5', tensDark: '#ffa77a', kernel: '#e0b040', kernelFill: 'rgba(224, 176, 64, 0.28)',
-      na: '#d9a0e8', dim: '#b3bcc6', axis: '#5b636e', zero: '#a7adb4', dd: '#e0e3e8', paper: '#1f2227',
-      sectionFill: '#2c3138', solidBase: '#3a4048', inactive: '#353a41', hatch: '#8b939c', inactiveSolid: '#9aa3ad',
-      icon: '#5f86a8', compArrow: '#c4ccd6'
+      ink: '#e6e9ee', primary: '#7fb2e5', primaryFill: '#56606c', strong: '#9cc4ee', neutral: '#3a4048', dim: '#b3bcc6',
+      axis: '#5b636e', paper: '#1f2227', icon: '#5f86a8'
     }
   },
   blueprint: {
     css: {
       'color-scheme': 'dark', '--page': '#0c2238', '--panel': '#0f2a44', '--header': '#0f2a44', '--ink': '#eaf4ff',
-      '--muted': '#9bb8d3', '--navy': '#bfe0ff', '--sky': '#6fb4f0', '--line': '#1f4567', '--comp': '#6eb4ff',
-      '--tens': '#ff9a5a', '--kernel': '#ffd27a', '--na': '#f0a8ff', '--ok': '#7fd68a', '--amber': '#ffc66b',
+      '--muted': '#9bb8d3', '--navy': '#9fd0ff', '--head': '#bfe0ff', '--sky': '#6fb4f0', '--line': '#1f4567', '--comp': '#6eb4ff',
+      '--tens': '#ff9a5a', '--kernel': '#ffd27a', '--dim': '#b9d3ea', '--ok': '#7fd68a', '--amber': '#ffc66b',
       '--on-accent': '#0c2238', '--btn': '#12314f', '--btn-border': '#3a638a', '--input-bg': '#0c2238',
       '--input-border': '#3a638a', '--hover': '#1a3d60', '--bad-bg': '#3b3a2a', '--info-bg': '#163656',
       '--comp-bg': '#16385a', '--mixed-bg': '#3a2f36', '--edge-bg': '#33392a', '--warn-bg': '#3b3a2a',
-      '--warn-ink': '#ffd899', '--readout-bg': 'rgba(15, 42, 68, 0.92)', '--comp-ink': '#a8d4ff', '--tens-ink': '#ffb38a',
-      '--zero-ink': '#9bb8d3', '--dd-ink': '#eaf4ff', '--load-ink': '#ffd27a', '--halo': '#0f2a44', '--logo-bg': '#ffffff'
+      '--warn-ink': '#ffd899', '--readout-bg': 'rgba(15, 42, 68, 0.92)', '--tens-ink': '#ffb38a',
+      '--halo': '#0f2a44', '--logo-bg': '#ffffff'
     },
     svg: {
-      ink: '#eaf4ff', muted: '#9bb8d3', navy: '#bfe0ff', sky: '#6fb4f0', comp: [110, 180, 255], tens: [255, 150, 90],
-      neutral: [29, 68, 104], compDark: '#a8d4ff', tensDark: '#ffb38a', kernel: '#ffd27a', kernelFill: 'rgba(255, 210, 122, 0.25)',
-      na: '#f0a8ff', dim: '#b9d3ea', axis: '#3f6a92', zero: '#9bb8d3', dd: '#eaf4ff', paper: '#0f2a44',
-      sectionFill: '#1d4468', solidBase: '#1d4468', inactive: '#22466a', hatch: '#7f9fbf', inactiveSolid: '#9bb8d3',
-      icon: '#6fa3d6', compArrow: '#cfe3f7'
+      ink: '#eaf4ff', primary: '#9fd0ff', primaryFill: '#2f6394', strong: '#bfe0ff', neutral: '#1d4468', dim: '#b9d3ea',
+      axis: '#3f6a92', paper: '#0f2a44', icon: '#6fa3d6'
     }
   }
 };
@@ -1842,35 +2635,7 @@ function isTheme(name) {
 // The colours of a theme into COLOR (the user interface themes the page itself)
 function setThemeColors(name) {
 
-  Object.assign(COLOR, COLOR_DEFAULT, THEMES[isTheme(name) ? name : 'navy'].svg);
-}
-
-// A stress below this (MPa) rounds to 0.00: it prints in neutral grey, so that a value
-// that is zero up to round-off (e.g. N on the boundary of the core) does not flicker
-const ZERO_STRESS = 0.005;
-
-function signCls(v) {
-
-  return Math.abs(v) < ZERO_STRESS ? 'zero' : v > 0 ? 'tens' : 'comp';
-}
-
-function signColor(v) {
-
-  return Math.abs(v) < ZERO_STRESS ? COLOR.zero : v > 0 ? COLOR.tensDark : COLOR.compDark;
-}
-
-function rgb(c) {
-
-  return `rgb(${Math.round(c[0])},${Math.round(c[1])},${Math.round(c[2])})`;
-}
-
-function stressColor(s, S) {
-
-  if (!(S > 0)) return rgb(COLOR.neutral);
-
-  const k = Math.min(1, Math.abs(s) / S);
-  const pole = s < 0 ? COLOR.comp : COLOR.tens;
-  return rgb(COLOR.neutral.map((c, i) => c + (pole[i] - c) * k));
+  Object.assign(COLOR, COLOR_DEFAULT, THEMES[isTheme(name) ? name : 'slate'].svg);
 }
 
 // =====================================================================
@@ -1891,7 +2656,7 @@ const state = {
   scales: {},          // ranges of the axes of the charts, see axisRange
   show: { shape: true, inflect: true, euler: true },
   lang: 'en',
-  theme: 'navy'
+  theme: 'slate'
 };
 
 const L_RANGE = { min: 0.2, max: 20, step: 0.05 };
@@ -2039,17 +2804,17 @@ function renderColumn(sec, col) {
 
     for (let i = 0; i <= 120; i++) pts.push([x0 + amp * sup.shape(i / 120), Ys(i / 120)]);
 
-    out.push(`<polyline points="${pts.map(p => n1(p[0]) + ',' + n1(p[1])).join(' ')}" fill="none" stroke="${COLOR.navy}" stroke-width="6" stroke-linecap="round"/>`);
+    out.push(`<polyline points="${pts.map(p => n1(p[0]) + ',' + n1(p[1])).join(' ')}" fill="none" stroke="${COLOR.primary}" stroke-width="6" stroke-linecap="round"/>`);
 
     if (ff) {
       const mir = [];
 
       for (let i = 0; i <= 60; i++) mir.push([x0 + amp * sup.shape(-i / 60), Ys(-i / 60)]);
 
-      out.push(`<polyline points="${mir.map(p => n1(p[0]) + ',' + n1(p[1])).join(' ')}" fill="none" stroke="${COLOR.navy}" stroke-width="2" stroke-dasharray="7 5"/>`);
+      out.push(`<polyline points="${mir.map(p => n1(p[0]) + ',' + n1(p[1])).join(' ')}" fill="none" stroke="${COLOR.primary}" stroke-width="2" stroke-dasharray="7 5"/>`);
     }
   } else {
-    svgLine(out, x0, Ys(0), x0, Ys(1), COLOR.navy, 6, ' stroke-linecap="round"');
+    svgLine(out, x0, Ys(0), x0, Ys(1), COLOR.primary, 6, ' stroke-linecap="round"');
   }
 
   // Supports and the load
@@ -2065,26 +2830,26 @@ function renderColumn(sec, col) {
   svgLine(out, xr - 5, Ys(0) + 5, xr + 5, Ys(0) - 5, COLOR.dim, 1.2);
   svgLine(out, xr - 5, Ys(1) + 5, xr + 5, Ys(1) - 5, COLOR.dim, 1.2);
   const ym = (Ys(0) + Ys(1)) / 2;
-  out.push(`<text x="${n1(xr + 16)}" y="${n1(ym)}" font-size="15" text-anchor="middle" class="lbl muted" transform="rotate(-90 ${n1(xr + 16)} ${n1(ym)})">${it('ℓ')} = ${fmt(state.L, 2)} m</text>`);
+  out.push(`<text x="${n1(xr + 16)}" y="${n1(ym)}" font-size="15" text-anchor="middle" class="lbl dim" transform="rotate(-90 ${n1(xr + 16)} ${n1(ym)})">${it('ℓ')} = ${fmt(state.L, 2)} m</text>`);
 
   // Points of contraflexure and the buckling length ℓa between them
   if (state.show.inflect) {
     const [s1, s2] = sup.inflect;
 
     for (const s of [s1, s2]) {
-      out.push(`<circle cx="${n1(x0 + amp * sup.shape(s))}" cy="${n1(Ys(s))}" r="5.5" fill="${COLOR.paper}" stroke="${COLOR.na}" stroke-width="2"/>`);
+      out.push(`<circle cx="${n1(x0 + amp * sup.shape(s))}" cy="${n1(Ys(s))}" r="5.5" fill="${COLOR.paper}" stroke="${COLOR.strong}" stroke-width="2"/>`);
     }
 
     const xl = x0 - 110;
-    svgLine(out, xl, Ys(s1), xl, Ys(s2), COLOR.na, 1.4);
-    svgLine(out, xl - 6, Ys(s1) + 6, xl + 6, Ys(s1) - 6, COLOR.na, 1.4);
-    svgLine(out, xl - 6, Ys(s2) + 6, xl + 6, Ys(s2) - 6, COLOR.na, 1.4);
+    svgLine(out, xl, Ys(s1), xl, Ys(s2), COLOR.strong, 1.4);
+    svgLine(out, xl - 6, Ys(s1) + 6, xl + 6, Ys(s1) - 6, COLOR.strong, 1.4);
+    svgLine(out, xl - 6, Ys(s2) + 6, xl + 6, Ys(s2) - 6, COLOR.strong, 1.4);
 
-    for (const s of [s1, s2]) svgLine(out, xl, Ys(s), x0 + amp * sup.shape(s) - 7, Ys(s), COLOR.na, 0.8, ' stroke-dasharray="3 3"');
+    for (const s of [s1, s2]) svgLine(out, xl, Ys(s), x0 + amp * sup.shape(s) - 7, Ys(s), COLOR.strong, 0.8, ' stroke-dasharray="3 3"');
 
     let label = `${ss(it('ℓ'), 'a')} = ${sup.beta === 1 ? '' : String(sup.beta)}${it('ℓ')}`;
     if (!LITE) label += ` = ${fmt(col.la / 100, 2)} m`;
-    out.push(`<text x="${n1(xl - 10)}" y="${n1((Ys(s1) + Ys(s2)) / 2)}" font-size="15" text-anchor="middle" class="lbl na" transform="rotate(-90 ${n1(xl - 10)} ${n1((Ys(s1) + Ys(s2)) / 2)})">${label}</text>`);
+    out.push(`<text x="${n1(xl - 10)}" y="${n1((Ys(s1) + Ys(s2)) / 2)}" font-size="15" text-anchor="middle" class="lbl strong" transform="rotate(-90 ${n1(xl - 10)} ${n1((Ys(s1) + Ys(s2)) / 2)})">${label}</text>`);
   }
 
   // The section in a corner, with the axis of the smallest second moment of area
@@ -2092,18 +2857,20 @@ function renderColumn(sec, col) {
   const box = 150, bx = CV.W - box - 30, by = CV.H - box - 62;
   const s = 0.78 * box / Math.max(bb.ymax - bb.ymin, bb.zmax - bb.zmin);
   const X = z => bx + box / 2 + s * z, Y = y => by + box / 2 + s * y;
-  out.push(`<path d="${sectionPath(sec, X, Y)}" fill="${COLOR.sectionFill}" fill-rule="evenodd" stroke="${COLOR.ink}" stroke-width="1.5"/>`);
+  out.push(`<path d="${sectionPath(sec, X, Y)}" fill="${COLOR.neutral}" fill-rule="evenodd" stroke="${COLOR.ink}" stroke-width="1.5"/>`);
   out.push(`<circle cx="${n1(X(0))}" cy="${n1(Y(0))}" r="2.5" fill="${COLOR.ink}"/>`);
 
   if (sec.weak !== 'any') {
     // Axis of Imin: y′ (direction (cosθp, sinθp) in (y, z)) or z′ (direction (−sinθp, cosθp))
     const th = sec.thP;
     const dir = sec.weak === 'y' ? [Math.cos(th), Math.sin(th)] : [-Math.sin(th), Math.cos(th)];
-    const L = 0.62 * box;
-    svgLine(out, X(-L / s * dir[1]), Y(-L / s * dir[0]), X(L / s * dir[1]), Y(L / s * dir[0]), COLOR.na, 1.4, ' stroke-dasharray="8 4 2 4"');
+    // Within the square of the section, so that it stays clear of the note below
+    const L = 0.5 * box;
+    svgLine(out, X(-L / s * dir[1]), Y(-L / s * dir[0]), X(L / s * dir[1]), Y(L / s * dir[0]), COLOR.strong, 1.4, ' stroke-dasharray="8 4 2 4"');
+    // The note, kept inside the drawing in the longer languages
+    const note = t('lblWeakNote').replace('I_min', ss(it('I'), 'min'));
+    svgText(out, Math.min(bx + box / 2, CV.W - 6 - labelWidth(note, 12) / 2), by + box + 16, note, { size: 12, cls: 'dim', anchor: 'middle' });
   }
-
-  if (sec.weak !== 'any') svgText(out, bx + box / 2, by + box + 16, t('lblWeakNote').replace('I_min', ss(it('I'), 'min')), { size: 12, cls: 'muted', anchor: 'middle' });
   return `<svg viewBox="0 0 ${CV.W} ${CV.H}" xmlns="http://www.w3.org/2000/svg" role="img">${out.join('')}</svg>`;
 }
 
@@ -2119,9 +2886,12 @@ function renderSigmaLambda(sec, col) {
   const sMax = axisRange('sig', 1.12 * Math.max(sD, col.sigmaCr, kSigma));
   const x0 = 90, x1 = W - 40, y0 = H - 70, y1 = 40;
   const X = l => x0 + (x1 - x0) * l / lamMax, Y = s => y0 - (y0 - y1) * Math.min(s, 1.4 * sMax) / sMax;
+  const euler = l => Math.PI * Math.PI * m.E / (l * l);
+  const lab = makePlacer(W, H);
   out.push('<defs>' + arrowMarker('ahD', COLOR.dim, 10) + `<clipPath id="plotClip"><rect x="${x0}" y="${y1 - 10}" width="${x1 - x0}" height="${y0 - y1 + 10}"/></clipPath></defs>`);
 
-  // The envelope, its area (safe region) and its three parts
+  // The envelope, its area (safe region) and its three parts: σΔ and Tetmajer in the strong
+  // colour (Tetmajer dashed), Euler in the primary colour, Euler outside its range dotted
   const env = [];
 
   for (let i = 0; i <= 400; i++) {
@@ -2129,7 +2899,8 @@ function renderSigmaLambda(sec, col) {
     env.push([X(l), Y(criticalStress(m, Math.max(l, 1e-6)).s)]);
   }
 
-  svgPolygon(out, [[X(0), y0]].concat(env, [[X(lamMax), y0]]), rgb(COLOR.comp), 'none', 0, ' fill-opacity="0.12"');
+  svgPolygon(out, [[X(0), y0]].concat(env, [[X(lamMax), y0]]), COLOR.primaryFill, 'none', 0, ' fill-opacity="0.5"');
+  lab.poly(env);
   const part = (l0, l1, f, color, width, dash = '') => {
 
     const pts = [];
@@ -2140,77 +2911,160 @@ function renderSigmaLambda(sec, col) {
     }
 
     out.push(`<polyline points="${pts.map(p => n1(p[0]) + ',' + n1(p[1])).join(' ')}" fill="none" stroke="${color}" stroke-width="${width}"${dash}/>`);
+    return pts;
   };
 
-  if (m.lamD > 0) part(0, m.lamD, () => sD, COLOR.tensDark, 2.6);
-  part(m.lamD, m.lamA, l => tetmajer(m, l), COLOR.kernel, 2.6);
-  part(m.lamA, lamMax, l => Math.PI * Math.PI * m.E / (l * l), COLOR.navy, 2.6);
+  if (m.lamD > 0) part(0, m.lamD, () => sD, COLOR.strong, 2.6);
+  part(m.lamD, m.lamA, l => tetmajer(m, l), COLOR.strong, 2.6, ' stroke-dasharray="9 4"');
+  part(m.lamA, lamMax, euler, COLOR.primary, 2.6);
 
   if (state.show.euler) {
     const lo = Math.max(1, Math.PI * Math.sqrt(m.E / (1.4 * sMax)));
     out.push(`<g clip-path="url(#plotClip)">`);
-    part(lo, m.lamA, l => Math.PI * Math.PI * m.E / (l * l), COLOR.navy, 1.3, ' stroke-dasharray="6 5"');
+    lab.poly(part(lo, m.lamA, euler, COLOR.primary, 1.4, ' stroke-dasharray="2 4"').filter(p => p[1] >= y1 - 10), 4);
     out.push('</g>');
   }
 
   // Limits λΔ and λA
-  for (const [l, name] of [[m.lamD, 'Δ'], [m.lamA, 'A']]) {
+  for (const l of [m.lamD, m.lamA]) {
     if (l <= 0) continue;
 
     svgLine(out, X(l), y0, X(l), Y(criticalStress(m, l).s), COLOR.dim, 0.8, ' stroke-dasharray="3 4"');
-    svgText(out, X(l), y0 + 20, ss('λ', name), { size: 14, cls: 'muted', anchor: 'middle' });
+    lab.line(X(l), y0, X(l), Y(criticalStress(m, l).s), 4);
   }
 
-  // Names of the curves
-  // Away from the point of the column
-  const lamE = Math.min(lamMax * 0.92, m.lamA + (col.lam > m.lamA + 0.45 * (lamMax - m.lamA) ? 0.22 : 0.62) * (lamMax - m.lamA));
-  svgText(out, X(lamE) + 8, Y(Math.PI * Math.PI * m.E / (lamE * lamE)) - 8, 'Euler', { size: 14, cls: 'navy', anchor: 'start' });
-  svgText(out, X((m.lamD + m.lamA) / 2) - 4, Y(tetmajer(m, (m.lamD + m.lamA) / 2)) + 20, 'Tetmajer', { size: 14, cls: 'kern', anchor: 'end' });
-
-  if (m.lamD > 0) svgText(out, X(m.lamD / 2), Y(sD) - 8, ss('σ', 'Δ'), { size: 14, cls: 'tens', anchor: 'middle' });
-
-  // Ranges along the axis
-  const ranges = [[0, m.lamD, 'lblShort'], [m.lamD, m.lamA, 'lblMedium'], [m.lamA, lamMax, 'lblSlender']];
-
-  for (const [a, b, key] of ranges) if (b - a > 0.06 * lamMax) svgText(out, X((a + b) / 2), y0 - 10, t(key), { size: 12, cls: 'muted', anchor: 'middle' });
-
-  // Axes
+  // Axes, their names and scales
   svgLine(out, x0, y0, x1 + 16, y0, COLOR.ink, 1.3, ' marker-end="url(#ahD)"');
   svgLine(out, x0, y0, x0, y1 - 16, COLOR.ink, 1.3, ' marker-end="url(#ahD)"');
-  svgText(out, x1 + 20, y0 + 5, 'λ', { size: 16, cls: 'bold' });
-  svgText(out, x0 - 8, y1 - 20, `σ (MPa)`, { size: 13, cls: 'muted', anchor: 'end' });
+  lab.line(x0, y0, x1 + 16, y0, 50);
+  lab.line(x0, y0, x0, y1 - 16, 50);
+  lab.place(out, [[x1 + 20, y0 + 5, 'start']], 'λ', { size: 16, cls: 'bold' });
+  lab.place(out, [[x0 - 8, y1 - 20, 'end']], `σ (MPa)`, { size: 13, cls: 'dim' });
 
   const step = niceStep(lamMax / 8);
 
   for (let l = step; l < lamMax; l += step) {
     svgLine(out, X(l), y0, X(l), y0 + 5, COLOR.ink, 1);
-    svgText(out, X(l), y0 + 36, fmt(l, 0), { size: 11, cls: 'muted', anchor: 'middle' });
+    lab.place(out, [[X(l), y0 + 36, 'middle']], fmt(l, 0), { size: 11, cls: 'dim', optional: true });
   }
 
   const sStep = niceStep(sMax / 6);
 
   for (let v = sStep; v < sMax; v += sStep) {
     svgLine(out, x0 - 5, Y(v), x0, Y(v), COLOR.ink, 1);
-    svgText(out, x0 - 8, Y(v) + 4, fmt(v, 0), { size: 11, cls: 'muted', anchor: 'end' });
+    lab.place(out, [[x0 - 8, Y(v) + 4, 'end']], fmt(v, 0), { size: 11, cls: 'dim', optional: true });
   }
 
-  // The applied stress times k: safe while it lies below the point of the column
+  // λΔ and λA under the axis, moved apart when they come close
+  if (m.lamD > 0) lab.place(out, [[X(m.lamD), y0 + 20, 'middle'], [X(m.lamD) - 2, y0 + 20, 'end'], [X(m.lamD) - 6, y0 + 20, 'end']], ss('λ', 'Δ'), { size: 14, cls: 'dim' });
+  lab.place(out, [[X(m.lamA), y0 + 20, 'middle'], [X(m.lamA) + 2, y0 + 20, 'start'], [X(m.lamA) + 6, y0 + 20, 'start']], ss('λ', 'A'), { size: 14, cls: 'dim' });
+
+  // The applied stress times k (safe while it lies below the point of the column) and the column
+  const px = X(Math.min(col.lam, lamMax)), py = Y(col.sigmaCr);
+  const yk = Y(kSigma);
+
   if (state.P > 0) {
-    svgLine(out, x0, Y(kSigma), x1, Y(kSigma), COLOR.compDark, 1.3, ' stroke-dasharray="8 4"');
+    svgLine(out, x0, yk, x1, yk, COLOR.ink, 1.3, ' stroke-dasharray="8 4"');
+    lab.line(x0, yk, x1, yk, 30);
+  }
+
+  svgLine(out, px, y0, px, py, COLOR.strong, 1, ' stroke-dasharray="4 3"');
+  out.push(`<circle cx="${n1(px)}" cy="${n1(py)}" r="6" fill="${COLOR.strong}" stroke="${COLOR.paper}" stroke-width="1.8"/>`);
+  lab.line(px, y0, px, py, 20);
+  lab.box({ x1: px - 8, x2: px + 8, y1: py - 8, y2: py + 8 });
+
+  // Labels, the most important first; each one tries its positions in order
+  const flip = px > x0 + 0.7 * (x1 - x0);
+  const around = (x, y, dx, ups, downs) => {
+
+    const c = [];
+
+    for (const d of ups) c.push([x + dx, y - d, 'start'], [x - dx, y - d, 'end']);
+
+    for (const d of downs) c.push([x + dx, y + d, 'start'], [x - dx, y + d, 'end']);
+
+    return flip ? c.map((p, i) => c[i % 2 === 0 ? i + 1 : i - 1]) : c;
+  };
+
+  lab.place(out, around(px, py, 10, [10, 26, 42], [22, 38, 54]), `${ss('σ', 'cr')} = ${fmt(col.sigmaCr, 1)} MPa`, { size: 14, cls: 'strong' });
+
+  if (state.P > 0) {
     let label = `${it2('k')}·${it2('P')}/${it2('A')}`;
     if (!LITE) label += ` = ${fmt(kSigma, 1)} MPa`;
-    // On the side away from the point of the column, so that the two labels do not meet
-    const right = X(Math.min(col.lam, lamMax)) < x0 + 0.6 * (x1 - x0);
-    svgText(out, right ? x1 - 4 : x0 + 8, Y(kSigma) - 7, label, { size: 13, cls: 'comp', anchor: right ? 'end' : 'start' });
+    // Preferably on the side away from the point of the column, above the line, else below it
+    const ends = [[x1 - 4, 'end'], [x0 + 8, 'start']];
+
+    if (px >= x0 + 0.6 * (x1 - x0)) ends.reverse();
+
+    const c = [];
+
+    for (const dy of [-7, 17]) for (const [x, a] of ends) c.push([x, yk + dy, a]);
+
+    for (const f of [0.5, 0.3, 0.7]) for (const dy of [-7, 17]) c.push([x0 + f * (x1 - x0), yk + dy, 'middle']);
+
+    lab.place(out, c, label, { size: 13, cls: 'ink' });
   }
 
-  // The column itself
-  const px = X(Math.min(col.lam, lamMax)), py = Y(col.sigmaCr);
-  svgLine(out, px, y0, px, py, COLOR.na, 1, ' stroke-dasharray="4 3"');
-  out.push(`<circle cx="${n1(px)}" cy="${n1(py)}" r="6" fill="${COLOR.na}" stroke="${COLOR.paper}" stroke-width="1.8"/>`);
-  const flip = px > x0 + 0.7 * (x1 - x0);
-  svgText(out, flip ? px - 10 : px + 10, py - 10, `${ss('σ', 'cr')} = ${fmt(col.sigmaCr, 1)} MPa`, { size: 14, cls: 'na', anchor: flip ? 'end' : 'start' });
-  if (!LITE) svgText(out, flip ? px - 6 : px + 6, y0 - 46, `λ = ${fmt(col.lam, 1)}`, { size: 13, cls: 'na', anchor: flip ? 'end' : 'start' });
+  if (!LITE) {
+    const c = [];
+
+    for (const dx of [6, 24, 48]) {
+      for (let d = 46; d < Math.max(60, y0 - py); d += 16) c.push(...around(px, y0, dx, [d], []));
+
+      c.push(...around(px, y0, dx, [30], []));
+    }
+
+    // Its value is also in the table: left out rather than on another label
+    lab.place(out, c, `λ = ${fmt(col.lam, 1)}`, { size: 13, cls: 'strong', optional: true });
+  }
+
+  // Names of the curves, at points along their branches
+  const along = (l0, l1, fracs, f, above, below) => {
+
+    const c = [];
+
+    for (const q of fracs) {
+      const l = l0 + q * (l1 - l0);
+
+      if (!(l > 0)) continue;
+
+      const x = X(l), y = Y(f(l));
+
+      for (const p of [above, below]) if (p) c.push([x + p[0], y + p[1], p[2]]);
+    }
+
+    return c;
+  };
+
+  lab.place(out, along(m.lamA, lamMax, col.lam > m.lamA + 0.45 * (lamMax - m.lamA) ? [0.22, 0.12, 0.35, 0.5, 0.62, 0.75, 0.86] : [0.62, 0.75, 0.5, 0.86, 0.35, 0.22, 0.12], euler,
+    [8, -8, 'start'], [-8, 18, 'end']), 'Euler', { size: 14, cls: 'primary', optional: true });
+  lab.place(out, along(m.lamD, m.lamA, [0.5, 0.35, 0.65, 0.2, 0.8, 0.1, 0.9], l => tetmajer(m, l), [-4, 20, 'end'], [6, -10, 'start']).concat(along(m.lamD, m.lamA, [0.5, 0.3, 0.7], l => tetmajer(m, l), [6, 22, 'start'], [-6, -10, 'end'])), 'Tetmajer', { size: 14, cls: 'strong', optional: true });
+
+  if (m.lamD > 0) {
+    lab.place(out, [[X(m.lamD / 2), Y(sD) - 8, 'middle'], [x0 + 6, Y(sD) - 8, 'start'], [X(m.lamD / 2), Y(sD) + 20, 'middle'], [x0 + 6, Y(sD) + 20, 'start'], [X(m.lamD) + 6, Y(sD) - 8, 'start']],
+      ss('σ', 'Δ'), { size: 14, cls: 'strong', optional: true });
+  }
+
+  // Ranges along the axis, each inside its own range, left out when there is no room
+  const ranges = [[0, m.lamD, 'lblShort'], [m.lamD, m.lamA, 'lblMedium'], [m.lamA, lamMax, 'lblSlender']];
+
+  for (const [a, b, key] of ranges) {
+    if (!(b - a > 0.06 * lamMax)) continue;
+
+    const text = t(key), w = labelWidth(text, 12);
+    const c = [];
+
+    for (const y of [y0 - 10, y0 - 24, y0 - 38]) {
+      for (const q of [0.5, 0.35, 0.65, 0.2, 0.8]) {
+        const x = X(a + q * (b - a));
+
+        if (x - w / 2 > X(a) + 3 && x + w / 2 < X(b) - 3) c.push([x, y, 'middle']);
+      }
+    }
+
+    lab.place(out, c, text, { size: 12, cls: 'dim', optional: true });
+  }
+
   return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img">${out.join('')}</svg>`;
 }
 
@@ -2232,6 +3086,7 @@ function renderPcrLength(sec, col) {
   const top = axisRange('pcr', 1.15 * Math.max(PcrAt(Math.max(0.05, 0.08 * Lmax)), state.k * state.P, 1e-9));
   const x0 = 120, x1 = 1080, y0 = H - 50, y1 = 26;
   const X = L => x0 + (x1 - x0) * L / Lmax, Y = P => y0 - (y0 - y1) * Math.min(P, top) / top;
+  const lab = makePlacer(W, H);
   out.push('<defs>' + arrowMarker('ahD', COLOR.dim, 10) + '</defs>');
 
   const pts = [];
@@ -2241,54 +3096,92 @@ function renderPcrLength(sec, col) {
     pts.push([X(L), Y(PcrAt(L))]);
   }
 
-  svgPolygon(out, [[X(Lmax / 300), y0]].concat(pts, [[X(Lmax), y0]]), rgb(COLOR.comp), 'none', 0, ' fill-opacity="0.12"');
-  out.push(`<polyline points="${pts.map(p => n1(p[0]) + ',' + n1(p[1])).join(' ')}" fill="none" stroke="${COLOR.navy}" stroke-width="2.4"/>`);
+  svgPolygon(out, [[X(Lmax / 300), y0]].concat(pts, [[X(Lmax), y0]]), COLOR.primaryFill, 'none', 0, ' fill-opacity="0.5"');
+  out.push(`<polyline points="${pts.map(p => n1(p[0]) + ',' + n1(p[1])).join(' ')}" fill="none" stroke="${COLOR.primary}" stroke-width="2.4"/>`);
+  lab.poly(pts);
 
   svgLine(out, x0, y0, x1 + 16, y0, COLOR.ink, 1.3, ' marker-end="url(#ahD)"');
   svgLine(out, x0, y0, x0, y1 - 10, COLOR.ink, 1.3, ' marker-end="url(#ahD)"');
-  svgText(out, x1 + 20, y0 + 5, `${it2('ℓ')} (m)`, { size: 14, cls: 'bold' });
-  svgText(out, x0 - 8, y1 - 2, `${ss(it2('P'), 'cr')} (kN)`, { size: 13, cls: 'muted', anchor: 'end' });
+  lab.line(x0, y0, x1 + 16, y0, 50);
+  lab.line(x0, y0, x0, y1 - 10, 50);
+  lab.place(out, [[x1 + 20, y0 + 5, 'start']], `${it2('ℓ')} (m)`, { size: 14, cls: 'bold' });
+  lab.place(out, [[x0 - 8, y1 - 2, 'end']], `${ss(it2('P'), 'cr')} (kN)`, { size: 13, cls: 'dim' });
 
   const step = niceStep(Lmax / 10);
 
   for (let L = step; L <= Lmax + 1e-9; L += step) {
     svgLine(out, X(L), y0, X(L), y0 + 5, COLOR.ink, 1);
-    svgText(out, X(L), y0 + 20, fmt(L, step < 1 ? 1 : 0), { size: 11, cls: 'muted', anchor: 'middle' });
+    lab.place(out, [[X(L), y0 + 20, 'middle']], fmt(L, step < 1 ? 1 : 0), { size: 11, cls: 'dim', optional: true });
   }
 
   const pStep = niceStep(top / 5);
 
   for (let P = pStep; P < top; P += pStep) {
     svgLine(out, x0 - 5, Y(P), x0, Y(P), COLOR.ink, 1);
-    svgText(out, x0 - 8, Y(P) + 4, fmt(P, 0), { size: 11, cls: 'muted', anchor: 'end' });
+    lab.place(out, [[x0 - 8, Y(P) + 4, 'end']], fmt(P, 0), { size: 11, cls: 'dim', optional: true });
   }
 
-  // Required k·P, and the longest column that carries it
+  // Required k·P, the longest column that carries it, and the current column
+  const need = state.k * state.P;
+  let lo = null;
+
   if (state.P > 0) {
-    const need = state.k * state.P;
-    svgLine(out, x0, Y(need), x1, Y(need), COLOR.compDark, 1.3, ' stroke-dasharray="8 4"');
-    svgText(out, x1 - 4, Y(need) - 7, `${it2('k')}·${it2('P')}`, { size: 13, cls: 'comp', anchor: 'end' });
+    svgLine(out, x0, Y(need), x1, Y(need), COLOR.ink, 1.3, ' stroke-dasharray="8 4"');
+    lab.line(x0, Y(need), x1, Y(need), 30);
 
     if (!LITE && PcrAt(0.01) > need) {
-      let lo = 0.01, hi = 1000;
+      let a = 0.01, b = 1000;
 
       for (let i = 0; i < 80; i++) {
-        const mid = (lo + hi) / 2;
+        const mid = (a + b) / 2;
 
-        if (PcrAt(mid) > need) lo = mid; else hi = mid;
+        if (PcrAt(mid) > need) a = mid; else b = mid;
       }
 
-      if (lo <= Lmax) {
-        svgLine(out, X(lo), Y(need), X(lo), y0, COLOR.compDark, 1, ' stroke-dasharray="3 3"');
-        svgText(out, X(lo) + 6, y0 - 8, `${ss(it2('ℓ'), 'max')} = ${fmt(lo, 2)} m`, { size: 13, cls: 'comp' });
+      if (a <= Lmax) {
+        lo = a;
+        svgLine(out, X(lo), Y(need), X(lo), y0, COLOR.ink, 1, ' stroke-dasharray="3 3"');
+        lab.line(X(lo), Y(need), X(lo), y0, 20);
       }
     }
   }
 
   const px = X(state.L), py = Y(col.Pcr);
-  svgLine(out, px, y0, px, py, COLOR.na, 1, ' stroke-dasharray="4 3"');
-  out.push(`<circle cx="${n1(px)}" cy="${n1(py)}" r="6" fill="${COLOR.na}" stroke="${COLOR.paper}" stroke-width="1.8"/>`);
-  svgText(out, px + 10, py - 10, `${ss(it2('P'), 'cr')} = ${fmt(col.Pcr, 1)} kN`, { size: 14, cls: 'na' });
+  svgLine(out, px, y0, px, py, COLOR.strong, 1, ' stroke-dasharray="4 3"');
+  out.push(`<circle cx="${n1(px)}" cy="${n1(py)}" r="6" fill="${COLOR.strong}" stroke="${COLOR.paper}" stroke-width="1.8"/>`);
+  lab.line(px, y0, px, py, 20);
+  lab.box({ x1: px - 8, x2: px + 8, y1: py - 8, y2: py + 8 });
+
+  const c = [];
+
+  for (const d of [10, 26, 42]) c.push([px + 10, py - d, 'start'], [px - 10, py - d, 'end']);
+
+  for (const d of [22, 38]) c.push([px + 10, py + d, 'start'], [px - 10, py + d, 'end']);
+
+  lab.place(out, c, `${ss(it2('P'), 'cr')} = ${fmt(col.Pcr, 1)} kN`, { size: 14, cls: 'strong' });
+
+  if (state.P > 0) {
+    const yn = Y(need), k = [];
+
+    for (const dy of [-7, 17]) k.push([x1 - 4, yn + dy, 'end'], [x0 + 8, yn + dy, 'start']);
+
+    for (const f of [0.5, 0.75, 0.25]) for (const dy of [-7, 17]) k.push([x0 + f * (x1 - x0), yn + dy, 'middle']);
+
+    lab.place(out, k, `${it2('k')}·${it2('P')}`, { size: 13, cls: 'ink' });
+  }
+
+  if (lo !== null) {
+    const c2 = [];
+
+    for (const dx of [6, 30, 70]) {
+      for (let d = 8; d < Math.max(24, y0 - Y(need)); d += 14) c2.push([X(lo) + dx, y0 - d, 'start'], [X(lo) - dx, y0 - d, 'end']);
+    }
+
+    for (const dy of [-7, 17, -21, 31]) c2.push([X(lo) + 6, Y(need) + dy, 'start'], [X(lo) - 6, Y(need) + dy, 'end']);
+
+    lab.place(out, c2, `${ss(it2('ℓ'), 'max')} = ${fmt(lo, 2)} m`, { size: 13, cls: 'ink' });
+  }
+
   return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${out.join('')}</svg>`;
 }
 
@@ -2474,8 +3367,8 @@ if (typeof document !== 'undefined') {
     }
 
     const ends = { pin: 'M8 31 L12 28 L16 31 Z', fixed: 'M5 28.5 L19 28.5', pinGuide: '', fixedGuide: 'M8 4 L16 4', free: '' };
-    const top = sup.top === 'free' ? '' : `<circle cx="${n1(pts[24][0])}" cy="4" r="1.6" fill="${COLOR.navy}"/>`;
-    return `<svg viewBox="0 0 40 32"><path d="${ends[sup.bottom]}" fill="none" stroke="${COLOR.ink}" stroke-width="1.6"/><polyline points="${pts.map(p => n1(p[0]) + ',' + n1(p[1])).join(' ')}" fill="none" stroke="${COLOR.navy}" stroke-width="2"/>${ff ? '' : top}${sup.top === 'fixedGuide' ? `<path d="${ends.fixedGuide}" stroke="${COLOR.ink}" stroke-width="1.6"/>` : ''}</svg>`;
+    const top = sup.top === 'free' ? '' : `<circle cx="${n1(pts[24][0])}" cy="4" r="1.6" fill="${COLOR.primary}"/>`;
+    return `<svg viewBox="0 0 40 32"><path d="${ends[sup.bottom]}" fill="none" stroke="${COLOR.ink}" stroke-width="1.6"/><polyline points="${pts.map(p => n1(p[0]) + ',' + n1(p[1])).join(' ')}" fill="none" stroke="${COLOR.primary}" stroke-width="2"/>${ff ? '' : top}${sup.top === 'fixedGuide' ? `<path d="${ends.fixedGuide}" stroke="${COLOR.ink}" stroke-width="1.6"/>` : ''}</svg>`;
   };
 
   const buildSupportButtons = () => {
@@ -2617,7 +3510,7 @@ if (typeof document !== 'undefined') {
     const s = Math.min(36 / (bb.zmax - bb.zmin), 28 / (bb.ymax - bb.ymin));
     const X = z => 20 + s * (z - (bb.zmin + bb.zmax) / 2);
     const Y = y => 16 + s * (y - (bb.ymin + bb.ymax) / 2);
-    return `<svg viewBox="0 0 40 32"><path d="${sectionPath(sec, X, Y)}" fill="${COLOR.icon}" fill-rule="evenodd" stroke="${COLOR.navy}" stroke-width="1"/></svg>`;
+    return `<svg viewBox="0 0 40 32"><path d="${sectionPath(sec, X, Y)}" fill="${COLOR.icon}" fill-rule="evenodd" stroke="${COLOR.primary}" stroke-width="1"/></svg>`;
   };
 
   const buildShapeButtons = () => {
@@ -2693,7 +3586,7 @@ if (typeof document !== 'undefined') {
 
     state.theme = btn.dataset.theme;
 
-    try { localStorage.setItem('columnBuckling.theme', state.theme); } catch (e) { /* storage unavailable */ }
+    try { localStorage.setItem('structuralPlayground.theme', state.theme); } catch (e) { /* storage unavailable */ }
 
     applyTheme();
     buildSupportButtons();
@@ -2704,7 +3597,7 @@ if (typeof document !== 'undefined') {
   // Language
   const applyLanguage = () => {
 
-    document.documentElement.lang = state.lang;
+    document.documentElement.lang = HTML_LANG[state.lang] || state.lang;
     document.querySelectorAll('[data-i18n]').forEach(node => { node.innerHTML = t(node.dataset.i18n); });
     document.title = t('title');
     el.langButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.lang === state.lang));
@@ -2724,7 +3617,7 @@ if (typeof document !== 'undefined') {
 
     state.lang = lang;
 
-    try { localStorage.setItem('columnBuckling.lang', lang); } catch (e) { /* storage unavailable */ }
+    try { localStorage.setItem('structuralPlayground.lang', lang); } catch (e) { /* storage unavailable */ }
 
     applyLanguage();
     update();
@@ -2733,11 +3626,11 @@ if (typeof document !== 'undefined') {
   el.langButtons.forEach(btn => btn.addEventListener('click', () => setLanguage(btn.dataset.lang)));
 
   try {
-    const saved = localStorage.getItem('columnBuckling.lang');
+    const saved = localStorage.getItem('structuralPlayground.lang');
 
     if (LANGS.includes(saved)) state.lang = saved;
 
-    const savedTheme = localStorage.getItem('columnBuckling.theme');
+    const savedTheme = localStorage.getItem('structuralPlayground.theme');
 
     if (isTheme(savedTheme)) state.theme = savedTheme;
   } catch (e) {
@@ -2772,6 +3665,15 @@ if (typeof document !== 'undefined') {
   syncControls();
   update();
 }
+
+// Suite-wide : a language or theme chosen in another open Structural Playground app is applied here too
+window.addEventListener('storage', event => {
+  if (!event.newValue) return;
+  const selector = event.key === 'structuralPlayground.lang' ? '.lang-switch [data-lang="' + event.newValue + '"]'
+    : event.key === 'structuralPlayground.theme' ? '#themeButtons [data-theme="' + event.newValue + '"]' : null;
+  const button = selector && document.querySelector(selector);
+  if (button && !button.classList.contains('active')) button.click();
+});
 </script>
 </body>
 </html>

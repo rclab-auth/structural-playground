@@ -1,45 +1,46 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="v1.1 (29/11/2026)">
+<meta name="version" content="v1.2 (29/11/2026)">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Διάτμηση</title>
 <style>
   :root {
-    --page: #f3f6f9;
+    --page: #f4f6f9;
     --panel: #ffffff;
-    --ink: #1d2733;
-    --muted: #5f6b78;
-    --navy: #084168;
-    --sky: #009bd9;
-    --line: #d8e1e9;
-    --comp: #2a78d6;
-    --tens: #eb6834;
+    --ink: #1f2933;
+    --muted: #66727f;
+    --head: #1f3f5f;
+    --navy: #2f5d8a;
+    --sky: #7fa6cc;
+    --line: #d5dde6;
+    --comp: #2f5d8a;
+    --tens: #d40000;
     --kernel: #8a6500;
-    --na: #7b2d8e;
+    --na: #1f3f5f;
     --ok: #2e7d32;
     --amber: #b26a00;
     --header: #ffffff;
     --on-accent: #ffffff;
     --btn: #ffffff;
-    --btn-border: #c9d5df;
+    --btn-border: #b9c4d0;
     --input-bg: #ffffff;
-    --input-border: #b9c7d3;
-    --hover: #e8f1f8;
+    --input-border: #b9c4d0;
+    --hover: #e8eef4;
     --bad-bg: #fff7e8;
-    --info-bg: #eaf2f8;
+    --info-bg: #eaeff4;
     --comp-bg: #eaf1fb;
     --mixed-bg: #fdf0e9;
     --edge-bg: #fbf5e3;
     --warn-bg: #fff4e0;
     --warn-ink: #6b4000;
     --readout-bg: rgba(255, 255, 255, 0.92);
-    --comp-ink: #1c5cab;
-    --tens-ink: #b4501f;
+    --comp-ink: #2f5d8a;
+    --tens-ink: #b00000;
     --zero-ink: #6b6f75;
     --dd-ink: #33383e;
-    --load-ink: #6d4c00;
+    --load-ink: #1f2933;
     --halo: #ffffff;
     --logo-bg: transparent;
   }
@@ -54,10 +55,14 @@
     font-size: 15px;
   }
 
+  /* Header grid: logo over both rows | title over author line | dots + flags over version line,
+     so that the version line shares the baseline of the author line */
   header {
-    display: flex;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    column-gap: 16px;
     align-items: center;
-    gap: 16px;
     padding: 10px 18px 10px 14px;
     background: var(--header);
     border-bottom: 3px solid var(--navy);
@@ -67,12 +72,15 @@
 
   header .logo { width: 72px; height: 72px; flex-shrink: 0; background: var(--logo-bg); border-radius: 50%; }
 
-  header .titles { flex: 1; min-width: 0; }
+  header .logo { grid-column: 1; grid-row: 1 / 3; }
+  header .titles { display: contents; }
+  header h1 { grid-column: 2; grid-row: 1; align-self: end; min-width: 0; white-space: nowrap; }
+  header .course { grid-column: 2; grid-row: 2; align-self: baseline; min-width: 0; }
 
   header h1 {
     margin: 0;
     font-size: 24px;
-    color: var(--navy);
+    color: var(--head);
     font-weight: 700;
     letter-spacing: 0.1px;
   }
@@ -102,7 +110,9 @@
 
   .lang-switch button.active { background: var(--navy); color: var(--on-accent); }
 
-  .top-right { display: flex; align-items: center; gap: 12px; flex-shrink: 0; align-self: flex-start; margin-top: 4px; }
+  .top-right { display: contents; }
+  .top-controls { grid-column: 3; grid-row: 1; justify-self: end; align-self: end; display: flex; align-items: center; gap: 12px; }
+  header .build-version { grid-column: 3; grid-row: 2; justify-self: end; align-self: baseline; }
   .top-right .lang-switch { margin-top: 0; }
 
   .theme-switch { display: flex; gap: 8px; }
@@ -112,17 +122,26 @@
     height: 20px;
     padding: 0;
     border-radius: 50%;
-    border: 2px solid var(--btn-border);
+    border: 2px solid #000000;
     cursor: pointer;
   }
 
-  .theme-switch button.active { border-color: var(--panel); outline: 2px solid var(--ink); }
+  .theme-switch button.active { border-color: #ffffff; outline: 2px solid #000000; outline-offset: 0; }
 
   .app {
     display: grid;
     grid-template-columns: 318px minmax(0, 1fr);
     gap: 14px;
     padding: 12px 18px;
+  }
+
+  .side { align-self: start; min-width: 0; }
+
+  .assumptions {
+    padding: 8px 4px 0 4px;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--muted);
   }
 
   .controls {
@@ -135,7 +154,7 @@
 
   .controls h2 {
     font-size: 15px;
-    color: var(--navy);
+    color: var(--head);
     margin: 14px 0 6px 0;
     padding-bottom: 3px;
     border-bottom: 1px solid var(--line);
@@ -297,7 +316,7 @@
     padding: 0 4px;
   }
 
-  .panel-head .cap { font-weight: 700; color: var(--navy); font-size: 15.5px; }
+  .panel-head .cap { font-weight: 700; color: var(--head); font-size: 15.5px; }
   .panel-head .cap-hint { font-weight: 400; color: var(--muted); font-size: 13px; margin-left: 6px; }
 
   .panel svg { display: block; width: 100%; height: auto; touch-action: none; user-select: none; }
@@ -341,7 +360,7 @@
     padding: 6px 10px 8px 10px;
   }
 
-  .card h3 { margin: 0 0 4px 0; font-size: 14px; color: var(--navy); }
+  .card h3 { margin: 0 0 4px 0; font-size: 14px; color: var(--head); }
 
   .card table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
   .card td { padding: 1px 0; font-size: 14px; vertical-align: baseline; }
@@ -361,11 +380,6 @@
   .pos-edge { color: var(--kernel); font-weight: 600; }
   .pos-out { color: var(--tens-ink); font-weight: 600; }
 
-  footer {
-    padding: 4px 18px 14px 18px;
-    font-size: 13px;
-    color: var(--muted);
-  }
 
 
   svg text { font-family: system-ui, "Segoe UI", Roboto, Arial, sans-serif; }
@@ -378,8 +392,8 @@
     stroke-linejoin: round;
   }
 
-  svg .lbl.na { fill: var(--na); font-weight: 600; }
-  svg .lbl.kern { fill: var(--kernel); font-weight: 600; }
+  svg .lbl.na { fill: var(--head); font-weight: 600; }
+  svg .lbl.kern { fill: var(--head); font-weight: 600; }
   svg .lbl.comp { fill: var(--comp-ink); font-weight: 600; }
   svg .lbl.tens { fill: var(--tens-ink); font-weight: 600; }
   svg .lbl.navy { fill: var(--navy); font-weight: 600; }
@@ -395,9 +409,13 @@
   @media (max-width: 980px) {
     .app { grid-template-columns: minmax(0, 1fr); }
     .card.wide { grid-column: auto; }
+    header { grid-template-columns: auto minmax(0, 1fr); row-gap: 6px; }
+    header h1 { white-space: normal; }
+    .top-controls { grid-column: 1 / -1; grid-row: 3; justify-self: start; flex-wrap: wrap; }
+    header .build-version { grid-column: 1 / -1; grid-row: 4; justify-self: start; text-align: left; white-space: normal; }
   }
 
-  svg .lbl.shear { fill: var(--shear-ink, #0e6e5d); font-weight: 600; }
+  svg .lbl.shear { fill: var(--navy); font-weight: 600; }   /* primary line of the theme */
   .views { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 
   @media (max-width: 1280px) {
@@ -409,11 +427,29 @@
   .lang-switch button svg { display: block; width: 24px; height: 16px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25); }
   .lang-switch button:not(.active) svg { opacity: 0.5; filter: saturate(0.55); }
   .lang-switch button:hover svg { opacity: 1; filter: none; }
-  .build-version { text-align: left; font-size: 12px; color: var(--muted); margin-top: 6px; }
-  .build-stamp { font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .build-disclaimer { display: none; }
-  html[lang="en"] .build-disclaimer[lang="en"], html[lang="el"] .build-disclaimer[lang="el"], html[lang="fr"] .build-disclaimer[lang="fr"],
-  html[lang="de"] .build-disclaimer[lang="de"], html[lang="es"] .build-disclaimer[lang="es"] { display: inline; }
+  .build-version { text-align: right; font-size: 12px; line-height: 1.35; color: var(--muted); white-space: nowrap; }
+  .build-stamp { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  /* Structural Playground suite : header, flags and hints identical in every app (keep in sync across files) */
+  header { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto auto; column-gap: 16px; row-gap: 0; align-items: center; padding: 10px 18px 8px 14px; background: transparent; border-bottom: 2px solid var(--head); box-shadow: none; margin-bottom: 0; }
+  header .logo { grid-column: 1; grid-row: 1 / 3; width: 72px; height: 72px; }
+  header .titles { display: contents; }
+  header h1 { grid-column: 2; grid-row: 1; align-self: end; min-width: 0; white-space: nowrap; margin: 0; font-size: 24px; font-weight: 700; letter-spacing: normal; color: var(--head); }
+  header .subtitle, header .course { grid-column: 2; grid-row: 2; align-self: baseline; min-width: 0; margin: 2px 0 0 0; font-size: 13px; font-weight: 400; color: var(--muted); }
+  header .top-right { display: contents; }
+  header .top-controls { grid-column: 3; grid-row: 1; justify-self: end; align-self: center; display: flex; align-items: center; gap: 12px; margin: 0; }
+  header .build-version { grid-column: 3; grid-row: 2; justify-self: end; align-self: baseline; text-align: right; font-size: 12px; line-height: 1.35; color: var(--muted); white-space: nowrap; margin: 0; }
+  .build-stamp { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .lang-switch { display: flex; gap: 2px; padding: 1px; border-radius: 6px; overflow: hidden; flex-shrink: 0; margin: 0; }
+  .lang-switch button { border: 0; background: transparent; padding: 3px; border-radius: 4px; line-height: 0; cursor: pointer; }
+  .lang-switch button svg { display: block; width: 24px; height: 16px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25); }
+  .lang-switch button:not(.active) svg { opacity: 0.5; filter: saturate(0.55); }
+  .lang-switch button:hover svg { opacity: 1; filter: none; }
+  @media (max-width: 1100px) {
+    header h1 { white-space: normal; }
+    header .top-controls { grid-column: 1 / -1; grid-row: 3; justify-self: end; flex-wrap: wrap; justify-content: flex-end; margin-top: 8px; }
+    header .build-version { grid-column: 1 / -1; grid-row: 4; white-space: normal; margin-top: 4px; }
+  }
+  .ctl-hint { margin-top: 6px; }
 </style>
 </head>
 <body>
@@ -425,23 +461,33 @@
     <div class="course" data-i18n="course"></div>
   </div>
   <div class="top-right">
-    <div class="theme-switch" id="themeButtons">
-      <button type="button" data-theme="navy" style="background: linear-gradient(135deg, #ffffff 50%, #084168 50%)"></button>
-      <button type="button" data-theme="brick" style="background: #9c3b26"></button>
-      <button type="button" data-theme="dark" style="background: #1f2227"></button>
-      <button type="button" data-theme="blueprint" style="background: #0f2a44"></button>
+    <div class="top-controls">
+      <div class="theme-switch" id="themeButtons">
+        <button type="button" data-theme="slate" style="background: #2f5d8a"></button>
+        <button type="button" data-theme="brick" style="background: #9c3b26"></button>
+        <button type="button" data-theme="dark" style="background: #1f2227"></button>
+        <button type="button" data-theme="blueprint" style="background: #0f2a44"></button>
+      </div>
+      <div class="lang-switch">
+        <button type="button" data-lang="en" title="English (UK)" aria-label="English (UK)"><svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><clipPath id="flagUkClip"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#flagUkClip)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg></button>
+        <button type="button" data-lang="us" title="English (US)" aria-label="English (US)"><svg viewBox="0 0 7410 3900" preserveAspectRatio="none" aria-hidden="true"><rect width="7410" height="3900" fill="#B22234"/><path d="M0,450H7410M0,1050H7410M0,1650H7410M0,2250H7410M0,2850H7410M0,3450H7410" stroke="#fff" stroke-width="300"/><rect width="2964" height="2100" fill="#3C3B6E"/></svg></button>
+        <button type="button" data-lang="el" title="Ελληνικά" aria-label="Ελληνικά"><svg viewBox="0 0 27 18" preserveAspectRatio="none" aria-hidden="true"><rect width="27" height="18" fill="#0D5EAF"/><path d="M0 3h27M0 7h27M0 11h27M0 15h27" stroke="#fff" stroke-width="2"/><rect width="10" height="10" fill="#0D5EAF"/><path d="M0 5h10M5 0v10" stroke="#fff" stroke-width="2"/></svg></button>
+        <button type="button" data-lang="fr" title="Français" aria-label="Français"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="1" height="2" fill="#0055A4"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#EF4135"/></svg></button>
+        <button type="button" data-lang="de" title="Deutsch" aria-label="Deutsch"><svg viewBox="0 0 5 3" preserveAspectRatio="none" aria-hidden="true"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#DD0000"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg></button>
+        <button type="button" data-lang="es" title="Español" aria-label="Español"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="3" height="2" fill="#AA151B"/><rect y="0.5" width="3" height="1" fill="#F1BF00"/></svg></button>
+        <button type="button" data-lang="it" title="Italiano" aria-label="Italiano"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#CE2B37"/></svg></button>
+        <button type="button" data-lang="ru" title="Русский" aria-label="Русский"><svg viewBox="0 0 9 6" preserveAspectRatio="none" aria-hidden="true"><rect width="9" height="2" fill="#fff"/><rect y="2" width="9" height="2" fill="#0039A6"/><rect y="4" width="9" height="2" fill="#D52B1E"/></svg></button>
+        <button type="button" data-lang="zh" title="简体中文" aria-label="简体中文"><svg viewBox="0 0 30 20" preserveAspectRatio="none" aria-hidden="true"><defs><path id="flagCnStar" d="M0,-1 L0.588,0.809 L-0.951,-0.309 L0.951,-0.309 L-0.588,0.809 Z" fill="#FFDE00"/></defs><rect width="30" height="20" fill="#EE1C25"/><use href="#flagCnStar" transform="translate(5,5) scale(3)"/><use href="#flagCnStar" transform="translate(10,2) rotate(23.036)"/><use href="#flagCnStar" transform="translate(12,4) rotate(45.87)"/><use href="#flagCnStar" transform="translate(12,7) rotate(69.945)"/><use href="#flagCnStar" transform="translate(10,9) rotate(20.66)"/></svg></button>
+        <button type="button" data-lang="ko" title="한국어" aria-label="한국어"><svg viewBox="0 0 36 24" preserveAspectRatio="none" aria-hidden="true"><rect width="36" height="24" fill="#fff"/><g transform="translate(18 12) rotate(33.69)"><circle r="6" fill="#0047A0"/><path d="M-6,0A6,6 0 0 1 6,0A3,3 0 0 1 0,0A3,3 0 0 0 -6,0Z" fill="#CD2E3A"/><g fill="#000"><rect x="-12" y="-3" width="1" height="6"/><rect x="-10.5" y="-3" width="1" height="6"/><rect x="-9" y="-3" width="1" height="6"/><rect x="8" y="-3" width="1" height="6"/><rect x="9.5" y="-3" width="1" height="6"/><rect x="11" y="-3" width="1" height="6"/></g></g><g transform="translate(18 12) rotate(-33.69)" fill="#000"><rect x="-12" y="-3" width="1" height="6"/><rect x="-10.5" y="-3" width="1" height="6"/><rect x="-9" y="-3" width="1" height="6"/><rect x="8" y="-3" width="1" height="6"/><rect x="9.5" y="-3" width="1" height="6"/><rect x="11" y="-3" width="1" height="6"/></g></svg></button>
+        <button type="button" data-lang="ja" title="日本語" aria-label="日本語"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="3" height="2" fill="#fff"/><circle cx="1.5" cy="1" r="0.6" fill="#BC002D"/></svg></button>
+      </div>
     </div>
-    <div class="lang-switch">
-      <button type="button" data-lang="en" title="English" aria-label="English"><svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><clipPath id="flagUkClip"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#flagUkClip)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg></button>
-      <button type="button" data-lang="el" title="Ελληνικά" aria-label="Ελληνικά"><svg viewBox="0 0 27 18" preserveAspectRatio="none" aria-hidden="true"><rect width="27" height="18" fill="#0D5EAF"/><path d="M0 3h27M0 7h27M0 11h27M0 15h27" stroke="#fff" stroke-width="2"/><rect width="10" height="10" fill="#0D5EAF"/><path d="M0 5h10M5 0v10" stroke="#fff" stroke-width="2"/></svg></button>
-      <button type="button" data-lang="fr" title="Français" aria-label="Français"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="1" height="2" fill="#0055A4"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#EF4135"/></svg></button>
-      <button type="button" data-lang="de" title="Deutsch" aria-label="Deutsch"><svg viewBox="0 0 5 3" preserveAspectRatio="none" aria-hidden="true"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#DD0000"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg></button>
-      <button type="button" data-lang="es" title="Español" aria-label="Español"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="3" height="2" fill="#AA151B"/><rect y="0.5" width="3" height="1" fill="#F1BF00"/></svg></button>
-    </div>
+    <div class="build-version"><span class="build-stamp">v1.2 (29/11/2026)</span> · <span data-i18n="disclaimer"></span></div>
   </div>
 </header>
 
 <div class="app">
+  <div class="side">
   <aside class="controls">
     <h2 data-i18n="grpSection"></h2>
     <div class="shape-grid" id="shapeButtons"></div>
@@ -485,6 +531,8 @@
     <div class="toggles" id="toggles"></div>
 
   </aside>
+  <div class="assumptions" data-i18n="footer"></div>
+  </div>
 
   <main class="main">
     <div class="status-bar" id="statusBar"></div>
@@ -513,17 +561,6 @@
   </main>
 </div>
 
-<footer>
-  <div data-i18n="footer"></div>
-  <div class="build-version">
-    <span class="build-stamp">v1.1 (29/11/2026) ·</span>
-    <span class="build-disclaimer" lang="en">This application is a teaching aid and must not be used for the design or assessment of real structures.</span>
-    <span class="build-disclaimer" lang="el">Η παρούσα εφαρμογή αποτελεί εκπαιδευτικό εργαλείο και δεν πρέπει να χρησιμοποιείται για την εκπόνηση μελετών ή τον έλεγχο πραγματικών κατασκευών.</span>
-    <span class="build-disclaimer" lang="fr">La présente application est un outil pédagogique et ne doit pas être utilisée pour le dimensionnement ou la vérification d’ouvrages réels.</span>
-    <span class="build-disclaimer" lang="de">Diese Anwendung ist ein Lehrmittel und darf nicht für die Bemessung oder Überprüfung realer Tragwerke verwendet werden.</span>
-    <span class="build-disclaimer" lang="es">La presente aplicación es una herramienta didáctica y no debe utilizarse para el cálculo o la comprobación de estructuras reales.</span>
-  </div>
-</footer>
 
 <script>
 'use strict';
@@ -542,108 +579,9 @@ const LITE = false;
 // =====================================================================
 
 const I18N = {
-  el: {
-    title: 'Διάτμηση: κατανομή των διατμητικών τάσεων στη διατομή',
-    theme_navy: 'Λευκό και μπλε (προεπιλογή)',
-    theme_brick: 'Κεραμιδί',
-    theme_dark: 'Σκούρο',
-    theme_blueprint: 'Μπλε σχεδίου (blueprint)',
-    course: 'Αριστοτέλης Ε. Χαραλαμπάκης · Τμήμα Πολιτικών Μηχανικών, Πανεπιστήμιο Δυτικής Αττικής',
-    grpSection: 'Διατομή',
-    grpLoad: 'Τέμνουσα δύναμη',
-    grpCut: 'Τομή',
-    grpShow: 'Εμφάνιση',
-    shape_rect: 'Ορθογωνική',
-    shape_I: 'Διπλό ταυ',
-    shape_T: 'Ταυ',
-    shape_U: 'Π (U)',
-    shape_L: 'Γωνιακό (L)',
-    shape_Z: 'Ζ',
-    shape_Uu: 'Σκάφη (⊔)',
-    shape_box: 'Κοιλοδοκός',
-    shape_circle: 'Κυκλική',
-    shape_ring: 'Δακτύλιος',
-    par_bf: 'Πρόβολος πέλματος <i>b</i>',
-    par_b: 'Πλάτος <i>b</i>',
-    par_h: 'Ύψος <i>h</i>',
-    par_tf: 'Πάχος πέλματος <i>t</i><sub>f</sub>',
-    par_tw: 'Πάχος κορμού <i>t</i><sub>w</sub>',
-    par_t: 'Πάχος <i>t</i>',
-    par_D: 'Διάμετρος <i>D</i>',
-    vyLabel: 'Τέμνουσα <i>V</i><sub>y</sub>',
-    vzLabel: 'Τέμνουσα <i>V</i><sub>z</sub>',
-    vHint: 'Θετικές κατά +<i>y</i> (προς τα κάτω) και κατά +<i>z</i> (προς τα δεξιά). Η κλίμακα των σχεδίων μένει σταθερή όταν αλλάζει μόνο το μέγεθος της τέμνουσας: οι τάσεις μεγαλώνουν αναλογικά.',
-    cutH: 'Οριζόντια (τ<sub>xy</sub>)',
-    cutV: 'Κατακόρυφη (τ<sub>xz</sub>)',
-    cutLabelH: 'Θέση <i>y</i> της τομής',
-    cutLabelV: 'Θέση <i>z</i> της τομής',
-    cutHint: 'Η τομή είναι κάθετη στην τάση που ζητάμε: η οριζόντια δίνει την τ<sub>xy</sub>, η κατακόρυφη την τ<sub>xz</sub>. Μετρά από το <i>C</i>. Κάντε κλικ ή σύρετε στη διατομή για να τη μετακινήσετε.',
-    btnFit: 'Προσαρμογή κλίμακας',
-    tg_map: 'Χρωματισμός |τ|',
-    tg_arrows: 'Βέλη των τ',
-    tg_cut: 'Τομή',
-    capSection: 'Διατομή, διατμητικές τάσεις και τομή',
-    capTauY: 'Διάγραμμα τ<sub>xy</sub>(y), με οριζόντιες τομές',
-    capTauZ: 'Διάγραμμα τ<sub>xz</sub>(z), με κατακόρυφες τομές',
-    lblZeroTauZ: 'σε όλες τις κατακόρυφες τομές',
-    lblRowTop: 'πάνω',
-    lblRowBottom: 'κάτω',
-    lblNoStress: 'V = 0: δεν υπάρχουν διατμητικές τάσεις',
-    lblOutside: 'εκτός διατομής',
-    lblAbove: 'πάνω',
-    lblBelow: 'κάτω',
-    lblLeft: 'αριστερά',
-    lblRight: 'δεξιά',
-    msgNone: '<i>V</i> = 0: δεν υπάρχουν διατμητικές τάσεις.',
-    msgInfo: 'Η τ<sub>xy</sub> προκύπτει από οριζόντιες τομές και η τ<sub>xz</sub> από κατακόρυφες, ως η μέση τιμή στο πλάτος της τομής. Τα βέλη δείχνουν τη ροή των διατμητικών τάσεων.',
-    msgNoSym: 'Η τέμνουσα δεν δρα σε άξονα συμμετρίας της διατομής: οι τάσεις αντιστοιχούν σε τέμνουσα που διέρχεται από το κέντρο διάτμησης, χωρίς στρέψη.',
-    msgNonPrincipal: 'Οι άξονες <i>y</i>, <i>z</i> δεν είναι κύριοι (<i>I</i><sub>yz</sub> ≠ 0): χρησιμοποιείται η γενική σχέση, με τις στατικές ροπές <i>S</i><sub>z</sub> και <i>S</i><sub>y</sub> του αποκοπτόμενου τμήματος.',
-    msgAverage: 'Σε ορισμένες τομές της κλειστής διατομής φαίνεται η μέση τιμή στα τοιχώματα: η κατανομή τους δεν προκύπτει μόνο από την ισορροπία.',
-    msgClamped: 'Η τιμή περιορίστηκε στο επιτρεπτό όριο.',
-    grpProps: 'Χαρακτηριστικά διατομής',
-    grpLoadC: 'Τέμνουσα',
-    grpStress: 'Ακραίες διατμητικές τάσεις',
-    grpCutRes: 'Στην τομή',
-    grpFormula: 'Σχέση των διατμητικών τάσεων',
-    nmA: 'εμβαδόν',
-    nmYc: 'κέντρο βάρους από την άνω ίνα',
-    nmZc: 'κέντρο βάρους από την αριστερή ίνα',
-    nmIz: 'ροπή αδράνειας ως προς τον άξονα z',
-    nmIy: 'ροπή αδράνειας ως προς τον άξονα y',
-    nmIyz: 'γινόμενο αδράνειας',
-    nmVy: 'τέμνουσα κατά y (θετική προς τα κάτω)',
-    nmVz: 'τέμνουσα κατά z (θετική προς τα δεξιά)',
-    nmTave: 'μέση διατμητική τάση',
-    nmTxyMax: 'μέγιστη τ_xy, από οριζόντιες τομές',
-    nmTxzMax: 'μέγιστη τ_xz, από κατακόρυφες τομές',
-    nmTxzBeta: 'τ_xz του πέλματος στον άξονα του κορμού (θεωρία λεπτότοιχων διατομών)',
-    nmTxyBeta: 'τ_xy του κορμού στον άξονα του πέλματος (θεωρία λεπτότοιχων διατομών)',
-    nmTauMax: 'μέγιστη συνισταμένη τ = √(τ_xy² + τ_xz²)',
-    nmAt: 'σημείο (y, z)',
-    nmAtY: 'στάθμη y',
-    nmAtZ: 'θέση z',
-    nmCutY: 'θέση της οριζόντιας τομής, από το C',
-    nmCutZ: 'θέση της κατακόρυφης τομής, από το C',
-    nmWidth: 'πλάτος της διατομής στην τομή (όλα τα τοιχώματα)',
-    nmHeight: 'ύψος της διατομής στην τομή (όλα τα τοιχώματα)',
-    nmPartA: 'εμβαδόν του αποκοπτόμενου τμήματος (κάτω ή δεξιά)',
-    nmSz: 'στατική ροπή του αποκοπτόμενου τμήματος ως προς τον άξονα z',
-    nmSy: 'στατική ροπή του αποκοπτόμενου τμήματος ως προς τον άξονα y',
-    how_exact: 'από την ισορροπία του τμήματος που αποκόπτει η τομή',
-    how_sym: 'ίδια σε όλα τα τοιχώματα της τομής, λόγω συμμετρίας',
-    how_strip: 'από τη συμμετρία: η τάση μηδενίζεται στον άξονα συμμετρίας',
-    how_average: 'μέση τιμή στα τοιχώματα (κλειστή διατομή)',
-    fmlPrincipal: 'Κύριοι άξονες:',
-    fmlGeneral: 'Γενική σχέση:',
-    fmlNumeric: 'Στην τομή:',
-    fmlUnits: '(V σε kN, S σε cm³, b σε cm, I σε cm⁴)',
-    fmlCuts: 'Τομές:',
-    fmlCutsText: 'κάθε φορά κάθετες στην τάση που ζητάμε, οριζόντιες για την τ<sub>xy</sub> και κατακόρυφες για την τ<sub>xz</sub>. Όταν το αποκοπτόμενο τμήμα συνδέεται με πολλά τοιχώματα της τομής (κλειστές διατομές), η τάση κάθε τοιχώματος προκύπτει από τη συμμετρία.',
-    footer: 'Παραδοχές: γραμμικά ελαστικό υλικό, επίπεδες διατομές, ο τύπος της διάτμησης ισχύει και όταν η τέμνουσα μεταβάλλεται κατά μήκος της δοκού. Η τάση είναι η μέση τιμή κατά μήκος κάθε τομής: τ<sub>xy</sub> = V<sub>y</sub>S<sub>z</sub><sup>u</sup>/(b<sub>z</sub>I<sub>z</sub>) με οριζόντιες τομές, τ<sub>xz</sub> = V<sub>z</sub>S<sub>y</sub><sup>r</sup>/(h<sub>y</sub>I<sub>y</sub>) με κατακόρυφες (u: το κάτω, r: το δεξί τμήμα). Άξονες: y προς τα κάτω, z προς τα δεξιά, με αρχή το κέντρο βάρους C· τάσεις θετικές κατά +y και +z. Στα πέλματα η τ<sub>xz</sub> συνεχίζεται διακεκομμένη ως τον άξονα του κορμού (θεωρία λεπτότοιχων διατομών). Η τέμνουσα θεωρείται ότι διέρχεται από το κέντρο διάτμησης. Μονάδες: cm, kN, MPa (1 kN/cm² = 10 MPa).'
-  },
   en: {
     title: 'Shear: distribution of the shear stresses in the section',
-    theme_navy: 'White and navy (default)',
+    theme_slate: 'Slate',
     theme_brick: 'Brick',
     theme_dark: 'Dark',
     theme_blueprint: 'Blueprint',
@@ -738,11 +676,212 @@ const I18N = {
     fmlUnits: '(V in kN, S in cm³, b in cm, I in cm⁴)',
     fmlCuts: 'Cuts:',
     fmlCutsText: 'always normal to the stress we want, horizontal for τ<sub>xy</sub> and vertical for τ<sub>xz</sub>. When the part cut off is joined to several walls of the cut (closed sections), the stress of each wall follows from symmetry.',
-    footer: 'Assumptions: linear elastic material, plane sections, the shear formula also holds when the shear force varies along the beam. The stress is the mean value along each cut: τ<sub>xy</sub> = V<sub>y</sub>S<sub>z</sub><sup>u</sup>/(b<sub>z</sub>I<sub>z</sub>) with horizontal cuts, τ<sub>xz</sub> = V<sub>z</sub>S<sub>y</sub><sup>r</sup>/(h<sub>y</sub>I<sub>y</sub>) with vertical ones (u: the lower, r: the right part). Axes: y downwards, z to the right, origin at the centroid C; stresses positive along +y and +z. In the flanges, τ<sub>xz</sub> continues dashed up to the web axis (thin-walled theory). The shear force is taken through the shear centre. Units: cm, kN, MPa (1 kN/cm² = 10 MPa).'
+    footer: '<b>Assumptions</b><br>Linear elastic material, plane sections<br>The shear formula also holds when the shear force varies along the beam<br>The stress is the mean value along each cut:<br>τ<sub>xy</sub> = V<sub>y</sub>S<sub>z</sub><sup>u</sup>/(b<sub>z</sub>I<sub>z</sub>) with horizontal cuts<br>τ<sub>xz</sub> = V<sub>z</sub>S<sub>y</sub><sup>r</sup>/(h<sub>y</sub>I<sub>y</sub>) with vertical cuts<br>u: the lower part, r: the right part<br>Axes: y downwards, z to the right, origin at the centroid C<br>Stresses positive along +y and +z<br>In the flanges, τ<sub>xz</sub> continues dashed up to the web axis (thin-walled theory)<br>The shear force is taken through the shear centre<br>Units: cm, kN, MPa (1 kN/cm² = 10 MPa)',
+    disclaimer: 'Teaching aid. Not intended for the design or assessment of real structures.'
+  },
+  us: {
+    title: 'Shear: distribution of the shear stresses in the section',
+    theme_slate: 'Slate',
+    theme_brick: 'Brick',
+    theme_dark: 'Dark',
+    theme_blueprint: 'Blueprint',
+    course: 'Aristotelis E. Charalampakis · Department of Civil Engineering, University of West Attica',
+    grpSection: 'Section',
+    grpLoad: 'Shear force',
+    grpCut: 'Cut',
+    grpShow: 'Display',
+    shape_rect: 'Rectangle',
+    shape_I: 'I-section',
+    shape_T: 'T-section',
+    shape_U: 'Channel (U)',
+    shape_L: 'Angle (L)',
+    shape_Z: 'Z-section',
+    shape_Uu: 'Trough (⊔)',
+    shape_box: 'Box',
+    shape_circle: 'Circle',
+    shape_ring: 'Ring',
+    par_bf: 'Flange outstand <i>b</i>',
+    par_b: 'Width <i>b</i>',
+    par_h: 'Height <i>h</i>',
+    par_tf: 'Flange thickness <i>t</i><sub>f</sub>',
+    par_tw: 'Web thickness <i>t</i><sub>w</sub>',
+    par_t: 'Thickness <i>t</i>',
+    par_D: 'Diameter <i>D</i>',
+    vyLabel: 'Shear force <i>V</i><sub>y</sub>',
+    vzLabel: 'Shear force <i>V</i><sub>z</sub>',
+    vHint: 'Positive along +<i>y</i> (downwards) and along +<i>z</i> (to the right). The scale of the drawings stays fixed when only the size of the shear force changes: the stresses grow in proportion.',
+    cutH: 'Horizontal (τ<sub>xy</sub>)',
+    cutV: 'Vertical (τ<sub>xz</sub>)',
+    cutLabelH: 'Position <i>y</i> of the cut',
+    cutLabelV: 'Position <i>z</i> of the cut',
+    cutHint: 'The cut is normal to the stress we want: a horizontal cut gives τ<sub>xy</sub>, a vertical one τ<sub>xz</sub>. Measured from <i>C</i>. Click or drag on the section to move it.',
+    btnFit: 'Fit scale',
+    tg_map: 'Colors of |τ|',
+    tg_arrows: 'Arrows of τ',
+    tg_cut: 'Cut',
+    capSection: 'Section, shear stresses and cut',
+    capTauY: 'Diagram τ<sub>xy</sub>(y), with horizontal cuts',
+    capTauZ: 'Diagram τ<sub>xz</sub>(z), with vertical cuts',
+    lblZeroTauZ: 'in every vertical cut',
+    lblRowTop: 'top',
+    lblRowBottom: 'bottom',
+    lblNoStress: 'V = 0: there are no shear stresses',
+    lblOutside: 'outside the section',
+    lblAbove: 'above',
+    lblBelow: 'below',
+    lblLeft: 'left',
+    lblRight: 'right',
+    msgNone: '<i>V</i> = 0: there are no shear stresses.',
+    msgInfo: 'τ<sub>xy</sub> follows from horizontal cuts and τ<sub>xz</sub> from vertical ones, as the mean value over the width of the cut. The arrows show the flow of the shear stresses.',
+    msgNoSym: 'The shear force does not act along an axis of symmetry of the section: the stresses are those of a shear force through the shear center, without torsion.',
+    msgNonPrincipal: 'The axes <i>y</i>, <i>z</i> are not principal (<i>I</i><sub>yz</sub> ≠ 0): the general formula applies, with the first moments <i>S</i><sub>z</sub> and <i>S</i><sub>y</sub> of the part cut off.',
+    msgAverage: 'At some cuts of the closed section the mean value over the walls is shown: their distribution does not follow from equilibrium alone.',
+    msgClamped: 'The value was limited to the allowed range.',
+    grpProps: 'Section properties',
+    grpLoadC: 'Shear force',
+    grpStress: 'Extreme shear stresses',
+    grpCutRes: 'At the cut',
+    grpFormula: 'Shear stress formula',
+    nmA: 'area',
+    nmYc: 'centroid from the top fiber',
+    nmZc: 'centroid from the left fiber',
+    nmIz: 'second moment of area about the z axis',
+    nmIy: 'second moment of area about the y axis',
+    nmIyz: 'product of inertia',
+    nmVy: 'shear force along y (positive downwards)',
+    nmVz: 'shear force along z (positive to the right)',
+    nmTave: 'mean shear stress',
+    nmTxyMax: 'largest τ_xy, from horizontal cuts',
+    nmTxzMax: 'largest τ_xz, from vertical cuts',
+    nmTxzBeta: 'τ_xz of the flange at the web axis (thin-walled theory)',
+    nmTxyBeta: 'τ_xy of the web at the flange axis (thin-walled theory)',
+    nmTauMax: 'largest resultant τ = √(τ_xy² + τ_xz²)',
+    nmAt: 'point (y, z)',
+    nmAtY: 'level y',
+    nmAtZ: 'position z',
+    nmCutY: 'position of the horizontal cut, from C',
+    nmCutZ: 'position of the vertical cut, from C',
+    nmWidth: 'width of the section at the cut (all walls)',
+    nmHeight: 'height of the section at the cut (all walls)',
+    nmPartA: 'area of the part cut off (below or right)',
+    nmSz: 'first moment of the part cut off about the z axis',
+    nmSy: 'first moment of the part cut off about the y axis',
+    how_exact: 'from the equilibrium of the part cut off',
+    how_sym: 'the same in every wall of the cut, by symmetry',
+    how_strip: 'by symmetry: the stress vanishes on the axis of symmetry',
+    how_average: 'mean value over the walls (closed section)',
+    fmlPrincipal: 'Principal axes:',
+    fmlGeneral: 'General formula:',
+    fmlNumeric: 'At the cut:',
+    fmlUnits: '(V in kN, S in cm³, b in cm, I in cm⁴)',
+    fmlCuts: 'Cuts:',
+    fmlCutsText: 'always normal to the stress we want, horizontal for τ<sub>xy</sub> and vertical for τ<sub>xz</sub>. When the part cut off is joined to several walls of the cut (closed sections), the stress of each wall follows from symmetry.',
+    footer: '<b>Assumptions</b><br>Linear elastic material, plane sections<br>The shear formula also holds when the shear force varies along the beam<br>The stress is the mean value along each cut:<br>τ<sub>xy</sub> = V<sub>y</sub>S<sub>z</sub><sup>u</sup>/(b<sub>z</sub>I<sub>z</sub>) with horizontal cuts<br>τ<sub>xz</sub> = V<sub>z</sub>S<sub>y</sub><sup>r</sup>/(h<sub>y</sub>I<sub>y</sub>) with vertical cuts<br>u: the lower part, r: the right part<br>Axes: y downwards, z to the right, origin at the centroid C<br>Stresses positive along +y and +z<br>In the flanges, τ<sub>xz</sub> continues dashed up to the web axis (thin-walled theory)<br>The shear force is taken through the shear center<br>Units: cm, kN, MPa (1 kN/cm² = 10 MPa)',
+    disclaimer: 'Teaching aid. Not intended for the design or assessment of real structures.'
+  },
+  el: {
+    title: 'Διάτμηση: κατανομή διατμητικών τάσεων',
+    theme_slate: 'Γκρι μπλε',
+    theme_brick: 'Κεραμιδί',
+    theme_dark: 'Σκούρο',
+    theme_blueprint: 'Μπλε σχεδίου (blueprint)',
+    course: 'Αριστοτέλης Ε. Χαραλαμπάκης · Τμήμα Πολιτικών Μηχανικών, Πανεπιστήμιο Δυτικής Αττικής',
+    grpSection: 'Διατομή',
+    grpLoad: 'Τέμνουσα δύναμη',
+    grpCut: 'Τομή',
+    grpShow: 'Εμφάνιση',
+    shape_rect: 'Ορθογωνική',
+    shape_I: 'Διπλό ταυ',
+    shape_T: 'Ταυ',
+    shape_U: 'Π (U)',
+    shape_L: 'Γωνιακό (L)',
+    shape_Z: 'Ζ',
+    shape_Uu: 'Σκάφη (⊔)',
+    shape_box: 'Κοιλοδοκός',
+    shape_circle: 'Κυκλική',
+    shape_ring: 'Δακτύλιος',
+    par_bf: 'Πρόβολος πέλματος <i>b</i>',
+    par_b: 'Πλάτος <i>b</i>',
+    par_h: 'Ύψος <i>h</i>',
+    par_tf: 'Πάχος πέλματος <i>t</i><sub>f</sub>',
+    par_tw: 'Πάχος κορμού <i>t</i><sub>w</sub>',
+    par_t: 'Πάχος <i>t</i>',
+    par_D: 'Διάμετρος <i>D</i>',
+    vyLabel: 'Τέμνουσα <i>V</i><sub>y</sub>',
+    vzLabel: 'Τέμνουσα <i>V</i><sub>z</sub>',
+    vHint: 'Θετικές κατά +<i>y</i> (προς τα κάτω) και κατά +<i>z</i> (προς τα δεξιά). Η κλίμακα των σχεδίων μένει σταθερή όταν αλλάζει μόνο το μέγεθος της τέμνουσας: οι τάσεις μεγαλώνουν αναλογικά.',
+    cutH: 'Οριζόντια (τ<sub>xy</sub>)',
+    cutV: 'Κατακόρυφη (τ<sub>xz</sub>)',
+    cutLabelH: 'Θέση <i>y</i> της τομής',
+    cutLabelV: 'Θέση <i>z</i> της τομής',
+    cutHint: 'Η τομή είναι κάθετη στην τάση που ζητάμε: η οριζόντια δίνει την τ<sub>xy</sub>, η κατακόρυφη την τ<sub>xz</sub>. Μετρά από το <i>C</i>. Κάντε κλικ ή σύρετε στη διατομή για να τη μετακινήσετε.',
+    btnFit: 'Προσαρμογή κλίμακας',
+    tg_map: 'Χρωματισμός |τ|',
+    tg_arrows: 'Βέλη των τ',
+    tg_cut: 'Τομή',
+    capSection: 'Διατομή, διατμητικές τάσεις και τομή',
+    capTauY: 'Διάγραμμα τ<sub>xy</sub>(y), με οριζόντιες τομές',
+    capTauZ: 'Διάγραμμα τ<sub>xz</sub>(z), με κατακόρυφες τομές',
+    lblZeroTauZ: 'σε όλες τις κατακόρυφες τομές',
+    lblRowTop: 'πάνω',
+    lblRowBottom: 'κάτω',
+    lblNoStress: 'V = 0: δεν υπάρχουν διατμητικές τάσεις',
+    lblOutside: 'εκτός διατομής',
+    lblAbove: 'πάνω',
+    lblBelow: 'κάτω',
+    lblLeft: 'αριστερά',
+    lblRight: 'δεξιά',
+    msgNone: '<i>V</i> = 0: δεν υπάρχουν διατμητικές τάσεις.',
+    msgInfo: 'Η τ<sub>xy</sub> προκύπτει από οριζόντιες τομές και η τ<sub>xz</sub> από κατακόρυφες, ως η μέση τιμή στο πλάτος της τομής. Τα βέλη δείχνουν τη ροή των διατμητικών τάσεων.',
+    msgNoSym: 'Η τέμνουσα δεν δρα σε άξονα συμμετρίας της διατομής: οι τάσεις αντιστοιχούν σε τέμνουσα που διέρχεται από το κέντρο διάτμησης, χωρίς στρέψη.',
+    msgNonPrincipal: 'Οι άξονες <i>y</i>, <i>z</i> δεν είναι κύριοι (<i>I</i><sub>yz</sub> ≠ 0): χρησιμοποιείται η γενική σχέση, με τις στατικές ροπές <i>S</i><sub>z</sub> και <i>S</i><sub>y</sub> του αποκοπτόμενου τμήματος.',
+    msgAverage: 'Σε ορισμένες τομές της κλειστής διατομής φαίνεται η μέση τιμή στα τοιχώματα: η κατανομή τους δεν προκύπτει μόνο από την ισορροπία.',
+    msgClamped: 'Η τιμή περιορίστηκε στο επιτρεπτό όριο.',
+    grpProps: 'Χαρακτηριστικά διατομής',
+    grpLoadC: 'Τέμνουσα',
+    grpStress: 'Ακραίες διατμητικές τάσεις',
+    grpCutRes: 'Στην τομή',
+    grpFormula: 'Σχέση των διατμητικών τάσεων',
+    nmA: 'εμβαδόν',
+    nmYc: 'κέντρο βάρους από την άνω ίνα',
+    nmZc: 'κέντρο βάρους από την αριστερή ίνα',
+    nmIz: 'ροπή αδράνειας ως προς τον άξονα z',
+    nmIy: 'ροπή αδράνειας ως προς τον άξονα y',
+    nmIyz: 'γινόμενο αδράνειας',
+    nmVy: 'τέμνουσα κατά y (θετική προς τα κάτω)',
+    nmVz: 'τέμνουσα κατά z (θετική προς τα δεξιά)',
+    nmTave: 'μέση διατμητική τάση',
+    nmTxyMax: 'μέγιστη τ_xy, από οριζόντιες τομές',
+    nmTxzMax: 'μέγιστη τ_xz, από κατακόρυφες τομές',
+    nmTxzBeta: 'τ_xz του πέλματος στον άξονα του κορμού (θεωρία λεπτότοιχων διατομών)',
+    nmTxyBeta: 'τ_xy του κορμού στον άξονα του πέλματος (θεωρία λεπτότοιχων διατομών)',
+    nmTauMax: 'μέγιστη συνισταμένη τ = √(τ_xy² + τ_xz²)',
+    nmAt: 'σημείο (y, z)',
+    nmAtY: 'στάθμη y',
+    nmAtZ: 'θέση z',
+    nmCutY: 'θέση της οριζόντιας τομής, από το C',
+    nmCutZ: 'θέση της κατακόρυφης τομής, από το C',
+    nmWidth: 'πλάτος της διατομής στην τομή (όλα τα τοιχώματα)',
+    nmHeight: 'ύψος της διατομής στην τομή (όλα τα τοιχώματα)',
+    nmPartA: 'εμβαδόν του αποκοπτόμενου τμήματος (κάτω ή δεξιά)',
+    nmSz: 'στατική ροπή του αποκοπτόμενου τμήματος ως προς τον άξονα z',
+    nmSy: 'στατική ροπή του αποκοπτόμενου τμήματος ως προς τον άξονα y',
+    how_exact: 'από την ισορροπία του τμήματος που αποκόπτει η τομή',
+    how_sym: 'ίδια σε όλα τα τοιχώματα της τομής, λόγω συμμετρίας',
+    how_strip: 'από τη συμμετρία: η τάση μηδενίζεται στον άξονα συμμετρίας',
+    how_average: 'μέση τιμή στα τοιχώματα (κλειστή διατομή)',
+    fmlPrincipal: 'Κύριοι άξονες:',
+    fmlGeneral: 'Γενική σχέση:',
+    fmlNumeric: 'Στην τομή:',
+    fmlUnits: '(V σε kN, S σε cm³, b σε cm, I σε cm⁴)',
+    fmlCuts: 'Τομές:',
+    fmlCutsText: 'κάθε φορά κάθετες στην τάση που ζητάμε, οριζόντιες για την τ<sub>xy</sub> και κατακόρυφες για την τ<sub>xz</sub>. Όταν το αποκοπτόμενο τμήμα συνδέεται με πολλά τοιχώματα της τομής (κλειστές διατομές), η τάση κάθε τοιχώματος προκύπτει από τη συμμετρία.',
+    footer: '<b>Παραδοχές</b><br>Γραμμικά ελαστικό υλικό, επίπεδες διατομές<br>Ο τύπος της διάτμησης ισχύει και όταν η τέμνουσα μεταβάλλεται κατά μήκος της δοκού<br>Η τάση είναι η μέση τιμή κατά μήκος κάθε τομής:<br>τ<sub>xy</sub> = V<sub>y</sub>S<sub>z</sub><sup>u</sup>/(b<sub>z</sub>I<sub>z</sub>) με οριζόντιες τομές<br>τ<sub>xz</sub> = V<sub>z</sub>S<sub>y</sub><sup>r</sup>/(h<sub>y</sub>I<sub>y</sub>) με κατακόρυφες τομές<br>u: το κάτω, r: το δεξί τμήμα<br>Άξονες: y προς τα κάτω, z προς τα δεξιά, με αρχή το κέντρο βάρους C<br>Τάσεις θετικές κατά +y και +z<br>Στα πέλματα η τ<sub>xz</sub> συνεχίζεται διακεκομμένη ως τον άξονα του κορμού (θεωρία λεπτότοιχων διατομών)<br>Η τέμνουσα θεωρείται ότι διέρχεται από το κέντρο διάτμησης<br>Μονάδες: cm, kN, MPa (1 kN/cm² = 10 MPa)',
+    disclaimer: 'Εκπαιδευτικό εργαλείο. Δεν συνιστάται για εκπόνηση μελετών ή έλεγχο πραγματικών κατασκευών.'
   },
   fr: {
-    title: 'Cisaillement : répartition des contraintes de cisaillement dans la section',
-    theme_navy: 'Blanc et bleu marine (par défaut)',
+    title: 'Cisaillement : contraintes tangentielles',
+    theme_slate: 'Ardoise',
     theme_brick: 'Brique',
     theme_dark: 'Sombre',
     theme_blueprint: 'Plan (blueprint)',
@@ -837,11 +976,12 @@ const I18N = {
     fmlUnits: '(V en kN, S en cm³, b en cm, I en cm⁴)',
     fmlCuts: 'Coupes :',
     fmlCutsText: 'toujours perpendiculaires à la contrainte cherchée, horizontales pour τ<sub>xy</sub> et verticales pour τ<sub>xz</sub>. Quand la partie détachée est reliée à plusieurs parois de la coupe (sections fermées), la contrainte de chaque paroi découle de la symétrie.',
-    footer: 'Hypothèses : matériau élastique linéaire, sections planes, la formule du cisaillement vaut aussi quand l’effort tranchant varie le long de la poutre. La contrainte est la valeur moyenne le long de chaque coupe : τ<sub>xy</sub> = V<sub>y</sub>S<sub>z</sub><sup>u</sup>/(b<sub>z</sub>I<sub>z</sub>) par coupes horizontales, τ<sub>xz</sub> = V<sub>z</sub>S<sub>y</sub><sup>r</sup>/(h<sub>y</sub>I<sub>y</sub>) par coupes verticales (u : la partie inférieure, r : la partie droite). Axes : y vers le bas, z vers la droite, origine au centre de gravité C ; contraintes positives selon +y et +z. Dans les ailes, τ<sub>xz</sub> se prolonge en pointillé jusqu’à l’axe de l’âme (théorie des parois minces). L’effort tranchant est supposé passer par le centre de cisaillement. Unités : cm, kN, MPa (1 kN/cm² = 10 MPa).'
+    footer: '<b>Hypothèses</b><br>Matériau élastique linéaire, sections planes<br>La formule du cisaillement vaut aussi quand l’effort tranchant varie le long de la poutre<br>La contrainte est la valeur moyenne le long de chaque coupe :<br>τ<sub>xy</sub> = V<sub>y</sub>S<sub>z</sub><sup>u</sup>/(b<sub>z</sub>I<sub>z</sub>) par coupes horizontales<br>τ<sub>xz</sub> = V<sub>z</sub>S<sub>y</sub><sup>r</sup>/(h<sub>y</sub>I<sub>y</sub>) par coupes verticales<br>u : la partie inférieure, r : la partie droite<br>Axes : y vers le bas, z vers la droite, origine au centre de gravité C<br>Contraintes positives selon +y et +z<br>Dans les ailes, τ<sub>xz</sub> se prolonge en pointillé jusqu’à l’axe de l’âme (théorie des parois minces)<br>L’effort tranchant est supposé passer par le centre de cisaillement<br>Unités : cm, kN, MPa (1 kN/cm² = 10 MPa)',
+    disclaimer: 'Outil pédagogique. Déconseillé pour le dimensionnement ou la vérification d’ouvrages réels.'
   },
   de: {
     title: 'Schub: Verteilung der Schubspannungen im Querschnitt',
-    theme_navy: 'Weiß und Marineblau (Standard)',
+    theme_slate: 'Schiefergrau',
     theme_brick: 'Ziegelrot',
     theme_dark: 'Dunkel',
     theme_blueprint: 'Blaupause',
@@ -936,11 +1076,12 @@ const I18N = {
     fmlUnits: '(V in kN, S in cm³, b in cm, I in cm⁴)',
     fmlCuts: 'Schnitte:',
     fmlCutsText: 'stets senkrecht zur gesuchten Spannung, waagerecht für τ<sub>xy</sub> und senkrecht für τ<sub>xz</sub>. Hängt der abgeschnittene Teil mit mehreren Wänden des Schnitts zusammen (geschlossene Querschnitte), folgt die Spannung jeder Wand aus der Symmetrie.',
-    footer: 'Annahmen: linear-elastisches Material, ebene Querschnitte; die Schubformel gilt auch, wenn sich die Querkraft entlang des Balkens ändert. Die Spannung ist der Mittelwert entlang jedes Schnitts: τ<sub>xy</sub> = V<sub>y</sub>S<sub>z</sub><sup>u</sup>/(b<sub>z</sub>I<sub>z</sub>) mit waagerechten Schnitten, τ<sub>xz</sub> = V<sub>z</sub>S<sub>y</sub><sup>r</sup>/(h<sub>y</sub>I<sub>y</sub>) mit senkrechten (u: der untere, r: der rechte Teil). Achsen: y nach unten, z nach rechts, Ursprung im Schwerpunkt C; Spannungen positiv in +y und +z. In den Flanschen wird τ<sub>xz</sub> gestrichelt bis zur Stegachse fortgesetzt (Theorie dünnwandiger Querschnitte). Die Querkraft geht durch den Schubmittelpunkt. Einheiten: cm, kN, MPa (1 kN/cm² = 10 MPa).'
+    footer: '<b>Annahmen</b><br>Linear-elastisches Material, ebene Querschnitte<br>Die Schubformel gilt auch, wenn sich die Querkraft entlang des Balkens ändert<br>Die Spannung ist der Mittelwert entlang jedes Schnitts:<br>τ<sub>xy</sub> = V<sub>y</sub>S<sub>z</sub><sup>u</sup>/(b<sub>z</sub>I<sub>z</sub>) mit waagerechten Schnitten<br>τ<sub>xz</sub> = V<sub>z</sub>S<sub>y</sub><sup>r</sup>/(h<sub>y</sub>I<sub>y</sub>) mit senkrechten Schnitten<br>u: der untere, r: der rechte Teil<br>Achsen: y nach unten, z nach rechts, Ursprung im Schwerpunkt C<br>Spannungen positiv in +y und +z<br>In den Flanschen wird τ<sub>xz</sub> gestrichelt bis zur Stegachse fortgesetzt (Theorie dünnwandiger Querschnitte)<br>Die Querkraft geht durch den Schubmittelpunkt<br>Einheiten: cm, kN, MPa (1 kN/cm² = 10 MPa)',
+    disclaimer: 'Lehrmittel. Nicht empfohlen für die Bemessung oder Überprüfung realer Tragwerke.'
   },
   es: {
-    title: 'Cortante: distribución de las tensiones tangenciales en la sección',
-    theme_navy: 'Blanco y azul marino (predeterminado)',
+    title: 'Cortante: distribución de tensiones tangenciales',
+    theme_slate: 'Pizarra',
     theme_brick: 'Ladrillo',
     theme_dark: 'Oscuro',
     theme_blueprint: 'Plano (blueprint)',
@@ -1035,13 +1176,514 @@ const I18N = {
     fmlUnits: '(V en kN, S en cm³, b en cm, I en cm⁴)',
     fmlCuts: 'Cortes:',
     fmlCutsText: 'siempre perpendiculares a la tensión buscada, horizontales para τ<sub>xy</sub> y verticales para τ<sub>xz</sub>. Cuando la parte separada está unida a varias paredes del corte (secciones cerradas), la tensión de cada pared se obtiene de la simetría.',
-    footer: 'Hipótesis: material elástico lineal, secciones planas; la fórmula del cortante vale también cuando el cortante varía a lo largo de la viga. La tensión es el valor medio a lo largo de cada corte: τ<sub>xy</sub> = V<sub>y</sub>S<sub>z</sub><sup>u</sup>/(b<sub>z</sub>I<sub>z</sub>) con cortes horizontales, τ<sub>xz</sub> = V<sub>z</sub>S<sub>y</sub><sup>r</sup>/(h<sub>y</sub>I<sub>y</sub>) con cortes verticales (u: la parte inferior, r: la parte derecha). Ejes: y hacia abajo, z hacia la derecha, origen en el centro de gravedad C; tensiones positivas según +y y +z. En las alas, τ<sub>xz</sub> continúa a trazos hasta el eje del alma (teoría de secciones de pared delgada). Se supone que el cortante pasa por el centro de esfuerzos cortantes. Unidades: cm, kN, MPa (1 kN/cm² = 10 MPa).'
+    footer: '<b>Hipótesis</b><br>Material elástico lineal, secciones planas<br>La fórmula del cortante vale también cuando el cortante varía a lo largo de la viga<br>La tensión es el valor medio a lo largo de cada corte:<br>τ<sub>xy</sub> = V<sub>y</sub>S<sub>z</sub><sup>u</sup>/(b<sub>z</sub>I<sub>z</sub>) con cortes horizontales<br>τ<sub>xz</sub> = V<sub>z</sub>S<sub>y</sub><sup>r</sup>/(h<sub>y</sub>I<sub>y</sub>) con cortes verticales<br>u: la parte inferior, r: la parte derecha<br>Ejes: y hacia abajo, z hacia la derecha, origen en el centro de gravedad C<br>Tensiones positivas según +y y +z<br>En las alas, τ<sub>xz</sub> continúa a trazos hasta el eje del alma (teoría de secciones de pared delgada)<br>Se supone que el cortante pasa por el centro de esfuerzos cortantes<br>Unidades: cm, kN, MPa (1 kN/cm² = 10 MPa)',
+    disclaimer: 'Herramienta didáctica. No se recomienda para el cálculo o la comprobación de estructuras reales.'
+  },
+  it: {
+    title: 'Taglio: distribuzione delle tensioni tangenziali',
+    theme_slate: 'Ardesia',
+    theme_brick: 'Mattone',
+    theme_dark: 'Scuro',
+    theme_blueprint: 'Cianografia (blueprint)',
+    course: 'Aristotelis E. Charalampakis · Dipartimento di Ingegneria Civile, Università dell’Attica Occidentale',
+    grpSection: 'Sezione',
+    grpLoad: 'Taglio',
+    grpCut: 'Corda',
+    grpShow: 'Visualizzazione',
+    shape_rect: 'Rettangolare',
+    shape_I: 'Sezione a I',
+    shape_T: 'Sezione a T',
+    shape_U: 'Sezione a C (U)',
+    shape_L: 'Angolare (L)',
+    shape_Z: 'Sezione a Z',
+    shape_Uu: 'Canale (⊔)',
+    shape_box: 'Cassone',
+    shape_circle: 'Circolare',
+    shape_ring: 'Anello',
+    par_bf: 'Sbalzo dell’ala <i>b</i>',
+    par_b: 'Larghezza <i>b</i>',
+    par_h: 'Altezza <i>h</i>',
+    par_tf: 'Spessore dell’ala <i>t</i><sub>f</sub>',
+    par_tw: 'Spessore dell’anima <i>t</i><sub>w</sub>',
+    par_t: 'Spessore <i>t</i>',
+    par_D: 'Diametro <i>D</i>',
+    vyLabel: 'Taglio <i>V</i><sub>y</sub>',
+    vzLabel: 'Taglio <i>V</i><sub>z</sub>',
+    vHint: 'Positivi secondo +<i>y</i> (verso il basso) e secondo +<i>z</i> (verso destra). La scala dei disegni resta fissa quando cambia solo l’intensità del taglio: le tensioni crescono in proporzione.',
+    cutH: 'Orizzontale (τ<sub>xy</sub>)',
+    cutV: 'Verticale (τ<sub>xz</sub>)',
+    cutLabelH: 'Posizione <i>y</i> della corda',
+    cutLabelV: 'Posizione <i>z</i> della corda',
+    cutHint: 'La corda è normale alla tensione cercata: una corda orizzontale dà τ<sub>xy</sub>, una verticale τ<sub>xz</sub>. Misurata da <i>C</i>. Fare clic o trascinare sulla sezione per spostarla.',
+    btnFit: 'Adatta la scala',
+    tg_map: 'Colori di |τ|',
+    tg_arrows: 'Frecce di τ',
+    tg_cut: 'Corda',
+    capSection: 'Sezione, tensioni tangenziali e corda',
+    capTauY: 'Diagramma τ<sub>xy</sub>(y), con corde orizzontali',
+    capTauZ: 'Diagramma τ<sub>xz</sub>(z), con corde verticali',
+    lblZeroTauZ: 'su ogni corda verticale',
+    lblRowTop: 'sopra',
+    lblRowBottom: 'sotto',
+    lblNoStress: 'V = 0: non ci sono tensioni tangenziali',
+    lblOutside: 'fuori dalla sezione',
+    lblAbove: 'sopra',
+    lblBelow: 'sotto',
+    lblLeft: 'sinistra',
+    lblRight: 'destra',
+    msgNone: '<i>V</i> = 0: non ci sono tensioni tangenziali.',
+    msgInfo: 'τ<sub>xy</sub> si ricava da corde orizzontali e τ<sub>xz</sub> da corde verticali, come valore medio sulla larghezza della corda. Le frecce mostrano il flusso delle tensioni tangenziali.',
+    msgNoSym: 'Il taglio non agisce lungo un asse di simmetria della sezione: le tensioni sono quelle di un taglio passante per il centro di taglio, senza torsione.',
+    msgNonPrincipal: 'Gli assi <i>y</i>, <i>z</i> non sono principali (<i>I</i><sub>yz</sub> ≠ 0): si applica la formula generale, con i momenti statici <i>S</i><sub>z</sub> e <i>S</i><sub>y</sub> della parte staccata.',
+    msgAverage: 'Su alcune corde della sezione chiusa è mostrato il valore medio sulle pareti: la loro distribuzione non si ricava dal solo equilibrio.',
+    msgClamped: 'Il valore è stato limitato all’intervallo consentito.',
+    grpProps: 'Caratteristiche della sezione',
+    grpLoadC: 'Taglio',
+    grpStress: 'Tensioni tangenziali estreme',
+    grpCutRes: 'Sulla corda',
+    grpFormula: 'Formula delle tensioni tangenziali',
+    nmA: 'area',
+    nmYc: 'baricentro dal lembo superiore',
+    nmZc: 'baricentro dal lembo sinistro',
+    nmIz: 'momento d’inerzia rispetto all’asse z',
+    nmIy: 'momento d’inerzia rispetto all’asse y',
+    nmIyz: 'momento d’inerzia centrifugo',
+    nmVy: 'taglio secondo y (positivo verso il basso)',
+    nmVz: 'taglio secondo z (positivo verso destra)',
+    nmTave: 'tensione tangenziale media',
+    nmTxyMax: 'τ_xy massima, da corde orizzontali',
+    nmTxzMax: 'τ_xz massima, da corde verticali',
+    nmTxzBeta: 'τ_xz dell’ala sull’asse dell’anima (teoria dei profili sottili)',
+    nmTxyBeta: 'τ_xy dell’anima sull’asse dell’ala (teoria dei profili sottili)',
+    nmTauMax: 'τ risultante massima = √(τ_xy² + τ_xz²)',
+    nmAt: 'punto (y, z)',
+    nmAtY: 'quota y',
+    nmAtZ: 'posizione z',
+    nmCutY: 'posizione della corda orizzontale, da C',
+    nmCutZ: 'posizione della corda verticale, da C',
+    nmWidth: 'larghezza della sezione sulla corda (tutte le pareti)',
+    nmHeight: 'altezza della sezione sulla corda (tutte le pareti)',
+    nmPartA: 'area della parte staccata (sotto o a destra)',
+    nmSz: 'momento statico della parte staccata rispetto all’asse z',
+    nmSy: 'momento statico della parte staccata rispetto all’asse y',
+    how_exact: 'dall’equilibrio della parte staccata',
+    how_sym: 'uguale in ogni parete della corda, per simmetria',
+    how_strip: 'per simmetria: la tensione si annulla sull’asse di simmetria',
+    how_average: 'valore medio sulle pareti (sezione chiusa)',
+    fmlPrincipal: 'Assi principali:',
+    fmlGeneral: 'Formula generale:',
+    fmlNumeric: 'Sulla corda:',
+    fmlUnits: '(V in kN, S in cm³, b in cm, I in cm⁴)',
+    fmlCuts: 'Corde:',
+    fmlCutsText: 'sempre normali alla tensione cercata, orizzontali per τ<sub>xy</sub> e verticali per τ<sub>xz</sub>. Quando la parte staccata è collegata a più pareti della corda (sezioni chiuse), la tensione di ogni parete si ricava dalla simmetria.',
+    footer: '<b>Ipotesi</b><br>Materiale elastico lineare, sezioni piane<br>La formula del taglio vale anche quando il taglio varia lungo la trave<br>La tensione è il valore medio lungo ogni corda:<br>τ<sub>xy</sub> = V<sub>y</sub>S<sub>z</sub><sup>u</sup>/(b<sub>z</sub>I<sub>z</sub>) con corde orizzontali<br>τ<sub>xz</sub> = V<sub>z</sub>S<sub>y</sub><sup>r</sup>/(h<sub>y</sub>I<sub>y</sub>) con corde verticali<br>u: la parte inferiore, r: la parte destra<br>Assi: y verso il basso, z verso destra, origine nel baricentro C<br>Tensioni positive secondo +y e +z<br>Nelle ali τ<sub>xz</sub> prosegue tratteggiata fino all’asse dell’anima (teoria dei profili sottili)<br>Il taglio si considera passante per il centro di taglio<br>Unità: cm, kN, MPa (1 kN/cm² = 10 MPa)',
+    disclaimer: 'Strumento didattico. Sconsigliato per la progettazione o la verifica di strutture reali.'
+  },
+  ru: {
+    title: 'Сдвиг: касательные напряжения в сечении',
+    theme_slate: 'Сланцевая',
+    theme_brick: 'Кирпичная',
+    theme_dark: 'Тёмная',
+    theme_blueprint: 'Синька (blueprint)',
+    course: 'Aristotelis E. Charalampakis · Кафедра гражданского строительства, Университет Западной Аттики',
+    grpSection: 'Сечение',
+    grpLoad: 'Поперечная сила',
+    grpCut: 'Разрез',
+    grpShow: 'Отображение',
+    shape_rect: 'Прямоуг.',
+    shape_I: 'Двутавр',
+    shape_T: 'Тавр',
+    shape_U: 'Швеллер (U)',
+    shape_L: 'Уголок (L)',
+    shape_Z: 'Z-профиль',
+    shape_Uu: 'Корыто (⊔)',
+    shape_box: 'Коробка',
+    shape_circle: 'Круг',
+    shape_ring: 'Кольцо',
+    par_bf: 'Свес полки <i>b</i>',
+    par_b: 'Ширина <i>b</i>',
+    par_h: 'Высота <i>h</i>',
+    par_tf: 'Толщина полки <i>t</i><sub>f</sub>',
+    par_tw: 'Толщина стенки <i>t</i><sub>w</sub>',
+    par_t: 'Толщина <i>t</i>',
+    par_D: 'Диаметр <i>D</i>',
+    vyLabel: 'Поперечная сила <i>V</i><sub>y</sub>',
+    vzLabel: 'Поперечная сила <i>V</i><sub>z</sub>',
+    vHint: 'Положительны по +<i>y</i> (вниз) и по +<i>z</i> (вправо). Масштаб чертежей не меняется, когда меняется только величина поперечной силы: напряжения растут пропорционально.',
+    cutH: 'Горизонт. (τ<sub>xy</sub>)',
+    cutV: 'Вертик. (τ<sub>xz</sub>)',
+    cutLabelH: 'Положение <i>y</i> разреза',
+    cutLabelV: 'Положение <i>z</i> разреза',
+    cutHint: 'Разрез нормален к искомому напряжению: горизонтальный даёт τ<sub>xy</sub>, вертикальный — τ<sub>xz</sub>. Отсчёт от <i>C</i>. Щёлкните или перетащите по сечению, чтобы переместить его.',
+    btnFit: 'Подогнать масштаб',
+    tg_map: 'Цвета |τ|',
+    tg_arrows: 'Стрелки τ',
+    tg_cut: 'Разрез',
+    capSection: 'Сечение, касательные напряжения и разрез',
+    capTauY: 'Эпюра τ<sub>xy</sub>(y), горизонтальные разрезы',
+    capTauZ: 'Эпюра τ<sub>xz</sub>(z), вертикальные разрезы',
+    lblZeroTauZ: 'во всех вертикальных разрезах',
+    lblRowTop: 'верх',
+    lblRowBottom: 'низ',
+    lblNoStress: 'V = 0: касательных напряжений нет',
+    lblOutside: 'вне сечения',
+    lblAbove: 'выше',
+    lblBelow: 'ниже',
+    lblLeft: 'слева',
+    lblRight: 'справа',
+    msgNone: '<i>V</i> = 0: касательных напряжений нет.',
+    msgInfo: 'τ<sub>xy</sub> находится по горизонтальным разрезам, τ<sub>xz</sub> — по вертикальным, как среднее значение по ширине разреза. Стрелки показывают поток касательных напряжений.',
+    msgNoSym: 'Поперечная сила действует не по оси симметрии сечения: показаны напряжения от поперечной силы, проходящей через центр изгиба, без кручения.',
+    msgNonPrincipal: 'Оси <i>y</i>, <i>z</i> не главные (<i>I</i><sub>yz</sub> ≠ 0): применяется общая формула со статическими моментами <i>S</i><sub>z</sub> и <i>S</i><sub>y</sub> отсечённой части.',
+    msgAverage: 'В некоторых разрезах замкнутого сечения показано среднее значение по стенкам: их распределение не следует из одного равновесия.',
+    msgClamped: 'Значение ограничено допустимым диапазоном.',
+    grpProps: 'Характеристики сечения',
+    grpLoadC: 'Поперечная сила',
+    grpStress: 'Экстремальные напряжения',
+    grpCutRes: 'В разрезе',
+    grpFormula: 'Формула касательных напряжений',
+    nmA: 'площадь',
+    nmYc: 'центр тяжести от верхней грани',
+    nmZc: 'центр тяжести от левой грани',
+    nmIz: 'момент инерции относительно оси z',
+    nmIy: 'момент инерции относительно оси y',
+    nmIyz: 'центробежный момент инерции',
+    nmVy: 'поперечная сила по y (положительна вниз)',
+    nmVz: 'поперечная сила по z (положительна вправо)',
+    nmTave: 'среднее касательное напряжение',
+    nmTxyMax: 'наибольшее τ_xy, по горизонтальным разрезам',
+    nmTxzMax: 'наибольшее τ_xz, по вертикальным разрезам',
+    nmTxzBeta: 'τ_xz полки на оси стенки (теория тонкостенных стержней)',
+    nmTxyBeta: 'τ_xy стенки на оси полки (теория тонкостенных стержней)',
+    nmTauMax: 'наибольшее полное τ = √(τ_xy² + τ_xz²)',
+    nmAt: 'точка (y, z)',
+    nmAtY: 'уровень y',
+    nmAtZ: 'положение z',
+    nmCutY: 'положение горизонтального разреза от C',
+    nmCutZ: 'положение вертикального разреза от C',
+    nmWidth: 'ширина сечения в разрезе (все стенки)',
+    nmHeight: 'высота сечения в разрезе (все стенки)',
+    nmPartA: 'площадь отсечённой части (ниже или справа)',
+    nmSz: 'статический момент отсечённой части относительно оси z',
+    nmSy: 'статический момент отсечённой части относительно оси y',
+    how_exact: 'из равновесия отсечённой части',
+    how_sym: 'одинаково во всех стенках разреза, по симметрии',
+    how_strip: 'по симметрии: напряжение равно нулю на оси симметрии',
+    how_average: 'среднее значение по стенкам (замкнутое сечение)',
+    fmlPrincipal: 'Главные оси:',
+    fmlGeneral: 'Общая формула:',
+    fmlNumeric: 'В разрезе:',
+    fmlUnits: '(V в kN, S в cm³, b в cm, I в cm⁴)',
+    fmlCuts: 'Разрезы:',
+    fmlCutsText: 'всегда нормальны к искомому напряжению: горизонтальные для τ<sub>xy</sub> и вертикальные для τ<sub>xz</sub>. Если отсечённая часть связана с несколькими стенками разреза (замкнутые сечения), напряжение в каждой стенке находится из симметрии.',
+    footer: '<b>Допущения</b><br>Линейно-упругий материал, плоские сечения<br>Формула для касательных напряжений верна и при переменной по длине балки поперечной силе<br>Напряжение — среднее значение по каждому разрезу:<br>τ<sub>xy</sub> = V<sub>y</sub>S<sub>z</sub><sup>u</sup>/(b<sub>z</sub>I<sub>z</sub>) по горизонтальным разрезам<br>τ<sub>xz</sub> = V<sub>z</sub>S<sub>y</sub><sup>r</sup>/(h<sub>y</sub>I<sub>y</sub>) по вертикальным разрезам<br>u: нижняя часть, r: правая часть<br>Оси: y вниз, z вправо, начало в центре тяжести C<br>Напряжения положительны по +y и +z<br>В полках τ<sub>xz</sub> продолжена штрихом до оси стенки (теория тонкостенных стержней)<br>Поперечная сила считается проходящей через центр изгиба<br>Единицы: cm, kN, MPa (1 kN/cm² = 10 MPa)',
+    disclaimer: 'Учебное пособие. Не рекомендуется для проектирования или проверки реальных конструкций.'
+  },
+  zh: {
+    title: '剪切：截面上剪应力的分布',
+    theme_slate: '石板蓝',
+    theme_brick: '砖红',
+    theme_dark: '深色',
+    theme_blueprint: '蓝图',
+    course: 'Aristotelis E. Charalampakis · 西阿提卡大学土木工程系',
+    grpSection: '截面',
+    grpLoad: '剪力',
+    grpCut: '截线',
+    grpShow: '显示',
+    shape_rect: '矩形',
+    shape_I: '工字形',
+    shape_T: 'T 形',
+    shape_U: '槽形 (U)',
+    shape_L: '角形 (L)',
+    shape_Z: 'Z 形',
+    shape_Uu: '槽盆形 (⊔)',
+    shape_box: '箱形',
+    shape_circle: '圆形',
+    shape_ring: '圆环',
+    par_bf: '翼缘外伸 <i>b</i>',
+    par_b: '宽度 <i>b</i>',
+    par_h: '高度 <i>h</i>',
+    par_tf: '翼缘厚度 <i>t</i><sub>f</sub>',
+    par_tw: '腹板厚度 <i>t</i><sub>w</sub>',
+    par_t: '厚度 <i>t</i>',
+    par_D: '直径 <i>D</i>',
+    vyLabel: '剪力 <i>V</i><sub>y</sub>',
+    vzLabel: '剪力 <i>V</i><sub>z</sub>',
+    vHint: '沿 +<i>y</i>（向下）和沿 +<i>z</i>（向右）为正。仅改变剪力大小时图形比例保持不变：应力按比例增大。',
+    cutH: '水平 (τ<sub>xy</sub>)',
+    cutV: '竖直 (τ<sub>xz</sub>)',
+    cutLabelH: '截线位置 <i>y</i>',
+    cutLabelV: '截线位置 <i>z</i>',
+    cutHint: '截线垂直于所求的应力：水平截线给出 τ<sub>xy</sub>，竖直截线给出 τ<sub>xz</sub>。从 <i>C</i> 起量。在截面上单击或拖动可移动截线。',
+    btnFit: '适配比例',
+    tg_map: '|τ| 着色',
+    tg_arrows: 'τ 箭头',
+    tg_cut: '截线',
+    capSection: '截面、剪应力与截线',
+    capTauY: 'τ<sub>xy</sub>(y) 图（水平截线）',
+    capTauZ: 'τ<sub>xz</sub>(z) 图（竖直截线）',
+    lblZeroTauZ: '在所有竖直截线上',
+    lblRowTop: '上',
+    lblRowBottom: '下',
+    lblNoStress: 'V = 0：没有剪应力',
+    lblOutside: '在截面之外',
+    lblAbove: '上方',
+    lblBelow: '下方',
+    lblLeft: '左侧',
+    lblRight: '右侧',
+    msgNone: '<i>V</i> = 0：没有剪应力。',
+    msgInfo: 'τ<sub>xy</sub> 由水平截线求得，τ<sub>xz</sub> 由竖直截线求得，均为沿截线宽度的平均值。箭头表示剪应力的流向。',
+    msgNoSym: '剪力不沿截面的对称轴作用：所示应力对应于通过剪切中心、不产生扭转的剪力。',
+    msgNonPrincipal: '<i>y</i>、<i>z</i> 轴不是主轴（<i>I</i><sub>yz</sub> ≠ 0）：采用一般公式，使用被截出部分的静矩 <i>S</i><sub>z</sub> 和 <i>S</i><sub>y</sub>。',
+    msgAverage: '闭口截面的某些截线上显示的是各壁的平均值：其分布不能仅由平衡条件求得。',
+    msgClamped: '数值已限制在允许范围内。',
+    grpProps: '截面特性',
+    grpLoadC: '剪力',
+    grpStress: '剪应力极值',
+    grpCutRes: '在截线处',
+    grpFormula: '剪应力公式',
+    nmA: '面积',
+    nmYc: '形心至上边缘的距离',
+    nmZc: '形心至左边缘的距离',
+    nmIz: '对 z 轴的惯性矩',
+    nmIy: '对 y 轴的惯性矩',
+    nmIyz: '惯性积',
+    nmVy: '沿 y 的剪力（向下为正）',
+    nmVz: '沿 z 的剪力（向右为正）',
+    nmTave: '平均剪应力',
+    nmTxyMax: '最大 τ_xy，由水平截线求得',
+    nmTxzMax: '最大 τ_xz，由竖直截线求得',
+    nmTxzBeta: '翼缘在腹板轴线处的 τ_xz（薄壁理论）',
+    nmTxyBeta: '腹板在翼缘轴线处的 τ_xy（薄壁理论）',
+    nmTauMax: '最大合剪应力 τ = √(τ_xy² + τ_xz²)',
+    nmAt: '点 (y, z)',
+    nmAtY: '高度 y',
+    nmAtZ: '位置 z',
+    nmCutY: '水平截线位置，从 C 起量',
+    nmCutZ: '竖直截线位置，从 C 起量',
+    nmWidth: '截线处截面宽度（所有壁）',
+    nmHeight: '截线处截面高度（所有壁）',
+    nmPartA: '被截出部分的面积（下方或右侧）',
+    nmSz: '被截出部分对 z 轴的静矩',
+    nmSy: '被截出部分对 y 轴的静矩',
+    how_exact: '由被截出部分的平衡求得',
+    how_sym: '由对称性，截线上各壁相同',
+    how_strip: '由对称性：应力在对称轴上为零',
+    how_average: '各壁的平均值（闭口截面）',
+    fmlPrincipal: '主轴：',
+    fmlGeneral: '一般公式：',
+    fmlNumeric: '在截线处：',
+    fmlUnits: '(V 单位 kN，S 单位 cm³，b 单位 cm，I 单位 cm⁴)',
+    fmlCuts: '截线：',
+    fmlCutsText: '始终垂直于所求的应力，求 τ<sub>xy</sub> 用水平截线，求 τ<sub>xz</sub> 用竖直截线。当被截出部分与截线上的多个壁相连时（闭口截面），各壁的应力由对称性求得。',
+    footer: '<b>基本假定</b><br>线弹性材料，平截面假定<br>剪力沿梁长变化时剪应力公式仍然成立<br>应力为沿每条截线的平均值：<br>τ<sub>xy</sub> = V<sub>y</sub>S<sub>z</sub><sup>u</sup>/(b<sub>z</sub>I<sub>z</sub>)，水平截线<br>τ<sub>xz</sub> = V<sub>z</sub>S<sub>y</sub><sup>r</sup>/(h<sub>y</sub>I<sub>y</sub>)，竖直截线<br>u：下部，r：右部<br>坐标轴：y 向下，z 向右，原点为形心 C<br>应力沿 +y 和 +z 为正<br>翼缘中 τ<sub>xz</sub> 以虚线延伸至腹板轴线（薄壁理论）<br>剪力假定通过剪切中心<br>单位：cm, kN, MPa (1 kN/cm² = 10 MPa)',
+    disclaimer: '教学工具。不建议用于实际结构的设计或验算。'
+  },
+  ko: {
+    title: '전단: 단면 내 전단응력 분포',
+    theme_slate: '슬레이트',
+    theme_brick: '벽돌',
+    theme_dark: '다크',
+    theme_blueprint: '청사진',
+    course: 'Aristotelis E. Charalampakis · 서아티카 대학교 토목공학과',
+    grpSection: '단면',
+    grpLoad: '전단력',
+    grpCut: '절단선',
+    grpShow: '표시',
+    shape_rect: '직사각형',
+    shape_I: 'I형',
+    shape_T: 'T형',
+    shape_U: '채널 (U)',
+    shape_L: '앵글 (L)',
+    shape_Z: 'Z형',
+    shape_Uu: '트로프 (⊔)',
+    shape_box: '박스형',
+    shape_circle: '원형',
+    shape_ring: '원환',
+    par_bf: '플랜지 돌출폭 <i>b</i>',
+    par_b: '폭 <i>b</i>',
+    par_h: '높이 <i>h</i>',
+    par_tf: '플랜지 두께 <i>t</i><sub>f</sub>',
+    par_tw: '웨브 두께 <i>t</i><sub>w</sub>',
+    par_t: '두께 <i>t</i>',
+    par_D: '지름 <i>D</i>',
+    vyLabel: '전단력 <i>V</i><sub>y</sub>',
+    vzLabel: '전단력 <i>V</i><sub>z</sub>',
+    vHint: '+<i>y</i>(아래쪽)와 +<i>z</i>(오른쪽) 방향을 양으로 한다. 전단력의 크기만 바꾸면 그림의 축척은 그대로이고 응력이 비례하여 커진다.',
+    cutH: '수평 (τ<sub>xy</sub>)',
+    cutV: '수직 (τ<sub>xz</sub>)',
+    cutLabelH: '절단선 위치 <i>y</i>',
+    cutLabelV: '절단선 위치 <i>z</i>',
+    cutHint: '절단선은 구하려는 응력에 수직이다: 수평 절단선은 τ<sub>xy</sub>, 수직 절단선은 τ<sub>xz</sub>를 준다. <i>C</i>에서 잰다. 단면을 클릭하거나 끌어서 옮길 수 있다.',
+    btnFit: '축척 맞춤',
+    tg_map: '|τ| 색상',
+    tg_arrows: 'τ 화살표',
+    tg_cut: '절단선',
+    capSection: '단면, 전단응력과 절단선',
+    capTauY: 'τ<sub>xy</sub>(y) 도 (수평 절단선)',
+    capTauZ: 'τ<sub>xz</sub>(z) 도 (수직 절단선)',
+    lblZeroTauZ: '모든 수직 절단선에서',
+    lblRowTop: '위',
+    lblRowBottom: '아래',
+    lblNoStress: 'V = 0: 전단응력이 없다',
+    lblOutside: '단면 밖',
+    lblAbove: '위쪽',
+    lblBelow: '아래쪽',
+    lblLeft: '왼쪽',
+    lblRight: '오른쪽',
+    msgNone: '<i>V</i> = 0: 전단응력이 없다.',
+    msgInfo: 'τ<sub>xy</sub>는 수평 절단선에서, τ<sub>xz</sub>는 수직 절단선에서 절단선 폭에 대한 평균값으로 구한다. 화살표는 전단응력의 흐름을 나타낸다.',
+    msgNoSym: '전단력이 단면의 대칭축을 따라 작용하지 않는다: 표시된 응력은 전단중심을 지나 비틀림을 일으키지 않는 전단력에 의한 것이다.',
+    msgNonPrincipal: '<i>y</i>, <i>z</i> 축은 주축이 아니다(<i>I</i><sub>yz</sub> ≠ 0): 잘려 나간 부분의 단면1차모멘트 <i>S</i><sub>z</sub>, <i>S</i><sub>y</sub>를 사용하는 일반식을 적용한다.',
+    msgAverage: '폐단면의 일부 절단선에서는 각 벽의 평균값을 표시한다: 그 분포는 평형만으로는 정해지지 않는다.',
+    msgClamped: '값을 허용 범위로 제한하였다.',
+    grpProps: '단면 성질',
+    grpLoadC: '전단력',
+    grpStress: '전단응력 극값',
+    grpCutRes: '절단선에서',
+    grpFormula: '전단응력 공식',
+    nmA: '단면적',
+    nmYc: '상단에서 도심까지의 거리',
+    nmZc: '왼쪽 끝에서 도심까지의 거리',
+    nmIz: 'z 축에 대한 단면2차모멘트',
+    nmIy: 'y 축에 대한 단면2차모멘트',
+    nmIyz: '단면상승모멘트',
+    nmVy: 'y 방향 전단력(아래쪽 양)',
+    nmVz: 'z 방향 전단력(오른쪽 양)',
+    nmTave: '평균 전단응력',
+    nmTxyMax: '최대 τ_xy (수평 절단선)',
+    nmTxzMax: '최대 τ_xz (수직 절단선)',
+    nmTxzBeta: '웨브 축선에서 플랜지의 τ_xz (박벽 이론)',
+    nmTxyBeta: '플랜지 축선에서 웨브의 τ_xy (박벽 이론)',
+    nmTauMax: '최대 합성 전단응력 τ = √(τ_xy² + τ_xz²)',
+    nmAt: '점 (y, z)',
+    nmAtY: '높이 y',
+    nmAtZ: '위치 z',
+    nmCutY: '수평 절단선의 위치 (C에서)',
+    nmCutZ: '수직 절단선의 위치 (C에서)',
+    nmWidth: '절단선에서 단면의 폭 (모든 벽)',
+    nmHeight: '절단선에서 단면의 높이 (모든 벽)',
+    nmPartA: '잘려 나간 부분의 면적 (아래쪽 또는 오른쪽)',
+    nmSz: '잘려 나간 부분의 z 축에 대한 단면1차모멘트',
+    nmSy: '잘려 나간 부분의 y 축에 대한 단면1차모멘트',
+    how_exact: '잘려 나간 부분의 평형으로부터',
+    how_sym: '대칭에 의해 절단선의 모든 벽에서 같다',
+    how_strip: '대칭에 의해: 대칭축에서 응력은 0',
+    how_average: '각 벽의 평균값 (폐단면)',
+    fmlPrincipal: '주축:',
+    fmlGeneral: '일반식:',
+    fmlNumeric: '절단선에서:',
+    fmlUnits: '(V는 kN, S는 cm³, b는 cm, I는 cm⁴)',
+    fmlCuts: '절단선:',
+    fmlCutsText: '항상 구하려는 응력에 수직으로, τ<sub>xy</sub>에는 수평, τ<sub>xz</sub>에는 수직 절단선을 쓴다. 잘려 나간 부분이 절단선의 여러 벽에 이어진 경우(폐단면) 각 벽의 응력은 대칭으로부터 구한다.',
+    footer: '<b>가정</b><br>선형 탄성 재료, 평면 유지<br>전단력이 보를 따라 변해도 전단응력 공식은 성립한다<br>응력은 각 절단선을 따른 평균값:<br>τ<sub>xy</sub> = V<sub>y</sub>S<sub>z</sub><sup>u</sup>/(b<sub>z</sub>I<sub>z</sub>) (수평 절단선)<br>τ<sub>xz</sub> = V<sub>z</sub>S<sub>y</sub><sup>r</sup>/(h<sub>y</sub>I<sub>y</sub>) (수직 절단선)<br>u: 아래쪽 부분, r: 오른쪽 부분<br>좌표축: y 아래쪽, z 오른쪽, 원점은 도심 C<br>응력은 +y, +z 방향을 양으로 한다<br>플랜지에서 τ<sub>xz</sub>는 웨브 축선까지 점선으로 연장한다 (박벽 이론)<br>전단력은 전단중심을 지나는 것으로 한다<br>단위: cm, kN, MPa (1 kN/cm² = 10 MPa)',
+    disclaimer: '교육용 도구입니다. 실제 구조물의 설계나 검토에는 권장되지 않습니다.'
+  },
+  ja: {
+    title: 'せん断：断面内のせん断応力分布',
+    theme_slate: 'スレート',
+    theme_brick: 'レンガ',
+    theme_dark: 'ダーク',
+    theme_blueprint: '青図（ブループリント）',
+    course: 'Aristotelis E. Charalampakis · 西アッティカ大学 土木工学科',
+    grpSection: '断面',
+    grpLoad: 'せん断力',
+    grpCut: '切断線',
+    grpShow: '表示',
+    shape_rect: '長方形',
+    shape_I: 'I形',
+    shape_T: 'T形',
+    shape_U: '溝形 (U)',
+    shape_L: '山形 (L)',
+    shape_Z: 'Z形',
+    shape_Uu: 'トラフ形 (⊔)',
+    shape_box: '箱形',
+    shape_circle: '円形',
+    shape_ring: '円環',
+    par_bf: 'フランジ突出幅 <i>b</i>',
+    par_b: '幅 <i>b</i>',
+    par_h: '高さ <i>h</i>',
+    par_tf: 'フランジ厚 <i>t</i><sub>f</sub>',
+    par_tw: 'ウェブ厚 <i>t</i><sub>w</sub>',
+    par_t: '板厚 <i>t</i>',
+    par_D: '直径 <i>D</i>',
+    vyLabel: 'せん断力 <i>V</i><sub>y</sub>',
+    vzLabel: 'せん断力 <i>V</i><sub>z</sub>',
+    vHint: '+<i>y</i>（下向き）および +<i>z</i>（右向き）を正とする。せん断力の大きさだけを変えると図の縮尺は固定のまま、応力が比例して大きくなる。',
+    cutH: '水平 (τ<sub>xy</sub>)',
+    cutV: '鉛直 (τ<sub>xz</sub>)',
+    cutLabelH: '切断線の位置 <i>y</i>',
+    cutLabelV: '切断線の位置 <i>z</i>',
+    cutHint: '切断線は求める応力に直交する：水平の切断線で τ<sub>xy</sub>、鉛直の切断線で τ<sub>xz</sub> が得られる。<i>C</i> から測る。断面上をクリックまたはドラッグして移動できる。',
+    btnFit: '縮尺を合わせる',
+    tg_map: '|τ| の色分け',
+    tg_arrows: 'τ の矢印',
+    tg_cut: '切断線',
+    capSection: '断面、せん断応力と切断線',
+    capTauY: 'τ<sub>xy</sub>(y) 図（水平切断線）',
+    capTauZ: 'τ<sub>xz</sub>(z) 図（鉛直切断線）',
+    lblZeroTauZ: 'すべての鉛直切断線で',
+    lblRowTop: '上',
+    lblRowBottom: '下',
+    lblNoStress: 'V = 0：せん断応力は生じない',
+    lblOutside: '断面の外',
+    lblAbove: '上側',
+    lblBelow: '下側',
+    lblLeft: '左側',
+    lblRight: '右側',
+    msgNone: '<i>V</i> = 0：せん断応力は生じない。',
+    msgInfo: 'τ<sub>xy</sub> は水平切断線から、τ<sub>xz</sub> は鉛直切断線から、切断線の幅にわたる平均値として求まる。矢印はせん断応力の流れを示す。',
+    msgNoSym: 'せん断力は断面の対称軸に沿って作用していない：示す応力は、せん断中心を通りねじりを生じないせん断力によるものである。',
+    msgNonPrincipal: '<i>y</i>、<i>z</i> 軸は主軸ではない（<i>I</i><sub>yz</sub> ≠ 0）：切り取られた部分の断面一次モーメント <i>S</i><sub>z</sub>、<i>S</i><sub>y</sub> を用いた一般式を適用する。',
+    msgAverage: '閉断面の一部の切断線では各壁の平均値を示す：その分布はつり合いだけからは定まらない。',
+    msgClamped: '値を許容範囲内に制限した。',
+    grpProps: '断面諸量',
+    grpLoadC: 'せん断力',
+    grpStress: 'せん断応力の極値',
+    grpCutRes: '切断線において',
+    grpFormula: 'せん断応力の式',
+    nmA: '断面積',
+    nmYc: '上縁から図心までの距離',
+    nmZc: '左縁から図心までの距離',
+    nmIz: 'z 軸まわりの断面二次モーメント',
+    nmIy: 'y 軸まわりの断面二次モーメント',
+    nmIyz: '断面相乗モーメント',
+    nmVy: 'y 方向のせん断力（下向き正）',
+    nmVz: 'z 方向のせん断力（右向き正）',
+    nmTave: '平均せん断応力',
+    nmTxyMax: '最大 τ_xy（水平切断線による）',
+    nmTxzMax: '最大 τ_xz（鉛直切断線による）',
+    nmTxzBeta: 'ウェブ軸線におけるフランジの τ_xz（薄肉理論）',
+    nmTxyBeta: 'フランジ軸線におけるウェブの τ_xy（薄肉理論）',
+    nmTauMax: '最大合成せん断応力 τ = √(τ_xy² + τ_xz²)',
+    nmAt: '点 (y, z)',
+    nmAtY: '高さ y',
+    nmAtZ: '位置 z',
+    nmCutY: '水平切断線の位置（C から）',
+    nmCutZ: '鉛直切断線の位置（C から）',
+    nmWidth: '切断線における断面の幅（全壁）',
+    nmHeight: '切断線における断面の高さ（全壁）',
+    nmPartA: '切り取られた部分の面積（下側または右側）',
+    nmSz: '切り取られた部分の z 軸まわりの断面一次モーメント',
+    nmSy: '切り取られた部分の y 軸まわりの断面一次モーメント',
+    how_exact: '切り取られた部分のつり合いから',
+    how_sym: '対称性により、切断線のすべての壁で同じ',
+    how_strip: '対称性により：対称軸上で応力は 0',
+    how_average: '各壁の平均値（閉断面）',
+    fmlPrincipal: '主軸：',
+    fmlGeneral: '一般式：',
+    fmlNumeric: '切断線において：',
+    fmlUnits: '(V は kN、S は cm³、b は cm、I は cm⁴)',
+    fmlCuts: '切断線：',
+    fmlCutsText: '常に求める応力に直交させ、τ<sub>xy</sub> には水平、τ<sub>xz</sub> には鉛直の切断線を用いる。切り取られた部分が切断線の複数の壁につながる場合（閉断面）、各壁の応力は対称性から求める。',
+    footer: '<b>仮定</b><br>線形弾性材料、平面保持<br>せん断力が梁に沿って変化してもせん断応力の式は成り立つ<br>応力は各切断線に沿った平均値：<br>τ<sub>xy</sub> = V<sub>y</sub>S<sub>z</sub><sup>u</sup>/(b<sub>z</sub>I<sub>z</sub>)（水平切断線）<br>τ<sub>xz</sub> = V<sub>z</sub>S<sub>y</sub><sup>r</sup>/(h<sub>y</sub>I<sub>y</sub>)（鉛直切断線）<br>u：下側の部分、r：右側の部分<br>座標軸：y 下向き、z 右向き、原点は図心 C<br>応力は +y、+z 方向を正とする<br>フランジでは τ<sub>xz</sub> をウェブ軸線まで破線で延長する（薄肉理論）<br>せん断力はせん断中心を通るものとする<br>単位：cm, kN, MPa (1 kN/cm² = 10 MPa)',
+    disclaimer: '教育用ツールです。実際の構造物の設計や照査には推奨されません。'
   }
 };
 
 
 // Languages of the interface, in the order of their buttons
-const LANGS = ['en', 'el', 'fr', 'de', 'es'];
+const LANGS = ['en', 'us', 'el', 'fr', 'de', 'es', 'it', 'ru', 'zh', 'ko', 'ja'];
 
 // =====================================================================
 // (1) Catalogue of sections (dimensions in cm, local axes: y down from
@@ -2058,6 +2700,218 @@ function svgText(out, x, y, content, opt = {}) {
 function svgLine(out, x1, y1, x2, y2, stroke, width = 1, extra = '') {
 
   out.push(`<line x1="${n1(x1)}" y1="${n1(y1)}" x2="${n1(x2)}" y2="${n1(y2)}" stroke="${stroke}" stroke-width="${width}"${extra}/>`);
+  layoutSeg(x1, y1, x2, y2, lineWeight(extra));
+}
+
+function svgPolyline(out, pts, stroke, width, extra = '') {
+
+  out.push(`<polyline points="${pts.map(p => n1(p[0]) + ',' + n1(p[1])).join(' ')}" fill="none" stroke="${stroke}" stroke-width="${width}"${extra}/>`);
+
+  for (let i = 1; i < pts.length; i++) layoutSeg(pts[i - 1][0], pts[i - 1][1], pts[i][0], pts[i][1], 30);
+}
+
+function svgCircle(out, x, y, r, fill, extra = '') {
+
+  out.push(`<circle cx="${n1(x)}" cy="${n1(y)}" r="${r}" fill="${fill}"${extra}/>`);
+
+  if (LAYOUT) LAYOUT.circles.push([x, y, r + 1.5]);
+}
+
+// ---------------------------------------------------------------------
+// Label placement. Every drawing collects its lines, curves and marks (layoutSeg, svgCircle)
+// and its labels (layoutLabel), each label with a list of candidate positions in order of
+// preference. layoutFlush then places the labels by priority: each takes the first candidate
+// whose approximate box stays inside the view and clear of the labels already placed, of the
+// marks and of the lines (a faint guide counts less than a drawn line), or else the candidate
+// that collides least. The texts go on top of everything, with their halo.
+// ---------------------------------------------------------------------
+
+let LAYOUT = null;
+let measureCtx = null;
+
+function layoutStart(W, H) {
+
+  LAYOUT = { W, H, segs: [], circles: [], boxes: [], labels: [], leaders: [] };
+}
+
+function layoutSeg(x1, y1, x2, y2, w) {
+
+  if (LAYOUT && w > 0) LAYOUT.segs.push([x1, y1, x2, y2, w]);
+}
+
+// Weight of a line crossing a label: faint guides and the small arrows of the map count little
+function lineWeight(extra) {
+
+  if (extra.includes('2 4')) return 8;
+  if (extra.includes('ahTau')) return 2;
+  if (extra.includes('opacity')) return 5;
+  return 30;
+}
+
+// Width of a label (its markup: italic and subscript tspans), measured with the font of the page
+function textWidth(content, size, bold) {
+
+  if (!measureCtx) {
+    try { measureCtx = document.createElement('canvas').getContext('2d'); } catch (e) { measureCtx = null; }
+  }
+
+  let w = 0;
+  const re = /<tspan[^>]*font-size="72%"[^>]*>([^<]*)<\/tspan>|<[^>]*>|([^<]+)/g;
+  let m;
+
+  while ((m = re.exec(content))) {
+    const text = m[1] !== undefined ? m[1] : m[2];
+
+    if (!text) continue;
+
+    const s = m[1] !== undefined ? size * 0.72 : size;
+
+    if (measureCtx) {
+      measureCtx.font = `${bold ? 700 : 400} ${s}px system-ui, "Segoe UI", Roboto, Arial, sans-serif`;
+      w += measureCtx.measureText(text).width;
+    } else {
+      w += [...text].reduce((a, ch) => a + (ch.charCodeAt(0) > 0x2e80 ? 1 : 0.6) * s, 0);
+    }
+  }
+
+  return w;
+}
+
+// Box of a label at (x, y): the full line box of the font, as getBBox() gives it
+function labelBox(c, w, size, sub) {
+
+  if (c.rot) {
+    const x0 = c[0] - 1.05 * size, y0 = c[2] === 'middle' ? c[1] - w / 2 : c[2] === 'end' ? c[1] : c[1] - w;
+    return { x0, y0, x1: c[0] + 0.3 * size, y1: y0 + w };
+  }
+
+  const x0 = c[2] === 'middle' ? c[0] - w / 2 : c[2] === 'end' ? c[0] - w : c[0];
+  return { x0: x0 - 1, y0: c[1] - 1.12 * size, x1: x0 + w + 1, y1: c[1] + (sub ? 0.5 : 0.35) * size };
+}
+
+function segCrossesBox(s, b) {
+
+  let t0 = 0, t1 = 1;
+  const dx = s[2] - s[0], dy = s[3] - s[1];
+  const pq = [[-dx, s[0] - b.x0], [dx, b.x1 - s[0]], [-dy, s[1] - b.y0], [dy, b.y1 - s[1]]];
+
+  for (const [p, q] of pq) {
+    if (Math.abs(p) < 1e-12) {
+      if (q < 0) return false;
+    } else {
+      const r = q / p;
+
+      if (p < 0) t0 = Math.max(t0, r); else t1 = Math.min(t1, r);
+    }
+  }
+
+  return t0 < t1;
+}
+
+// The ink of a label (lines may pass through the empty top of the line box)
+function inkBox(b, size, rot) {
+
+  return rot ? { x0: b.x0 + 0.25 * size, y0: b.y0 + 1, x1: b.x1 - 0.1 * size, y1: b.y1 - 1 }
+    : { x0: b.x0 - 1, y0: b.y0 + 0.3 * size, x1: b.x1 + 1, y1: b.y1 - 0.12 * size };   // a little margin at the sides
+}
+
+// Point of a leader at the side of a label box, towards (px, py)
+function leaderEnd(b, px, py) {
+
+  const h = b.y1 - b.y0;
+
+  if (px < b.x0 - 3 || px > b.x1 + 3) return [px < b.x0 ? b.x0 - 3 : b.x1 + 3, Math.max(b.y0 + 0.4 * h, Math.min(b.y1 - 0.3 * h, py))];
+
+  return [px, py < b.y0 ? b.y0 + 0.15 * h : b.y1 + 1];   // above or below the label: stop at its edge
+}
+
+function layoutCost(b, ink, L, leader) {
+
+  let cost = 0;
+  const over = Math.max(0, 2 - b.x0) + Math.max(0, b.x1 - (L.W - 2)) + Math.max(0, 2 - b.y0) + Math.max(0, b.y1 - (L.H - 2));
+  cost += over * 2000;
+
+  for (const p of L.boxes) {
+    const ix = Math.min(b.x1, p.x1) - Math.max(b.x0, p.x0), iy = Math.min(b.y1, p.y1) - Math.max(b.y0, p.y0);
+
+    if (ix > 0 && iy > 0) cost += 5000 + 50 * ix * iy;
+  }
+
+  for (const s of L.segs) if (segCrossesBox(s, ink)) cost += s[4];
+
+  for (const [x, y, r] of L.circles) {
+    if (x + r > ink.x0 && x - r < ink.x1 && y + r > ink.y0 && y - r < ink.y1) cost += 400;
+  }
+
+  if (leader) {
+    const [ex, ey] = leaderEnd(b, leader.x, leader.y);
+    const seg = [leader.x, leader.y, ex, ey];
+
+    for (const p of L.boxes) if (segCrossesBox(seg, { x0: p.x0 + 1, y0: p.y0 + 1, x1: p.x1 - 1, y1: p.y1 - 1 })) cost += 600;
+
+    cost += 0.02 * Math.hypot(ex - leader.x, ey - leader.y);
+  }
+
+  return cost;
+}
+
+// A label: cands = [[x, y, anchor], ...] in order of preference; opt = { size, cls, prio, rot, leader }
+function layoutLabel(cands, content, opt = {}) {
+
+  if (!LAYOUT) return;
+
+  LAYOUT.labels.push({ cands, content, opt, order: LAYOUT.labels.length });
+}
+
+function layoutFlush(out) {
+
+  const L = LAYOUT;
+
+  if (!L) return;
+
+  const texts = [];
+  const leaders = [];
+  const labels = L.labels.slice().sort((a, b) => (a.opt.prio || 0) - (b.opt.prio || 0) || a.order - b.order);
+
+  for (const lab of labels) {
+    const size = lab.opt.size || 15;
+    const bold = !/\bmuted\b/.test(lab.opt.cls || '');
+    const w = textWidth(lab.content, size, bold);
+    const sub = lab.content.includes('72%');
+    let best = null;
+
+    for (let i = 0; i < lab.cands.length; i++) {
+      const c = lab.cands[i];
+
+      if (lab.opt.rot) c.rot = true;
+
+      const b = labelBox(c, w, size, sub);
+      const cost = layoutCost(b, inkBox(b, size, lab.opt.rot), L, lab.opt.leader) + 0.001 * i;
+
+      if (!best || cost < best.cost) best = { c, b, cost };
+
+      if (cost < 0.5) break;
+    }
+
+    const [x, y, anchor] = best.c;
+    L.boxes.push(best.b);
+
+    if (lab.opt.leader) {
+      const ld = lab.opt.leader;
+      const [ex, ey] = leaderEnd(best.b, ld.x, ld.y);
+      leaders.push(`<line x1="${n1(ld.x)}" y1="${n1(ld.y)}" x2="${n1(ex)}" y2="${n1(ey)}" stroke="${ld.stroke}" stroke-width="${ld.width || 0.9}"/>`);
+      L.segs.push([ld.x, ld.y, ex, ey, 30]);
+
+      if (ld.dot) leaders.push(ld.dot);   // the mark goes over its leader
+    }
+
+    const cls = 'lbl' + (lab.opt.cls ? ' ' + lab.opt.cls : '');
+    const rot = lab.opt.rot ? ` transform="rotate(-90 ${n1(x)} ${n1(y)})"` : '';
+    texts.push(`<text x="${n1(x)}" y="${n1(y)}" font-size="${size}" text-anchor="${anchor}" class="${cls}"${rot}>${lab.content}</text>`);
+  }
+
+  out.push(...leaders, ...texts);
+  LAYOUT = null;
 }
 
 function svgPolygon(out, pts, fill, stroke, width = 1, extra = '') {
@@ -2070,89 +2924,99 @@ function arrowMarker(id, color, size) {
   return `<marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="${size}" markerHeight="${size}" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="${color}"/></marker>`;
 }
 
-// Diverging colours: compression blue, tension orange, neutral grey midpoint
+// Colours of the drawings by role, as in section-rect-flexure.html (slate theme here, the others below):
+// primary line (shearDark) and primary fill (shear) for the shear stresses, strong for the cut,
+// compression / tension for two-sign quantities, neutral for the zero of the colour map, ink for
+// loads and the outline, dim / axis for dimensions and guides. No other hues in the drawings.
 const COLOR = {
-  ink: '#1d2733',
-  muted: '#5f6b78',
-  navy: '#084168',
-  sky: '#009bd9',
-  comp: [42, 120, 214],
-  tens: [235, 104, 52],
-  neutral: [240, 239, 236],
-  compDark: '#1c5cab',
-  tensDark: '#b4501f',
-  kernel: '#8a6500',
-  kernelFill: 'rgba(242, 193, 78, 0.38)',
-  na: '#7b2d8e',
-  dim: '#4f5d6b',
-  axis: '#9aa8b5',
+  ink: '#1f2933',
+  muted: '#66727f',
+  navy: '#2f5d8a',
+  sky: '#7fa6cc',
+  shear: [195, 206, 219],   // primary fill: hatched diagrams
+  shearMap: [143, 167, 191], // end of the |τ| colour map: the primary fill, 35 % towards the primary line (the pale fill alone hardly shows)
+  shearDark: '#2f5d8a',     // primary line: curves, arrows and values of τ
+  strong: '#1f3f5f',        // the cut and other selected marks
+  comp: [47, 93, 138],
+  tens: [212, 0, 0],
+  neutral: [227, 232, 238],
+  compDark: '#2f5d8a',
+  tensDark: '#b00000',
+  kernel: '#1f3f5f',
+  kernelFill: 'rgba(195, 206, 219, 0.5)',
+  na: '#1f3f5f',
+  dim: '#4a5562',
+  axis: '#9aa7b5',
   zero: '#6b6f75',
   dd: '#33383e',
   paper: '#ffffff',         // fill of small circles and marks
-  sectionFill: '#e9eef3',   // the section without the stress colours
-  solidBase: '#dbe4ec',     // base of the stress solid
+  sectionFill: '#e3e8ee',   // the section without the stress colours
+  solidBase: '#dbe2ea',     // base of the stress solid
   inactive: '#e3e7eb',      // inactive zone on the section
   hatch: '#8b939c',         // hatching of the inactive zone
   inactiveSolid: '#7d8792', // inactive zone on the base of the solid
-  icon: '#7fa6c4',          // fill of the section icons
+  icon: '#8fabc8',          // fill of the section icons
   compArrow: '#3d4752'      // components of a moment vector
 };
 
-// Colour themes, chosen with the round buttons at the top right. 'navy' is the default: white
-// panels and the colours of UniWA. The others follow the apps of the Structural Playground
-// (brick, dark, blueprint). A theme gives the CSS variables of the page (css) and the colours
-// of the drawings (svg, over the default ones). Compression stays blue and tension orange.
+// Colour themes, chosen with the round buttons at the top right. 'slate' is the default: white
+// panels and slate blue. All four follow section-rect-flexure.html of the Structural Playground
+// (slate, brick, dark, blueprint). A theme gives the CSS variables of the page (css) and the colours
+// of the drawings (svg, over the default ones), all by the roles above.
 const COLOR_DEFAULT = Object.assign({}, COLOR);
 
 const THEMES = {
-  navy: { css: {}, svg: {} },
+  slate: { css: {}, svg: {} },
   brick: {
     css: {
       '--page': '#fbf8f3', '--panel': '#ffffff', '--header': '#ffffff', '--ink': '#2b2421', '--muted': '#7a6c64',
-      '--navy': '#8a3420', '--sky': '#d08b5b', '--line': '#e4d6ca', '--btn-border': '#cdb9aa', '--input-border': '#cdb9aa',
-      '--hover': '#f3ede6', '--info-bg': '#f3ede6', '--comp-bg': '#edf1f7', '--mixed-bg': '#fbeee6', '--edge-bg': '#f8f1e0'
+      '--head': '#6e2a1c', '--navy': '#9c3b26', '--sky': '#d08b5b', '--line': '#e4d6ca', '--btn-border': '#cdb9aa', '--input-border': '#cdb9aa',
+      '--hover': '#f3ede6', '--info-bg': '#f3ede6', '--comp-bg': '#edf1f7', '--mixed-bg': '#fbeee6', '--edge-bg': '#f8f1e0',
+      '--comp': '#5b4d45', '--na': '#6e2a1c', '--comp-ink': '#5b4d45', '--load-ink': '#2b2421'
     },
     svg: {
-      ink: '#2b2421', muted: '#7a6c64', navy: '#8a3420', sky: '#d08b5b', neutral: [244, 238, 231], dim: '#5b4d45',
-      axis: '#b8a497', sectionFill: '#efe6dd', solidBase: '#e8ddd2', icon: '#d6a58c', compArrow: '#4a3d36'
+      ink: '#2b2421', muted: '#7a6c64', navy: '#9c3b26', sky: '#d08b5b', neutral: [240, 226, 214], dim: '#5b4d45',
+      axis: '#b8a497', sectionFill: '#f0e2d6', solidBase: '#e8ddd2', icon: '#d6a58c', compArrow: '#4a3d36',
+      shear: [227, 194, 171], shearMap: [202, 147, 125], shearDark: '#9c3b26', strong: '#6e2a1c', comp: [91, 77, 69], compDark: '#5b4d45',
+      kernel: '#6e2a1c', kernelFill: 'rgba(227, 194, 171, 0.5)', na: '#6e2a1c'
     }
   },
   dark: {
     css: {
       'color-scheme': 'dark', '--page': '#16181c', '--panel': '#1f2227', '--header': '#1f2227', '--ink': '#e6e9ee',
-      '--muted': '#9aa3ad', '--navy': '#9cc4ee', '--sky': '#5b9bd5', '--line': '#343941', '--comp': '#4a90e2',
-      '--tens': '#f08050', '--kernel': '#e0b040', '--na': '#d9a0e8', '--ok': '#6cc070', '--amber': '#e0a445',
+      '--muted': '#9aa3ad', '--head': '#9cc4ee', '--navy': '#7fb2e5', '--sky': '#5b9bd5', '--line': '#343941', '--comp': '#7fb2e5',
+      '--tens': '#ff5a4f', '--kernel': '#e0b040', '--na': '#9cc4ee', '--ok': '#6cc070', '--amber': '#e0a445',
       '--on-accent': '#10151b', '--btn': '#262a30', '--btn-border': '#4a515b', '--input-bg': '#16181c',
-      '--input-border': '#4a515b', '--hover': '#2c333c', '--bad-bg': '#3a3020', '--info-bg': '#22303d',
+      '--input-border': '#4a515b', '--hover': '#2c333c', '--bad-bg': '#3a3020', '--info-bg': '#2a2f36',
       '--comp-bg': '#1f2d3d', '--mixed-bg': '#3a2a22', '--edge-bg': '#352e1c', '--warn-bg': '#3a3020',
-      '--warn-ink': '#f0c680', '--readout-bg': 'rgba(31, 34, 39, 0.92)', '--comp-ink': '#8cbcf5', '--tens-ink': '#ffa77a',
-      '--zero-ink': '#a7adb4', '--dd-ink': '#e0e3e8', '--load-ink': '#e0b040', '--halo': '#1f2227', '--logo-bg': '#ffffff'
+      '--warn-ink': '#f0c680', '--readout-bg': 'rgba(31, 34, 39, 0.92)', '--comp-ink': '#7fb2e5', '--tens-ink': '#ff7a70',
+      '--zero-ink': '#a7adb4', '--dd-ink': '#e0e3e8', '--load-ink': '#e6e9ee', '--halo': '#1f2227', '--logo-bg': '#ffffff'
     },
     svg: {
-      ink: '#e6e9ee', muted: '#9aa3ad', navy: '#9cc4ee', sky: '#5b9bd5', comp: [74, 144, 226], tens: [240, 128, 80],
-      neutral: [58, 64, 72], compDark: '#8cbcf5', tensDark: '#ffa77a', kernel: '#e0b040', kernelFill: 'rgba(224, 176, 64, 0.28)',
-      na: '#d9a0e8', dim: '#b3bcc6', axis: '#5b636e', zero: '#a7adb4', dd: '#e0e3e8', paper: '#1f2227',
-      sectionFill: '#2c3138', solidBase: '#3a4048', inactive: '#353a41', hatch: '#8b939c', inactiveSolid: '#9aa3ad',
-      icon: '#5f86a8', compArrow: '#c4ccd6'
+      ink: '#e6e9ee', muted: '#9aa3ad', navy: '#7fb2e5', sky: '#5b9bd5', comp: [127, 178, 229], tens: [255, 90, 79],
+      neutral: [58, 64, 72], compDark: '#7fb2e5', tensDark: '#ff7a70', kernel: '#9cc4ee', kernelFill: 'rgba(86, 96, 108, 0.5)',
+      na: '#9cc4ee', dim: '#b3bcc6', axis: '#5b636e', zero: '#a7adb4', dd: '#e0e3e8', paper: '#1f2227',
+      sectionFill: '#3a4048', solidBase: '#3a4048', inactive: '#353a41', hatch: '#8b939c', inactiveSolid: '#9aa3ad',
+      icon: '#5f86a8', compArrow: '#c4ccd6', shear: [86, 96, 108], shearMap: [100, 125, 150], shearDark: '#7fb2e5', strong: '#9cc4ee'
     }
   },
   blueprint: {
     css: {
       'color-scheme': 'dark', '--page': '#0c2238', '--panel': '#0f2a44', '--header': '#0f2a44', '--ink': '#eaf4ff',
-      '--muted': '#9bb8d3', '--navy': '#bfe0ff', '--sky': '#6fb4f0', '--line': '#1f4567', '--comp': '#6eb4ff',
-      '--tens': '#ff9a5a', '--kernel': '#ffd27a', '--na': '#f0a8ff', '--ok': '#7fd68a', '--amber': '#ffc66b',
+      '--muted': '#9bb8d3', '--head': '#bfe0ff', '--navy': '#9fd0ff', '--sky': '#6fb4f0', '--line': '#1f4567', '--comp': '#9fd0ff',
+      '--tens': '#ff7b6b', '--kernel': '#ffd27a', '--na': '#bfe0ff', '--ok': '#7fd68a', '--amber': '#ffc66b',
       '--on-accent': '#0c2238', '--btn': '#12314f', '--btn-border': '#3a638a', '--input-bg': '#0c2238',
       '--input-border': '#3a638a', '--hover': '#1a3d60', '--bad-bg': '#3b3a2a', '--info-bg': '#163656',
       '--comp-bg': '#16385a', '--mixed-bg': '#3a2f36', '--edge-bg': '#33392a', '--warn-bg': '#3b3a2a',
-      '--warn-ink': '#ffd899', '--readout-bg': 'rgba(15, 42, 68, 0.92)', '--comp-ink': '#a8d4ff', '--tens-ink': '#ffb38a',
-      '--zero-ink': '#9bb8d3', '--dd-ink': '#eaf4ff', '--load-ink': '#ffd27a', '--halo': '#0f2a44', '--logo-bg': '#ffffff'
+      '--warn-ink': '#ffd899', '--readout-bg': 'rgba(15, 42, 68, 0.92)', '--comp-ink': '#9fd0ff', '--tens-ink': '#ff9a8c',
+      '--zero-ink': '#9bb8d3', '--dd-ink': '#eaf4ff', '--load-ink': '#eaf4ff', '--halo': '#0f2a44', '--logo-bg': '#ffffff'
     },
     svg: {
-      ink: '#eaf4ff', muted: '#9bb8d3', navy: '#bfe0ff', sky: '#6fb4f0', comp: [110, 180, 255], tens: [255, 150, 90],
-      neutral: [29, 68, 104], compDark: '#a8d4ff', tensDark: '#ffb38a', kernel: '#ffd27a', kernelFill: 'rgba(255, 210, 122, 0.25)',
-      na: '#f0a8ff', dim: '#b9d3ea', axis: '#3f6a92', zero: '#9bb8d3', dd: '#eaf4ff', paper: '#0f2a44',
+      ink: '#eaf4ff', muted: '#9bb8d3', navy: '#9fd0ff', sky: '#6fb4f0', comp: [159, 208, 255], tens: [255, 123, 107],
+      neutral: [29, 68, 104], compDark: '#9fd0ff', tensDark: '#ff9a8c', kernel: '#bfe0ff', kernelFill: 'rgba(47, 99, 148, 0.5)',
+      na: '#bfe0ff', dim: '#b9d3ea', axis: '#3f6a92', zero: '#9bb8d3', dd: '#eaf4ff', paper: '#0f2a44',
       sectionFill: '#1d4468', solidBase: '#1d4468', inactive: '#22466a', hatch: '#7f9fbf', inactiveSolid: '#9bb8d3',
-      icon: '#6fa3d6', compArrow: '#cfe3f7'
+      icon: '#6fa3d6', compArrow: '#cfe3f7', shear: [47, 99, 148], shearMap: [86, 137, 186], shearDark: '#9fd0ff', strong: '#bfe0ff'
     }
   }
 };
@@ -2165,7 +3029,7 @@ function isTheme(name) {
 // The colours of a theme into COLOR (the user interface themes the page itself)
 function setThemeColors(name) {
 
-  Object.assign(COLOR, COLOR_DEFAULT, THEMES[isTheme(name) ? name : 'navy'].svg);
+  Object.assign(COLOR, COLOR_DEFAULT, THEMES[isTheme(name) ? name : 'slate'].svg);
 }
 
 // A stress below this (MPa) rounds to 0.00: it prints in neutral grey, so that a value
@@ -2196,22 +3060,14 @@ function stressColor(s, S) {
   return rgb(COLOR.neutral.map((c, i) => c + (pole[i] - c) * k));
 }
 
-// Colours of the shear stresses: one hue, from the neutral colour (τ = 0) to teal (τ = τref)
-COLOR.shear = COLOR_DEFAULT.shear = [18, 150, 128];
-COLOR.shearDark = COLOR_DEFAULT.shearDark = '#0e6e5d';
-THEMES.dark.svg.shear = [64, 196, 168];
-THEMES.dark.svg.shearDark = '#7fe0c8';
-THEMES.dark.css['--shear-ink'] = '#7fe0c8';
-THEMES.blueprint.svg.shear = [88, 214, 184];
-THEMES.blueprint.svg.shearDark = '#9df0d8';
-THEMES.blueprint.css['--shear-ink'] = '#9df0d8';
-
+// Colours of the shear stresses: one hue, from the neutral colour (τ = 0) to a deepened primary
+// fill of the theme (τ = τref)
 function shearColor(t, S) {
 
   if (!(S > 0)) return rgb(COLOR.neutral);
 
   const k = Math.min(1, Math.abs(t) / S);
-  return rgb(COLOR.neutral.map((c, i) => c + (COLOR.shear[i] - c) * k));
+  return rgb(COLOR.neutral.map((c, i) => c + (COLOR.shearMap[i] - c) * k));
 }
 
 // =====================================================================
@@ -2228,7 +3084,7 @@ const state = {
 
   show: { map: true, arrows: true, cut: true },
   lang: 'en',
-  theme: 'navy',
+  theme: 'slate',
   pointer: null
 };
 
@@ -2325,10 +3181,13 @@ function renderSection(sec, sh) {
   out.push(`<pattern id="cutHatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="${COLOR.dim}" stroke-width="1" opacity="0.6"/></pattern>`);
   out.push(arrowMarker('ahAxis', COLOR.dim, 10) + arrowMarker('ahTau', COLOR.shearDark, 7) + arrowMarker('ahV', COLOR.ink, 14));
   out.push('</defs>');
+  layoutStart(SV.W, SV.H);
 
-  // Faint axes across the view
-  svgLine(out, 8, v.cy, SV.W - 8, v.cy, COLOR.axis, 0.8, ' stroke-dasharray="2 4"');
-  svgLine(out, v.cx, 8, v.cx, SV.H - 8, COLOR.axis, 0.8, ' stroke-dasharray="2 4"');
+  // Faint axes across the view, stopping short of the dimension lines and their texts
+  const yDim = Y(bb.ymax) + 30;
+  const xDim = X(bb.zmin) - 36;
+  svgLine(out, sec.dims.hSym !== 'D' ? xDim + 4 : 8, v.cy, SV.W - 8, v.cy, COLOR.axis, 0.8, ' stroke-dasharray="2 4"');
+  svgLine(out, v.cx, 8, v.cx, yDim - 6, COLOR.axis, 0.8, ' stroke-dasharray="2 4"');
 
   // The section, coloured by |τ| cell by cell (runs of equal colour drawn as one rectangle)
   out.push(`<path d="${path}" fill="${COLOR.sectionFill}" fill-rule="evenodd"/>`);
@@ -2369,15 +3228,23 @@ function renderSection(sec, sh) {
 
   out.push(`<path d="${path}" fill="none" stroke="${COLOR.ink}" stroke-width="2" fill-rule="evenodd"/>`);
 
+  // The outline as lines that the labels avoid
+  for (const r of sec.regions) {
+    const pts = r.kind === 'poly' ? r.pts.map(([y, z]) => [X(z), Y(y)])
+      : Array.from({ length: 48 }, (_, i) => [X(r.zc + r.r * Math.cos(i * Math.PI / 24)), Y(r.yc + r.r * Math.sin(i * Math.PI / 24))]);
+
+    pts.forEach((p, i) => { const q = pts[(i + 1) % pts.length]; layoutSeg(p[0], p[1], q[0], q[1], 20); });
+  }
+
   // Overall dimensions
-  const yDim = Y(bb.ymax) + 30;
-  const xDim = X(bb.zmin) - 36;
   svgLine(out, X(bb.zmin), Y(bb.ymax) + 5, X(bb.zmin), yDim + 5, COLOR.dim, 0.6);
   svgLine(out, X(bb.zmax), Y(bb.ymax) + 5, X(bb.zmax), yDim + 5, COLOR.dim, 0.6);
   svgLine(out, X(bb.zmin), yDim, X(bb.zmax), yDim, COLOR.dim, 1);
   svgLine(out, X(bb.zmin) - 4, yDim + 4, X(bb.zmin) + 4, yDim - 4, COLOR.dim, 1.2);
   svgLine(out, X(bb.zmax) - 4, yDim + 4, X(bb.zmax) + 4, yDim - 4, COLOR.dim, 1.2);
-  svgText(out, (X(bb.zmin) + X(bb.zmax)) / 2, yDim + 17, `${sec.dims.bSym ? sec.dims.bSym + ' = ' : ''}${fmt(sec.dims.b, 2)} cm`, { anchor: 'middle', size: 14, cls: 'muted' });
+  const xMid = (X(bb.zmin) + X(bb.zmax)) / 2;
+  layoutLabel([[xMid, yDim + 17, 'middle'], [v.cx - 10, yDim + 17, 'end'], [v.cx + 10, yDim + 17, 'start'], [xMid, yDim + 34, 'middle']],
+    `${sec.dims.bSym ? sec.dims.bSym + ' = ' : ''}${fmt(sec.dims.b, 2)} cm`, { size: 14, cls: 'muted', prio: 0 });
 
   if (sec.dims.hSym !== 'D') {
     svgLine(out, X(bb.zmin) - 5, Y(bb.ymin), xDim - 5, Y(bb.ymin), COLOR.dim, 0.6);
@@ -2386,7 +3253,9 @@ function renderSection(sec, sh) {
     svgLine(out, xDim - 4, Y(bb.ymin) + 4, xDim + 4, Y(bb.ymin) - 4, COLOR.dim, 1.2);
     svgLine(out, xDim - 4, Y(bb.ymax) + 4, xDim + 4, Y(bb.ymax) - 4, COLOR.dim, 1.2);
     const ym = (Y(bb.ymin) + Y(bb.ymax)) / 2;
-    out.push(`<text x="${n1(xDim - 7)}" y="${n1(ym)}" font-size="14" text-anchor="middle" class="lbl muted" transform="rotate(-90 ${n1(xDim - 7)} ${n1(ym)})">${sec.dims.hSym} = ${fmt(sec.dims.h, 2)} cm</text>`);
+    const hText = `${sec.dims.hSym} = ${fmt(sec.dims.h, 2)} cm`;
+    const hw = textWidth(hText, 14, false) / 2 + 12;
+    layoutLabel([[xDim - 7, ym, 'middle'], [xDim - 7, ym - hw, 'middle'], [xDim - 7, ym + hw, 'middle']], hText, { size: 14, cls: 'muted', prio: 0, rot: true });
   }
 
   // Arrows of the shear stress (τxz, τxy) at points along the walls, at most about 26 px long
@@ -2425,8 +3294,8 @@ function renderSection(sec, sh) {
     const seg = axis === 'h' ? clipLineToRect(0, Y(c), 1, 0, 4, 4, SV.W - 4, SV.H - 4) : clipLineToRect(X(c), 0, 0, 1, 4, 4, SV.W - 4, SV.H - 4);
 
     if (seg) {
-      if (axis === 'h') svgLine(out, seg[0], Y(c), seg[1], Y(c), COLOR.ink, 1.1, ' stroke-dasharray="7 4"');
-      else svgLine(out, X(c), seg[0], X(c), seg[1], COLOR.ink, 1.1, ' stroke-dasharray="7 4"');
+      if (axis === 'h') svgLine(out, seg[0], Y(c), seg[1], Y(c), COLOR.strong, 1.1, ' stroke-dasharray="7 4"');
+      else svgLine(out, X(c), seg[0], X(c), seg[1], COLOR.strong, 1.1, ' stroke-dasharray="7 4"');
     }
 
     const cut = cutStress(sec, axis, offEdge(sec, axis, c, 1), sh.Vy, sh.Vz);
@@ -2440,31 +3309,56 @@ function renderSection(sec, sh) {
     const part = partBeyond(sec, axis, offEdge(sec, axis, c, 1));
 
     if (part.A > 1e-9 * sec.A) {
-      const lab = axis === 'h' ? [X(bb.zmax) + 10, Y(c) + 18] : [X(c) + 8, Y(bb.ymin) - 8];
-      svgText(out, lab[0], lab[1], it(axis === 'h' ? 'u' : 'r'), { size: 15, cls: 'bold' });
+      const cands = axis === 'h'
+        ? [[X(bb.zmax) + 10, Y(c) + 18, 'start'], [X(bb.zmin) - 10, Y(c) + 18, 'end'], [X(bb.zmax) + 26, Y(c) + 18, 'start'], [X(bb.zmax) + 10, Y(c) + 36, 'start'], [X(bb.zmin) - 26, Y(c) + 18, 'end']]
+        : [[X(c) + 8, Y(bb.ymin) - 8, 'start'], [X(c) + 8, Y(bb.ymax) + 20, 'start'], [X(c) + 22, Y(bb.ymin) - 8, 'start'], [X(c) + 8, Y(bb.ymin) - 24, 'start'], [X(c) + 22, Y(bb.ymax) + 20, 'start']];
+      for (const d of [36, 54]) cands.push(axis === 'h' ? [X(bb.zmin) - 10, Y(c) + d, 'end'] : [X(c) - 8, Y(bb.ymin) - 8 - (d - 36), 'end']);
+
+      layoutLabel(cands, it(axis === 'h' ? 'u' : 'r'), { size: 15, cls: 'bold', prio: 2 });
     }
 
+    // The stress on every segment of the cut: beside the cut line, on the side that is free
     if (!LITE && has) {
-      cut.segs.forEach((s, i) => {
+      cut.segs.forEach(s => {
 
-        const lx = axis === 'h' ? X((s.u0 + s.u1) / 2) : X(c) + 8;
-        const ly = axis === 'h' ? Y(c) - 8 - (i % 2) * 15 : Y((s.u0 + s.u1) / 2) + 5;
-        svgText(out, lx, ly, `${ss('τ', axis === 'h' ? 'xy' : 'xz')} = ${fmtSigned(s.tau, 2)}`, { size: 13, cls: 'shear', anchor: axis === 'h' ? 'middle' : 'start' });
+        const text = `${ss('τ', axis === 'h' ? 'xy' : 'xz')} = ${fmtSigned(s.tau, 2)}`;
+        let cands;
+
+        if (axis === 'h') {
+          const lx = X((s.u0 + s.u1) / 2), y = Y(c);
+          const q1 = X(s.u0 + 0.25 * (s.u1 - s.u0)), q3 = X(s.u0 + 0.75 * (s.u1 - s.u0));
+          cands = [[lx, y - 8, 'middle'], [lx, y + 20, 'middle'], [q3, y - 8, 'middle'], [q1, y - 8, 'middle'], [q3, y + 20, 'middle'], [q1, y + 20, 'middle'],
+            [X(s.u1) + 8, y - 8, 'start'], [X(s.u0) - 8, y - 8, 'end'],
+            [X(s.u1) + 8, y + 20, 'start'], [X(s.u0) - 8, y + 20, 'end'], [lx, y - 26, 'middle'], [lx, y + 38, 'middle'],
+            [X(s.u1) + 8, y - 26, 'start'], [X(s.u0) - 8, y - 26, 'end'], [X(s.u1) + 8, y + 38, 'start'], [X(s.u0) - 8, y + 38, 'end'],
+            [v.cx + 10, y - 8, 'start'], [v.cx + 10, y + 20, 'start'], [v.cx - 10, y - 8, 'end'], [v.cx - 10, y + 20, 'end']];   // clear of the y axis
+        } else {
+          const ly = Y((s.u0 + s.u1) / 2) + 5, x = X(c);
+          cands = [[x + 8, ly, 'start'], [x - 8, ly, 'end']];
+
+          for (const d of [-18, 18, -36, 36, -54, 54]) cands.push([x + 8, ly + d, 'start'], [x - 8, ly + d, 'end']);
+
+          cands.push([x + 8, v.cy - 10, 'start'], [x + 8, v.cy + 22, 'start'], [x - 8, v.cy - 10, 'end'], [x - 8, v.cy + 22, 'end']);   // clear of the z axis
+        }
+
+        layoutLabel(cands, text, { size: 13, cls: 'shear', prio: 3 });
       });
     }
   }
 
   // Axes with arrows, centroid
+  // (the y axis ends above the dimension line below the section, so that it does not cross its text)
   const zEnd = Math.min(SV.W - 22, X(bb.zmax) + 48);
-  const yEnd = Math.min(SV.H - 18, Y(bb.ymax) + 62);
+  const yEnd = Math.min(SV.H - 18, Math.max(v.cy + 40, yDim - 8));
   svgLine(out, v.cx, v.cy, zEnd, v.cy, COLOR.dim, 1.3, ' marker-end="url(#ahAxis)"');
   svgLine(out, v.cx, v.cy, v.cx, yEnd, COLOR.dim, 1.3, ' marker-end="url(#ahAxis)"');
-  svgText(out, zEnd + 2, v.cy - 8, it('z'), { size: 16, cls: 'bold' });
-  svgText(out, v.cx + 9, yEnd + 2, it('y'), { size: 16, cls: 'bold' });
-  out.push(`<circle cx="${n1(v.cx)}" cy="${n1(v.cy)}" r="4" fill="${COLOR.paper}" stroke="${COLOR.ink}" stroke-width="1.6"/>`);
-  svgText(out, v.cx - 8, v.cy - 8, it('C'), { size: 15, anchor: 'end', cls: 'bold' });
+  layoutLabel([[zEnd + 2, v.cy - 8, 'start'], [zEnd + 2, v.cy + 20, 'start'], [zEnd - 6, v.cy - 10, 'end'], [zEnd - 6, v.cy + 22, 'end']], it('z'), { size: 16, cls: 'bold', prio: 1 });
+  layoutLabel([[v.cx + 9, yEnd + 2, 'start'], [v.cx - 9, yEnd + 2, 'end'], [v.cx + 9, yEnd - 12, 'start'], [v.cx - 9, yEnd - 12, 'end']], it('y'), { size: 16, cls: 'bold', prio: 1 });
+  svgCircle(out, v.cx, v.cy, 4, COLOR.paper, ` stroke="${COLOR.ink}" stroke-width="1.6"`);
+  layoutLabel([[v.cx - 8, v.cy - 8, 'end'], [v.cx + 8, v.cy - 8, 'start'], [v.cx - 8, v.cy + 20, 'end'], [v.cx + 8, v.cy + 20, 'start'],
+    [v.cx - 16, v.cy - 14, 'end'], [v.cx + 16, v.cy - 14, 'start'], [v.cx - 16, v.cy + 26, 'end'], [v.cx + 16, v.cy + 26, 'start']], it('C'), { size: 15, cls: 'bold', prio: 1 });
 
-  // The shear force, drawn towards C
+  // The shear force, drawn towards C, its name beyond the tail or beside it
   if (has) {
     const growth = sh.V / (2 * state.vScale);
     const L = Math.max(30, Math.min(0.95 * sec.Rmax * v.s, 0.6 * sec.Rmax * v.s * growth));
@@ -2472,20 +3366,30 @@ function renderSection(sec, sh) {
     const x0 = v.cx - L * ux, y0 = v.cy - L * uy;
     svgLine(out, x0, y0, v.cx - 6 * ux, v.cy - 6 * uy, COLOR.ink, 2.6, ' marker-end="url(#ahV)"');
     const name = sh.Vz === 0 ? ss(it('V'), 'y') : sh.Vy === 0 ? ss(it('V'), 'z') : it('V');
-    svgText(out, x0 - 10 * ux + (Math.abs(ux) < 0.5 ? 10 : 0), y0 - 10 * uy + 4, name, { size: 17, cls: 'bold', anchor: ux > 0.5 ? 'end' : 'start' });
+    const cands = [[x0 - 10 * ux + (Math.abs(ux) < 0.5 ? 10 : 0), y0 - 10 * uy + 4, ux > 0.5 ? 'end' : 'start']];
+
+    for (const d of [8, 20]) cands.push([x0 + d, y0 + 6, 'start'], [x0 - d, y0 + 6, 'end'], [x0 + d, y0 - 10, 'start'], [x0 - d, y0 - 10, 'end'], [x0 + d, y0 + 22, 'start'], [x0 - d, y0 + 22, 'end']);
+
+    layoutLabel(cands, name, { size: 17, cls: 'bold', prio: 2 });
   }
 
-  // The largest stress: a mark at its point, the value outside the section
+  // The largest stress: a mark at its point, the value outside the section with a leader
   if (has && sh.maxAll.tau > 0) {
     const px = X(sh.maxAll.z), py = Y(sh.maxAll.y);
     const right = X(bb.zmax) + 190 < SV.W;
-    const lx = right ? X(bb.zmax) + 16 : X(bb.zmin) - 16;
-    const ly = py + 22;
-    svgLine(out, px, py, lx + (right ? -4 : 4), ly - 5, COLOR.shearDark, 0.9);
-    out.push(`<circle cx="${n1(px)}" cy="${n1(py)}" r="4.5" fill="${COLOR.shearDark}" stroke="${COLOR.paper}" stroke-width="1.5"/>`);
-    svgText(out, lx, ly, `${ss('τ', 'max')} = ${fmt(sh.maxAll.tau, 2)} MPa`, { size: 14, cls: 'shear', anchor: right ? 'start' : 'end' });
+    const xr = X(bb.zmax) + 16, xl = X(bb.zmin) - 16;
+    const ys = [22, -12, 40, -30, 58, -48, 76, -66].map(d => py + d);
+    const side = (x, a) => ys.map(y => [x, y, a]);
+    const cands = right ? side(xr, 'start').concat(side(xl, 'end')) : side(xl, 'end').concat(side(xr, 'start'));
+    cands.push([px, Y(bb.ymin) - 14, 'middle'], [px, yDim + 42, 'middle'], [px + 12, Y(bb.ymin) - 14, 'start'], [px - 12, Y(bb.ymin) - 14, 'end'], [px + 12, yDim + 42, 'start'], [px - 12, yDim + 42, 'end']);
+    LAYOUT.circles.push([px, py, 6]);
+    layoutLabel(cands, `${ss('τ', 'max')} = ${fmt(sh.maxAll.tau, 2)} MPa`, {
+      size: 14, cls: 'shear', prio: 4,
+      leader: { x: px, y: py, stroke: COLOR.shearDark, dot: `<circle cx="${n1(px)}" cy="${n1(py)}" r="4.5" fill="${COLOR.shearDark}" stroke="${COLOR.paper}" stroke-width="1.5"/>` }
+    });
   }
 
+  layoutFlush(out);
   return `<svg viewBox="0 0 ${SV.W} ${SV.H}" xmlns="http://www.w3.org/2000/svg" role="img">${out.join('')}</svg>`;
 }
 
@@ -2528,6 +3432,7 @@ function renderTauY(sec, sh) {
   const Xt = tau => x0 + k * tau;
 
   out.push('<defs>' + arrowMarker('ahD', COLOR.dim, 10) + '</defs>');
+  layoutStart(W, H);
 
   // Levels of the edges of the section and of C, as in the section view
   const levels = new Set([bb.ymin, bb.ymax, 0]);
@@ -2536,45 +3441,65 @@ function renderTauY(sec, sh) {
 
   for (const y of levels) svgLine(out, 20, Y(y), W - 20, Y(y), COLOR.axis, 0.8, ' stroke-dasharray="2 4"');
 
-  svgText(out, 24, Y(0) - 6, '<tspan font-style="italic">C</tspan>', { size: 13, cls: 'muted' });
+  layoutLabel([[24, Y(0) - 6, 'start'], [24, Y(0) + 18, 'start'], [W - 24, Y(0) - 6, 'end'], [W - 24, Y(0) + 18, 'end']], '<tspan font-style="italic">C</tspan>', { size: 13, cls: 'muted', prio: 1 });
 
   // Hatched area and the curve(s)
   const pts = seriesPath(d.ws, d.s0, Y, Xt);
 
   if (pts.length > 1) {
     const poly = [[x0, pts[0][0]]].concat(pts.map(([p, q]) => [q, p]), [[x0, pts[pts.length - 1][0]]]);
-    svgPolygon(out, poly, rgb(COLOR.shear), 'none', 0, ' fill-opacity="0.18"');
+    svgPolygon(out, poly, rgb(COLOR.shear), 'none', 0, ' fill-opacity="0.7"');
 
     for (let i = 0; i < pts.length; i += 3) svgLine(out, x0, pts[i][0], pts[i][1], pts[i][0], COLOR.shearDark, 0.8, ' opacity="0.7"');
 
-    out.push(`<polyline points="${pts.map(([p, q]) => n1(q) + ',' + n1(p)).join(' ')}" fill="none" stroke="${COLOR.shearDark}" stroke-width="2.2"/>`);
+    svgPolyline(out, pts.map(([p, q]) => [q, p]), COLOR.shearDark, 2.2);
   }
 
   if (d.twin) {
     const p1 = seriesPath(d.ws, d.s1, Y, Xt);
-    out.push(`<polyline points="${p1.map(([p, q]) => n1(q) + ',' + n1(p)).join(' ')}" fill="none" stroke="${COLOR.shearDark}" stroke-width="2" stroke-dasharray="7 4"/>`);
+    svgPolyline(out, p1.map(([p, q]) => [q, p]), COLOR.shearDark, 2, ' stroke-dasharray="7 4"');
   }
 
   for (const e of d.ext) {
     svgLine(out, Xt(e.tau0), Y(e.w0), Xt(e.tau1), Y(e.w1), COLOR.shearDark, 1.6, ' stroke-dasharray="5 4"');
-    out.push(`<circle cx="${n1(Xt(e.tau1))}" cy="${n1(Y(e.w1))}" r="3" fill="${COLOR.shearDark}"/>`);
+    svgCircle(out, Xt(e.tau1), Y(e.w1), 3, COLOR.shearDark);
   }
 
   // Baseline: the height of the section
   svgLine(out, x0, Y(bb.ymin) - 14, x0, Y(bb.ymax) + 34, COLOR.ink, 1.4, ' marker-end="url(#ahD)"');
-  svgText(out, x0 + 8, Y(bb.ymax) + 36, '<tspan font-style="italic">y</tspan>', { size: 15, cls: 'bold' });
-  svgText(out, x0 + (hiV > tiny ? 8 : -8), Y(bb.ymin) - 26, `${ss('τ', 'xy')} (MPa)`, { size: 13, cls: 'muted', anchor: hiV > tiny ? 'start' : 'end' });
+  layoutLabel([[x0 + 8, Y(bb.ymax) + 36, 'start'], [x0 - 8, Y(bb.ymax) + 36, 'end']], '<tspan font-style="italic">y</tspan>', { size: 15, cls: 'bold', prio: 1 });
+  const side = hiV > tiny ? 1 : -1;
+  layoutLabel([[x0 + 8 * side, Y(bb.ymin) - 26, side > 0 ? 'start' : 'end'], [x0 - 8 * side, Y(bb.ymin) - 26, side > 0 ? 'end' : 'start'], [x0 + 8 * side, Y(bb.ymin) - 42, side > 0 ? 'start' : 'end']],
+    `${ss('τ', 'xy')} (MPa)`, { size: 13, cls: 'muted', prio: 1 });
 
-  // Values: the largest one in every version, the jumps at the edges in the full version
-  const label = (y, tau, cls) => {
+  // The cut, before the values so that they keep clear of it
+  if (!LITE && state.show.cut && state.cut.axis === 'h') {
+    const c = state.cut.pos.h;
+    svgLine(out, 20, Y(c), W - 20, Y(c), COLOR.strong, 0.9, ' stroke-dasharray="7 4"');
+  }
+
+  // Values: the largest one in every version, the jumps at the edges in the full version. A value
+  // goes beside its point on the outer side of the curve, else just above or below its level line
+  // (the edge of a flange), else further out.
+  const label = (y, tau, cls, prio) => {
 
     if (!(Math.abs(tau) >= ZERO_STRESS)) return;
 
-    const x = Xt(tau);
-    svgText(out, x + (tau >= 0 ? 8 : -8), Y(y) + 5, fmtSigned(tau, 2), { size: 13, cls, anchor: tau >= 0 ? 'start' : 'end' });
+    const x = Xt(tau), yy = Y(y);
+    const out1 = tau >= 0 ? 8 : -8, a1 = tau >= 0 ? 'start' : 'end', a2 = tau >= 0 ? 'end' : 'start';
+    // (yy − 4 and yy + 14 fit the narrow band of a thin flange between two level lines)
+    const cands = [[x + out1, yy + 5, a1], [x + out1, yy - 8, a1], [x + out1, yy - 4, a1], [x + out1, yy + 20, a1], [x + out1, yy + 14, a1]];
+
+    for (const d of [-24, 36, -40, 52]) cands.push([x + out1, yy + d, a1]);
+
+    for (const d of [-8, 20, -24, 36]) cands.push([x - out1, yy + d, a2]);
+
+    for (const d of [-8, 20]) cands.push([x + 3 * out1, yy + d, a1]);
+
+    layoutLabel(cands, fmtSigned(tau, 2), { size: 13, cls, prio });
   };
 
-  label(sh.maxXY.w, sh.maxXY.tau, 'shear');
+  label(sh.maxXY.w, sh.maxXY.tau, 'shear', 3);
 
   if (!LITE) {
     const seen = new Set();
@@ -2590,18 +3515,14 @@ function renderTauY(sec, sh) {
 
       if (edge && !seen.has(key) && Math.abs(w - sh.maxXY.w) > 1e-6 * sec.scale) {
         seen.add(key);
-        label(w, s.tau, 'muted');
+        label(w, s.tau, 'muted', 4);
       }
     });
 
-    for (const e of d.ext) label(e.w1, e.tau1, 'muted');
-
-    if (state.show.cut && state.cut.axis === 'h') {
-      const c = state.cut.pos.h;
-      svgLine(out, 20, Y(c), W - 20, Y(c), COLOR.ink, 0.9, ' stroke-dasharray="7 4"');
-    }
+    for (const e of d.ext) label(e.w1, e.tau1, 'muted', 4);
   }
 
+  layoutFlush(out);
   return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${out.join('')}</svg>`;
 }
 
@@ -2636,6 +3557,7 @@ function renderTauZ(sec, sh) {
     return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${out.join('')}</svg>`;
   }
 
+  layoutStart(W, H);
   const rows = d.twin ? [{ base: 92, series: d.s0, amp: 58, name: 'lblRowTop' }, { base: 222, series: d.s1, amp: 58, name: 'lblRowBottom' }] : [{ base: 160, series: d.s0, amp: 95, name: null }];
   const extRow = e => (rows.length === 1 ? rows[0] : (e.u0 + e.u1) / 2 < 0 ? rows[0] : rows[1]);
 
@@ -2646,17 +3568,17 @@ function renderTauZ(sec, sh) {
 
     if (pts.length > 1) {
       const poly = [[pts[0][0], row.base]].concat(pts, [[pts[pts.length - 1][0], row.base]]);
-      svgPolygon(out, poly, rgb(COLOR.shear), 'none', 0, ' fill-opacity="0.18"');
+      svgPolygon(out, poly, rgb(COLOR.shear), 'none', 0, ' fill-opacity="0.7"');
 
       for (let i = 0; i < pts.length; i += 2) svgLine(out, pts[i][0], row.base, pts[i][0], pts[i][1], COLOR.shearDark, 0.8, ' opacity="0.7"');
 
-      out.push(`<polyline points="${pts.map(([p, q]) => n1(p) + ',' + n1(q)).join(' ')}" fill="none" stroke="${COLOR.shearDark}" stroke-width="2.2"/>`);
+      svgPolyline(out, pts, COLOR.shearDark, 2.2);
     }
 
     svgLine(out, Xz(bb.zmin) - 20, row.base, Xz(bb.zmax) + 40, row.base, COLOR.ink, 1.4, ' marker-end="url(#ahD)"');
-    svgText(out, Xz(bb.zmax) + 46, row.base + 5, '<tspan font-style="italic">z</tspan>', { size: 15, cls: 'bold' });
+    layoutLabel([[Xz(bb.zmax) + 46, row.base + 5, 'start'], [Xz(bb.zmax) + 40, row.base - 8, 'start'], [Xz(bb.zmax) + 40, row.base + 20, 'start']], '<tspan font-style="italic">z</tspan>', { size: 15, cls: 'bold', prio: 1 });
 
-    if (row.name) svgText(out, 40, row.base + 5, t(row.name), { size: 13, cls: 'muted' });
+    if (row.name) layoutLabel([[40, row.base + 5, 'start'], [40, row.base - 10, 'start'], [40, row.base + 20, 'start']], t(row.name), { size: 13, cls: 'muted', prio: 1 });
 
     row.Q = Q;
   }
@@ -2664,37 +3586,48 @@ function renderTauZ(sec, sh) {
   // C on the baselines
   for (const row of rows) svgLine(out, Xz(0), row.base - 6, Xz(0), row.base + 6, COLOR.ink, 1.2);
 
-  svgText(out, Xz(0) + 6, rows[rows.length - 1].base + 22, '<tspan font-style="italic">C</tspan>', { size: 13, cls: 'muted' });
+  const cBase = rows[rows.length - 1].base;
+  layoutLabel([[Xz(0) + 6, cBase + 22, 'start'], [Xz(0) - 6, cBase + 22, 'end'], [Xz(0) + 6, cBase + 38, 'start'], [Xz(0) - 6, cBase + 38, 'end'], [Xz(0) + 6, cBase - 10, 'start'], [Xz(0) - 6, cBase - 10, 'end']],
+    '<tspan font-style="italic">C</tspan>', { size: 13, cls: 'muted', prio: 2 });
 
   // Flanges carried on to the web axis (thin-walled theory)
   for (const e of d.ext) {
     const row = extRow(e);
     svgLine(out, Xz(e.w0), row.Q(e.tau0), Xz(e.w1), row.Q(e.tau1), COLOR.shearDark, 1.6, ' stroke-dasharray="5 4"');
-    out.push(`<circle cx="${n1(Xz(e.w1))}" cy="${n1(row.Q(e.tau1))}" r="3" fill="${COLOR.shearDark}"/>`);
+    svgCircle(out, Xz(e.w1), row.Q(e.tau1), 3, COLOR.shearDark);
   }
 
-  // Values: the largest one (exact, or at a web axis) in every version, the rest in the full one
-  const label = (row, z, tau, cls) => {
+  // The cut, before the values so that they keep clear of it
+  if (!LITE && state.show.cut && state.cut.axis === 'v') {
+    const c = state.cut.pos.v;
+    svgLine(out, Xz(c), 30, Xz(c), H - 20, COLOR.strong, 0.9, ' stroke-dasharray="7 4"');
+  }
+
+  // Values: the largest one (exact, or at a web axis) in every version, the rest in the full one;
+  // above a positive value (below a negative one), else beside it or further out
+  const label = (row, z, tau, cls, prio) => {
 
     if (!(Math.abs(tau) >= ZERO_STRESS)) return;
 
-    const y = row.Q(tau);
-    svgText(out, Xz(z), tau >= 0 ? y - 8 : y + 18, fmtSigned(tau, 2), { size: 13, cls, anchor: 'middle' });
+    const x = Xz(z), y = row.Q(tau);
+    const dy = tau >= 0 ? -8 : 18, step = tau >= 0 ? -16 : 16;
+    const cands = [];
+
+    for (let k = 0; k < 3; k++) cands.push([x, y + dy + k * step, 'middle'], [x + 10, y + dy + k * step, 'start'], [x - 10, y + dy + k * step, 'end']);
+
+    cands.push([x + 10, y + 5, 'start'], [x - 10, y + 5, 'end']);
+    layoutLabel(cands, fmtSigned(tau, 2), { size: 13, cls, prio });
   };
   const rowOf = u => (rows.length === 1 ? rows[0] : u < 0 ? rows[0] : rows[1]);
   const top = sh.extXZ && Math.abs(sh.extXZ.tau1) > Math.abs(sh.maxXZ.tau) ? { row: extRow(sh.extXZ), z: sh.extXZ.w1, tau: sh.extXZ.tau1 } : { row: rowOf(sh.maxXZ.u), z: sh.maxXZ.w, tau: sh.maxXZ.tau };
-  label(top.row, top.z, top.tau, 'shear');
-  svgText(out, 40, 24, `${ss('τ', 'xz')} (MPa)`, { size: 13, cls: 'muted' });
+  label(top.row, top.z, top.tau, 'shear', 3);
+  layoutLabel([[40, 24, 'start']], `${ss('τ', 'xz')} (MPa)`, { size: 13, cls: 'muted', prio: 0 });
 
   if (!LITE) {
-    for (const e of d.ext) if (!(Math.abs(e.w1 - top.z) < 1e-6 * sec.scale && Math.abs(e.tau1 - top.tau) < 1e-9)) label(extRow(e), e.w1, e.tau1, 'muted');
-
-    if (state.show.cut && state.cut.axis === 'v') {
-      const c = state.cut.pos.v;
-      svgLine(out, Xz(c), 30, Xz(c), H - 20, COLOR.ink, 0.9, ' stroke-dasharray="7 4"');
-    }
+    for (const e of d.ext) if (!(Math.abs(e.w1 - top.z) < 1e-6 * sec.scale && Math.abs(e.tau1 - top.tau) < 1e-9)) label(extRow(e), e.w1, e.tau1, 'muted', 4);
   }
 
+  layoutFlush(out);
   return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${out.join('')}</svg>`;
 }
 
@@ -3281,17 +4214,19 @@ if (typeof document !== 'undefined') {
 
     state.theme = btn.dataset.theme;
 
-    try { localStorage.setItem('shearStress.theme', state.theme); } catch (e) { /* storage unavailable */ }
+    try { localStorage.setItem('structuralPlayground.theme', state.theme); } catch (e) { /* storage unavailable */ }
 
     applyTheme();
     buildShapeButtons();
     update();
   }));
 
+
+
   // Language
   const applyLanguage = () => {
 
-    document.documentElement.lang = state.lang;
+    document.documentElement.lang = { en: 'en-GB', us: 'en-US', zh: 'zh-Hans' }[state.lang] || state.lang;
     document.querySelectorAll('[data-i18n]').forEach(node => { node.innerHTML = t(node.dataset.i18n); });
     document.title = t('title');
     el.langButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.lang === state.lang));
@@ -3310,7 +4245,7 @@ if (typeof document !== 'undefined') {
 
     state.lang = lang;
 
-    try { localStorage.setItem('shearStress.lang', lang); } catch (e) { /* storage unavailable */ }
+    try { localStorage.setItem('structuralPlayground.lang', lang); } catch (e) { /* storage unavailable */ }
 
     applyLanguage();
     update();
@@ -3319,11 +4254,11 @@ if (typeof document !== 'undefined') {
   el.langButtons.forEach(btn => btn.addEventListener('click', () => setLanguage(btn.dataset.lang)));
 
   try {
-    const saved = localStorage.getItem('shearStress.lang');
+    const saved = localStorage.getItem('structuralPlayground.lang');
 
     if (LANGS.includes(saved)) state.lang = saved;
 
-    const savedTheme = localStorage.getItem('shearStress.theme');
+    const savedTheme = localStorage.getItem('structuralPlayground.theme');
 
     if (isTheme(savedTheme)) state.theme = savedTheme;
   } catch (e) {
@@ -3362,6 +4297,15 @@ if (typeof document !== 'undefined') {
   syncLoadControls();
   update();
 }
+
+// Suite-wide : a language or theme chosen in another open Structural Playground app is applied here too
+window.addEventListener('storage', event => {
+  if (!event.newValue) return;
+  const selector = event.key === 'structuralPlayground.lang' ? '.lang-switch [data-lang="' + event.newValue + '"]'
+    : event.key === 'structuralPlayground.theme' ? '#themeButtons [data-theme="' + event.newValue + '"]' : null;
+  const button = selector && document.querySelector(selector);
+  if (button && !button.classList.contains('active')) button.click();
+});
 </script>
 </body>
 </html>
