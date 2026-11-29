@@ -1,5 +1,7 @@
 # Structural Playground
 
+![Structural Playground : interactive web apps for teaching structural engineering](images/social-preview.png)
+
 Interactive single-page web apps for teaching structural engineering : strength of materials, reinforced concrete and other courses of the civil engineering curriculum. Move a slider and the drawing and every number follow at once.
 
 Each app is one self-contained HTML file : no installation, no server. Run it in the browser from GitHub Pages (the **Run in the browser** links below), or download the file and open it offline in Chrome or any modern browser.
@@ -108,12 +110,12 @@ Two modes, chosen with the buttons above the controls : **Design** (M and N give
 - Length ℓ (0.5 to 20 m) and up to four loads : point forces P (up to ±1000 kN), couples M (up to ±1000 kNm) and distributed loads that vary linearly from q<sub>1</sub> to q<sub>2</sub> (up to ±300 kN/m)
 - Section : rectangle, I, T, channel (U), box, circle or ring, with its dimensions in cm, and a turn by 180° about the beam axis
 - Modulus of elasticity E (1 to 250 GPa), allowable tensile and compressive stress (1 to 600 MPa)
-- The position x of the section shown, by dragging along the beam, and a fibre y of the section
+- The position x of the section shown, by dragging along the beam, and a fibre y of the section, also by pointing at the drawing of the stresses
 
 **Outputs**
 
-- Beam with its loads and reactions, diagrams of the bending moment M* and the shear force Q with the largest positive and negative moments
-- Section at x coloured by the normal stress, neutral axis through the centroid, stress profile, and the stress at the chosen fibre
+- Beam with its loads and reactions, diagrams of the bending moment M* and the shear force Q, both positive downwards (positive upwards in American English), with the largest positive and negative moments
+- Section at x coloured by the normal stress, neutral axis through the centroid, stress profile, and the stress at the fibre under the pointer or the chosen one
 - Section properties (A, I<sub>z</sub>, extreme fibres, section moduli), largest tensile and compressive stresses along the beam, allowable moments for both signs, utilization, radius of curvature R = EI/M*
 
 **Method**
@@ -136,9 +138,9 @@ Two modes, chosen with the buttons above the controls : **Design** (M and N give
 **Outputs**
 
 - Beam with its loads, reactions and the elastic curve drawn magnified, with the largest deflection
-- Diagrams of M*, θ in rad and y in mm, all positive downwards as the y axis
+- Diagrams of M*, θ in rad and y in mm, all positive downwards as the y axis (M* positive upwards in American English)
 - Reactions, largest deflection and its position, largest moment, the readings at any position x
-- M*(x) and EI·y(x) written with generalized functions (Macaulay), and the end conditions
+- M*(x), EI·θ(x) and EI·y(x) from the double integration, as functions of two, three or more branches, one per interval; M*(x) and EI·y(x) also with generalized functions (Macaulay); the end conditions. x in m, M* in kNm, EI·θ in kNm², EI·y in kNm³
 
 **Method**
 
@@ -257,7 +259,7 @@ Two modes, chosen with the buttons above the controls : **Design** (M and N give
 
 **Outputs**
 
-- Section coloured by the shear stress, with arrows, the part cut off and the force V
+- Section coloured by the shear stress, with arrows, the part cut off and the force V. In the sections made of walls the arrows, the colours and the read-out at the pointer show only the component along each wall (τ<sub>xz</sub> in the flanges, τ<sub>xy</sub> in the webs); the other one is ignored
 - Distributions of τ<sub>xy</sub> along the height and τ<sub>xz</sub> along the width, with the flange stresses extended to the axis of the web
 - At the cut : width b, area A<sup>u</sup> and first moment S<sup>u</sup> of the part cut off, and the stress, on both sides when the cut meets a change of width
 
@@ -275,11 +277,12 @@ Two modes, chosen with the buttons above the controls : **Design** (M and N give
 - Section dimensions in cm, forces in kN, moments in kNm, stresses in MPa, strains in ‰. Lengths of beams, columns and shafts in m, deflections in mm, moduli E and G in GPa
 - The scales of the strength of materials drawings start at half size and stay fixed while the loads change, so the change shows; a drawing that reaches its full size keeps it and only the numbers change. A button fits the scales again
 - Eleven languages, chosen with the flag buttons at the top right : British English (the default), American English, Greek, French, German, Spanish, Italian, Russian, Simplified Chinese, Korean and Japanese
-- In American English the bending moment diagrams follow the American convention, positive moments upwards; in all other languages M* is drawn on the tension side, positive downwards
+- In American English the diagrams of M* and Q follow the American convention, positive upwards; in all other languages they follow the European one, positive downwards, with M* on the side of the tension
+- The pointer is a cross over the drawings that answer to it (a read-out, a click or a drag), a hand over a solid that turns by dragging, and the plain arrow elsewhere
 - Four colour themes, the same in every app, chosen with the round buttons at the top right : Slate (the default), Brick, Dark and Blueprint
 - The language and the theme are shared by all the apps : a choice made in one app applies to the others, also to those already open in other tabs
 - The assumptions of each app are listed at the bottom of the left pane
-- Every app shows its version and date in bold under the flags at the top right, e.g. v1.2 (29/11/2026), so that a copy can be told from the latest one, followed by a note that it is a teaching aid, in the language of the page
+- Every app shows its version and date in bold under the flags at the top right, e.g. v1.4 (29/11/2026), so that a copy can be told from the latest one, followed by a note that it is a teaching aid, in the language of the page
 
 ## Disclaimer
 
