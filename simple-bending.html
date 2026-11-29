@@ -2747,6 +2747,7 @@ const COLOR = {
   primary: '#2f5d8a',
   primaryFill: '#c3cedb',
   strong: '#1f3f5f',
+  member: '#3d4a57',       // the member (beam, column): one colour in all the apps, drawn first
   comp: '#2f5d8a',
   tens: '#d40000',
   tensInk: '#b00000',
@@ -2773,7 +2774,7 @@ const THEMES = {
       '--comp': '#5b4d45', '--comp-ink': '#5b4d45', '--zero-ink': '#5b4d45', '--dim': '#5b4d45'
     },
     svg: {
-      ink: '#2b2421', primary: '#9c3b26', primaryFill: '#e3c2ab', strong: '#6e2a1c', comp: '#5b4d45',
+      member: '#5c3b22', ink: '#2b2421', primary: '#9c3b26', primaryFill: '#e3c2ab', strong: '#6e2a1c', comp: '#5b4d45',
       neutral: '#f0e2d6', dim: '#5b4d45', guide: '#b8a497'
     }
   },
@@ -2789,7 +2790,7 @@ const THEMES = {
       '--zero-ink': '#b3bcc6', '--halo': '#1f2227', '--logo-bg': '#ffffff'
     },
     svg: {
-      ink: '#e6e9ee', primary: '#7fb2e5', primaryFill: '#56606c', strong: '#9cc4ee', comp: '#7fb2e5', tens: '#ff5a4f',
+      member: '#9aa3ad', ink: '#e6e9ee', primary: '#7fb2e5', primaryFill: '#56606c', strong: '#9cc4ee', comp: '#7fb2e5', tens: '#ff5a4f',
       tensInk: '#ff7a70', neutral: '#3a4048', dim: '#b3bcc6', guide: '#5b636e', paper: '#1f2227'
     }
   },
@@ -2805,7 +2806,7 @@ const THEMES = {
       '--zero-ink': '#b9d3ea', '--halo': '#0f2a44', '--logo-bg': '#ffffff'
     },
     svg: {
-      ink: '#eaf4ff', primary: '#9fd0ff', primaryFill: '#2f6394', strong: '#bfe0ff', comp: '#9fd0ff', tens: '#ff7b6b',
+      member: '#9bb8d3', ink: '#eaf4ff', primary: '#9fd0ff', primaryFill: '#2f6394', strong: '#bfe0ff', comp: '#9fd0ff', tens: '#ff7b6b',
       tensInk: '#ff9a8c', neutral: '#1d4468', dim: '#b9d3ea', guide: '#3f6a92', paper: '#0f2a44'
     }
   }
@@ -3192,15 +3193,17 @@ function renderBeam(sol) {
   const H = top + zone * bands + 30;
   const supportXs = sol.kind === 'ss' ? [sol.xA, sol.xB] : [sol.kind === 'cl' ? 0 : sol.L];
 
+  // The beam first, under everything else, in the colour of the members of all the apps
+  out.push(`<rect x="${n1(X(0))}" y="${n1(yB - 6)}" width="${n1(X(sol.L) - X(0))}" height="12" fill="${COLOR.member}" stroke="${COLOR.ink}" stroke-width="1.4"/>`);
+
   for (const x of supportXs) svgLine(out, X(x), top - 4, X(x), H - 30, COLOR.guide, 0.8, ' stroke-dasharray="3 4"');
 
-  // The cut x first, under everything else, so that the halos of the labels cover it
+  // The cut x next, under the rest, so that the halos of the labels cover it
   const xc = X(Math.min(state.xc, sol.L));
   const cutLine = segObstacle(xc, yB - 4, xc, H - 26);
   svgLine(out, xc, yB - 4, xc, H - 26, COLOR.strong, 1.5, ' stroke-dasharray="6 4"');
   svgPolygon(out, [[xc, H - 26], [xc - 6, H - 16], [xc + 6, H - 16]], COLOR.strong, 'none', 0);
 
-  out.push(`<rect x="${n1(X(0))}" y="${n1(yB - 6)}" width="${n1(X(sol.L) - X(0))}" height="12" fill="${COLOR.neutral}" stroke="${COLOR.ink}" stroke-width="1.4"/>`);
   obs.push({ x0: X(0), x1: X(sol.L), y0: yB - 6, y1: yB + 6 });
 
   if (sol.kind === 'ss') {
@@ -3356,6 +3359,15 @@ function renderBeam(sol) {
       });
 
       diagramValues(out, marks.filter(m => Math.abs(m.v) > ref * 1e-6), Y, 2, b.dir, valueObs, [cutLine]);
+
+      // The value at x on the diagram itself, as in the other apps: a dot on the curve and the value
+      // beside it, where it is not written already
+      const vx = valueAt(sol, b.key, Math.min(state.xc, sol.L)), yx = Y(vx), text = fmt(vx, 2);
+      out.push(`<circle cx="${n1(xc)}" cy="${n1(yx)}" r="4" fill="${COLOR.strong}" stroke="${COLOR.paper}" stroke-width="1.5"/>`);
+
+      if (!marks.some(m => Math.abs(m.x - xc) < 3 && fmt(m.v, 2) === text)) {
+        placeLabel(out, valueObs, [[xc + 9, yx - 6, 'start'], [xc + 9, yx + 16, 'start'], [xc - 9, yx - 6, 'end'], [xc - 9, yx + 16, 'end']], text, { size: 13, cls: 'strong bold' });
+      }
     }
   }
 

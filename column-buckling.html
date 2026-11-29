@@ -2566,6 +2566,7 @@ const COLOR = {
   primary: '#2f5d8a',
   primaryFill: '#c3cedb',
   strong: '#1f3f5f',
+  member: '#3d4a57',       // the member (beam, column): one colour in all the apps, drawn first
   neutral: '#e3e8ee',       // the section
   dim: '#4a5562',
   axis: '#9aa7b5',          // guide lines
@@ -2588,7 +2589,7 @@ const THEMES = {
       '--hover': '#f3ede6', '--info-bg': '#f3ede6', '--comp-bg': '#edf1f7', '--mixed-bg': '#fbeee6', '--edge-bg': '#f8f1e0', '--dim': '#5b4d45'
     },
     svg: {
-      ink: '#2b2421', primary: '#9c3b26', primaryFill: '#e3c2ab', strong: '#6e2a1c', neutral: '#f0e2d6', dim: '#5b4d45',
+      member: '#5c3b22', ink: '#2b2421', primary: '#9c3b26', primaryFill: '#e3c2ab', strong: '#6e2a1c', neutral: '#f0e2d6', dim: '#5b4d45',
       axis: '#b8a497', icon: '#d6a58c'
     }
   },
@@ -2604,7 +2605,7 @@ const THEMES = {
       '--halo': '#1f2227', '--logo-bg': '#ffffff'
     },
     svg: {
-      ink: '#e6e9ee', primary: '#7fb2e5', primaryFill: '#56606c', strong: '#9cc4ee', neutral: '#3a4048', dim: '#b3bcc6',
+      member: '#9aa3ad', ink: '#e6e9ee', primary: '#7fb2e5', primaryFill: '#56606c', strong: '#9cc4ee', neutral: '#3a4048', dim: '#b3bcc6',
       axis: '#5b636e', paper: '#1f2227', icon: '#5f86a8'
     }
   },
@@ -2620,7 +2621,7 @@ const THEMES = {
       '--halo': '#0f2a44', '--logo-bg': '#ffffff'
     },
     svg: {
-      ink: '#eaf4ff', primary: '#9fd0ff', primaryFill: '#2f6394', strong: '#bfe0ff', neutral: '#1d4468', dim: '#b9d3ea',
+      member: '#9bb8d3', ink: '#eaf4ff', primary: '#9fd0ff', primaryFill: '#2f6394', strong: '#bfe0ff', neutral: '#1d4468', dim: '#b9d3ea',
       axis: '#3f6a92', paper: '#0f2a44', icon: '#6fa3d6'
     }
   }
@@ -2793,8 +2794,8 @@ function renderColumn(sec, col) {
   const sup = col.sup;
   out.push('<defs>' + arrowMarker('ahP', COLOR.ink, 15) + arrowMarker('ahD', COLOR.dim, 9) + '</defs>');
 
-  // The straight column and its axis
-  svgLine(out, x0, Ys(0), x0, Ys(1), COLOR.axis, 7, ' stroke-linecap="round" opacity="0.55"');
+  // The straight column, in the colour of the members of all the apps, and its axis
+  svgLine(out, x0, Ys(0), x0, Ys(1), COLOR.member, 7, ' stroke-linecap="round" opacity="0.55"');
   svgLine(out, x0, Ys(ff ? -1 : 0) + 10, x0, Ys(1) - 70, COLOR.axis, 0.9, ' stroke-dasharray="4 4"');
 
   // Buckled shape (first mode), with its mirror image for the cantilever

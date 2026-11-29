@@ -1968,6 +1968,7 @@ const COLOR = {
   primary: '#2f5d8a',       // line, arrows and values of the diagrams and of the elastic curve
   primaryFill: '#c3cedb',   // fill of the diagrams, the support icons
   strong: '#1f3f5f',        // the cut x, the selected segment, headings
+  member: '#3d4a57',       // the member (beam, column): one colour in all the apps, drawn first
   neutral: '#e3e8ee',       // the beam without stresses
   ink: '#1f2933',           // loads, reactions, supports, the beam outline
   dim: '#4a5562',           // dimensions
@@ -1990,7 +1991,7 @@ const THEMES = {
       '--input-border': '#cdb9aa', '--hover': '#f3ede6', '--info-bg': '#f3ede6', '--dim': '#5b4d45'
     },
     svg: {
-      primary: '#9c3b26', primaryFill: '#e3c2ab', strong: '#6e2a1c', neutral: '#f0e2d6', ink: '#2b2421',
+      member: '#5c3b22', primary: '#9c3b26', primaryFill: '#e3c2ab', strong: '#6e2a1c', neutral: '#f0e2d6', ink: '#2b2421',
       dim: '#5b4d45', guide: '#b8a497'
     }
   },
@@ -2005,7 +2006,7 @@ const THEMES = {
       '--halo': '#1f2227', '--logo-bg': '#ffffff'
     },
     svg: {
-      primary: '#7fb2e5', primaryFill: '#56606c', strong: '#9cc4ee', neutral: '#3a4048', ink: '#e6e9ee',
+      member: '#9aa3ad', primary: '#7fb2e5', primaryFill: '#56606c', strong: '#9cc4ee', neutral: '#3a4048', ink: '#e6e9ee',
       dim: '#b3bcc6', guide: '#5b636e', paper: '#1f2227'
     }
   },
@@ -2020,7 +2021,7 @@ const THEMES = {
       '--halo': '#0f2a44', '--logo-bg': '#ffffff'
     },
     svg: {
-      primary: '#9fd0ff', primaryFill: '#2f6394', strong: '#bfe0ff', neutral: '#1d4468', ink: '#eaf4ff',
+      member: '#9bb8d3', primary: '#9fd0ff', primaryFill: '#2f6394', strong: '#bfe0ff', neutral: '#1d4468', ink: '#eaf4ff',
       dim: '#b9d3ea', guide: '#3f6a92', paper: '#0f2a44'
     }
   }
@@ -2330,6 +2331,8 @@ function diagramValues(out, marks, yOf, dec, pts) {
     placed.push({ x: m.x, y });
     out.push(`<text x="${n1(m.x)}" y="${n1(y)}" font-size="13" text-anchor="${m.anchor || 'middle'}" class="lbl primary bold">${fmt(m.v, dec)}</text>`);
   }
+
+  return placed;
 }
 
 // A diagram in a band, positive downwards as the y axis (upwards when up, the American way of
@@ -2404,19 +2407,22 @@ function renderBeam(sol) {
   labelBoxes.length = 0;
   pendingLabels.length = 0;
 
+  // The beam first, under everything else, in the colour of the members of all the apps; thicker
+  // where it is stiffer, with a bar under the selected segment
+  sol.segs.forEach((s, j) => {
+
+    const h = Math.min(20, 5 + 3 * s.k);
+    const xa = X(sol.xs[j]), xb = X(sol.xs[j + 1]);
+    out.push(`<rect x="${n1(xa)}" y="${n1(yB - h / 2)}" width="${n1(xb - xa)}" height="${n1(h)}" fill="${COLOR.member}" stroke="${COLOR.ink}" stroke-width="1.4"/>`);
+
+    if (j === state.segSel && sol.segs.length > 1) svgLine(out, xa + 3, yB + h / 2 + 5, xb - 3, yB + h / 2 + 5, COLOR.strong, 3, ' stroke-linecap="round"');
+  });
+
   // Guides at the nodes, through all the diagrams
   for (const x of sol.xs) svgLine(out, X(x), top - 4, X(x), H - 34, COLOR.guide, 0.8, ' stroke-dasharray="3 4"');
 
   const xc = X(Math.min(state.xc, sol.L));
   svgLine(out, xc, yB - 4, xc, H - 30, COLOR.strong, 1.5, ' stroke-dasharray="6 4"');
-
-  // The beam: thicker where it is stiffer
-  sol.segs.forEach((s, j) => {
-
-    const h = Math.min(20, 5 + 3 * s.k);
-    const sel = j === state.segSel;
-    out.push(`<rect x="${n1(X(sol.xs[j]))}" y="${n1(yB - h / 2)}" width="${n1(X(sol.xs[j + 1]) - X(sol.xs[j]))}" height="${n1(h)}" fill="${COLOR.neutral}" stroke="${sel ? COLOR.strong : COLOR.ink}" stroke-width="${sel ? 2.4 : 1.4}"/>`);
-  });
 
   obstacle(x0, yB - 10, x1, yB + 10, 'beam');
   drawSupportEnd(out, sol.sup.left, X(0), -1);
@@ -2570,7 +2576,20 @@ function renderBeam(sol) {
 
       if (ex) marks.unshift({ x: X(ex.x), v: b.scale * ex.v, anchor: 'middle' });
 
-      diagramValues(out, marks.filter(m => Math.abs(m.v) > ref * 1e-6), Y, dec, outline);
+      const placed = diagramValues(out, marks.filter(m => Math.abs(m.v) > ref * 1e-6), Y, dec, outline);
+
+      // The value at x on the diagram itself, as in the other apps: a dot on the curve and the value
+      // beside it, clear of the values above; not where it is written already
+      const xr = Math.min(state.xc, sol.L), vx = f(intervalAt(sol, xr), xr), yx = Y(vx), text = fmt(vx, dec);
+      out.push(`<circle cx="${n1(xc)}" cy="${n1(yx)}" r="4" fill="${COLOR.strong}" stroke="${COLOR.paper}" stroke-width="1.5"/>`);
+
+      if (!marks.some(m => Math.abs(m.x - xc) < 3 && fmt(m.v, dec) === text)) {
+        const side = xc < (x0 + x1) / 2 ? 1 : -1;
+        const spot = [[side, -6], [side, 16], [-side, -6], [-side, 16]].map(([sx, dy]) => [xc + 9 * sx, yx + dy, sx > 0 ? 'start' : 'end'])
+          .find(([x, y]) => !placed.some(p => Math.abs(p.x - x) < 46 && Math.abs(p.y - y) < 14));
+
+        if (spot) out.push(`<text x="${n1(spot[0])}" y="${n1(spot[1])}" font-size="13" text-anchor="${spot[2]}" class="lbl strong bold">${text}</text>`);
+      }
     }
   });
 
