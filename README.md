@@ -233,7 +233,7 @@ Two modes, chosen with the buttons above the controls : **Design** (M and N give
 - The scales of the strength of materials drawings start at half size and stay fixed while the loads change, so the change shows; a drawing that reaches its full size keeps it and only the numbers change. A button fits the scales again
 - English and Greek interface (EN / GR switch at the top right). The strength of materials apps are also in French, German and Spanish, chosen with flag buttons, and open in English
 - Four colour themes, chosen with the round buttons at the top right : Brick, Slate, Dark and Blueprint. The strength of materials apps have White and navy, their default, in place of Slate
-- The strength of materials apps show their version and date at the bottom right, e.g. v1.0 (29/11/2026), so that a copy can be told from the latest one
+- The strength of materials apps show their version and date at the bottom left, e.g. v1.1 (29/11/2026), so that a copy can be told from the latest one, followed by a note that they are teaching aids, in the language of the page
 
 ## Disclaimer
 

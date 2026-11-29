@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="v1.0 (29/11/2026)">
+<meta name="version" content="v1.1 (29/11/2026)">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Απλή κάμψη</title>
 <style>
@@ -425,7 +425,11 @@
   .lang-switch button svg { display: block; width: 24px; height: 16px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25); }
   .lang-switch button:not(.active) svg { opacity: 0.5; filter: saturate(0.55); }
   .lang-switch button:hover svg { opacity: 1; filter: none; }
-  .build-version { text-align: right; font-size: 12px; color: var(--muted); margin-top: 6px; font-variant-numeric: tabular-nums; }
+  .build-version { text-align: left; font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .build-stamp { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .build-disclaimer { display: none; }
+  html[lang="en"] .build-disclaimer[lang="en"], html[lang="el"] .build-disclaimer[lang="el"], html[lang="fr"] .build-disclaimer[lang="fr"],
+  html[lang="de"] .build-disclaimer[lang="de"], html[lang="es"] .build-disclaimer[lang="es"] { display: inline; }
 </style>
 </head>
 <body>
@@ -588,7 +592,14 @@
 
 <footer>
   <div data-i18n="footer"></div>
-  <div class="build-version">v1.0 (29/11/2026)</div>
+  <div class="build-version">
+    <span class="build-stamp">v1.1 (29/11/2026) ·</span>
+    <span class="build-disclaimer" lang="en">This application is a teaching aid and must not be used for the design or assessment of real structures.</span>
+    <span class="build-disclaimer" lang="el">Η παρούσα εφαρμογή αποτελεί εκπαιδευτικό εργαλείο και δεν πρέπει να χρησιμοποιείται για την εκπόνηση μελετών ή τον έλεγχο πραγματικών κατασκευών.</span>
+    <span class="build-disclaimer" lang="fr">La présente application est un outil pédagogique et ne doit pas être utilisée pour le dimensionnement ou la vérification d’ouvrages réels.</span>
+    <span class="build-disclaimer" lang="de">Diese Anwendung ist ein Lehrmittel und darf nicht für die Bemessung oder Überprüfung realer Tragwerke verwendet werden.</span>
+    <span class="build-disclaimer" lang="es">La presente aplicación es una herramienta didáctica y no debe utilizarse para el cálculo o la comprobación de estructuras reales.</span>
+  </div>
 </footer>
 
 <script>
