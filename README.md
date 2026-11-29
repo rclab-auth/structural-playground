@@ -282,7 +282,7 @@ Two modes, chosen with the buttons above the controls : **Design** (M and N give
 - Four colour themes, the same in every app, chosen with the round buttons at the top right : Slate (the default), Brick, Dark and Blueprint
 - The language and the theme are shared by all the apps : a choice made in one app applies to the others, also to those already open in other tabs
 - The assumptions of each app are listed at the bottom of the left pane
-- Every app shows its version and date in bold under the flags at the top right, e.g. v1.4 (29/11/2026), so that a copy can be told from the latest one, followed by a note that it is a teaching aid, in the language of the page
+- Every app shows its version and date in bold under the flags at the top right, e.g. v1.0.4 (29/11/2026); all the apps share one version number, so that a copy can be told from the latest one, followed by a note that it is a teaching aid, in the language of the page
 
 ## Disclaimer
 
