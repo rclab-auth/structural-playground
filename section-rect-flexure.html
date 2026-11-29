@@ -1,0 +1,3005 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="slate">
+<head>
+<meta charset="utf-8">
+<meta name="version" content="v1.1 (29/11/2026)">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rectangular section under flexure</title>
+<style>
+  :root {
+    --page: #fbf8f3;
+    --panel: #ffffff;
+    --ink: #2b2421;
+    --muted: #7a6c64;
+    --head: #6e2a1c;
+    --brick: #9c3b26;
+    --concrete: #f0e2d6;
+    --comp: #e3c2ab;
+    --steel: #d40000;
+    --line: #e4d6ca;
+    --ok: #2e7d32;
+    --amber: #b26a00;
+    --fail: #c62828;
+    --border: #cdb9aa;
+    --guide: #b8a497;
+    --dim: #5b4d45;
+    --steel-ink: #b00000;
+    --on-accent: #ffffff;
+    --info-bg: #f3ede6;
+    --warn-bg: #fff4e0;
+    --warn-ink: #6b4000;
+    --fail-bg: #fdeaea;
+    --fail-ink: #8e1b1b;
+    --ok-ink: #1f5a23;
+    --logo-bg: transparent;
+  }
+
+  :root[data-theme="slate"] {
+    --page: #f4f6f9;
+    --panel: #ffffff;
+    --ink: #1f2933;
+    --muted: #66727f;
+    --head: #1f3f5f;
+    --brick: #2f5d8a;
+    --concrete: #e3e8ee;
+    --comp: #c3cedb;
+    --steel: #d40000;
+    --line: #d5dde6;
+    --border: #b9c4d0;
+    --guide: #9aa7b5;
+    --dim: #4a5562;
+    --info-bg: #eaeff4;
+  }
+
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --page: #16181c;
+    --panel: #1f2227;
+    --ink: #e6e9ee;
+    --muted: #9aa3ad;
+    --head: #9cc4ee;
+    --brick: #7fb2e5;
+    --concrete: #3a4048;
+    --comp: #56606c;
+    --steel: #ff5a4f;
+    --line: #343941;
+    --ok: #6cc070;
+    --amber: #e0a445;
+    --fail: #ff6b6b;
+    --border: #4a515b;
+    --guide: #5b636e;
+    --dim: #b3bcc6;
+    --steel-ink: #ff7a70;
+    --on-accent: #10151b;
+    --info-bg: #2a2f36;
+    --warn-bg: #3a3020;
+    --warn-ink: #f0c680;
+    --fail-bg: #3d2424;
+    --fail-ink: #ff9c9c;
+    --ok-ink: #9fd8a2;
+    --logo-bg: #ffffff;
+  }
+
+  :root[data-theme="blueprint"] {
+    color-scheme: dark;
+    --page: #0c2238;
+    --panel: #0f2a44;
+    --ink: #eaf4ff;
+    --muted: #9bb8d3;
+    --head: #bfe0ff;
+    --brick: #9fd0ff;
+    --concrete: #1d4468;
+    --comp: #2f6394;
+    --steel: #ff7b6b;
+    --line: #1f4567;
+    --ok: #7fd68a;
+    --amber: #ffc66b;
+    --fail: #ff8a8a;
+    --border: #3a638a;
+    --guide: #3f6a92;
+    --dim: #b9d3ea;
+    --steel-ink: #ff9a8c;
+    --on-accent: #0c2238;
+    --info-bg: #163656;
+    --warn-bg: #3b3a2a;
+    --warn-ink: #ffd899;
+    --fail-bg: #4a2a34;
+    --fail-ink: #ffb3b3;
+    --ok-ink: #a8e6b0;
+    --logo-bg: #ffffff;
+  }
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font-family: system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 15px;
+  }
+
+  header {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    column-gap: 16px;
+    align-items: center;
+    padding: 10px 18px 8px 14px;
+    border-bottom: 2px solid var(--head);
+  }
+
+  header .logo { grid-column: 1; grid-row: 1 / 3; width: 72px; height: 72px; flex-shrink: 0; background: var(--logo-bg); border-radius: 8px; }
+
+  header .titles { display: contents; }
+
+  header h1 {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: end;
+    min-width: 0;
+    white-space: nowrap;
+    margin: 0;
+    font-size: 24px;
+    color: var(--head);
+    font-weight: 700;
+  }
+
+  header .subtitle {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: baseline;
+    min-width: 0;
+    margin-top: 2px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .mode-switch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border: 1px solid var(--brick);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 10px;
+  }
+
+  .mode-switch button {
+    border: 0;
+    background: var(--panel);
+    color: var(--brick);
+    padding: 8px 0;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .mode-switch button.active {
+    background: var(--brick);
+    color: var(--on-accent);
+  }
+
+  .hidden { display: none; }
+
+  #assessGroup { grid-column: 1 / -1; }
+
+  .top-right { display: contents; }
+
+  .top-controls { grid-column: 3; grid-row: 1; justify-self: end; display: flex; align-items: center; gap: 12px; }
+
+  .build-version { grid-column: 3; grid-row: 2; justify-self: end; align-self: baseline; text-align: right; font-size: 12px; line-height: 1.35; color: var(--muted); white-space: nowrap; }
+  .build-stamp { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  .theme-switch { display: flex; gap: 8px; }
+
+  .theme-switch button {
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    border-radius: 50%;
+    border: 2px solid #000000;
+    cursor: pointer;
+  }
+
+  .theme-switch button.active { border-color: #ffffff; outline: 2px solid #000000; outline-offset: 0; }
+
+  .lang-switch {
+    display: flex;
+    gap: 2px;
+    padding: 1px;
+    border: 1px solid var(--brick);
+    border-radius: 6px;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  .lang-switch button {
+    border: 0;
+    background: transparent;
+    padding: 3px;
+    border-radius: 4px;
+    line-height: 0;
+    cursor: pointer;
+  }
+
+  .lang-switch button.active { background: var(--brick); }
+
+  .lang-switch button svg { display: block; width: 24px; height: 16px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25); }
+  .lang-switch button:not(.active) svg { opacity: 0.5; filter: saturate(0.55); }
+  .lang-switch button:hover svg { opacity: 1; filter: none; }
+
+  .app {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: 14px;
+    padding: 12px 18px;
+  }
+
+  .controls {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 12px 14px 14px 14px;
+    align-self: start;
+  }
+
+  .controls h2 {
+    font-size: 15px;
+    color: var(--head);
+    margin: 18px 0 8px 0;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .controls h2:first-child { margin-top: 2px; }
+
+  .ctl { margin: 10px 0 16px 0; }
+
+  .ctl-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .ctl-head output, .fixed-value {
+    font-weight: 700;
+    color: var(--head);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ctl-hint {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .ctl-range {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  input[type=range] {
+    width: 100%;
+    margin: 4px 0 0 0;
+    accent-color: var(--brick);
+  }
+
+  input[type=number] {
+    width: 92px;
+    font-size: 15px;
+    padding: 2px 4px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    background: var(--panel);
+    color: var(--ink);
+  }
+
+  input[type=number]::-webkit-inner-spin-button { margin: 0 3px 0 6px; }
+
+  .num-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .unit { color: var(--muted); font-size: 13px; }
+
+  .segmented {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+  }
+
+  .segmented button {
+    border: 1px solid var(--border);
+    background: var(--panel);
+    color: var(--ink);
+    padding: 4px 0;
+    border-radius: 4px;
+    font-size: 13px;
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .segmented button.active {
+    background: var(--brick);
+    border-color: var(--brick);
+    color: var(--on-accent);
+    font-weight: 600;
+  }
+
+  .small-btn {
+    border: 1px solid var(--brick);
+    background: var(--panel);
+    color: var(--brick);
+    border-radius: 4px;
+    padding: 1px 8px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  .fixed-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    margin: 3px 0;
+  }
+
+  .main { min-width: 0; }
+
+  .status-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    align-items: center;
+    min-height: 30px;
+    margin-bottom: 4px;
+  }
+
+  .badge {
+    background: var(--brick);
+    color: var(--on-accent);
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .sense {
+    color: var(--head);
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .msg {
+    padding: 3px 10px;
+    border-radius: 5px;
+    font-size: 14px;
+    border-left: 4px solid;
+  }
+
+  .msg.info { background: var(--info-bg); border-color: var(--muted); }
+  .msg.warn { background: var(--warn-bg); border-color: var(--amber); color: var(--warn-ink); }
+  .msg.fail { background: var(--fail-bg); border-color: var(--fail); color: var(--fail-ink); }
+
+  .drawing {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 4px;
+  }
+
+  .drawing svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 74vh;
+  }
+
+  .lower {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    margin-top: 12px;
+  }
+
+  .numbers {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(205px, 1fr));
+    gap: 12px;
+  }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 10px 12px 12px 12px;
+  }
+
+  .card h3 {
+    margin: 0 0 8px 0;
+    font-size: 14px;
+    color: var(--head);
+  }
+
+  .card table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .card td {
+    padding: 3px 0;
+    font-size: 14px;
+    vertical-align: baseline;
+  }
+
+  .card td.sym { white-space: nowrap; padding-right: 6px; }
+  .card td.val { text-align: right; font-weight: 600; white-space: nowrap; }
+  .card td.unit { padding-left: 5px; white-space: nowrap; width: 1%; }
+
+  .card tr.hl td {
+    background: color-mix(in srgb, var(--brick) 16%, transparent);
+    color: var(--head);
+    font-weight: 700;
+  }
+
+  .card tr.hl td.sym { padding-left: 5px; border-radius: 4px 0 0 4px; }
+  .card tr.hl td.unit { padding-right: 5px; border-radius: 0 4px 4px 0; }
+
+  .card.wide { grid-column: span 2; }
+
+  .bars-line { font-size: 14px; margin-top: 6px; }
+
+  .check {
+    font-size: 14px;
+    padding: 4px 0 4px 8px;
+    border-left: 4px solid;
+    margin: 3px 0;
+  }
+
+  .ctl.disabled { opacity: 0.4; }
+
+  .check.ok { border-color: var(--ok); color: var(--ok-ink); }
+  .check.warn { border-color: var(--amber); color: var(--warn-ink); }
+  .check.fail { border-color: var(--fail); color: var(--fail-ink); }
+  .check.na { border-color: var(--border); color: var(--muted); }
+
+  .side { align-self: start; min-width: 0; }
+
+  .assumptions {
+    padding: 8px 4px 0 4px;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+
+  svg text { font-family: system-ui, "Segoe UI", Roboto, Arial, sans-serif; }
+
+  svg .lbl {
+    fill: var(--ink);
+    paint-order: stroke;
+    stroke: var(--panel);
+    stroke-width: 4px;
+    stroke-linejoin: round;
+  }
+
+  svg .lbl.red { fill: var(--steel-ink); }
+  svg .lbl.brick { fill: var(--brick); }
+  svg .lbl.head { fill: var(--head); font-weight: 700; }
+  svg .lbl.muted { fill: var(--muted); }
+
+  @media (max-width: 1100px) {
+    .app { grid-template-columns: minmax(0, 1fr); }
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      column-gap: 18px;
+    }
+    .controls h2 { grid-column: 1 / -1; }
+    .card.wide { grid-column: auto; }
+    header { grid-template-columns: auto minmax(0, 1fr); row-gap: 6px; }
+    .top-controls { grid-column: 1 / -1; grid-row: 3; flex-wrap: wrap; justify-content: flex-end; }
+    .build-version { grid-column: 1 / -1; grid-row: 4; white-space: normal; }
+    header h1 { white-space: normal; }
+  }
+  /* Structural Playground suite : header, flags and hints identical in every app (keep in sync across files) */
+  header { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto auto; column-gap: 16px; row-gap: 0; align-items: center; padding: 10px 18px 8px 14px; background: transparent; border-bottom: 2px solid var(--head); box-shadow: none; margin-bottom: 0; }
+  header .logo { grid-column: 1; grid-row: 1 / 3; width: 72px; height: 72px; }
+  header .titles { display: contents; }
+  header h1 { grid-column: 2; grid-row: 1; align-self: end; min-width: 0; white-space: nowrap; margin: 0; font-size: 24px; font-weight: 700; letter-spacing: normal; color: var(--head); }
+  header .subtitle, header .course { grid-column: 2; grid-row: 2; align-self: baseline; min-width: 0; margin: 2px 0 0 0; font-size: 13px; font-weight: 400; color: var(--muted); }
+  header .top-right { display: contents; }
+  header .top-controls { grid-column: 3; grid-row: 1; justify-self: end; align-self: center; display: flex; align-items: center; gap: 12px; margin: 0; }
+  header .build-version { grid-column: 3; grid-row: 2; justify-self: end; align-self: baseline; text-align: right; font-size: 12px; line-height: 1.35; color: var(--muted); white-space: nowrap; margin: 0; }
+  .build-stamp { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .lang-switch { display: flex; gap: 2px; padding: 1px; border-radius: 6px; overflow: hidden; flex-shrink: 0; margin: 0; }
+  .lang-switch button { border: 0; background: transparent; padding: 3px; border-radius: 4px; line-height: 0; cursor: pointer; }
+  .lang-switch button svg { display: block; width: 24px; height: 16px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25); }
+  .lang-switch button:not(.active) svg { opacity: 0.5; filter: saturate(0.55); }
+  .lang-switch button:hover svg { opacity: 1; filter: none; }
+  @media (max-width: 1100px) {
+    header h1 { white-space: normal; }
+    header .top-controls { grid-column: 1 / -1; grid-row: 3; justify-self: end; flex-wrap: wrap; justify-content: flex-end; margin-top: 8px; }
+    header .build-version { grid-column: 1 / -1; grid-row: 4; white-space: normal; margin-top: 4px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <img class="logo" alt="" src="data:image/png;base64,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">
+  <div class="titles">
+    <h1 data-i18n="title"></h1>
+    <div class="subtitle" data-i18n="subtitle"></div>
+  </div>
+  <div class="top-right">
+  <div class="top-controls">
+  <div class="theme-switch" id="themeButtons">
+    <button type="button" data-theme="slate" title="Slate" aria-label="Slate" style="background: #2f5d8a"></button>
+    <button type="button" data-theme="brick" title="Brick" aria-label="Brick" style="background: #9c3b26"></button>
+    <button type="button" data-theme="dark" title="Dark" aria-label="Dark" style="background: #1f2227"></button>
+    <button type="button" data-theme="blueprint" title="Blueprint" aria-label="Blueprint" style="background: #0f2a44"></button>
+  </div>
+  <div class="lang-switch">
+    <button type="button" data-lang="en" title="English (UK)" aria-label="English (UK)"><svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><clipPath id="flagUkClip"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#flagUkClip)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg></button>
+    <button type="button" data-lang="us" title="English (US)" aria-label="English (US)"><svg viewBox="0 0 7410 3900" preserveAspectRatio="none" aria-hidden="true"><rect width="7410" height="3900" fill="#B22234"/><path d="M0,450H7410M0,1050H7410M0,1650H7410M0,2250H7410M0,2850H7410M0,3450H7410" stroke="#fff" stroke-width="300"/><rect width="2964" height="2100" fill="#3C3B6E"/></svg></button>
+    <button type="button" data-lang="el" title="Ελληνικά" aria-label="Ελληνικά"><svg viewBox="0 0 27 18" preserveAspectRatio="none" aria-hidden="true"><rect width="27" height="18" fill="#0D5EAF"/><path d="M0 3h27M0 7h27M0 11h27M0 15h27" stroke="#fff" stroke-width="2"/><rect width="10" height="10" fill="#0D5EAF"/><path d="M0 5h10M5 0v10" stroke="#fff" stroke-width="2"/></svg></button>
+    <button type="button" data-lang="fr" title="Français" aria-label="Français"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="1" height="2" fill="#0055A4"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#EF4135"/></svg></button>
+    <button type="button" data-lang="de" title="Deutsch" aria-label="Deutsch"><svg viewBox="0 0 5 3" preserveAspectRatio="none" aria-hidden="true"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#DD0000"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg></button>
+    <button type="button" data-lang="es" title="Español" aria-label="Español"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="3" height="2" fill="#AA151B"/><rect y="0.5" width="3" height="1" fill="#F1BF00"/></svg></button>
+    <button type="button" data-lang="it" title="Italiano" aria-label="Italiano"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#CE2B37"/></svg></button>
+    <button type="button" data-lang="ru" title="Русский" aria-label="Русский"><svg viewBox="0 0 9 6" preserveAspectRatio="none" aria-hidden="true"><rect width="9" height="2" fill="#fff"/><rect y="2" width="9" height="2" fill="#0039A6"/><rect y="4" width="9" height="2" fill="#D52B1E"/></svg></button>
+    <button type="button" data-lang="zh" title="简体中文" aria-label="简体中文"><svg viewBox="0 0 30 20" preserveAspectRatio="none" aria-hidden="true"><defs><path id="flagCnStar" d="M0,-1 L0.588,0.809 L-0.951,-0.309 L0.951,-0.309 L-0.588,0.809 Z" fill="#FFDE00"/></defs><rect width="30" height="20" fill="#EE1C25"/><use href="#flagCnStar" transform="translate(5,5) scale(3)"/><use href="#flagCnStar" transform="translate(10,2) rotate(23.036)"/><use href="#flagCnStar" transform="translate(12,4) rotate(45.87)"/><use href="#flagCnStar" transform="translate(12,7) rotate(69.945)"/><use href="#flagCnStar" transform="translate(10,9) rotate(20.66)"/></svg></button>
+    <button type="button" data-lang="ko" title="한국어" aria-label="한국어"><svg viewBox="0 0 36 24" preserveAspectRatio="none" aria-hidden="true"><rect width="36" height="24" fill="#fff"/><g transform="translate(18 12) rotate(33.69)"><circle r="6" fill="#0047A0"/><path d="M-6,0A6,6 0 0 1 6,0A3,3 0 0 1 0,0A3,3 0 0 0 -6,0Z" fill="#CD2E3A"/><g fill="#000"><rect x="-12" y="-3" width="1" height="6"/><rect x="-10.5" y="-3" width="1" height="6"/><rect x="-9" y="-3" width="1" height="6"/><rect x="8" y="-3" width="1" height="6"/><rect x="9.5" y="-3" width="1" height="6"/><rect x="11" y="-3" width="1" height="6"/></g></g><g transform="translate(18 12) rotate(-33.69)" fill="#000"><rect x="-12" y="-3" width="1" height="6"/><rect x="-10.5" y="-3" width="1" height="6"/><rect x="-9" y="-3" width="1" height="6"/><rect x="8" y="-3" width="1" height="6"/><rect x="9.5" y="-3" width="1" height="6"/><rect x="11" y="-3" width="1" height="6"/></g></svg></button>
+    <button type="button" data-lang="ja" title="日本語" aria-label="日本語"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="3" height="2" fill="#fff"/><circle cx="1.5" cy="1" r="0.6" fill="#BC002D"/></svg></button>
+  </div>
+  </div>
+  <div class="build-version"><span class="build-stamp">v1.1 (29/11/2026)</span> · <span data-i18n="disclaimer"></span></div>
+  </div>
+</header>
+
+<div class="app">
+  <div class="side">
+  <div class="mode-switch" id="modeButtons">
+    <button type="button" data-mode="design" data-i18n="modeDesign"></button>
+    <button type="button" data-mode="assess" data-i18n="modeAssess"></button>
+  </div>
+  <aside class="controls">
+    <h2 data-i18n="grpSection"></h2>
+    <div class="ctl">
+      <div class="ctl-head"><span data-i18n="bLabel"></span><output id="bOut"></output></div>
+      <input type="range" id="bRange" min="20" max="40" step="5">
+    </div>
+    <div class="ctl">
+      <div class="ctl-head"><span data-i18n="hLabel"></span><output id="hOut"></output></div>
+      <input type="range" id="hRange" min="40" max="100" step="5">
+    </div>
+    <div class="ctl">
+      <div data-i18n="coversLabel" class="ctl-hint"></div>
+      <div class="fixed-row"><span data-i18n="ctotLabel"></span><span class="fixed-value">5.0 cm</span></div>
+      <div class="fixed-row"><span data-i18n="d2Label"></span><span class="fixed-value">5.0 cm</span></div>
+    </div>
+
+    <h2 data-i18n="grpMaterials"></h2>
+    <div class="ctl">
+      <div class="ctl-head"><span data-i18n="concreteLabel"></span></div>
+      <div class="segmented" id="clsButtons"></div>
+    </div>
+    <div class="ctl">
+      <div class="ctl-head"><span data-i18n="accLabel"></span></div>
+      <div class="segmented" id="accButtons" style="grid-template-columns: repeat(2, minmax(0, 1fr))"><button type="button" data-acc="0.85">0.85</button><button type="button" data-acc="1">1.00</button></div>
+    </div>
+    <div class="ctl">
+      <div class="fixed-row"><span data-i18n="steelLabel"></span><span class="fixed-value">B500C</span></div>
+      <div class="ctl-hint" data-i18n="steelHint"></div>
+    </div>
+
+    <div id="assessGroup">
+      <h2 data-i18n="grpReinf"></h2>
+      <div class="ctl">
+        <div class="ctl-head"><span data-i18n="bars1Label"></span><output id="bars1Out"></output></div>
+        <input type="range" id="n1Range" min="2" max="8" step="1">
+        <div class="segmented" id="dia1Buttons" style="grid-template-columns: repeat(7, minmax(0, 1fr)); margin-top: 6px"></div>
+      </div>
+      <div class="ctl">
+        <div class="ctl-head"><span data-i18n="bars2Label"></span><output id="bars2Out"></output></div>
+        <input type="range" id="n2Range" min="0" max="8" step="1">
+        <div class="segmented" id="dia2Buttons" style="grid-template-columns: repeat(7, minmax(0, 1fr)); margin-top: 6px"></div>
+      </div>
+    </div>
+
+    <h2 data-i18n="grpLoading"></h2>
+    <div class="ctl" id="mCtl">
+      <div class="ctl-head">
+        <span data-i18n="mLabel"></span>
+        <span class="num-row"><input type="number" id="mBox"><span class="unit">kNm</span></span>
+      </div>
+      <input type="range" id="mRange">
+      <div class="ctl-range"><span id="mMinOut"></span><span id="mMaxOut"></span></div>
+    </div>
+    <div class="ctl" id="nCtl">
+      <div class="ctl-head">
+        <span data-i18n="nLabel"></span>
+        <span class="num-row"><input type="number" id="nBox"><span class="unit">kN</span></span>
+      </div>
+      <input type="range" id="nRange">
+      <div class="ctl-range"><span id="nMinOut"></span><span id="nMaxOut"></span></div>
+      <div class="ctl-head" style="margin-top:4px">
+        <span class="ctl-hint" data-i18n="nHint"></span>
+        <button type="button" class="small-btn" id="nReset" data-i18n="resetN"></button>
+      </div>
+    </div>
+  </aside>
+  <div class="assumptions" data-i18n="footer"></div>
+  </div>
+
+  <main class="main">
+    <div class="status-bar" id="statusBar"></div>
+    <div class="drawing" id="drawing"></div>
+    <div class="lower">
+      <div class="numbers" id="numbers"></div>
+    </div>
+  </main>
+</div>
+
+<script>
+'use strict';
+
+// Dictionary of every visible string (eleven languages)
+
+const I18N = {
+  en: {
+    title: 'Rectangular section under flexure',
+    subtitle: 'Vassilis K. Papanikolaou · Laboratory of Reinforced Concrete and Masonry Structures, School of Civil Engineering, AUTh',
+    footer: '<b>Assumptions</b><br>EC2, rectangular stress block<br>λ = 0.8, η = 1.0<br>γ<sub>c</sub> = 1.5, γ<sub>s</sub> = 1.15<br>c<sub>tot</sub> = d<sub>2</sub> = 5 cm',
+    disclaimer: 'Teaching aid. Not intended for the design or assessment of real structures.',
+    themeSlate: 'Slate',
+    themeBrick: 'Brick',
+    themeDark: 'Dark',
+    themeBlueprint: 'Blueprint',
+    grpSection: 'Section',
+    bLabel: 'Width b',
+    hLabel: 'Height h',
+    coversLabel: 'Covers (fixed, not editable)',
+    ctotLabel: 'c<sub>tot</sub> = d<sub>1</sub> (tension steel)',
+    d2Label: 'd<sub>2</sub> (compression steel)',
+    grpMaterials: 'Materials',
+    concreteLabel: 'Concrete',
+    steelLabel: 'Steel',
+    steelHint: 'f<sub>yk</sub> = 500 MPa, E<sub>s</sub> = 200 GPa (fixed)',
+    grpLoading: 'Loading',
+    mLabel: 'Design moment M',
+    nLabel: 'Axial force N',
+    nHint: 'tension +, compression -',
+    resetN: 'N = 0',
+    sagging: 'M > 0 : tension at the bottom',
+    hogging: 'M < 0 : tension at the top, the picture is mirrored',
+    badgeB: 'Compression reinforcement required (ξ = 0.45)',
+    capSection: 'Section',
+    capSide: 'Side view',
+    capStrain: 'Strains ε',
+    capStress: 'Stresses σ',
+    capForces: 'Forces F',
+    steelScale: 'steel not to scale',
+    accLabel: 'Coefficient α<sub>cc</sub>',
+    modeDesign: 'Design',
+    modeAssess: 'Assessment',
+    bars1Label: 'Tension A<sub>s1</sub>',
+    bars2Label: 'Compression A<sub>s2</sub>',
+    barsNone: 'none',
+    nmMR: 'Moment resistance',
+    msgNoEquil: 'No equilibrium in dominant bending for this axial force.',
+    msgNothing: 'No loading : there is nothing to design.',
+    msgNotDominant: 'M<sub>s1</sub> ≤ 0 : bending is not dominant, the method does not apply.',
+    msgNoTension: 'F<sub>s1</sub> ≤ 0 : no tension reinforcement is required by this method. The case is outside the scope of dominant bending.',
+    msgAsMin: 'A<sub>s1</sub> < A<sub>s,min</sub> : the minimum reinforcement governs.',
+    msgAsMax: 'A<sub>s1</sub> + A<sub>s2</sub> > A<sub>s,max</sub> : enlarge the section.',
+    grpMat: 'Materials',
+    grpGeom: 'Geometry',
+    grpLoad: 'Loading',
+    grpDimless: 'Dimensionless',
+    grpAxis: 'Neutral axis and lever arm',
+    grpStrain: 'Strains and stresses',
+    grpForces: 'Forces',
+    grpReinf: 'Reinforcement',
+    grpChecks: 'Checks',
+    barsTitle: 'Indicative bars',
+    montage: 'Constructional (montage) bars 2Ø12 are always placed on the compression side.',
+    nmFck: 'characteristic compressive strength of concrete',
+    nmFcd: 'design compressive strength',
+    nmFctm: 'mean tensile strength',
+    nmFyd: 'design yield strength of steel',
+    nmEyd: 'yield strain',
+    nmB: 'width',
+    nmH: 'height',
+    nmD: 'effective depth',
+    nmCtot: 'distance of tension steel from the fibre',
+    nmD2: 'distance of compression steel from the fibre',
+    nmYs1: 'distance of tension steel from the centroid',
+    nmM: 'design moment',
+    nmN: 'axial force (tension +, compression -)',
+    nmMs1: 'moment about the tension steel',
+    nmMu: 'reduced moment',
+    nmMuLim: 'limiting reduced moment',
+    nmXi: 'relative depth of the compression zone',
+    nmZeta: 'relative lever arm',
+    nmOmega: 'mechanical reinforcement ratio',
+    nmX: 'depth of the compression zone (neutral axis)',
+    nmX08: 'depth of the rectangular stress block',
+    nmZ: 'lever arm',
+    nmPhi: 'ultimate curvature',
+    nmEc: 'strain of the extreme compression fibre',
+    nmEs1: 'strain of the tension steel',
+    nmSs1: 'stress of the tension steel',
+    nmEs2: 'strain of the compression steel',
+    nmSs2: 'stress of the compression steel',
+    nmFc: 'concrete compression resultant',
+    nmFs1: 'tension steel force',
+    nmFs2: 'compression steel force',
+    nmMlim: 'limiting moment without compression steel',
+    nmDM: 'moment carried by the compression steel',
+    nmAs1: 'tension reinforcement',
+    nmAs2: 'compression reinforcement',
+    nmRho1: 'tension reinforcement ratio',
+    nmRho2: 'compression reinforcement ratio',
+    nmRhoMin: 'minimum ratio',
+    nmAsMin: 'minimum reinforcement',
+    nmAsMax: 'maximum total reinforcement',
+    chkXi45: 'ξ ≤ 0.45 (ductility limit of EC2)',
+    chkXi617: 'ξ ≤ 0.617 (tension steel yields)',
+    chkRhoMin: 'ρ<sub>1</sub> ≥ ρ<sub>min</sub>',
+    chkRhoMinNote: ' : A<sub>s,min</sub> governs',
+    chkAsMax: 'A<sub>s1</sub> + A<sub>s2</sub> ≤ A<sub>s,max</sub>',
+    chkLayer: 'Bars fit in one layer',
+    chkLayerNo: 'Bars do not fit in one layer',
+    chkNone: 'There are no design results.',
+  },
+  us: {
+    title: 'Rectangular section under flexure',
+    subtitle: 'Vassilis K. Papanikolaou · Laboratory of Reinforced Concrete and Masonry Structures, School of Civil Engineering, AUTh',
+    footer: '<b>Assumptions</b><br>EC2, rectangular stress block<br>λ = 0.8, η = 1.0<br>γ<sub>c</sub> = 1.5, γ<sub>s</sub> = 1.15<br>c<sub>tot</sub> = d<sub>2</sub> = 5 cm',
+    disclaimer: 'Teaching aid. Not intended for the design or assessment of real structures.',
+    themeSlate: 'Slate',
+    themeBrick: 'Brick',
+    themeDark: 'Dark',
+    themeBlueprint: 'Blueprint',
+    grpSection: 'Section',
+    bLabel: 'Width b',
+    hLabel: 'Height h',
+    coversLabel: 'Covers (fixed, not editable)',
+    ctotLabel: 'c<sub>tot</sub> = d<sub>1</sub> (tension steel)',
+    d2Label: 'd<sub>2</sub> (compression steel)',
+    grpMaterials: 'Materials',
+    concreteLabel: 'Concrete',
+    steelLabel: 'Steel',
+    steelHint: 'f<sub>yk</sub> = 500 MPa, E<sub>s</sub> = 200 GPa (fixed)',
+    grpLoading: 'Loading',
+    mLabel: 'Design moment M',
+    nLabel: 'Axial force N',
+    nHint: 'tension +, compression -',
+    resetN: 'N = 0',
+    sagging: 'M > 0 : tension at the bottom',
+    hogging: 'M < 0 : tension at the top, the picture is mirrored',
+    badgeB: 'Compression reinforcement required (ξ = 0.45)',
+    capSection: 'Section',
+    capSide: 'Side view',
+    capStrain: 'Strains ε',
+    capStress: 'Stresses σ',
+    capForces: 'Forces F',
+    steelScale: 'steel not to scale',
+    accLabel: 'Coefficient α<sub>cc</sub>',
+    modeDesign: 'Design',
+    modeAssess: 'Assessment',
+    bars1Label: 'Tension A<sub>s1</sub>',
+    bars2Label: 'Compression A<sub>s2</sub>',
+    barsNone: 'none',
+    nmMR: 'Moment capacity',
+    msgNoEquil: 'No equilibrium in dominant bending for this axial force.',
+    msgNothing: 'No loading : there is nothing to design.',
+    msgNotDominant: 'M<sub>s1</sub> ≤ 0 : bending is not dominant, the method does not apply.',
+    msgNoTension: 'F<sub>s1</sub> ≤ 0 : no tension reinforcement is required by this method. The case is outside the scope of dominant bending.',
+    msgAsMin: 'A<sub>s1</sub> < A<sub>s,min</sub> : the minimum reinforcement governs.',
+    msgAsMax: 'A<sub>s1</sub> + A<sub>s2</sub> > A<sub>s,max</sub> : enlarge the section.',
+    grpMat: 'Materials',
+    grpGeom: 'Geometry',
+    grpLoad: 'Loading',
+    grpDimless: 'Dimensionless',
+    grpAxis: 'Neutral axis and lever arm',
+    grpStrain: 'Strains and stresses',
+    grpForces: 'Forces',
+    grpReinf: 'Reinforcement',
+    grpChecks: 'Checks',
+    barsTitle: 'Indicative bars',
+    montage: 'Hanger (montage) bars 2Ø12 are always placed on the compression side.',
+    nmFck: 'characteristic compressive strength of concrete',
+    nmFcd: 'design compressive strength',
+    nmFctm: 'mean tensile strength',
+    nmFyd: 'design yield strength of steel',
+    nmEyd: 'yield strain',
+    nmB: 'width',
+    nmH: 'height',
+    nmD: 'effective depth',
+    nmCtot: 'distance of tension steel from the fiber',
+    nmD2: 'distance of compression steel from the fiber',
+    nmYs1: 'distance of tension steel from the centroid',
+    nmM: 'design moment',
+    nmN: 'axial force (tension +, compression -)',
+    nmMs1: 'moment about the tension steel',
+    nmMu: 'reduced moment',
+    nmMuLim: 'limiting reduced moment',
+    nmXi: 'relative depth of the compression zone',
+    nmZeta: 'relative lever arm',
+    nmOmega: 'mechanical reinforcement ratio',
+    nmX: 'depth of the compression zone (neutral axis)',
+    nmX08: 'depth of the rectangular stress block',
+    nmZ: 'lever arm',
+    nmPhi: 'ultimate curvature',
+    nmEc: 'strain of the extreme compression fiber',
+    nmEs1: 'strain of the tension steel',
+    nmSs1: 'stress of the tension steel',
+    nmEs2: 'strain of the compression steel',
+    nmSs2: 'stress of the compression steel',
+    nmFc: 'concrete compression resultant',
+    nmFs1: 'tension steel force',
+    nmFs2: 'compression steel force',
+    nmMlim: 'limiting moment without compression steel',
+    nmDM: 'moment carried by the compression steel',
+    nmAs1: 'tension reinforcement',
+    nmAs2: 'compression reinforcement',
+    nmRho1: 'tension reinforcement ratio',
+    nmRho2: 'compression reinforcement ratio',
+    nmRhoMin: 'minimum ratio',
+    nmAsMin: 'minimum reinforcement',
+    nmAsMax: 'maximum total reinforcement',
+    chkXi45: 'ξ ≤ 0.45 (ductility limit of EC2)',
+    chkXi617: 'ξ ≤ 0.617 (tension steel yields)',
+    chkRhoMin: 'ρ<sub>1</sub> ≥ ρ<sub>min</sub>',
+    chkRhoMinNote: ' : A<sub>s,min</sub> governs',
+    chkAsMax: 'A<sub>s1</sub> + A<sub>s2</sub> ≤ A<sub>s,max</sub>',
+    chkLayer: 'Bars fit in one layer',
+    chkLayerNo: 'Bars do not fit in one layer',
+    chkNone: 'There are no design results.',
+  },
+  el: {
+    title: 'Ορθογωνική διατομή σε κάμψη',
+    subtitle: 'Βασίλης Κ. Παπανικολάου · Εργαστήριο Κατασκευών Οπλισμένου Σκυροδέματος και Φέρουσας Τοιχοποιίας, Τμήμα Πολιτικών Μηχανικών ΑΠΘ',
+    footer: '<b>Παραδοχές</b><br>EC2, ορθογωνικό διάγραμμα τάσεων<br>λ = 0.8, η = 1.0<br>γ<sub>c</sub> = 1.5, γ<sub>s</sub> = 1.15<br>c<sub>tot</sub> = d<sub>2</sub> = 5 cm',
+    disclaimer: 'Εκπαιδευτικό εργαλείο. Δεν συνιστάται για εκπόνηση μελετών ή έλεγχο πραγματικών κατασκευών.',
+    themeSlate: 'Γκρι μπλε',
+    themeBrick: 'Κεραμιδί',
+    themeDark: 'Σκούρο',
+    themeBlueprint: 'Μπλε σχεδίου (blueprint)',
+    grpSection: 'Διατομή',
+    bLabel: 'Πλάτος b',
+    hLabel: 'Ύψος h',
+    coversLabel: 'Επικαλύψεις (σταθερές, δεν αλλάζουν)',
+    ctotLabel: 'c<sub>tot</sub> = d<sub>1</sub> (εφελκυόμενος οπλισμός)',
+    d2Label: 'd<sub>2</sub> (θλιβόμενος οπλισμός)',
+    grpMaterials: 'Υλικά',
+    concreteLabel: 'Σκυρόδεμα',
+    steelLabel: 'Χάλυβας',
+    steelHint: 'f<sub>yk</sub> = 500 MPa, E<sub>s</sub> = 200 GPa (σταθερός)',
+    grpLoading: 'Φόρτιση',
+    mLabel: 'Ροπή σχεδιασμού M',
+    nLabel: 'Αξονική δύναμη N',
+    nHint: 'εφελκυσμός +, θλίψη -',
+    resetN: 'N = 0',
+    sagging: 'M > 0 : εφελκυσμός κάτω',
+    hogging: 'M < 0 : εφελκυσμός πάνω, το σχήμα αντιστρέφεται',
+    badgeB: 'Απαιτείται θλιβόμενος οπλισμός (ξ = 0.45)',
+    capSection: 'Διατομή',
+    capSide: 'Προφίλ',
+    capStrain: 'Παραμορφώσεις ε',
+    capStress: 'Τάσεις σ',
+    capForces: 'Δυνάμεις F',
+    steelScale: 'χάλυβας εκτός κλίμακας',
+    accLabel: 'Συντελεστής α<sub>cc</sub>',
+    modeDesign: 'Διαστασιολόγηση',
+    modeAssess: 'Αποτίμηση',
+    bars1Label: 'Εφελκυόμενος A<sub>s1</sub>',
+    bars2Label: 'Θλιβόμενος A<sub>s2</sub>',
+    barsNone: 'κανένας',
+    nmMR: 'Ροπή αντοχής',
+    msgNoEquil: 'Δεν υπάρχει ισορροπία προέχουσας κάμψης για αυτή την αξονική δύναμη.',
+    msgNothing: 'Δεν υπάρχει φόρτιση : δεν υπάρχει κάτι να διαστασιολογηθεί.',
+    msgNotDominant: 'M<sub>s1</sub> ≤ 0 : η κάμψη δεν είναι προέχουσα, η μέθοδος δεν εφαρμόζεται.',
+    msgNoTension: 'F<sub>s1</sub> ≤ 0 : με αυτή τη μέθοδο δεν απαιτείται εφελκυόμενος οπλισμός. Η περίπτωση είναι εκτός πεδίου της προέχουσας κάμψης.',
+    msgAsMin: 'A<sub>s1</sub> < A<sub>s,min</sub> : κρίσιμος είναι ο ελάχιστος οπλισμός.',
+    msgAsMax: 'A<sub>s1</sub> + A<sub>s2</sub> > A<sub>s,max</sub> : μεγαλώστε τη διατομή.',
+    grpMat: 'Υλικά',
+    grpGeom: 'Γεωμετρία',
+    grpLoad: 'Φόρτιση',
+    grpDimless: 'Αδιάστατα μεγέθη',
+    grpAxis: 'Ουδέτερος άξονας',
+    grpStrain: 'Παραμορφώσεις και τάσεις',
+    grpForces: 'Δυνάμεις',
+    grpReinf: 'Οπλισμός',
+    grpChecks: 'Έλεγχοι',
+    barsTitle: 'Ενδεικτικές ράβδοι',
+    montage: 'Στη θλιβόμενη πλευρά τοποθετούνται πάντα 2Ø12 κατασκευαστικές ράβδοι (montage).',
+    nmFck: 'χαρακτηριστική θλιπτική αντοχή σκυροδέματος',
+    nmFcd: 'θλιπτική αντοχή σχεδιασμού',
+    nmFctm: 'μέση εφελκυστική αντοχή',
+    nmFyd: 'αντοχή σχεδιασμού χάλυβα',
+    nmEyd: 'παραμόρφωση διαρροής',
+    nmB: 'πλάτος',
+    nmH: 'ύψος',
+    nmD: 'στατικό ύψος',
+    nmCtot: 'απόσταση εφελκυόμενου οπλισμού από την ίνα',
+    nmD2: 'απόσταση θλιβόμενου οπλισμού από την ίνα',
+    nmYs1: 'απόσταση εφελκυόμενου οπλισμού από το κέντρο βάρους',
+    nmM: 'ροπή σχεδιασμού',
+    nmN: 'αξονική δύναμη (εφελκυσμός +, θλίψη -)',
+    nmMs1: 'ροπή ως προς τον εφελκυόμενο οπλισμό',
+    nmMu: 'ανηγμένη ροπή',
+    nmMuLim: 'οριακή ανηγμένη ροπή',
+    nmXi: 'ανηγμένο ύψος θλιβόμενης ζώνης',
+    nmZeta: 'ανηγμένος μοχλοβραχίονας',
+    nmOmega: 'μηχανικό ποσοστό οπλισμού',
+    nmX: 'ύψος θλιβόμενης ζώνης (ουδέτερος άξονας)',
+    nmX08: 'ύψος ορθογωνικού διαγράμματος',
+    nmZ: 'μοχλοβραχίονας',
+    nmPhi: 'οριακή καμπυλότητα',
+    nmEc: 'παραμόρφωση ακραίας θλιβόμενης ίνας',
+    nmEs1: 'παραμόρφωση εφελκυόμενου οπλισμού',
+    nmSs1: 'τάση εφελκυόμενου οπλισμού',
+    nmEs2: 'παραμόρφωση θλιβόμενου οπλισμού',
+    nmSs2: 'τάση θλιβόμενου οπλισμού',
+    nmFc: 'συνισταμένη θλίψης σκυροδέματος',
+    nmFs1: 'δύναμη εφελκυόμενου οπλισμού',
+    nmFs2: 'δύναμη θλιβόμενου οπλισμού',
+    nmMlim: 'οριακή ροπή χωρίς θλιβόμενο οπλισμό',
+    nmDM: 'ροπή που αναλαμβάνει ο θλιβόμενος οπλισμός',
+    nmAs1: 'εφελκυόμενος οπλισμός',
+    nmAs2: 'θλιβόμενος οπλισμός',
+    nmRho1: 'ποσοστό εφελκυόμενου οπλισμού',
+    nmRho2: 'ποσοστό θλιβόμενου οπλισμού',
+    nmRhoMin: 'ελάχιστο ποσοστό',
+    nmAsMin: 'ελάχιστος οπλισμός',
+    nmAsMax: 'μέγιστος συνολικός οπλισμός',
+    chkXi45: 'ξ ≤ 0.45 (όριο πλαστιμότητας EC2)',
+    chkXi617: 'ξ ≤ 0.617 (ο εφελκυόμενος οπλισμός διαρρέει)',
+    chkRhoMin: 'ρ<sub>1</sub> ≥ ρ<sub>min</sub>',
+    chkRhoMinNote: ' : κρίσιμος ο A<sub>s,min</sub>',
+    chkAsMax: 'A<sub>s1</sub> + A<sub>s2</sub> ≤ A<sub>s,max</sub>',
+    chkLayer: 'Οι ράβδοι χωρούν σε μία στρώση',
+    chkLayerNo: 'Οι ράβδοι δεν χωρούν σε μία στρώση',
+    chkNone: 'Δεν υπάρχουν αποτελέσματα διαστασιολόγησης.',
+  },
+  fr: {
+    title: 'Section rectangulaire en flexion',
+    subtitle: 'Vassilis K. Papanikolaou · Laboratoire de structures en béton armé et en maçonnerie, Département de génie civil, Université Aristote de Thessalonique',
+    footer: '<b>Hypothèses</b><br>EC2, diagramme rectangulaire simplifié<br>λ = 0.8, η = 1.0<br>γ<sub>c</sub> = 1.5, γ<sub>s</sub> = 1.15<br>c<sub>tot</sub> = d<sub>2</sub> = 5 cm',
+    disclaimer: 'Outil pédagogique. Déconseillé pour le dimensionnement ou la vérification d’ouvrages réels.',
+    themeSlate: 'Ardoise',
+    themeBrick: 'Brique',
+    themeDark: 'Sombre',
+    themeBlueprint: 'Plan (blueprint)',
+    grpSection: 'Section',
+    bLabel: 'Largeur b',
+    hLabel: 'Hauteur h',
+    coversLabel: 'Enrobages (fixes, non modifiables)',
+    ctotLabel: 'c<sub>tot</sub> = d<sub>1</sub> (armatures tendues)',
+    d2Label: 'd<sub>2</sub> (armatures comprimées)',
+    grpMaterials: 'Matériaux',
+    concreteLabel: 'Béton',
+    steelLabel: 'Acier',
+    steelHint: 'f<sub>yk</sub> = 500 MPa, E<sub>s</sub> = 200 GPa (fixes)',
+    grpLoading: 'Sollicitations',
+    mLabel: 'Moment de calcul M',
+    nLabel: 'Effort normal N',
+    nHint: 'traction +, compression -',
+    resetN: 'N = 0',
+    sagging: 'M > 0 : traction en fibre inférieure',
+    hogging: 'M < 0 : traction en fibre supérieure, la figure est inversée',
+    badgeB: 'Armatures comprimées nécessaires (ξ = 0.45)',
+    capSection: 'Section',
+    capSide: 'Vue latérale',
+    capStrain: 'Déformations ε',
+    capStress: 'Contraintes σ',
+    capForces: 'Efforts F',
+    steelScale: 'acier hors échelle',
+    accLabel: 'Coefficient α<sub>cc</sub>',
+    modeDesign: 'Dimensionnement',
+    modeAssess: 'Vérification',
+    bars1Label: 'Tendues A<sub>s1</sub>',
+    bars2Label: 'Comprimées A<sub>s2</sub>',
+    barsNone: 'aucune',
+    nmMR: 'Moment résistant',
+    msgNoEquil: 'Pas d’équilibre en flexion prépondérante pour cet effort normal.',
+    msgNothing: 'Aucune sollicitation : il n’y a rien à dimensionner.',
+    msgNotDominant: 'M<sub>s1</sub> ≤ 0 : la flexion n’est pas prépondérante, la méthode ne s’applique pas.',
+    msgNoTension: 'F<sub>s1</sub> ≤ 0 : cette méthode ne requiert aucune armature tendue. Le cas sort du domaine de la flexion prépondérante.',
+    msgAsMin: 'A<sub>s1</sub> < A<sub>s,min</sub> : la section minimale d’armatures est déterminante.',
+    msgAsMax: 'A<sub>s1</sub> + A<sub>s2</sub> > A<sub>s,max</sub> : agrandir la section.',
+    grpMat: 'Matériaux',
+    grpGeom: 'Géométrie',
+    grpLoad: 'Sollicitations',
+    grpDimless: 'Grandeurs réduites',
+    grpAxis: 'Axe neutre et bras de levier',
+    grpStrain: 'Déformations et contraintes',
+    grpForces: 'Efforts',
+    grpReinf: 'Armatures',
+    grpChecks: 'Vérifications',
+    barsTitle: 'Barres indicatives',
+    montage: 'Des barres de montage 2Ø12 sont toujours placées du côté comprimé.',
+    nmFck: 'résistance caractéristique en compression du béton',
+    nmFcd: 'résistance de calcul en compression',
+    nmFctm: 'résistance moyenne en traction',
+    nmFyd: 'limite d’élasticité de calcul de l’acier',
+    nmEyd: 'déformation à la limite d’élasticité',
+    nmB: 'largeur',
+    nmH: 'hauteur',
+    nmD: 'hauteur utile',
+    nmCtot: 'distance des armatures tendues à la fibre extrême',
+    nmD2: 'distance des armatures comprimées à la fibre extrême',
+    nmYs1: 'distance des armatures tendues au centre de gravité',
+    nmM: 'moment de calcul',
+    nmN: 'effort normal (traction +, compression -)',
+    nmMs1: 'moment par rapport aux armatures tendues',
+    nmMu: 'moment réduit',
+    nmMuLim: 'moment réduit limite',
+    nmXi: 'hauteur relative de la zone comprimée',
+    nmZeta: 'bras de levier relatif',
+    nmOmega: 'pourcentage mécanique d’armatures',
+    nmX: 'hauteur de la zone comprimée (axe neutre)',
+    nmX08: 'hauteur du diagramme rectangulaire',
+    nmZ: 'bras de levier',
+    nmPhi: 'courbure ultime',
+    nmEc: 'déformation de la fibre la plus comprimée',
+    nmEs1: 'déformation des armatures tendues',
+    nmSs1: 'contrainte des armatures tendues',
+    nmEs2: 'déformation des armatures comprimées',
+    nmSs2: 'contrainte des armatures comprimées',
+    nmFc: 'résultante de compression du béton',
+    nmFs1: 'effort dans les armatures tendues',
+    nmFs2: 'effort dans les armatures comprimées',
+    nmMlim: 'moment limite sans armatures comprimées',
+    nmDM: 'moment repris par les armatures comprimées',
+    nmAs1: 'armatures tendues',
+    nmAs2: 'armatures comprimées',
+    nmRho1: 'pourcentage d’armatures tendues',
+    nmRho2: 'pourcentage d’armatures comprimées',
+    nmRhoMin: 'pourcentage minimal',
+    nmAsMin: 'section minimale d’armatures',
+    nmAsMax: 'section totale maximale d’armatures',
+    chkXi45: 'ξ ≤ 0.45 (limite de ductilité de l’EC2)',
+    chkXi617: 'ξ ≤ 0.617 (les armatures tendues plastifient)',
+    chkRhoMin: 'ρ<sub>1</sub> ≥ ρ<sub>min</sub>',
+    chkRhoMinNote: ' : A<sub>s,min</sub> déterminant',
+    chkAsMax: 'A<sub>s1</sub> + A<sub>s2</sub> ≤ A<sub>s,max</sub>',
+    chkLayer: 'Les barres tiennent sur un seul lit',
+    chkLayerNo: 'Les barres ne tiennent pas sur un seul lit',
+    chkNone: 'Aucun résultat de dimensionnement.',
+  },
+  de: {
+    title: 'Rechteckquerschnitt unter Biegung',
+    subtitle: 'Vassilis K. Papanikolaou · Labor für Stahlbeton- und Mauerwerksbau, Fachbereich Bauingenieurwesen, Aristoteles-Universität Thessaloniki',
+    footer: '<b>Annahmen</b><br>EC2, rechteckiger Spannungsblock<br>λ = 0.8, η = 1.0<br>γ<sub>c</sub> = 1.5, γ<sub>s</sub> = 1.15<br>c<sub>tot</sub> = d<sub>2</sub> = 5 cm',
+    disclaimer: 'Lehrmittel. Nicht empfohlen für die Bemessung oder Überprüfung realer Tragwerke.',
+    themeSlate: 'Schiefergrau',
+    themeBrick: 'Ziegelrot',
+    themeDark: 'Dunkel',
+    themeBlueprint: 'Blaupause',
+    grpSection: 'Querschnitt',
+    bLabel: 'Breite b',
+    hLabel: 'Höhe h',
+    coversLabel: 'Randabstände (fest, nicht änderbar)',
+    ctotLabel: 'c<sub>tot</sub> = d<sub>1</sub> (Zugbewehrung)',
+    d2Label: 'd<sub>2</sub> (Druckbewehrung)',
+    grpMaterials: 'Baustoffe',
+    concreteLabel: 'Beton',
+    steelLabel: 'Betonstahl',
+    steelHint: 'f<sub>yk</sub> = 500 MPa, E<sub>s</sub> = 200 GPa (fest)',
+    grpLoading: 'Beanspruchung',
+    mLabel: 'Moment M',
+    nLabel: 'Normalkraft N',
+    nHint: 'Zug +, Druck -',
+    resetN: 'N = 0',
+    sagging: 'M > 0 : Zug unten',
+    hogging: 'M < 0 : Zug oben, die Darstellung ist gespiegelt',
+    badgeB: 'Druckbewehrung erforderlich (ξ = 0.45)',
+    capSection: 'Querschnitt',
+    capSide: 'Seitenansicht',
+    capStrain: 'Dehnungen ε',
+    capStress: 'Spannungen σ',
+    capForces: 'Kräfte F',
+    steelScale: 'Stahl nicht maßstäblich',
+    accLabel: 'Beiwert α<sub>cc</sub>',
+    modeDesign: 'Bemessung',
+    modeAssess: 'Nachweis',
+    bars1Label: 'Zugbewehrung A<sub>s1</sub>',
+    bars2Label: 'Druckbewehrung A<sub>s2</sub>',
+    barsNone: 'keine',
+    nmMR: 'Aufnehmbares Moment',
+    msgNoEquil: 'Kein Gleichgewicht bei überwiegender Biegung für diese Normalkraft.',
+    msgNothing: 'Keine Beanspruchung : es gibt nichts zu bemessen.',
+    msgNotDominant: 'M<sub>s1</sub> ≤ 0 : die Biegung überwiegt nicht, das Verfahren ist nicht anwendbar.',
+    msgNoTension: 'F<sub>s1</sub> ≤ 0 : nach diesem Verfahren ist keine Zugbewehrung erforderlich. Der Fall liegt außerhalb der überwiegenden Biegung.',
+    msgAsMin: 'A<sub>s1</sub> < A<sub>s,min</sub> : die Mindestbewehrung ist maßgebend.',
+    msgAsMax: 'A<sub>s1</sub> + A<sub>s2</sub> > A<sub>s,max</sub> : den Querschnitt vergrößern.',
+    grpMat: 'Baustoffe',
+    grpGeom: 'Geometrie',
+    grpLoad: 'Beanspruchung',
+    grpDimless: 'Bezogene Größen',
+    grpAxis: 'Nulllinie und Hebelarm',
+    grpStrain: 'Dehnungen und Spannungen',
+    grpForces: 'Kräfte',
+    grpReinf: 'Bewehrung',
+    grpChecks: 'Nachweise',
+    barsTitle: 'Vorgeschlagene Stäbe',
+    montage: 'Auf der Druckseite werden stets konstruktive Montagestäbe 2Ø12 angeordnet.',
+    nmFck: 'charakteristische Druckfestigkeit des Betons',
+    nmFcd: 'Bemessungswert der Druckfestigkeit',
+    nmFctm: 'mittlere Zugfestigkeit',
+    nmFyd: 'Bemessungswert der Streckgrenze des Stahls',
+    nmEyd: 'Fließdehnung',
+    nmB: 'Breite',
+    nmH: 'Höhe',
+    nmD: 'statische Nutzhöhe',
+    nmCtot: 'Abstand der Zugbewehrung vom Rand',
+    nmD2: 'Abstand der Druckbewehrung vom Rand',
+    nmYs1: 'Abstand der Zugbewehrung vom Schwerpunkt',
+    nmM: 'Bemessungsmoment',
+    nmN: 'Normalkraft (Zug +, Druck -)',
+    nmMs1: 'Moment bezogen auf die Zugbewehrung',
+    nmMu: 'bezogenes Moment',
+    nmMuLim: 'bezogenes Grenzmoment',
+    nmXi: 'bezogene Druckzonenhöhe',
+    nmZeta: 'bezogener Hebelarm',
+    nmOmega: 'mechanischer Bewehrungsgrad',
+    nmX: 'Druckzonenhöhe (Nulllinie)',
+    nmX08: 'Höhe des rechteckigen Spannungsblocks',
+    nmZ: 'Hebelarm',
+    nmPhi: 'Grenzkrümmung',
+    nmEc: 'Dehnung der äußersten Druckfaser',
+    nmEs1: 'Dehnung der Zugbewehrung',
+    nmSs1: 'Spannung der Zugbewehrung',
+    nmEs2: 'Dehnung der Druckbewehrung',
+    nmSs2: 'Spannung der Druckbewehrung',
+    nmFc: 'resultierende Betondruckkraft',
+    nmFs1: 'Kraft der Zugbewehrung',
+    nmFs2: 'Kraft der Druckbewehrung',
+    nmMlim: 'Grenzmoment ohne Druckbewehrung',
+    nmDM: 'von der Druckbewehrung aufgenommenes Moment',
+    nmAs1: 'Zugbewehrung',
+    nmAs2: 'Druckbewehrung',
+    nmRho1: 'Bewehrungsgrad der Zugbewehrung',
+    nmRho2: 'Bewehrungsgrad der Druckbewehrung',
+    nmRhoMin: 'Mindestbewehrungsgrad',
+    nmAsMin: 'Mindestbewehrung',
+    nmAsMax: 'maximale Gesamtbewehrung',
+    chkXi45: 'ξ ≤ 0.45 (Duktilitätsgrenze nach EC2)',
+    chkXi617: 'ξ ≤ 0.617 (die Zugbewehrung fließt)',
+    chkRhoMin: 'ρ<sub>1</sub> ≥ ρ<sub>min</sub>',
+    chkRhoMinNote: ' : A<sub>s,min</sub> maßgebend',
+    chkAsMax: 'A<sub>s1</sub> + A<sub>s2</sub> ≤ A<sub>s,max</sub>',
+    chkLayer: 'Die Stäbe passen in eine Lage',
+    chkLayerNo: 'Die Stäbe passen nicht in eine Lage',
+    chkNone: 'Keine Bemessungsergebnisse vorhanden.',
+  },
+  es: {
+    title: 'Sección rectangular sometida a flexión',
+    subtitle: 'Vassilis K. Papanikolaou · Laboratorio de Estructuras de Hormigón Armado y de Fábrica, Departamento de Ingeniería Civil, Universidad Aristóteles de Tesalónica',
+    footer: '<b>Hipótesis</b><br>EC2, diagrama rectangular de tensiones<br>λ = 0.8, η = 1.0<br>γ<sub>c</sub> = 1.5, γ<sub>s</sub> = 1.15<br>c<sub>tot</sub> = d<sub>2</sub> = 5 cm',
+    disclaimer: 'Herramienta didáctica. No se recomienda para el cálculo o la comprobación de estructuras reales.',
+    themeSlate: 'Pizarra',
+    themeBrick: 'Ladrillo',
+    themeDark: 'Oscuro',
+    themeBlueprint: 'Plano (blueprint)',
+    grpSection: 'Sección',
+    bLabel: 'Ancho b',
+    hLabel: 'Canto h',
+    coversLabel: 'Recubrimientos (fijos, no editables)',
+    ctotLabel: 'c<sub>tot</sub> = d<sub>1</sub> (armadura de tracción)',
+    d2Label: 'd<sub>2</sub> (armadura de compresión)',
+    grpMaterials: 'Materiales',
+    concreteLabel: 'Hormigón',
+    steelLabel: 'Acero',
+    steelHint: 'f<sub>yk</sub> = 500 MPa, E<sub>s</sub> = 200 GPa (fijos)',
+    grpLoading: 'Solicitaciones',
+    mLabel: 'Momento M',
+    nLabel: 'Axil N',
+    nHint: 'tracción +, compresión -',
+    resetN: 'N = 0',
+    sagging: 'M > 0 : tracción en la cara inferior',
+    hogging: 'M < 0 : tracción en la cara superior, la figura se invierte',
+    badgeB: 'Se requiere armadura de compresión (ξ = 0.45)',
+    capSection: 'Sección',
+    capSide: 'Vista lateral',
+    capStrain: 'Deformaciones ε',
+    capStress: 'Tensiones σ',
+    capForces: 'Fuerzas F',
+    steelScale: 'acero fuera de escala',
+    accLabel: 'Coeficiente α<sub>cc</sub>',
+    modeDesign: 'Dimensionado',
+    modeAssess: 'Comprobación',
+    bars1Label: 'Tracción A<sub>s1</sub>',
+    bars2Label: 'Compresión A<sub>s2</sub>',
+    barsNone: 'ninguna',
+    nmMR: 'Momento resistente',
+    msgNoEquil: 'No hay equilibrio en flexión dominante para este axil.',
+    msgNothing: 'Sin solicitaciones : no hay nada que dimensionar.',
+    msgNotDominant: 'M<sub>s1</sub> ≤ 0 : la flexión no es dominante, el método no es aplicable.',
+    msgNoTension: 'F<sub>s1</sub> ≤ 0 : este método no requiere armadura de tracción. El caso queda fuera del ámbito de la flexión dominante.',
+    msgAsMin: 'A<sub>s1</sub> < A<sub>s,min</sub> : la armadura mínima es determinante.',
+    msgAsMax: 'A<sub>s1</sub> + A<sub>s2</sub> > A<sub>s,max</sub> : aumente la sección.',
+    grpMat: 'Materiales',
+    grpGeom: 'Geometría',
+    grpLoad: 'Solicitaciones',
+    grpDimless: 'Magnitudes adimensionales',
+    grpAxis: 'Eje neutro y brazo mecánico',
+    grpStrain: 'Deformaciones y tensiones',
+    grpForces: 'Fuerzas',
+    grpReinf: 'Armadura',
+    grpChecks: 'Comprobaciones',
+    barsTitle: 'Barras orientativas',
+    montage: 'En la cara comprimida se disponen siempre barras de montaje 2Ø12.',
+    nmFck: 'resistencia característica a compresión del hormigón',
+    nmFcd: 'resistencia de cálculo a compresión',
+    nmFctm: 'resistencia media a tracción',
+    nmFyd: 'límite elástico de cálculo del acero',
+    nmEyd: 'deformación de plastificación',
+    nmB: 'ancho',
+    nmH: 'canto',
+    nmD: 'canto útil',
+    nmCtot: 'distancia de la armadura de tracción a la fibra extrema',
+    nmD2: 'distancia de la armadura de compresión a la fibra extrema',
+    nmYs1: 'distancia de la armadura de tracción al centro de gravedad',
+    nmM: 'momento de cálculo',
+    nmN: 'axil (tracción +, compresión -)',
+    nmMs1: 'momento respecto a la armadura de tracción',
+    nmMu: 'momento reducido',
+    nmMuLim: 'momento reducido límite',
+    nmXi: 'profundidad relativa de la zona comprimida',
+    nmZeta: 'brazo mecánico relativo',
+    nmOmega: 'cuantía mecánica',
+    nmX: 'profundidad de la zona comprimida (eje neutro)',
+    nmX08: 'profundidad del diagrama rectangular',
+    nmZ: 'brazo mecánico',
+    nmPhi: 'curvatura última',
+    nmEc: 'deformación de la fibra más comprimida',
+    nmEs1: 'deformación de la armadura de tracción',
+    nmSs1: 'tensión de la armadura de tracción',
+    nmEs2: 'deformación de la armadura de compresión',
+    nmSs2: 'tensión de la armadura de compresión',
+    nmFc: 'resultante de compresiones del hormigón',
+    nmFs1: 'fuerza en la armadura de tracción',
+    nmFs2: 'fuerza en la armadura de compresión',
+    nmMlim: 'momento límite sin armadura de compresión',
+    nmDM: 'momento resistido por la armadura de compresión',
+    nmAs1: 'armadura de tracción',
+    nmAs2: 'armadura de compresión',
+    nmRho1: 'cuantía de armadura de tracción',
+    nmRho2: 'cuantía de armadura de compresión',
+    nmRhoMin: 'cuantía mínima',
+    nmAsMin: 'armadura mínima',
+    nmAsMax: 'armadura total máxima',
+    chkXi45: 'ξ ≤ 0.45 (límite de ductilidad del EC2)',
+    chkXi617: 'ξ ≤ 0.617 (la armadura de tracción plastifica)',
+    chkRhoMin: 'ρ<sub>1</sub> ≥ ρ<sub>min</sub>',
+    chkRhoMinNote: ' : determina A<sub>s,min</sub>',
+    chkAsMax: 'A<sub>s1</sub> + A<sub>s2</sub> ≤ A<sub>s,max</sub>',
+    chkLayer: 'Las barras caben en una capa',
+    chkLayerNo: 'Las barras no caben en una capa',
+    chkNone: 'No hay resultados de dimensionado.',
+  },
+  it: {
+    title: 'Sezione rettangolare soggetta a flessione',
+    subtitle: 'Vassilis K. Papanikolaou · Laboratorio di strutture in cemento armato e muratura, Dipartimento di Ingegneria Civile, Università Aristotele di Salonicco',
+    footer: '<b>Ipotesi</b><br>EC2, stress block rettangolare<br>λ = 0.8, η = 1.0<br>γ<sub>c</sub> = 1.5, γ<sub>s</sub> = 1.15<br>c<sub>tot</sub> = d<sub>2</sub> = 5 cm',
+    disclaimer: 'Strumento didattico. Sconsigliato per la progettazione o la verifica di strutture reali.',
+    themeSlate: 'Ardesia',
+    themeBrick: 'Mattone',
+    themeDark: 'Scuro',
+    themeBlueprint: 'Cianografia (blueprint)',
+    grpSection: 'Sezione',
+    bLabel: 'Larghezza b',
+    hLabel: 'Altezza h',
+    coversLabel: 'Copriferri (fissi, non modificabili)',
+    ctotLabel: 'c<sub>tot</sub> = d<sub>1</sub> (armatura tesa)',
+    d2Label: 'd<sub>2</sub> (armatura compressa)',
+    grpMaterials: 'Materiali',
+    concreteLabel: 'Calcestruzzo',
+    steelLabel: 'Acciaio',
+    steelHint: 'f<sub>yk</sub> = 500 MPa, E<sub>s</sub> = 200 GPa (fissi)',
+    grpLoading: 'Sollecitazioni',
+    mLabel: 'Momento M',
+    nLabel: 'Sforzo normale N',
+    nHint: 'trazione +, compressione -',
+    resetN: 'N = 0',
+    sagging: 'M > 0 : trazione al lembo inferiore',
+    hogging: 'M < 0 : trazione al lembo superiore, la figura è ribaltata',
+    badgeB: 'Armatura compressa necessaria (ξ = 0.45)',
+    capSection: 'Sezione',
+    capSide: 'Vista laterale',
+    capStrain: 'Deformazioni ε',
+    capStress: 'Tensioni σ',
+    capForces: 'Forze F',
+    steelScale: 'acciaio fuori scala',
+    accLabel: 'Coefficiente α<sub>cc</sub>',
+    modeDesign: 'Progetto',
+    modeAssess: 'Verifica',
+    bars1Label: 'Tesa A<sub>s1</sub>',
+    bars2Label: 'Compressa A<sub>s2</sub>',
+    barsNone: 'nessuna',
+    nmMR: 'Momento resistente',
+    msgNoEquil: 'Nessun equilibrio in flessione prevalente per questo sforzo normale.',
+    msgNothing: 'Nessuna sollecitazione : non c’è nulla da progettare.',
+    msgNotDominant: 'M<sub>s1</sub> ≤ 0 : la flessione non è prevalente, il metodo non si applica.',
+    msgNoTension: 'F<sub>s1</sub> ≤ 0 : con questo metodo non è richiesta armatura tesa. Il caso è fuori dal campo della flessione prevalente.',
+    msgAsMin: 'A<sub>s1</sub> < A<sub>s,min</sub> : governa l’armatura minima.',
+    msgAsMax: 'A<sub>s1</sub> + A<sub>s2</sub> > A<sub>s,max</sub> : aumentare la sezione.',
+    grpMat: 'Materiali',
+    grpGeom: 'Geometria',
+    grpLoad: 'Sollecitazioni',
+    grpDimless: 'Grandezze adimensionali',
+    grpAxis: 'Asse neutro e braccio di leva',
+    grpStrain: 'Deformazioni e tensioni',
+    grpForces: 'Forze',
+    grpReinf: 'Armatura',
+    grpChecks: 'Verifiche',
+    barsTitle: 'Barre indicative',
+    montage: 'Sul lato compresso si dispongono sempre 2Ø12 barre di montaggio (reggistaffe).',
+    nmFck: 'resistenza caratteristica a compressione del calcestruzzo',
+    nmFcd: 'resistenza di progetto a compressione',
+    nmFctm: 'resistenza media a trazione',
+    nmFyd: 'tensione di snervamento di progetto dell’acciaio',
+    nmEyd: 'deformazione di snervamento',
+    nmB: 'larghezza',
+    nmH: 'altezza',
+    nmD: 'altezza utile',
+    nmCtot: 'distanza dell’armatura tesa dal lembo',
+    nmD2: 'distanza dell’armatura compressa dal lembo',
+    nmYs1: 'distanza dell’armatura tesa dal baricentro',
+    nmM: 'momento di progetto',
+    nmN: 'sforzo normale (trazione +, compressione -)',
+    nmMs1: 'momento rispetto all’armatura tesa',
+    nmMu: 'momento ridotto',
+    nmMuLim: 'momento ridotto limite',
+    nmXi: 'profondità relativa della zona compressa',
+    nmZeta: 'braccio di leva relativo',
+    nmOmega: 'percentuale meccanica di armatura',
+    nmX: 'profondità della zona compressa (asse neutro)',
+    nmX08: 'altezza dello stress block rettangolare',
+    nmZ: 'braccio di leva',
+    nmPhi: 'curvatura ultima',
+    nmEc: 'deformazione della fibra più compressa',
+    nmEs1: 'deformazione dell’armatura tesa',
+    nmSs1: 'tensione dell’armatura tesa',
+    nmEs2: 'deformazione dell’armatura compressa',
+    nmSs2: 'tensione dell’armatura compressa',
+    nmFc: 'risultante di compressione del calcestruzzo',
+    nmFs1: 'forza nell’armatura tesa',
+    nmFs2: 'forza nell’armatura compressa',
+    nmMlim: 'momento limite senza armatura compressa',
+    nmDM: 'momento assorbito dall’armatura compressa',
+    nmAs1: 'armatura tesa',
+    nmAs2: 'armatura compressa',
+    nmRho1: 'percentuale di armatura tesa',
+    nmRho2: 'percentuale di armatura compressa',
+    nmRhoMin: 'percentuale minima',
+    nmAsMin: 'armatura minima',
+    nmAsMax: 'armatura totale massima',
+    chkXi45: 'ξ ≤ 0.45 (limite di duttilità dell’EC2)',
+    chkXi617: 'ξ ≤ 0.617 (l’armatura tesa è snervata)',
+    chkRhoMin: 'ρ<sub>1</sub> ≥ ρ<sub>min</sub>',
+    chkRhoMinNote: ' : governa A<sub>s,min</sub>',
+    chkAsMax: 'A<sub>s1</sub> + A<sub>s2</sub> ≤ A<sub>s,max</sub>',
+    chkLayer: 'Le barre stanno in un solo strato',
+    chkLayerNo: 'Le barre non stanno in un solo strato',
+    chkNone: 'Non ci sono risultati di progetto.',
+  },
+  ru: {
+    title: 'Изгиб прямоугольного сечения',
+    subtitle: 'Vassilis K. Papanikolaou · Лаборатория железобетонных и каменных конструкций, факультет гражданского строительства, Университет имени Аристотеля в Салониках',
+    footer: '<b>Допущения</b><br>EC2, прямоугольная эпюра напряжений<br>λ = 0.8, η = 1.0<br>γ<sub>c</sub> = 1.5, γ<sub>s</sub> = 1.15<br>c<sub>tot</sub> = d<sub>2</sub> = 5 cm',
+    disclaimer: 'Учебное пособие. Не рекомендуется для проектирования или проверки реальных конструкций.',
+    themeSlate: 'Сланцевая',
+    themeBrick: 'Кирпичная',
+    themeDark: 'Тёмная',
+    themeBlueprint: 'Синька (blueprint)',
+    grpSection: 'Сечение',
+    bLabel: 'Ширина b',
+    hLabel: 'Высота h',
+    coversLabel: 'Защитные слои (постоянные, не изменяются)',
+    ctotLabel: 'c<sub>tot</sub> = d<sub>1</sub> (растянутая арматура)',
+    d2Label: 'd<sub>2</sub> (сжатая арматура)',
+    grpMaterials: 'Материалы',
+    concreteLabel: 'Бетон',
+    steelLabel: 'Арматура',
+    steelHint: 'f<sub>yk</sub> = 500 MPa, E<sub>s</sub> = 200 GPa (постоянные)',
+    grpLoading: 'Усилия',
+    mLabel: 'Момент M',
+    nLabel: 'Продольная сила N',
+    nHint: 'растяжение +, сжатие -',
+    resetN: 'N = 0',
+    sagging: 'M > 0 : растяжение внизу',
+    hogging: 'M < 0 : растяжение вверху, рисунок зеркально отражён',
+    badgeB: 'Требуется сжатая арматура (ξ = 0.45)',
+    capSection: 'Сечение',
+    capSide: 'Вид сбоку',
+    capStrain: 'Деформации ε',
+    capStress: 'Напряжения σ',
+    capForces: 'Усилия F',
+    steelScale: 'арматура не в масштабе',
+    accLabel: 'Коэффициент α<sub>cc</sub>',
+    modeDesign: 'Расчёт',
+    modeAssess: 'Проверка',
+    bars1Label: 'Растянутая A<sub>s1</sub>',
+    bars2Label: 'Сжатая A<sub>s2</sub>',
+    barsNone: 'нет',
+    nmMR: 'Предельный изгибающий момент',
+    msgNoEquil: 'Для этой продольной силы нет равновесия при преобладающем изгибе.',
+    msgNothing: 'Нагрузки нет : рассчитывать нечего.',
+    msgNotDominant: 'M<sub>s1</sub> ≤ 0 : изгиб не преобладает, метод неприменим.',
+    msgNoTension: 'F<sub>s1</sub> ≤ 0 : по этому методу растянутая арматура не требуется. Случай выходит за рамки преобладающего изгиба.',
+    msgAsMin: 'A<sub>s1</sub> < A<sub>s,min</sub> : определяющим является минимальное армирование.',
+    msgAsMax: 'A<sub>s1</sub> + A<sub>s2</sub> > A<sub>s,max</sub> : увеличьте сечение.',
+    grpMat: 'Материалы',
+    grpGeom: 'Геометрия',
+    grpLoad: 'Усилия',
+    grpDimless: 'Безразмерные величины',
+    grpAxis: 'Нейтральная ось и плечо',
+    grpStrain: 'Деформации и напряжения',
+    grpForces: 'Усилия',
+    grpReinf: 'Армирование',
+    grpChecks: 'Проверки',
+    barsTitle: 'Ориентировочные стержни',
+    montage: 'На сжатой стороне всегда устанавливаются монтажные стержни 2Ø12.',
+    nmFck: 'характеристическая прочность бетона на сжатие',
+    nmFcd: 'расчётная прочность на сжатие',
+    nmFctm: 'средняя прочность на растяжение',
+    nmFyd: 'расчётный предел текучести арматуры',
+    nmEyd: 'деформация текучести',
+    nmB: 'ширина',
+    nmH: 'высота',
+    nmD: 'рабочая высота',
+    nmCtot: 'расстояние от растянутой арматуры до грани',
+    nmD2: 'расстояние от сжатой арматуры до грани',
+    nmYs1: 'расстояние от растянутой арматуры до центра тяжести',
+    nmM: 'расчётный момент',
+    nmN: 'продольная сила (растяжение +, сжатие -)',
+    nmMs1: 'момент относительно растянутой арматуры',
+    nmMu: 'относительный момент',
+    nmMuLim: 'граничный относительный момент',
+    nmXi: 'относительная высота сжатой зоны',
+    nmZeta: 'относительное плечо',
+    nmOmega: 'механический коэффициент армирования',
+    nmX: 'высота сжатой зоны (нейтральная ось)',
+    nmX08: 'высота прямоугольной эпюры',
+    nmZ: 'плечо внутренней пары',
+    nmPhi: 'предельная кривизна',
+    nmEc: 'деформация крайнего сжатого волокна',
+    nmEs1: 'деформация растянутой арматуры',
+    nmSs1: 'напряжение в растянутой арматуре',
+    nmEs2: 'деформация сжатой арматуры',
+    nmSs2: 'напряжение в сжатой арматуре',
+    nmFc: 'равнодействующая сжатия в бетоне',
+    nmFs1: 'усилие в растянутой арматуре',
+    nmFs2: 'усилие в сжатой арматуре',
+    nmMlim: 'граничный момент без сжатой арматуры',
+    nmDM: 'момент, воспринимаемый сжатой арматурой',
+    nmAs1: 'растянутая арматура',
+    nmAs2: 'сжатая арматура',
+    nmRho1: 'коэффициент армирования растянутой арматурой',
+    nmRho2: 'коэффициент армирования сжатой арматурой',
+    nmRhoMin: 'минимальный коэффициент армирования',
+    nmAsMin: 'минимальное армирование',
+    nmAsMax: 'максимальное суммарное армирование',
+    chkXi45: 'ξ ≤ 0.45 (предел пластичности по EC2)',
+    chkXi617: 'ξ ≤ 0.617 (растянутая арматура течёт)',
+    chkRhoMin: 'ρ<sub>1</sub> ≥ ρ<sub>min</sub>',
+    chkRhoMinNote: ' : определяет A<sub>s,min</sub>',
+    chkAsMax: 'A<sub>s1</sub> + A<sub>s2</sub> ≤ A<sub>s,max</sub>',
+    chkLayer: 'Стержни помещаются в один ряд',
+    chkLayerNo: 'Стержни не помещаются в один ряд',
+    chkNone: 'Результаты расчёта отсутствуют.',
+  },
+  zh: {
+    title: '矩形截面受弯',
+    subtitle: 'Vassilis K. Papanikolaou · 塞萨洛尼基亚里士多德大学土木工程系钢筋混凝土与砌体结构实验室',
+    footer: '<b>基本假定</b><br>EC2，矩形应力图<br>λ = 0.8, η = 1.0<br>γ<sub>c</sub> = 1.5, γ<sub>s</sub> = 1.15<br>c<sub>tot</sub> = d<sub>2</sub> = 5 cm',
+    disclaimer: '教学工具。不建议用于实际结构的设计或验算。',
+    themeSlate: '石板蓝',
+    themeBrick: '砖红',
+    themeDark: '深色',
+    themeBlueprint: '蓝图',
+    grpSection: '截面',
+    bLabel: '宽度 b',
+    hLabel: '高度 h',
+    coversLabel: '保护层（固定，不可修改）',
+    ctotLabel: 'c<sub>tot</sub> = d<sub>1</sub>（受拉钢筋）',
+    d2Label: 'd<sub>2</sub>（受压钢筋）',
+    grpMaterials: '材料',
+    concreteLabel: '混凝土',
+    steelLabel: '钢筋',
+    steelHint: 'f<sub>yk</sub> = 500 MPa, E<sub>s</sub> = 200 GPa（固定）',
+    grpLoading: '荷载',
+    mLabel: '设计弯矩 M',
+    nLabel: '轴力 N',
+    nHint: '受拉 +，受压 -',
+    resetN: 'N = 0',
+    sagging: 'M > 0 : 下部受拉',
+    hogging: 'M < 0 : 上部受拉，图形上下翻转',
+    badgeB: '需要配置受压钢筋（ξ = 0.45）',
+    capSection: '截面',
+    capSide: '侧视图',
+    capStrain: '应变 ε',
+    capStress: '应力 σ',
+    capForces: '合力 F',
+    steelScale: '钢筋未按比例',
+    accLabel: '系数 α<sub>cc</sub>',
+    modeDesign: '设计',
+    modeAssess: '验算',
+    bars1Label: '受拉 A<sub>s1</sub>',
+    bars2Label: '受压 A<sub>s2</sub>',
+    barsNone: '无',
+    nmMR: '受弯承载力',
+    msgNoEquil: '在该轴力下，以受弯为主的平衡状态不存在。',
+    msgNothing: '无荷载 : 无需设计。',
+    msgNotDominant: 'M<sub>s1</sub> ≤ 0 : 不以受弯为主，本方法不适用。',
+    msgNoTension: 'F<sub>s1</sub> ≤ 0 : 按本方法无需受拉钢筋。该情况超出以受弯为主的适用范围。',
+    msgAsMin: 'A<sub>s1</sub> < A<sub>s,min</sub> : 由最小配筋控制。',
+    msgAsMax: 'A<sub>s1</sub> + A<sub>s2</sub> > A<sub>s,max</sub> : 请加大截面。',
+    grpMat: '材料',
+    grpGeom: '几何尺寸',
+    grpLoad: '荷载',
+    grpDimless: '无量纲参数',
+    grpAxis: '中性轴与内力臂',
+    grpStrain: '应变与应力',
+    grpForces: '合力',
+    grpReinf: '配筋',
+    grpChecks: '验算',
+    barsTitle: '建议配筋',
+    montage: '受压侧始终布置 2Ø12 架立钢筋。',
+    nmFck: '混凝土抗压强度标准值',
+    nmFcd: '混凝土抗压强度设计值',
+    nmFctm: '平均抗拉强度',
+    nmFyd: '钢筋屈服强度设计值',
+    nmEyd: '屈服应变',
+    nmB: '宽度',
+    nmH: '高度',
+    nmD: '有效高度',
+    nmCtot: '受拉钢筋至截面边缘的距离',
+    nmD2: '受压钢筋至截面边缘的距离',
+    nmYs1: '受拉钢筋至截面形心的距离',
+    nmM: '设计弯矩',
+    nmN: '轴力（受拉 +，受压 -）',
+    nmMs1: '对受拉钢筋合力点的弯矩',
+    nmMu: '相对弯矩',
+    nmMuLim: '相对弯矩限值',
+    nmXi: '相对受压区高度',
+    nmZeta: '相对内力臂',
+    nmOmega: '力学配筋率',
+    nmX: '受压区高度（中性轴）',
+    nmX08: '矩形应力图高度',
+    nmZ: '内力臂',
+    nmPhi: '极限曲率',
+    nmEc: '受压区边缘纤维应变',
+    nmEs1: '受拉钢筋应变',
+    nmSs1: '受拉钢筋应力',
+    nmEs2: '受压钢筋应变',
+    nmSs2: '受压钢筋应力',
+    nmFc: '混凝土压力合力',
+    nmFs1: '受拉钢筋拉力',
+    nmFs2: '受压钢筋压力',
+    nmMlim: '无受压钢筋时的极限弯矩',
+    nmDM: '由受压钢筋承担的弯矩',
+    nmAs1: '受拉钢筋',
+    nmAs2: '受压钢筋',
+    nmRho1: '受拉钢筋配筋率',
+    nmRho2: '受压钢筋配筋率',
+    nmRhoMin: '最小配筋率',
+    nmAsMin: '最小配筋',
+    nmAsMax: '最大总配筋',
+    chkXi45: 'ξ ≤ 0.45（EC2 延性限值）',
+    chkXi617: 'ξ ≤ 0.617（受拉钢筋屈服）',
+    chkRhoMin: 'ρ<sub>1</sub> ≥ ρ<sub>min</sub>',
+    chkRhoMinNote: ' : 由 A<sub>s,min</sub> 控制',
+    chkAsMax: 'A<sub>s1</sub> + A<sub>s2</sub> ≤ A<sub>s,max</sub>',
+    chkLayer: '钢筋可单排布置',
+    chkLayerNo: '钢筋无法单排布置',
+    chkNone: '无设计结果。',
+  },
+  ko: {
+    title: '직사각형 단면의 휨',
+    subtitle: 'Vassilis K. Papanikolaou · 테살로니키 아리스토텔레스 대학교 토목공학과 철근콘크리트 및 조적조 구조 연구실',
+    footer: '<b>가정</b><br>EC2, 직사각형 응력 블록<br>λ = 0.8, η = 1.0<br>γ<sub>c</sub> = 1.5, γ<sub>s</sub> = 1.15<br>c<sub>tot</sub> = d<sub>2</sub> = 5 cm',
+    disclaimer: '교육용 도구입니다. 실제 구조물의 설계나 검토에는 권장되지 않습니다.',
+    themeSlate: '슬레이트',
+    themeBrick: '벽돌색',
+    themeDark: '다크',
+    themeBlueprint: '청사진',
+    grpSection: '단면',
+    bLabel: '폭 b',
+    hLabel: '높이 h',
+    coversLabel: '피복 두께 (고정, 변경 불가)',
+    ctotLabel: 'c<sub>tot</sub> = d<sub>1</sub> (인장철근)',
+    d2Label: 'd<sub>2</sub> (압축철근)',
+    grpMaterials: '재료',
+    concreteLabel: '콘크리트',
+    steelLabel: '철근',
+    steelHint: 'f<sub>yk</sub> = 500 MPa, E<sub>s</sub> = 200 GPa (고정)',
+    grpLoading: '하중',
+    mLabel: '설계 모멘트 M',
+    nLabel: '축력 N',
+    nHint: '인장 +, 압축 -',
+    resetN: 'N = 0',
+    sagging: 'M > 0 : 하부 인장',
+    hogging: 'M < 0 : 상부 인장, 그림이 상하 반전됨',
+    badgeB: '압축철근 필요 (ξ = 0.45)',
+    capSection: '단면',
+    capSide: '측면도',
+    capStrain: '변형률 ε',
+    capStress: '응력 σ',
+    capForces: '합력 F',
+    steelScale: '철근은 축척 무시',
+    accLabel: '계수 α<sub>cc</sub>',
+    modeDesign: '설계',
+    modeAssess: '검토',
+    bars1Label: '인장 A<sub>s1</sub>',
+    bars2Label: '압축 A<sub>s2</sub>',
+    barsNone: '없음',
+    nmMR: '휨강도',
+    msgNoEquil: '이 축력에서는 휨 지배 평형이 존재하지 않습니다.',
+    msgNothing: '하중 없음 : 설계할 대상이 없습니다.',
+    msgNotDominant: 'M<sub>s1</sub> ≤ 0 : 휨이 지배적이지 않으므로 이 방법을 적용할 수 없습니다.',
+    msgNoTension: 'F<sub>s1</sub> ≤ 0 : 이 방법으로는 인장철근이 필요하지 않습니다. 이 경우는 휨 지배 적용 범위를 벗어납니다.',
+    msgAsMin: 'A<sub>s1</sub> < A<sub>s,min</sub> : 최소 철근량이 지배합니다.',
+    msgAsMax: 'A<sub>s1</sub> + A<sub>s2</sub> > A<sub>s,max</sub> : 단면을 키우십시오.',
+    grpMat: '재료',
+    grpGeom: '형상',
+    grpLoad: '하중',
+    grpDimless: '무차원 변수',
+    grpAxis: '중립축과 팔길이',
+    grpStrain: '변형률과 응력',
+    grpForces: '합력',
+    grpReinf: '철근',
+    grpChecks: '검토',
+    barsTitle: '배근 예',
+    montage: '압축측에는 항상 조립철근 2Ø12를 배치합니다.',
+    nmFck: '콘크리트의 특성 압축강도',
+    nmFcd: '설계 압축강도',
+    nmFctm: '평균 인장강도',
+    nmFyd: '철근의 설계 항복강도',
+    nmEyd: '항복 변형률',
+    nmB: '폭',
+    nmH: '높이',
+    nmD: '유효깊이',
+    nmCtot: '연단에서 인장철근까지의 거리',
+    nmD2: '연단에서 압축철근까지의 거리',
+    nmYs1: '도심에서 인장철근까지의 거리',
+    nmM: '설계 휨모멘트',
+    nmN: '축력 (인장 +, 압축 -)',
+    nmMs1: '인장철근 위치에 대한 모멘트',
+    nmMu: '무차원 모멘트',
+    nmMuLim: '무차원 모멘트 한계값',
+    nmXi: '압축영역의 상대 깊이',
+    nmZeta: '상대 팔길이',
+    nmOmega: '역학적 철근비',
+    nmX: '압축영역 깊이 (중립축)',
+    nmX08: '직사각형 응력 블록의 깊이',
+    nmZ: '팔길이',
+    nmPhi: '극한 곡률',
+    nmEc: '압축연단 변형률',
+    nmEs1: '인장철근 변형률',
+    nmSs1: '인장철근 응력',
+    nmEs2: '압축철근 변형률',
+    nmSs2: '압축철근 응력',
+    nmFc: '콘크리트 압축 합력',
+    nmFs1: '인장철근의 힘',
+    nmFs2: '압축철근의 힘',
+    nmMlim: '압축철근이 없을 때의 한계 모멘트',
+    nmDM: '압축철근이 부담하는 모멘트',
+    nmAs1: '인장철근량',
+    nmAs2: '압축철근량',
+    nmRho1: '인장철근비',
+    nmRho2: '압축철근비',
+    nmRhoMin: '최소 철근비',
+    nmAsMin: '최소 철근량',
+    nmAsMax: '최대 총 철근량',
+    chkXi45: 'ξ ≤ 0.45 (EC2 연성 한계)',
+    chkXi617: 'ξ ≤ 0.617 (인장철근 항복)',
+    chkRhoMin: 'ρ<sub>1</sub> ≥ ρ<sub>min</sub>',
+    chkRhoMinNote: ' : A<sub>s,min</sub> 지배',
+    chkAsMax: 'A<sub>s1</sub> + A<sub>s2</sub> ≤ A<sub>s,max</sub>',
+    chkLayer: '철근이 1단에 배치 가능',
+    chkLayerNo: '철근이 1단에 배치 불가',
+    chkNone: '설계 결과가 없습니다.',
+  },
+  ja: {
+    title: '矩形断面の曲げ',
+    subtitle: 'Vassilis K. Papanikolaou · テッサロニキ・アリストテレス大学 土木工学科 鉄筋コンクリート・組積造構造研究室',
+    footer: '<b>仮定</b><br>EC2、矩形応力ブロック<br>λ = 0.8, η = 1.0<br>γ<sub>c</sub> = 1.5, γ<sub>s</sub> = 1.15<br>c<sub>tot</sub> = d<sub>2</sub> = 5 cm',
+    disclaimer: '教育用ツールです。実際の構造物の設計や照査には推奨されません。',
+    themeSlate: 'スレート',
+    themeBrick: 'レンガ',
+    themeDark: 'ダーク',
+    themeBlueprint: 'ブループリント',
+    grpSection: '断面',
+    bLabel: '幅 b',
+    hLabel: '高さ h',
+    coversLabel: 'かぶり（固定、変更不可）',
+    ctotLabel: 'c<sub>tot</sub> = d<sub>1</sub>（引張鉄筋）',
+    d2Label: 'd<sub>2</sub>（圧縮鉄筋）',
+    grpMaterials: '材料',
+    concreteLabel: 'コンクリート',
+    steelLabel: '鉄筋',
+    steelHint: 'f<sub>yk</sub> = 500 MPa, E<sub>s</sub> = 200 GPa（固定）',
+    grpLoading: '荷重',
+    mLabel: '設計モーメント M',
+    nLabel: '軸力 N',
+    nHint: '引張 +、圧縮 -',
+    resetN: 'N = 0',
+    sagging: 'M > 0 : 下側引張',
+    hogging: 'M < 0 : 上側引張、図は上下反転',
+    badgeB: '圧縮鉄筋が必要（ξ = 0.45）',
+    capSection: '断面',
+    capSide: '側面図',
+    capStrain: 'ひずみ ε',
+    capStress: '応力 σ',
+    capForces: '合力 F',
+    steelScale: '鉄筋は縮尺外',
+    accLabel: '係数 α<sub>cc</sub>',
+    modeDesign: '設計',
+    modeAssess: '照査',
+    bars1Label: '引張 A<sub>s1</sub>',
+    bars2Label: '圧縮 A<sub>s2</sub>',
+    barsNone: 'なし',
+    nmMR: '曲げ耐力',
+    msgNoEquil: 'この軸力では曲げ卓越の釣合いが成立しません。',
+    msgNothing: '荷重なし : 設計する対象がありません。',
+    msgNotDominant: 'M<sub>s1</sub> ≤ 0 : 曲げ卓越ではないため、本手法は適用できません。',
+    msgNoTension: 'F<sub>s1</sub> ≤ 0 : 本手法では引張鉄筋は不要です。このケースは曲げ卓越の適用範囲外です。',
+    msgAsMin: 'A<sub>s1</sub> < A<sub>s,min</sub> : 最小鉄筋量で決まります。',
+    msgAsMax: 'A<sub>s1</sub> + A<sub>s2</sub> > A<sub>s,max</sub> : 断面を大きくしてください。',
+    grpMat: '材料',
+    grpGeom: '形状寸法',
+    grpLoad: '荷重',
+    grpDimless: '無次元量',
+    grpAxis: '中立軸と応力中心間距離',
+    grpStrain: 'ひずみと応力',
+    grpForces: '合力',
+    grpReinf: '配筋',
+    grpChecks: '照査',
+    barsTitle: '配筋例',
+    montage: '圧縮側には常に組立鉄筋 2Ø12 を配置します。',
+    nmFck: 'コンクリートの圧縮強度の特性値',
+    nmFcd: '設計圧縮強度',
+    nmFctm: '平均引張強度',
+    nmFyd: '鉄筋の設計降伏強度',
+    nmEyd: '降伏ひずみ',
+    nmB: '幅',
+    nmH: '高さ',
+    nmD: '有効高さ',
+    nmCtot: '縁から引張鉄筋までの距離',
+    nmD2: '縁から圧縮鉄筋までの距離',
+    nmYs1: '図心から引張鉄筋までの距離',
+    nmM: '設計曲げモーメント',
+    nmN: '軸力（引張 +、圧縮 -）',
+    nmMs1: '引張鉄筋位置まわりのモーメント',
+    nmMu: '無次元化モーメント',
+    nmMuLim: '無次元化モーメントの限界値',
+    nmXi: '圧縮域の相対深さ',
+    nmZeta: '相対応力中心間距離',
+    nmOmega: '力学的鉄筋比',
+    nmX: '圧縮域深さ（中立軸）',
+    nmX08: '矩形応力ブロックの深さ',
+    nmZ: '応力中心間距離',
+    nmPhi: '終局曲率',
+    nmEc: '圧縮縁ひずみ',
+    nmEs1: '引張鉄筋のひずみ',
+    nmSs1: '引張鉄筋の応力',
+    nmEs2: '圧縮鉄筋のひずみ',
+    nmSs2: '圧縮鉄筋の応力',
+    nmFc: 'コンクリートの圧縮合力',
+    nmFs1: '引張鉄筋の力',
+    nmFs2: '圧縮鉄筋の力',
+    nmMlim: '圧縮鉄筋なしの限界モーメント',
+    nmDM: '圧縮鉄筋が負担するモーメント',
+    nmAs1: '引張鉄筋量',
+    nmAs2: '圧縮鉄筋量',
+    nmRho1: '引張鉄筋比',
+    nmRho2: '圧縮鉄筋比',
+    nmRhoMin: '最小鉄筋比',
+    nmAsMin: '最小鉄筋量',
+    nmAsMax: '最大総鉄筋量',
+    chkXi45: 'ξ ≤ 0.45（EC2 の靭性限界）',
+    chkXi617: 'ξ ≤ 0.617（引張鉄筋が降伏）',
+    chkRhoMin: 'ρ<sub>1</sub> ≥ ρ<sub>min</sub>',
+    chkRhoMinNote: ' : A<sub>s,min</sub> で決定',
+    chkAsMax: 'A<sub>s1</sub> + A<sub>s2</sub> ≤ A<sub>s,max</sub>',
+    chkLayer: '鉄筋は1段に収まる',
+    chkLayerNo: '鉄筋は1段に収まらない',
+    chkNone: '設計結果がありません。',
+  }
+};
+
+const LANGS = ['en', 'us', 'el', 'fr', 'de', 'es', 'it', 'ru', 'zh', 'ko', 'ja'];
+const HTML_LANG = { en: 'en-GB', us: 'en-US', zh: 'zh-Hans' };
+
+// Constants of the method (units : m, kN, kPa, strains in ‰)
+
+const ALPHA_CC = 0.85;
+const GAMMA_C = 1.5;
+const FYK = 500;
+const GAMMA_S = 1.15;
+const ES_KPA = 200e6;
+const EPS_CU2 = 3.5;
+const EPS_C2 = 2.0;
+const XI_LIM = 0.45;
+const MU_LIM = 0.8 * XI_LIM * (1 - 0.4 * XI_LIM);
+const D1 = 0.05;
+const D2 = 0.05;
+const BAR_DIAMETERS = [14, 16, 18, 20];
+const C_NOM_MM = 30;
+const LINK_MM = 8;
+
+const CONCRETE_CLASSES = [
+  { name: 'C12/15', fck: 12, fctm: 1.6 },
+  { name: 'C16/20', fck: 16, fctm: 1.9 },
+  { name: 'C20/25', fck: 20, fctm: 2.2 },
+  { name: 'C25/30', fck: 25, fctm: 2.6 },
+  { name: 'C30/37', fck: 30, fctm: 2.9 },
+  { name: 'C35/45', fck: 35, fctm: 3.2 },
+  { name: 'C40/50', fck: 40, fctm: 3.5 },
+  { name: 'C45/55', fck: 45, fctm: 3.8 },
+  { name: 'C50/60', fck: 50, fctm: 4.1 }
+];
+
+// (1) State
+
+const state = {
+  b: 25,
+  h: 50,
+  classIndex: 2,
+  acc: 0.85,
+  M: 150,
+  N: 0,
+  lang: 'en',
+  theme: 'slate',
+  mode: 'design',
+  n1: 3,
+  dia1: 18,
+  n2: 0,
+  dia2: 14
+};
+
+// (2) Pure solver : rectangular section, design at the ultimate limit state (no DOM access)
+
+function proposeBars(asReqCm2, bM) {
+
+  const available = bM * 1000 - 2 * (C_NOM_MM + LINK_MM);
+  const candidates = BAR_DIAMETERS.map(dia => {
+
+    const barArea = Math.PI * dia * dia / 4 / 100;
+    const n = Math.max(2, Math.ceil(asReqCm2 / barArea - 1e-9));
+    const width = n * dia + (n - 1) * Math.max(dia, 20);
+    return { n, dia, area: n * barArea, required: asReqCm2, fits: width <= available, twoLayers: false };
+  });
+
+  // Smallest diameter first (14, 16, then 18, 20) that fits in one layer
+
+  const fitting = candidates.filter(c => c.fits);
+
+  if (fitting.length > 0) return fitting[0];
+
+  // Nothing fits in one layer : the largest diameter in two layers
+
+  return Object.assign({}, candidates[candidates.length - 1], { twoLayers: true });
+}
+
+function solveRectDesign(input) {
+
+  const { b, h, fck, fctm, M, N, d1, d2 } = input;
+  const fcd = (input.acc || ALPHA_CC) * fck / GAMMA_C * 1000;
+  const fyd = FYK / GAMMA_S * 1000;
+  const eyd = fyd / ES_KPA * 1000;
+  const d = h - d1;
+  const ys1 = h / 2 - d1;
+  const sagging = M >= 0;
+  const mAbs = Math.abs(M);
+  const ms1 = mAbs - N * ys1;
+  const rhoMin = Math.max(0.26 * fctm / FYK, 0.0013);
+  const asMin = rhoMin * b * d;
+  const asMax = 0.04 * b * h;
+
+  const result = {
+    sectionType: 'rect',
+    problemType: 'design',
+    status: 'design',
+    sagging,
+    caseB: false,
+    material: { fck, fcd: fcd / 1000, fctm, fyd: fyd / 1000, eyd, ecu: EPS_CU2, ec2: EPS_C2 },
+    geometry: { b, h, d, d1, d2, ys1 },
+    load: { M, N, ms1 },
+    muLim: MU_LIM,
+    mu: NaN, xi: NaN, zeta: NaN, omega: NaN,
+    x: NaN, z: NaN, phiU: NaN,
+    strain: { c: -EPS_CU2, s1: NaN, s2: NaN, tensionFibre: NaN },
+    stress: { s1: NaN, s2: NaN },
+    forces: { Fc: NaN, Fs1: NaN, Fs2: 0 },
+    mLim: NaN, dM: NaN,
+    as1: NaN, as2: 0, as1Req: NaN,
+    rho1: NaN, rho2: 0, rhoMin, asMin: asMin * 1e4, asMax: asMax * 1e4,
+    bars1: null, bars2: null,
+    levels: null,
+    forceList: [],
+    messages: [],
+    checks: []
+  };
+
+  if (mAbs < 1e-9 && Math.abs(N) < 1e-9) {
+    result.status = 'nothing';
+    result.messages.push({ level: 'info', key: 'msgNothing' });
+    return result;
+  }
+
+  if (ms1 <= 1e-9) {
+    result.status = 'notDominant';
+    result.messages.push({ level: 'warn', key: 'msgNotDominant' });
+    return result;
+  }
+
+  const mu = ms1 / (b * d * d * fcd);
+  let x, z, zeta, fc, fs2 = 0, as2 = 0, es2 = NaN, ss2 = NaN, mLim = NaN, dM = NaN;
+
+  if (mu <= MU_LIM) {
+    zeta = 0.5 + Math.sqrt(0.25 - mu / 2);
+    z = zeta * d;
+    x = (d - z) / 0.4;
+    fc = ms1 / z;
+  } else {
+    result.caseB = true;
+    x = XI_LIM * d;
+    z = d - 0.4 * x;
+    zeta = z / d;
+    fc = 0.8 * x * b * fcd;
+    mLim = MU_LIM * b * d * d * fcd;
+    dM = ms1 - mLim;
+    es2 = EPS_CU2 * (1 - d2 / x);
+    ss2 = Math.min(fyd, ES_KPA * es2 / 1000);
+    fs2 = dM / (d - d2);
+    as2 = fs2 / ss2;
+  }
+
+  const fs1 = fc + fs2 + N;
+  const es1 = EPS_CU2 * (d - x) / x;
+
+  result.mu = mu;
+  result.xi = x / d;
+  result.zeta = zeta;
+  result.x = x;
+  result.z = z;
+  result.phiU = EPS_CU2 / 1000 / x;
+  result.strain.s1 = es1;
+  result.strain.s2 = result.caseB ? -es2 : NaN;
+  result.strain.tensionFibre = EPS_CU2 * (h - x) / x;
+  result.stress.s1 = fyd / 1000;
+  result.stress.s2 = result.caseB ? -ss2 / 1000 : NaN;
+  result.forces = { Fc: fc, Fs1: fs1, Fs2: fs2 };
+  result.mLim = mLim;
+  result.dM = dM;
+
+  if (fs1 <= 1e-9) {
+    result.status = 'noTension';
+    result.messages.push({ level: 'warn', key: 'msgNoTension' });
+    return result;
+  }
+
+  const as1 = fs1 / fyd;
+  result.as1 = as1 * 1e4;
+  result.as2 = as2 * 1e4;
+  result.as1Req = Math.max(result.as1, result.asMin);
+  result.omega = as1 * fyd / (b * d * fcd);
+  result.rho1 = as1 / (b * d);
+  result.rho2 = as2 / (b * d);
+  result.bars1 = proposeBars(result.as1Req, b);
+  result.bars2 = result.as2 > 0 ? proposeBars(result.as2, b) : null;
+
+  // Depths measured from the compression fibre, used by the drawing
+
+  result.levels = { x, block: 0.8 * x, fc: 0.4 * x, as1: d, as2: result.caseB ? d2 : null };
+  result.forceList = [
+    { id: 'Fc', value: fc, depth: 0.4 * x, kind: 'concrete' },
+    { id: 'Fs1', value: fs1, depth: d, kind: 'tension' }
+  ];
+
+  if (result.caseB) result.forceList.push({ id: 'Fs2', value: fs2, depth: d2, kind: 'compression' });
+  if (result.as1 < result.asMin) result.messages.push({ level: 'warn', key: 'msgAsMin' });
+
+  const asTotal = result.as1Req + result.as2;
+
+  if (asTotal > result.asMax) result.messages.push({ level: 'fail', key: 'msgAsMax' });
+
+  const xiYield = EPS_CU2 / (EPS_CU2 + eyd);
+  const layersFit = result.bars1.fits && (!result.bars2 || result.bars2.fits);
+  result.checks = [
+    { key: 'chkXi45', status: result.xi <= XI_LIM + 1e-9 ? 'ok' : 'fail' },
+    { key: 'chkXi617', status: result.xi <= xiYield ? 'ok' : 'fail' },
+    { key: 'chkRhoMin', status: result.as1 >= result.asMin ? 'ok' : 'warn', noteKey: result.as1 >= result.asMin ? null : 'chkRhoMinNote' },
+    { key: 'chkAsMax', status: asTotal <= result.asMax ? 'ok' : 'fail' },
+    { key: layersFit ? 'chkLayer' : 'chkLayerNo', status: layersFit ? 'ok' : 'warn' }
+  ];
+  return result;
+}
+
+// Bars given by the user in the assessment : area and fit in one layer
+
+const ASSESS_DIAMETERS = [12, 14, 16, 18, 20, 22, 25];
+
+function givenBars(n, dia, bM) {
+
+  const width = n * dia + (n - 1) * Math.max(dia, 20);
+  return { n, dia, area: n * Math.PI * dia * dia / 4 / 100, fits: width <= bM * 1000 - 2 * (C_NOM_MM + LINK_MM) };
+}
+
+// Pure solver : rectangular section, assessment (moment resistance for given reinforcement and axial force)
+
+function solveRectAssess(input) {
+
+  const { b, h, fck, fctm, N, d1, d2, bars1, bars2 } = input;
+  const fcd = (input.acc || ALPHA_CC) * fck / GAMMA_C * 1000;
+  const fyd = FYK / GAMMA_S * 1000;
+  const eyd = fyd / ES_KPA * 1000;
+  const d = h - d1;
+  const ys1 = h / 2 - d1;
+  const as1 = bars1.area / 1e4;
+  const as2 = bars2 ? bars2.area / 1e4 : 0;
+  const rhoMin = Math.max(0.26 * fctm / FYK, 0.0013);
+  const asMin = rhoMin * b * d;
+  const asMax = 0.04 * b * h;
+
+  const result = {
+    sectionType: 'rect',
+    problemType: 'assess',
+    status: 'design',
+    sagging: true,
+    caseB: as2 > 0,
+    material: { fck, fcd: fcd / 1000, fctm, fyd: fyd / 1000, eyd, ecu: EPS_CU2, ec2: EPS_C2 },
+    geometry: { b, h, d, d1, d2, ys1 },
+    load: { M: NaN, N, ms1: NaN },
+    muLim: MU_LIM,
+    mu: NaN, xi: NaN, zeta: NaN, omega: as1 * fyd / (b * d * fcd),
+    x: NaN, z: NaN, phiU: NaN,
+    strain: { c: -EPS_CU2, s1: NaN, s2: NaN, tensionFibre: NaN },
+    stress: { s1: NaN, s2: NaN },
+    forces: { Fc: NaN, Fs1: NaN, Fs2: 0 },
+    mLim: NaN, dM: NaN,
+    as1: as1 * 1e4, as2: as2 * 1e4, as1Req: as1 * 1e4,
+    rho1: as1 / (b * d), rho2: as2 / (b * d), rhoMin, asMin: asMin * 1e4, asMax: asMax * 1e4,
+    bars1, bars2,
+    levels: null,
+    forceList: [],
+    messages: [],
+    checks: []
+  };
+
+  // Steel stresses from the strain profile with the concrete at -3.5 ‰ (kPa)
+
+  const clampFyd = v => Math.max(-fyd, Math.min(fyd, v));
+  const sigma1 = x => clampFyd(ES_KPA * EPS_CU2 / 1000 * (d - x) / x);
+  const sigma2 = x => clampFyd(ES_KPA * EPS_CU2 / 1000 * (x - d2) / x);
+
+  // Force equilibrium : Fc + Fs2 - Fs1 + N = 0, increasing with x
+
+  const residual = x => 0.8 * x * b * fcd + as2 * sigma2(x) - as1 * sigma1(x) + N;
+  let lo = 1e-6;
+  let hi = d;
+
+  if (residual(lo) >= 0 || residual(hi) <= 0) {
+    result.status = 'notDominant';
+    result.messages.push({ level: 'warn', key: 'msgNoEquil' });
+    return result;
+  }
+
+  for (let i = 0; i < 80; i++) {
+    const mid = (lo + hi) / 2;
+
+    if (residual(mid) > 0) hi = mid; else lo = mid;
+  }
+
+  const x = (lo + hi) / 2;
+  const z = d - 0.4 * x;
+  const fc = 0.8 * x * b * fcd;
+  const fs1 = as1 * sigma1(x);
+  const fs2 = as2 * sigma2(x);
+  const ms1 = fc * z + fs2 * (d - d2);
+  const mR = ms1 + N * ys1;
+
+  if (mR <= 1e-9) {
+    result.status = 'notDominant';
+    result.messages.push({ level: 'warn', key: 'msgNoEquil' });
+    return result;
+  }
+
+  result.load = { M: mR, N, ms1 };
+  result.mu = ms1 / (b * d * d * fcd);
+  result.xi = x / d;
+  result.zeta = z / d;
+  result.x = x;
+  result.z = z;
+  result.phiU = EPS_CU2 / 1000 / x;
+  result.strain.s1 = EPS_CU2 * (d - x) / x;
+  result.strain.s2 = as2 > 0 ? -EPS_CU2 * (x - d2) / x : NaN;
+  result.strain.tensionFibre = EPS_CU2 * (h - x) / x;
+  result.stress.s1 = sigma1(x) / 1000;
+  result.stress.s2 = as2 > 0 ? -sigma2(x) / 1000 : NaN;
+  result.forces = { Fc: fc, Fs1: fs1, Fs2: fs2 };
+  result.levels = { x, block: 0.8 * x, fc: 0.4 * x, as1: d, as2: as2 > 0 ? d2 : null };
+  result.forceList = [
+    { id: 'Fc', value: fc, depth: 0.4 * x, kind: 'concrete' },
+    { id: 'Fs1', value: fs1, depth: d, kind: 'tension' }
+  ];
+
+  if (as2 > 0) result.forceList.push({ id: 'Fs2', value: Math.abs(fs2), depth: d2, kind: fs2 >= 0 ? 'compression' : 'tension' });
+
+  const xiYield = EPS_CU2 / (EPS_CU2 + eyd);
+  const layersFit = bars1.fits && (!bars2 || bars2.fits);
+  result.checks = [
+    { key: 'chkXi45', status: result.xi <= XI_LIM + 1e-9 ? 'ok' : 'fail' },
+    { key: 'chkXi617', status: result.xi <= xiYield ? 'ok' : 'fail' },
+    { key: 'chkRhoMin', status: result.as1 >= result.asMin ? 'ok' : 'warn' },
+    { key: 'chkAsMax', status: result.as1 + result.as2 <= result.asMax ? 'ok' : 'fail' },
+    { key: layersFit ? 'chkLayer' : 'chkLayerNo', status: layersFit ? 'ok' : 'warn' }
+  ];
+  return result;
+}
+
+// Moment with N = 0 that puts the neutral axis at the tension steel (x = d, 0.8x block, no compression steel)
+
+function momentXd(b, h, fck, acc, d1) {
+
+  const fcd = (acc || ALPHA_CC) * fck / GAMMA_C * 1000;
+  const d = h - d1;
+  return 0.48 * b * d * d * fcd;
+}
+
+// Slider ranges : M up to the limit of bending-dominated action, rounded away from zero to 100 kNm, N fixed
+
+function loadRanges(s) {
+
+  const mXd = momentXd(s.b / 100, s.h / 100, CONCRETE_CLASSES[s.classIndex].fck, s.acc, D1);
+  const mMax = Math.ceil(mXd / 100 - 1e-9) * 100;
+  return { mMin: -mMax, mMax, mStep: 5, nMin: -1000, nMax: 200, nStep: 10 };
+}
+
+// Formatting helpers
+
+function fmt(value, decimals) {
+
+  if (value === null || value === undefined || !isFinite(value)) return '-';
+
+  let s = value.toFixed(decimals);
+
+  if (parseFloat(s) === 0) s = (0).toFixed(decimals);
+
+  return s;
+}
+
+function fmtSigned(value, decimals) {
+
+  const s = fmt(value, decimals);
+  return value > 0 && parseFloat(s) !== 0 ? '+' + s : s;
+}
+
+function t(key) {
+
+  return I18N[state.lang][key] || I18N.en[key] || key;
+}
+
+function hs(base, sub) {
+
+  return `${base}<sub>${sub}</sub>`;
+}
+
+function ss(base, sub) {
+
+  return `${base}<tspan baseline-shift="sub" font-size="72%">${sub}</tspan>`;
+}
+
+// (3) Drawing of the main SVG from a generic result structure
+
+const VB_W = 1500;
+const PX_PER_CM = 4.4;
+const Y_TOP = 86;
+const CAPTION_Y = 22;
+const COLS = {
+  section: { x0: 0, x1: 375, cx: 185 },
+  side: { x0: 375, x1: 625, cx: 485, left: 395, right: 575 },
+  strain: { x0: 625, x1: 935, cx: 780, axis: 790 },
+  stress: { x0: 935, x1: 1215, cx: 1075, axis: 1090 },
+  forces: { x0: 1215, x1: 1500, cx: 1357, axis: 1425 }
+};
+const COLOR = {
+  ink: 'var(--ink)',
+  brick: 'var(--brick)',
+  head: 'var(--head)',
+  steel: 'var(--steel)',
+  concrete: 'var(--concrete)',
+  comp: 'var(--comp)',
+  guide: 'var(--guide)',
+  dim: 'var(--dim)'
+};
+
+// Approximate boxes of every label, kept for the overlap self check
+
+const labelBoxes = [];
+
+function plainLength(content) {
+
+  const subChars = (content.match(/<tspan[^>]*>([^<]*)<\/tspan>/g) || []).map(s => s.replace(/<[^>]*>/g, '').length).reduce((a, n) => a + n, 0);
+  const plain = content.replace(/<[^>]*>/g, '').replace(/&[a-z]+;/g, 'x');
+  return plain.length - 0.28 * subChars;
+}
+
+function svgText(out, x, y, content, opt = {}) {
+
+  const size = opt.size || 15;
+  const anchor = opt.anchor || 'start';
+  const cls = 'lbl' + (opt.cls ? ' ' + opt.cls : '');
+  const width = plainLength(content) * size * 0.56;
+  let x1 = anchor === 'start' ? x : anchor === 'middle' ? x - width / 2 : x - width;
+  let box;
+
+  if (opt.rotate) {
+    box = { x1: x - 0.76 * size, x2: x + 0.22 * size, y1: y - (x1 - x) - width, y2: y - (x1 - x) };
+  } else {
+    box = { x1, x2: x1 + width, y1: y - 0.76 * size, y2: y + 0.22 * size };
+  }
+
+  labelBoxes.push(Object.assign(box, { text: content.replace(/<[^>]*>/g, '') }));
+  const transform = opt.rotate ? ` transform="rotate(-90 ${x.toFixed(1)} ${y.toFixed(1)})"` : '';
+  const weight = opt.bold ? ' font-weight="700"' : '';
+  out.push(`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-size="${size}" text-anchor="${anchor}" class="${cls}"${weight}${transform}>${content}</text>`);
+}
+
+function svgLine(out, x1, y1, x2, y2, stroke, width = 1, extra = '') {
+
+  out.push(`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${stroke}" stroke-width="${width}"${extra}/>`);
+}
+
+function svgRect(out, x, y, w, h, fill, extra = '') {
+
+  out.push(`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${Math.max(0, w).toFixed(1)}" height="${Math.max(0, h).toFixed(1)}" fill="${fill}"${extra}/>`);
+}
+
+function svgPoly(out, points, fill, stroke, width = 1, extra = '') {
+
+  const p = points.map(q => q[0].toFixed(1) + ',' + q[1].toFixed(1)).join(' ');
+  out.push(`<polygon points="${p}" fill="${fill}" stroke="${stroke}" stroke-width="${width}"${extra}/>`);
+}
+
+function svgPolyline(out, points, stroke, width = 1, extra = '') {
+
+  const p = points.map(q => q[0].toFixed(1) + ',' + q[1].toFixed(1)).join(' ');
+  out.push(`<polyline points="${p}" fill="none" stroke="${stroke}" stroke-width="${width}"${extra}/>`);
+}
+
+function dimTick(out, x, y) {
+
+  svgLine(out, x - 4, y + 4, x + 4, y - 4, COLOR.dim, 1.2);
+}
+
+function dimVertical(out, x, ya, yb) {
+
+  svgLine(out, x, ya, x, yb, COLOR.dim, 1);
+  dimTick(out, x, ya);
+  dimTick(out, x, yb);
+}
+
+function dimHorizontal(out, xa, xb, y) {
+
+  svgLine(out, xa, y, xb, y, COLOR.dim, 1);
+  dimTick(out, xa, y);
+  dimTick(out, xb, y);
+}
+
+function extensionLine(out, x1, x2, y) {
+
+  svgLine(out, x1, y, x2, y, COLOR.dim, 0.6, ' opacity="0.7"');
+}
+
+function svgDefs() {
+
+  const head = (id, color, size) => `<marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="${size}" markerHeight="${size}" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="${color}"/></marker>`;
+  return '<defs>' +
+    head('ahRed', COLOR.steel, 13) +
+    head('ahBrick', COLOR.brick, 13) +
+    head('ahDark', COLOR.ink, 11) +
+    `<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="${COLOR.brick}" stroke-width="1.3" opacity="0.6"/></pattern>` +
+    '</defs>';
+}
+
+// Vertical mapping shared by all columns : depth from the compression fibre to y
+
+function makeGeometry(r) {
+
+  const hPx = r.geometry.h * 100 * PX_PER_CM;
+  const bPx = r.geometry.b * 100 * PX_PER_CM;
+  const yTop = Y_TOP;
+  const yBot = Y_TOP + hPx;
+  const dir = r.sagging ? 1 : -1;
+  const yComp = r.sagging ? yTop : yBot;
+  const yTens = r.sagging ? yBot : yTop;
+  const lev = depth => yComp + dir * depth * 100 * PX_PER_CM;
+  const outsideComp = gap => (dir > 0 ? yComp - gap : yComp + gap + 11);
+  const outsideTens = gap => (dir > 0 ? yTens + gap + 11 : yTens - gap);
+  const pastLevel = (y, gap) => (dir > 0 ? y + gap + 11 : y - gap);
+  return { hPx, bPx, yTop, yBot, dir, yComp, yTens, lev, outsideComp, outsideTens, pastLevel };
+}
+
+function isDesigned(r) {
+
+  return r.status === 'design';
+}
+
+function drawGuides(out, g, r) {
+
+  const levels = [g.yTop, g.yBot];
+
+  if (isDesigned(r)) {
+    levels.push(g.lev(r.levels.x), g.lev(r.levels.as1), g.lev(r.levels.fc));
+
+    if (r.levels.as2 !== null) levels.push(g.lev(r.levels.as2));
+  }
+
+  levels.forEach(y => svgLine(out, 8, y, VB_W - 8, y, COLOR.guide, 0.9, ' stroke-dasharray="2 4"'));
+}
+
+function drawSectionColumn(out, g, r) {
+
+  const geo = r.geometry;
+  const cx = COLS.section.cx;
+  const left = cx - g.bPx / 2;
+  const right = cx + g.bPx / 2;
+  const inset = 14;
+  svgRect(out, left, g.yTop, g.bPx, g.hPx, COLOR.concrete);
+
+  if (isDesigned(r)) {
+    const yx = g.lev(r.levels.x);
+    const yBlock = g.lev(r.levels.block);
+    svgRect(out, left, Math.min(g.yComp, yx), g.bPx, Math.abs(yx - g.yComp), COLOR.comp);
+    svgRect(out, left, Math.min(g.yComp, yBlock), g.bPx, Math.abs(yBlock - g.yComp), 'url(#hatch)');
+  }
+
+  svgRect(out, left, g.yTop, g.bPx, g.hPx, 'none', ` stroke="${COLOR.ink}" stroke-width="2"`);
+
+  // Dimensions on the left : h, d with ctot, d2
+
+  const yd = g.lev(geo.d);
+  extensionLine(out, left - 74, left - 3, g.yTop);
+  extensionLine(out, left - 74, left - 3, g.yBot);
+  extensionLine(out, left - 44, left - 3, yd);
+  dimVertical(out, left - 70, g.yTop, g.yBot);
+  svgText(out, left - 76, (g.yTop + g.yBot) / 2, `h = ${fmt(geo.h * 100, 1)} cm`, { anchor: 'middle', rotate: true, size: 14 });
+  dimVertical(out, left - 40, g.yComp, yd);
+  dimVertical(out, left - 40, yd, g.yTens);
+  svgText(out, left - 46, (g.yComp + yd) / 2, `d = ${fmt(geo.d * 100, 1)} cm`, { anchor: 'middle', rotate: true, size: 14 });
+  svgText(out, left - 45, (yd + g.yTens) / 2 + 5, fmt(geo.d1 * 100, 1), { anchor: 'end', size: 13 });
+
+  if (isDesigned(r) && r.levels.as2 !== null) {
+    const y2 = g.lev(geo.d2);
+    extensionLine(out, left - 18, left - 3, y2);
+    dimVertical(out, left - 14, g.yComp, y2);
+    svgText(out, left - 19, (g.yComp + y2) / 2 + 5, fmt(geo.d2 * 100, 1), { anchor: 'end', size: 13 });
+  }
+
+  // Width below the section
+
+  svgLine(out, left, g.yBot + 3, left, g.yBot + 20, COLOR.dim, 0.6);
+  svgLine(out, right, g.yBot + 3, right, g.yBot + 20, COLOR.dim, 0.6);
+  dimHorizontal(out, left, right, g.yBot + 16);
+  svgText(out, cx, g.yBot + 34, `b = ${fmt(geo.b * 100, 1)} cm`, { anchor: 'middle', size: 14 });
+
+  if (!isDesigned(r)) return;
+
+  // Reinforcement as thick red lines with their labels on the right
+
+  svgLine(out, left + inset, yd, right - inset, yd, COLOR.steel, 7, ' stroke-linecap="round"');
+  svgText(out, right + 10, yd - 4, ss('A', 's1') + ' =', { cls: 'red', size: 14 });
+  svgText(out, right + 10, yd + 15, `${fmt(r.as1, 2)} cm²`, { cls: 'red', size: 14 });
+
+  if (r.levels.as2 !== null) {
+    const y2 = g.lev(r.levels.as2);
+    svgLine(out, left + inset, y2, right - inset, y2, COLOR.steel, 7, ' stroke-linecap="round"');
+    svgText(out, right + 10, y2 - 4, ss('A', 's2') + ' =', { cls: 'red', size: 14 });
+    svgText(out, right + 10, y2 + 15, `${fmt(r.as2, 2)} cm²`, { cls: 'red', size: 14 });
+  }
+}
+
+function momentArc(out, xEnd, ym, radius, isLeft, sagging) {
+
+  const clockwise = isLeft === sagging;
+  const fromBottom = sagging;
+  const yStart = fromBottom ? ym + radius : ym - radius;
+  const yEnd = fromBottom ? ym - radius : ym + radius;
+  const sweep = clockwise ? 1 : 0;
+  out.push(`<path d="M ${xEnd.toFixed(1)} ${yStart.toFixed(1)} A ${radius} ${radius} 0 0 ${sweep} ${xEnd.toFixed(1)} ${yEnd.toFixed(1)}" fill="none" stroke="${COLOR.ink}" stroke-width="2" marker-end="url(#ahDark)"/>`);
+}
+
+function drawSideColumn(out, g, r) {
+
+  const col = COLS.side;
+  const xl = col.left;
+  const xr = col.right;
+  const ym = (g.yTop + g.yBot) / 2;
+  svgRect(out, xl, g.yTop, xr - xl, g.hPx, COLOR.concrete);
+
+  if (isDesigned(r)) {
+    const yx = g.lev(r.levels.x);
+    svgRect(out, xl, Math.min(g.yComp, yx), xr - xl, Math.abs(yx - g.yComp), COLOR.comp);
+  }
+
+  svgLine(out, xl, g.yTop, xr, g.yTop, COLOR.ink, 2);
+  svgLine(out, xl, g.yBot, xr, g.yBot, COLOR.ink, 2);
+  svgLine(out, xl, g.yTop, xl, g.yBot, COLOR.ink, 1.2, ' stroke-dasharray="7 4"');
+  svgLine(out, xr, g.yTop, xr, g.yBot, COLOR.ink, 1.2, ' stroke-dasharray="7 4"');
+
+  // Moment arrow and axial force at the right end only
+
+  const M = r.load.M;
+  const N = r.load.N;
+
+  if (Math.abs(M) > 1e-9) {
+    momentArc(out, xr + 26, ym, 34, false, r.sagging);
+  }
+
+  svgText(out, col.cx, g.yTop - 26, `${r.problemType === 'assess' ? ss('M', 'R') : 'M'} = ${fmt(M, 1)} kNm`, { anchor: 'middle', size: 15, bold: true });
+
+  if (Math.abs(N) > 1e-9) {
+    const tension = N > 0;
+    const len = 42;
+    const rightFrom = tension ? xr + 12 : xr + 12 + len;
+    const rightTo = tension ? xr + 12 + len : xr + 12;
+    svgLine(out, rightFrom, ym, rightTo, ym, COLOR.ink, 2.2, ' marker-end="url(#ahDark)"');
+    svgText(out, col.cx, g.yBot + 26, `N = ${fmtSigned(N, 1)} kN`, { anchor: 'middle', size: 15, bold: true });
+  }
+
+  if (!isDesigned(r)) return;
+
+  const yx = g.lev(r.levels.x);
+  svgLine(out, xl - 10, yx, xr + 10, yx, COLOR.brick, 1.5, ' stroke-dasharray="12 4 2 4"');
+  svgLine(out, xl + 2, g.lev(r.levels.as1), xr - 2, g.lev(r.levels.as1), COLOR.steel, 6);
+
+  if (r.levels.as2 !== null) svgLine(out, xl + 2, g.lev(r.levels.as2), xr - 2, g.lev(r.levels.as2), COLOR.steel, 6);
+
+  dimVertical(out, xl + 14, g.yComp, yx);
+  svgText(out, xl + 22, g.pastLevel(yx, 3), `x = ${fmt(r.x * 100, 1)} cm`, { size: 14 });
+
+  if (r.caseB && r.problemType === 'design') svgText(out, xl + 22, g.pastLevel(yx, 20), '(x = 0.45d)', { size: 13, cls: 'brick' });
+}
+
+function drawStrainColumn(out, g, r) {
+
+  const x0 = COLS.strain.axis;
+  const eBot = r.strain.tensionFibre;
+  const scale = Math.min(60 / EPS_CU2, 110 / Math.max(EPS_CU2, eBot));
+  const yx = g.lev(r.levels.x);
+  const y1 = g.lev(r.levels.as1);
+  const xComp = x0 + EPS_CU2 * scale;
+  const x1 = x0 - r.strain.s1 * scale;
+  const xBot = x0 - eBot * scale;
+  svgPoly(out, [[x0, g.yComp], [xComp, g.yComp], [x0, yx]], 'color-mix(in srgb, var(--brick) 18%, transparent)', 'none');
+  svgPoly(out, [[x0, yx], [x1, y1], [x0, y1]], 'color-mix(in srgb, var(--brick) 10%, transparent)', 'none');
+  svgLine(out, x0, g.yTop - 6, x0, g.yBot + 6, COLOR.ink, 1.3);
+  svgLine(out, xComp, g.yComp, x0, g.yComp, COLOR.brick, 1.5);
+  svgLine(out, x0, y1, x1, y1, COLOR.brick, 1.5);
+  svgLine(out, xComp, g.yComp, x1, y1, COLOR.brick, 2.5);
+  svgLine(out, x1, y1, xBot, g.yTens, COLOR.brick, 1.2, ' stroke-dasharray="4 4" opacity="0.55"');
+
+  // Yield strain marker on the tension side
+
+  const xe = x0 - r.material.eyd * scale;
+  const ye = g.lev(r.x * (1 + r.material.eyd / EPS_CU2));
+  svgLine(out, xe, ye, xe, g.yTens, COLOR.head, 1, ' stroke-dasharray="3 3"');
+  svgText(out, xe + 4, g.outsideTens(10), `${ss('ε', 'yd')} = ${fmt(r.material.eyd, 2)} ‰`, { anchor: 'end', size: 13, cls: 'muted' });
+
+  svgText(out, xComp + 4, g.outsideComp(10), `${ss('ε', 'c')} = ${fmt(r.strain.c, 1)} ‰`, { anchor: 'end', cls: 'brick', size: 15 });
+
+  const firstGap = g.dir > 0 ? -8 : 18;
+  svgText(out, x0 + 8, y1 + firstGap, `${ss('ε', 's1')} = ${fmt(r.strain.s1, 2)} ‰`, { cls: 'red', size: 15 });
+
+  if (r.levels.as2 !== null) {
+    const y2 = g.lev(r.levels.as2);
+    const x2 = x0 - r.strain.s2 * scale;
+    svgLine(out, x2, y2, x0, y2, COLOR.steel, 2);
+    out.push(`<circle cx="${x2.toFixed(1)}" cy="${y2.toFixed(1)}" r="4" fill="${COLOR.steel}"/>`);
+    svgText(out, x0 - 8, y2 + 5, `${ss('ε', 's2')} = ${fmt(r.strain.s2, 2)} ‰`, { anchor: 'end', cls: 'red', size: 14 });
+  }
+
+  svgText(out, x0 + 6, g.pastLevel(yx, 3), `x = ${fmt(r.x * 100, 1)} cm`, { size: 13 });
+}
+
+function drawStressColumn(out, g, r) {
+
+  const x0 = COLS.stress.axis;
+  const wConcrete = 60;
+  const wSteel = 70;
+  const yBlock = g.lev(r.levels.block);
+  const yx = g.lev(r.levels.x);
+  svgRect(out, x0, Math.min(g.yComp, yBlock), wConcrete, Math.abs(yBlock - g.yComp), 'color-mix(in srgb, var(--brick) 30%, transparent)', ` stroke="${COLOR.brick}" stroke-width="1.5"`);
+
+  // Parabola-rectangle of EC2 over the depth x, thin, for comparison
+
+  const pts = [];
+
+  for (let i = 0; i <= 40; i++) {
+    const depth = r.x * i / 40;
+    const eps = EPS_CU2 * (r.x - depth) / r.x;
+    const ratio = eps >= EPS_C2 ? 1 : 1 - Math.pow(1 - eps / EPS_C2, 2);
+    pts.push([x0 + wConcrete * ratio, g.lev(depth)]);
+  }
+
+  svgPolyline(out, pts, COLOR.brick, 1.2, ' opacity="0.7" stroke-dasharray="5 3"');
+  svgLine(out, x0, g.yTop - 6, x0, g.yBot + 6, COLOR.ink, 1.3);
+  svgText(out, x0 + 2, g.outsideComp(10), `${ss('f', 'cd')} = ${fmt(r.material.fcd, 2)} MPa`, { cls: 'brick', size: 15 });
+
+  dimVertical(out, x0 - 8, g.yComp, yBlock);
+  svgText(out, x0 - 14, g.pastLevel(yBlock, 3), `0.8x = ${fmt(r.levels.block * 100, 1)} cm`, { anchor: 'end', size: 13 });
+
+  const y1 = g.lev(r.levels.as1);
+  svgLine(out, x0, y1, x0 - wSteel * r.stress.s1 / r.material.fyd, y1, COLOR.steel, 7);
+  svgText(out, x0 - 4, g.dir > 0 ? y1 - 9 : y1 + 21, `${ss('σ', 's1')} = ${fmt(r.stress.s1, 1)} MPa`, { anchor: 'end', cls: 'red', size: 15 });
+
+  if (r.levels.as2 !== null) {
+    const y2 = g.lev(r.levels.as2);
+    const len = wSteel * Math.abs(r.stress.s2) / r.material.fyd;
+    svgLine(out, x0, y2, x0 + (r.stress.s2 <= 0 ? len : -len), y2, COLOR.steel, 7);
+    svgText(out, x0 - 14, y2 + 5, `${ss('σ', 's2')} = ${fmt(r.stress.s2, 1)} MPa`, { anchor: 'end', cls: 'red', size: 14 });
+  }
+}
+
+function spreadLabels(items, minGap, yMin, yMax) {
+
+  items.sort((a, b) => a.y - b.y);
+
+  for (let i = 1; i < items.length; i++) {
+    if (items[i].y < items[i - 1].y + minGap) items[i].y = items[i - 1].y + minGap;
+  }
+
+  const overflow = items.length ? items[items.length - 1].y - yMax : 0;
+
+  if (overflow > 0) items.forEach(it => { it.y -= overflow; });
+
+  for (let i = 0; i < items.length; i++) {
+    const floor = i === 0 ? yMin : items[i - 1].y + minGap;
+
+    if (items[i].y < floor) items[i].y = floor;
+  }
+
+  return items;
+}
+
+function drawForcesColumn(out, g, r) {
+
+  const x0 = COLS.forces.axis;
+  const len = 65;
+  const geo = r.geometry;
+  svgLine(out, x0, g.yTop, x0, g.yBot, COLOR.ink, 1.3);
+  const labels = [];
+
+  r.forceList.forEach(f => {
+
+    const y = g.lev(f.depth);
+    const color = f.kind === 'concrete' ? COLOR.brick : COLOR.steel;
+    const marker = f.kind === 'concrete' ? 'ahBrick' : 'ahRed';
+
+    if (f.kind === 'tension') {
+      svgLine(out, x0, y, x0 - len, y, color, 3, ` marker-end="url(#${marker})"`);
+    } else {
+      svgLine(out, x0 - len, y, x0 - 2, y, color, 3, ` marker-end="url(#${marker})"`);
+    }
+
+    labels.push({ y: y + 5, content: `${ss('F', f.id.slice(1).toLowerCase())} = ${fmt(f.value, 1)} kN`, cls: f.kind === 'concrete' ? 'brick' : 'red' });
+  });
+
+  spreadLabels(labels, 24, g.yTop - 10, g.yBot + 16).forEach(l => svgText(out, x0 - len - 6, l.y, l.content, { anchor: 'end', cls: l.cls, size: 15 }));
+
+  // Lever arms
+
+  const yFc = g.lev(r.levels.fc);
+  const y1 = g.lev(r.levels.as1);
+  dimVertical(out, x0 + 20, yFc, y1);
+  svgText(out, x0 + 36, (yFc + y1) / 2, `z = ${fmt(r.z * 100, 1)} cm`, { anchor: 'middle', rotate: true, size: 14 });
+
+  if (r.levels.as2 !== null) {
+    const y2 = g.lev(r.levels.as2);
+    dimVertical(out, x0 + 50, y2, y1);
+    svgText(out, x0 + 66, (y2 + y1) / 2, `d - ${ss('d', '2')} = ${fmt((geo.d - geo.d2) * 100, 1)} cm`, { anchor: 'middle', rotate: true, size: 14 });
+  }
+}
+
+function drawCaptions(out) {
+
+  svgText(out, COLS.section.cx, CAPTION_Y, t('capSection'), { anchor: 'middle', size: 17, cls: 'head' });
+  svgText(out, COLS.side.cx, CAPTION_Y, t('capSide'), { anchor: 'middle', size: 17, cls: 'head' });
+  svgText(out, COLS.strain.cx, CAPTION_Y, t('capStrain'), { anchor: 'middle', size: 17, cls: 'head' });
+  svgText(out, COLS.stress.cx, CAPTION_Y, t('capStress'), { anchor: 'middle', size: 17, cls: 'head' });
+  svgText(out, COLS.forces.cx, CAPTION_Y, t('capForces'), { anchor: 'middle', size: 17, cls: 'head' });
+  svgText(out, COLS.stress.cx, CAPTION_Y + 18, t('steelScale'), { anchor: 'middle', size: 13, cls: 'muted' });
+}
+
+function render(r) {
+
+  labelBoxes.length = 0;
+  const out = [];
+  const g = makeGeometry(r);
+  out.push(svgDefs());
+  drawGuides(out, g, r);
+  drawSectionColumn(out, g, r);
+  drawSideColumn(out, g, r);
+
+  if (isDesigned(r)) {
+    drawStrainColumn(out, g, r);
+    drawStressColumn(out, g, r);
+    drawForcesColumn(out, g, r);
+  }
+
+  drawCaptions(out);
+  return `<svg viewBox="0 0 ${VB_W} ${(g.yBot + 46).toFixed(0)}" xmlns="http://www.w3.org/2000/svg" role="img">${out.join('')}</svg>`;
+}
+
+// Numbers under the drawing
+
+function renderNumbers(r) {
+
+  const ok = isDesigned(r);
+  const val = (v, dec) => (ok ? fmt(v, dec) : '-');
+  const m = r.material;
+  const geo = r.geometry;
+  const groups = [
+    { title: 'grpMat', rows: [
+      [hs('f', 'ck'), fmt(m.fck, 1), 'MPa', 'nmFck'],
+      [hs('f', 'cd'), fmt(m.fcd, 2), 'MPa', 'nmFcd'],
+      [hs('f', 'ctm'), fmt(m.fctm, 2), 'MPa', 'nmFctm'],
+      [hs('f', 'yd'), fmt(m.fyd, 2), 'MPa', 'nmFyd'],
+      [hs('ε', 'yd'), fmt(m.eyd, 3), '‰', 'nmEyd']
+    ] },
+    { title: 'grpGeom', rows: [
+      ['b', fmt(geo.b * 100, 1), 'cm', 'nmB'],
+      ['h', fmt(geo.h * 100, 1), 'cm', 'nmH'],
+      ['d', fmt(geo.d * 100, 1), 'cm', 'nmD'],
+      [hs('c', 'tot'), fmt(geo.d1 * 100, 1), 'cm', 'nmCtot'],
+      [hs('d', '2'), fmt(geo.d2 * 100, 1), 'cm', 'nmD2'],
+      [hs('y', 's1'), fmt(geo.ys1 * 100, 1), 'cm', 'nmYs1']
+    ] },
+    { title: 'grpLoad', rows: r.problemType === 'assess' ? [
+      ['N', fmtSigned(r.load.N, 1), 'kN', 'nmN'],
+      [hs('M', 's1'), val(r.load.ms1, 1), 'kNm', 'nmMs1'],
+      [hs('M', 'R'), val(r.load.M, 1), 'kNm', 'nmMR', ok]
+    ] : [
+      ['M', fmt(r.load.M, 1), 'kNm', 'nmM'],
+      ['N', fmtSigned(r.load.N, 1), 'kN', 'nmN'],
+      [hs('M', 's1') + ' = |M| - N·' + hs('y', 's1'), fmt(r.load.ms1, 1), 'kNm', 'nmMs1']
+    ] },
+    { title: 'grpDimless', rows: [
+      ['μ', val(r.mu, 3), '', 'nmMu'],
+      [hs('μ', 'lim'), fmt(r.muLim, 3), '', 'nmMuLim'],
+      ['ξ = x/d', val(r.xi, 3), '', 'nmXi'],
+      ['ζ = z/d', val(r.zeta, 3), '', 'nmZeta'],
+      ['ω', val(r.omega, 3), '', 'nmOmega']
+    ] },
+    { title: 'grpAxis', rows: [
+      ['x', val(r.x * 100, 1), 'cm', 'nmX'],
+      ['0.8x', val(r.x * 80, 1), 'cm', 'nmX08'],
+      ['z', val(r.z * 100, 1), 'cm', 'nmZ'],
+      [hs('φ', 'u') + ' = ' + hs('ε', 'cu2') + '/x', val(r.phiU, 4), '1/m', 'nmPhi']
+    ] },
+    { title: 'grpStrain', rows: [
+      [hs('ε', 'c'), ok ? fmt(r.strain.c, 2) : '-', '‰', 'nmEc'],
+      [hs('ε', 's1'), val(r.strain.s1, 2), '‰', 'nmEs1'],
+      [hs('σ', 's1'), val(r.stress.s1, 1), 'MPa', 'nmSs1'],
+      [hs('ε', 's2'), ok && r.caseB ? fmt(r.strain.s2, 2) : '-', '‰', 'nmEs2'],
+      [hs('σ', 's2'), ok && r.caseB ? fmt(r.stress.s2, 1) : '-', 'MPa', 'nmSs2']
+    ] },
+    { title: 'grpForces', rows: [
+      [hs('F', 'c'), val(r.forces.Fc, 1), 'kN', 'nmFc'],
+      [hs('F', 's1'), val(r.forces.Fs1, 1), 'kN', 'nmFs1'],
+      [hs('F', 's2'), ok ? fmt(r.forces.Fs2, 1) : '-', 'kN', 'nmFs2'],
+      [hs('M', 'lim'), ok && r.caseB ? fmt(r.mLim, 1) : '-', 'kNm', 'nmMlim'],
+      ['ΔM', ok && r.caseB ? fmt(r.dM, 1) : '-', 'kNm', 'nmDM']
+    ] }
+  ];
+
+  const rowHtml = row => (ok && row[1] === '-') ? '' : `<tr${row[4] ? ' class="hl"' : ''} title="${t(row[3])}"><td class="sym">${row[0]}</td><td class="val">${row[1]}</td><td class="unit">${row[2]}</td></tr>`;
+  let html = groups.map(gr => `<div class="card"><h3>${t(gr.title)}</h3><table>${gr.rows.map(rowHtml).join('')}</table></div>`).join('');
+
+  // Reinforcement card with the indicative bars
+
+  const reinfRows = [
+    [hs('A', 's1'), val(r.as1, 2), 'cm²', 'nmAs1', ok && r.problemType === 'design'],
+    [hs('A', 's2'), ok ? fmt(r.as2, 2) : '-', 'cm²', 'nmAs2'],
+    [hs('ρ', '1'), val(r.rho1 * 1000, 2), '‰', 'nmRho1'],
+    [hs('ρ', '2'), ok ? fmt(r.rho2 * 1000, 2) : '-', '‰', 'nmRho2'],
+    [hs('ρ', 'min'), fmt(r.rhoMin * 1000, 2), '‰', 'nmRhoMin'],
+    [hs('A', 's,min'), fmt(r.asMin, 2), 'cm²', 'nmAsMin'],
+    [hs('A', 's,max'), fmt(r.asMax, 2), 'cm²', 'nmAsMax']
+  ];
+  let barsHtml = '';
+
+  if (ok && r.problemType === 'design') {
+    const barText = (bars, sym) => {
+      return `<div class="bars-line">${sym} : <b>${bars.n}Ø${bars.dia} = ${fmt(bars.area, 2)} cm²</b> ≥ ${fmt(bars.required, 2)} cm²</div>`;
+    };
+    barsHtml = barText(r.bars1, hs('A', 's1'));
+    barsHtml += r.bars2 ? barText(r.bars2, hs('A', 's2')) : `<div class="bars-line">${t('montage')}</div>`;
+  }
+
+  html += `<div class="card"><h3>${t('grpReinf')}</h3><table>${reinfRows.map(rowHtml).join('')}</table></div>`;
+
+  // Checks
+
+  let checksHtml;
+
+  if (ok) {
+    checksHtml = r.checks.map(c => `<div class="check ${c.status}">${t(c.key)}${c.noteKey ? t(c.noteKey) : ''}</div>`).join('');
+  } else {
+    checksHtml = `<div class="check na">${t('chkNone')}</div>`;
+  }
+
+  html += `<div class="card wide"><h3>${t('grpChecks')}</h3>${checksHtml}</div>`;
+
+  if (barsHtml) html += `<div class="card wide"><h3>${t('barsTitle')}</h3>${barsHtml}</div>`;
+
+  return html;
+}
+
+function renderStatus(r) {
+
+  let html = Math.abs(r.load.M) > 1e-9 ? `<span class="sense">${t(r.sagging ? 'sagging' : 'hogging')}</span>` : '';
+
+  if (isDesigned(r) && r.caseB && r.problemType === 'design') html += `<span class="badge">${t('badgeB')}</span>`;
+
+  r.messages.forEach(msg => { html += `<span class="msg ${msg.level}">${t(msg.key)}</span>`; });
+  return html;
+}
+
+// (4) User interface wiring
+
+function buildInput() {
+
+  const cls = CONCRETE_CLASSES[state.classIndex];
+  return { b: state.b / 100, h: state.h / 100, fck: cls.fck, fctm: cls.fctm, acc: state.acc, M: state.M, N: (state.mode === 'design' && state.M === 0) ? 0 : state.N, d1: D1, d2: D2 };
+}
+
+function computeAll() {
+
+  const input = buildInput();
+
+  if (state.mode === 'design') return solveRectDesign(input);
+
+  input.bars1 = givenBars(state.n1, state.dia1, input.b);
+  input.bars2 = state.n2 > 0 ? givenBars(state.n2, state.dia2, input.b) : null;
+  return solveRectAssess(input);
+}
+
+if (typeof document !== 'undefined') {
+  const $ = id => document.getElementById(id);
+  const el = {
+    bRange: $('bRange'), hRange: $('hRange'), bOut: $('bOut'), hOut: $('hOut'),
+    mRange: $('mRange'), mBox: $('mBox'), mMinOut: $('mMinOut'), mMaxOut: $('mMaxOut'),
+    nRange: $('nRange'), nBox: $('nBox'), nMinOut: $('nMinOut'), nMaxOut: $('nMaxOut'),
+    nReset: $('nReset'), nCtl: $('nCtl'), clsButtons: $('clsButtons'), accButtons: $('accButtons'),
+    statusBar: $('statusBar'), drawing: $('drawing'), numbers: $('numbers'),
+    langButtons: Array.from(document.querySelectorAll('.lang-switch button')), themeButtons: $('themeButtons'), modeButtons: $('modeButtons'), assessGroup: $('assessGroup'), mCtl: $('mCtl'),
+    n1Range: $('n1Range'), n2Range: $('n2Range'), dia1Buttons: $('dia1Buttons'), dia2Buttons: $('dia2Buttons'), bars1Out: $('bars1Out'), bars2Out: $('bars2Out')
+  };
+  let ranges = loadRanges(state);
+
+  const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+
+  const update = () => {
+
+    const r = computeAll();
+    el.drawing.innerHTML = render(r);
+    el.numbers.innerHTML = renderNumbers(r);
+    el.statusBar.innerHTML = renderStatus(r);
+    el.bOut.textContent = `${state.b} cm`;
+    el.hOut.textContent = `${state.h} cm`;
+    Array.from(el.clsButtons.children).forEach((btn, i) => btn.classList.toggle('active', i === state.classIndex));
+
+    // Without a bending moment the axial force is inactive
+
+    const assess = state.mode === 'assess';
+    Array.from(el.modeButtons.children).forEach(btn => btn.classList.toggle('active', btn.dataset.mode === state.mode));
+    el.assessGroup.classList.toggle('hidden', !assess);
+    el.mCtl.classList.toggle('hidden', assess);
+    el.bars1Out.textContent = `${state.n1}Ø${state.dia1}`;
+    el.bars2Out.textContent = state.n2 > 0 ? `${state.n2}Ø${state.dia2}` : t('barsNone');
+    Array.from(el.dia1Buttons.children).forEach(btn => btn.classList.toggle('active', +btn.dataset.dia === state.dia1));
+    Array.from(el.dia2Buttons.children).forEach(btn => btn.classList.toggle('active', +btn.dataset.dia === state.dia2));
+    const noMoment = !assess && state.M === 0;
+    el.nCtl.classList.toggle('disabled', noMoment);
+    el.nRange.disabled = noMoment;
+    el.nBox.disabled = noMoment;
+    el.nReset.disabled = noMoment;
+    Array.from(el.accButtons.children).forEach(btn => btn.classList.toggle('active', +btn.dataset.acc === state.acc));
+  };
+
+  const applyRanges = () => {
+
+    ranges = loadRanges(state);
+    state.M = clamp(state.M, ranges.mMin, ranges.mMax);
+    state.N = clamp(state.N, ranges.nMin, ranges.nMax);
+    el.mRange.min = ranges.mMin;
+    el.mRange.max = ranges.mMax;
+    el.mRange.step = ranges.mStep;
+    el.mRange.value = state.M;
+    el.mBox.min = ranges.mMin;
+    el.mBox.max = ranges.mMax;
+    el.mBox.step = 1;
+    el.mBox.value = state.M;
+    el.mMinOut.textContent = `${ranges.mMin} kNm`;
+    el.mMaxOut.textContent = `${ranges.mMax} kNm`;
+    el.nRange.min = ranges.nMin;
+    el.nRange.max = ranges.nMax;
+    el.nRange.step = ranges.nStep;
+    el.nRange.value = state.N;
+    el.nBox.min = ranges.nMin;
+    el.nBox.max = ranges.nMax;
+    el.nBox.step = 10;
+    el.nBox.value = state.N;
+    el.nMinOut.textContent = `${ranges.nMin} kN`;
+    el.nMaxOut.textContent = `${ranges.nMax} kN`;
+  };
+
+  const applyLanguage = () => {
+
+    document.documentElement.lang = HTML_LANG[state.lang] || state.lang;
+    document.querySelectorAll('[data-i18n]').forEach(node => { node.innerHTML = t(node.dataset.i18n); });
+    document.title = t('title');
+    el.langButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.lang === state.lang));
+
+    // Theme names in the tooltips of the colour dots
+    Array.from(el.themeButtons.children).forEach(btn => {
+
+      const name = t('theme' + btn.dataset.theme.charAt(0).toUpperCase() + btn.dataset.theme.slice(1));
+      btn.title = name;
+      btn.setAttribute('aria-label', name);
+    });
+  };
+
+  const setLanguage = lang => {
+
+    state.lang = lang;
+
+    try { localStorage.setItem('structuralPlayground.lang', lang); } catch (e) { /* storage unavailable */ }
+
+    applyLanguage();
+    update();
+  };
+
+  CONCRETE_CLASSES.forEach((cls, i) => {
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.textContent = cls.name;
+    btn.addEventListener('click', () => {
+
+      state.classIndex = i;
+      applyRanges();
+      update();
+    });
+    el.clsButtons.appendChild(btn);
+  });
+
+  Array.from(el.accButtons.children).forEach(btn => btn.addEventListener('click', () => { state.acc = +btn.dataset.acc; applyRanges(); update(); }));
+
+  el.bRange.value = state.b;
+  el.hRange.value = state.h;
+  el.bRange.addEventListener('input', () => { state.b = +el.bRange.value; applyRanges(); update(); });
+  el.hRange.addEventListener('input', () => { state.h = +el.hRange.value; applyRanges(); update(); });
+
+  el.mRange.addEventListener('input', () => { state.M = +el.mRange.value; el.mBox.value = state.M; update(); });
+  el.mBox.addEventListener('input', () => {
+
+    const v = parseFloat(el.mBox.value);
+
+    if (!isFinite(v)) return;
+
+    state.M = clamp(v, ranges.mMin, ranges.mMax);
+    el.mRange.value = state.M;
+    update();
+  });
+  el.mBox.addEventListener('change', () => { el.mBox.value = state.M; });
+
+  el.nRange.addEventListener('input', () => { state.N = +el.nRange.value; el.nBox.value = state.N; update(); });
+  el.nBox.addEventListener('input', () => {
+
+    const v = parseFloat(el.nBox.value);
+
+    if (!isFinite(v)) return;
+
+    state.N = clamp(v, ranges.nMin, ranges.nMax);
+    el.nRange.value = state.N;
+    update();
+  });
+  el.nBox.addEventListener('change', () => { el.nBox.value = state.N; });
+  el.nReset.addEventListener('click', () => { state.N = 0; el.nRange.value = 0; el.nBox.value = 0; update(); });
+
+  el.langButtons.forEach(btn => btn.addEventListener('click', () => setLanguage(btn.dataset.lang)));
+
+  // Design or assessment, and the bars of the assessment
+
+  Array.from(el.modeButtons.children).forEach(btn => btn.addEventListener('click', () => { state.mode = btn.dataset.mode; update(); }));
+
+  const addDiameterButtons = (container, key) => {
+
+    ASSESS_DIAMETERS.forEach(dia => {
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = dia;
+      btn.dataset.dia = dia;
+      btn.addEventListener('click', () => { state[key] = dia; update(); });
+      container.appendChild(btn);
+    });
+  };
+
+  addDiameterButtons(el.dia1Buttons, 'dia1');
+  addDiameterButtons(el.dia2Buttons, 'dia2');
+  el.n1Range.value = state.n1;
+  el.n2Range.value = state.n2;
+  el.n1Range.addEventListener('input', () => { state.n1 = +el.n1Range.value; update(); });
+  el.n2Range.addEventListener('input', () => { state.n2 = +el.n2Range.value; update(); });
+
+  // Colour theme : the drawing reads the same CSS variables, so no redraw is needed
+
+  const THEMES = ['slate', 'brick', 'dark', 'blueprint'];
+
+  const applyTheme = () => {
+
+    document.documentElement.dataset.theme = state.theme;
+    Array.from(el.themeButtons.children).forEach(btn => btn.classList.toggle('active', btn.dataset.theme === state.theme));
+  };
+
+  Array.from(el.themeButtons.children).forEach(btn => btn.addEventListener('click', () => {
+
+    state.theme = btn.dataset.theme;
+
+    try { localStorage.setItem('structuralPlayground.theme', state.theme); } catch (e) { /* storage unavailable */ }
+
+    applyTheme();
+  }));
+
+  try {
+    const savedTheme = localStorage.getItem('structuralPlayground.theme');
+
+    if (THEMES.includes(savedTheme)) state.theme = savedTheme;
+  } catch (e) {
+    state.theme = 'slate';
+  }
+
+  applyTheme();
+
+  try {
+    const saved = localStorage.getItem('structuralPlayground.lang');
+
+    if (LANGS.includes(saved)) state.lang = saved;
+  } catch (e) {
+    state.lang = 'en';
+  }
+
+  applyRanges();
+  applyLanguage();
+  update();
+}
+
+// Suite-wide : a language or theme chosen in another open Structural Playground app is applied here too
+window.addEventListener('storage', event => {
+  if (!event.newValue) return;
+  const selector = event.key === 'structuralPlayground.lang' ? '.lang-switch [data-lang="' + event.newValue + '"]'
+    : event.key === 'structuralPlayground.theme' ? '#themeButtons [data-theme="' + event.newValue + '"]' : null;
+  const button = selector && document.querySelector(selector);
+  if (button && !button.classList.contains('active')) button.click();
+});
+</script>
+</body>
+</html>
