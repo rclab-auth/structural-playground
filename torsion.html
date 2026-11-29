@@ -1,0 +1,2311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="version" content="v1.0 (29/11/2026)">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Στρέψη</title>
+<style>
+  :root {
+    --page: #f3f6f9;
+    --panel: #ffffff;
+    --ink: #1d2733;
+    --muted: #5f6b78;
+    --navy: #084168;
+    --sky: #009bd9;
+    --line: #d8e1e9;
+    --comp: #2a78d6;
+    --tens: #eb6834;
+    --kernel: #8a6500;
+    --na: #7b2d8e;
+    --ok: #2e7d32;
+    --amber: #b26a00;
+    --header: #ffffff;
+    --on-accent: #ffffff;
+    --btn: #ffffff;
+    --btn-border: #c9d5df;
+    --input-bg: #ffffff;
+    --input-border: #b9c7d3;
+    --hover: #e8f1f8;
+    --bad-bg: #fff7e8;
+    --info-bg: #eaf2f8;
+    --comp-bg: #eaf1fb;
+    --mixed-bg: #fdf0e9;
+    --edge-bg: #fbf5e3;
+    --warn-bg: #fff4e0;
+    --warn-ink: #6b4000;
+    --readout-bg: rgba(255, 255, 255, 0.92);
+    --comp-ink: #1c5cab;
+    --tens-ink: #b4501f;
+    --zero-ink: #6b6f75;
+    --dd-ink: #33383e;
+    --load-ink: #6d4c00;
+    --halo: #ffffff;
+    --logo-bg: transparent;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font-family: system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 15px;
+  }
+
+  header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 10px 18px 10px 14px;
+    background: var(--header);
+    border-bottom: 3px solid var(--navy);
+    box-shadow: 0 2px 0 var(--sky);
+    margin-bottom: 2px;
+  }
+
+  header .logo { width: 72px; height: 72px; flex-shrink: 0; background: var(--logo-bg); border-radius: 50%; }
+
+  header .titles { flex: 1; min-width: 0; }
+
+  header h1 {
+    margin: 0;
+    font-size: 24px;
+    color: var(--navy);
+    font-weight: 700;
+    letter-spacing: 0.1px;
+  }
+
+  header .course { margin-top: 3px; font-size: 14px; color: var(--muted); }
+  header .author { margin-top: 2px; font-size: 14px; color: var(--navy); font-weight: 600; }
+
+  .lang-switch {
+    display: flex;
+    border: 1px solid var(--navy);
+    border-radius: 6px;
+    overflow: hidden;
+    flex-shrink: 0;
+    align-self: flex-start;
+    margin-top: 4px;
+  }
+
+  .lang-switch button {
+    border: 0;
+    background: transparent;
+    color: var(--navy);
+    padding: 5px 9px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .lang-switch button.active { background: var(--navy); color: var(--on-accent); }
+
+  .top-right { display: flex; align-items: center; gap: 12px; flex-shrink: 0; align-self: flex-start; margin-top: 4px; }
+  .top-right .lang-switch { margin-top: 0; }
+
+  .theme-switch { display: flex; gap: 8px; }
+
+  .theme-switch button {
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    border-radius: 50%;
+    border: 2px solid var(--btn-border);
+    cursor: pointer;
+  }
+
+  .theme-switch button.active { border-color: var(--panel); outline: 2px solid var(--ink); }
+
+  .app {
+    display: grid;
+    grid-template-columns: 318px minmax(0, 1fr);
+    gap: 14px;
+    padding: 12px 18px;
+  }
+
+  .controls {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 10px 14px 12px 14px;
+    align-self: start;
+  }
+
+  .controls h2 {
+    font-size: 15px;
+    color: var(--navy);
+    margin: 14px 0 6px 0;
+    padding-bottom: 3px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .controls h2:first-child { margin-top: 2px; }
+
+  .shape-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+  }
+
+  .shape-grid button {
+    border: 1px solid var(--btn-border);
+    background: var(--btn);
+    color: var(--ink);
+    border-radius: 6px;
+    padding: 4px 2px 3px 2px;
+    font-size: 12px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    line-height: 1.15;
+  }
+
+  .shape-grid button svg { width: 40px; height: 32px; }
+  .shape-grid button:hover { border-color: var(--sky); }
+  .shape-grid button.active { border-color: var(--navy); background: var(--hover); font-weight: 600; box-shadow: inset 0 0 0 1px var(--navy); }
+
+  .ctl { margin: 6px 0 10px 0; }
+
+  .ctl-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .ctl-hint { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  .ctl-range {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  input[type=range] { width: 100%; margin: 4px 0 0 0; accent-color: var(--navy); }
+
+  input.num {
+    width: 84px;
+    font-size: 15px;
+    padding: 2px 5px;
+    border: 1px solid var(--input-border);
+    background: var(--input-bg);
+    color: var(--ink);
+    border-radius: 4px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    font-family: inherit;
+  }
+
+  input.num.bad { border-color: var(--amber); background: var(--bad-bg); }
+
+  .num-row { display: flex; align-items: center; gap: 5px; }
+  .unit { color: var(--muted); font-size: 13px; min-width: 24px; }
+
+  .btn-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+
+  .small-btn {
+    border: 1px solid var(--navy);
+    background: var(--btn);
+    color: var(--navy);
+    border-radius: 5px;
+    padding: 3px 9px;
+    font-size: 13px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .small-btn:hover { background: var(--hover); }
+  .small-btn.on { background: var(--navy); color: var(--on-accent); }
+
+  .segmented { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+
+  .segmented button {
+    border: 1px solid var(--btn-border);
+    background: var(--btn);
+    color: var(--ink);
+    border-radius: 6px;
+    padding: 5px 4px;
+    font-size: 13.5px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .segmented button:hover { border-color: var(--sky); }
+  .segmented button.active { border-color: var(--navy); background: var(--hover); font-weight: 600; box-shadow: inset 0 0 0 1px var(--navy); }
+
+  .toggles { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 8px; font-size: 13.5px; }
+  .toggles label { display: flex; align-items: center; gap: 5px; cursor: pointer; }
+  .toggles input { accent-color: var(--navy); margin: 0; }
+
+  .examples { display: flex; flex-direction: column; gap: 5px; }
+  .examples button { text-align: left; }
+
+  .note { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+
+  .main { min-width: 0; }
+
+  .status-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    align-items: center;
+    min-height: 32px;
+    margin-bottom: 6px;
+  }
+
+  .msg {
+    padding: 4px 10px;
+    border-radius: 5px;
+    font-size: 14px;
+    border-left: 4px solid;
+  }
+
+  .msg.info { background: var(--info-bg); border-color: var(--sky); }
+  .msg.comp { background: var(--comp-bg); border-color: var(--comp); }
+  .msg.mixed { background: var(--mixed-bg); border-color: var(--tens); }
+  .msg.edge { background: var(--edge-bg); border-color: var(--kernel); }
+  .msg.warn { background: var(--warn-bg); border-color: var(--amber); color: var(--warn-ink); }
+
+  .views {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 6px 8px 6px 8px;
+    position: relative;
+    min-width: 0;
+  }
+
+  .panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    min-height: 30px;
+    padding: 0 4px;
+  }
+
+  .panel-head .cap { font-weight: 700; color: var(--navy); font-size: 15.5px; }
+  .panel-head .cap-hint { font-weight: 400; color: var(--muted); font-size: 13px; margin-left: 6px; }
+
+  .panel svg { display: block; width: 100%; height: auto; touch-action: none; user-select: none; }
+
+  #secSvg { cursor: crosshair; }
+  #solidSvg { cursor: grab; }
+  #solidSvg.dragging { cursor: grabbing; }
+
+  .colorbar { display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .colorbar .bar { width: 150px; height: 10px; border-radius: 3px; border: 1px solid var(--btn-border); }
+
+  .readout {
+    position: absolute;
+    left: 14px;
+    bottom: 10px;
+    background: var(--readout-bg);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 2px 8px;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    pointer-events: none;
+    min-height: 22px;
+  }
+
+  .readout:empty { display: none; }
+
+  .lower { margin-top: 12px; }
+
+  .numbers {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(232px, 1fr));
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 6px 10px 8px 10px;
+  }
+
+  .card h3 { margin: 0 0 4px 0; font-size: 14px; color: var(--navy); }
+
+  .card table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .card td { padding: 1px 0; font-size: 14px; vertical-align: baseline; }
+  .card td.sym { white-space: nowrap; padding-right: 6px; }
+  .card td.val { text-align: right; font-weight: 600; white-space: nowrap; }
+  .card td.unit { padding-left: 5px; white-space: nowrap; width: 1%; }
+  .card tr[title] { cursor: help; }
+  .card.wide { grid-column: span 2; }
+  .card.full { grid-column: 1 / -1; }
+
+  .formula { font-size: 15px; margin: 3px 0; line-height: 1.55; }
+  .formula .lead { color: var(--muted); font-size: 13px; margin-right: 6px; }
+
+  .kv { font-size: 13.5px; margin-top: 4px; color: var(--muted); }
+
+  .pos-in { color: var(--comp); font-weight: 600; }
+  .pos-edge { color: var(--kernel); font-weight: 600; }
+  .pos-out { color: var(--tens-ink); font-weight: 600; }
+
+  footer {
+    padding: 4px 18px 14px 18px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+
+  svg text { font-family: system-ui, "Segoe UI", Roboto, Arial, sans-serif; }
+
+  svg .lbl {
+    fill: var(--ink);
+    paint-order: stroke;
+    stroke: var(--halo);
+    stroke-width: 4px;
+    stroke-linejoin: round;
+  }
+
+  svg .lbl.na { fill: var(--na); font-weight: 600; }
+  svg .lbl.kern { fill: var(--kernel); font-weight: 600; }
+  svg .lbl.comp { fill: var(--comp-ink); font-weight: 600; }
+  svg .lbl.tens { fill: var(--tens-ink); font-weight: 600; }
+  svg .lbl.navy { fill: var(--navy); font-weight: 600; }
+  svg .lbl.zero { fill: var(--zero-ink); font-weight: 600; }
+  svg .lbl.dd { fill: var(--dd-ink); font-weight: 700; }
+  svg .lbl.muted { fill: var(--muted); }
+  svg .lbl.bold { font-weight: 700; }
+
+  @media (max-width: 1280px) {
+    .views { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  @media (max-width: 980px) {
+    .app { grid-template-columns: minmax(0, 1fr); }
+    .card.wide { grid-column: auto; }
+  }
+
+  .support-grid { grid-template-columns: repeat(3, 1fr); }
+  .pick-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 6px 0; font-size: 14px; }
+  .tabs { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+  .tabs button {
+    min-width: 34px;
+    padding: 3px 7px;
+    border: 1px solid var(--btn-border);
+    background: var(--btn);
+    color: var(--ink);
+    border-radius: 5px;
+    font: inherit;
+    font-size: 13.5px;
+    cursor: pointer;
+  }
+  .tabs button:hover { border-color: var(--sky); }
+  .tabs button.active { border-color: var(--navy); background: var(--hover); font-weight: 600; box-shadow: inset 0 0 0 1px var(--navy); }
+  .tabs button.fixed { color: var(--muted); font-style: italic; }
+  .views { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); align-items: start; }
+  .table-wrap { overflow-x: auto; }
+  .seg-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 14px; }
+  .seg-table th { text-align: right; font-weight: 600; color: var(--muted); padding: 2px 7px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  .seg-table td { text-align: right; padding: 2px 7px; white-space: nowrap; font-size: 14px; }
+  .seg-table th:first-child, .seg-table td:first-child { text-align: left; }
+  .seg-table tr.sel td { background: var(--hover); }
+  .seg-table td.strong { font-weight: 600; }
+  svg .lbl.shear { fill: var(--shear-ink, #0e6e5d); font-weight: 600; }
+
+  @media (max-width: 1280px) {
+    .views { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  /* Language buttons as flags (site_finish.py) */
+  .lang-switch button { padding: 3px 5px; line-height: 0; }
+  .lang-switch button svg { display: block; width: 24px; height: 16px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25); }
+  .lang-switch button:not(.active) svg { opacity: 0.5; filter: saturate(0.55); }
+  .lang-switch button:hover svg { opacity: 1; filter: none; }
+  .build-version { text-align: right; font-size: 12px; color: var(--muted); margin-top: 6px; font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+
+<header>
+  <img class="logo" alt="" src="data:image/png;base64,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">
+  <div class="titles">
+    <h1 data-i18n="title"></h1>
+    <div class="course" data-i18n="course"></div>
+  </div>
+  <div class="top-right">
+    <div class="theme-switch" id="themeButtons">
+      <button type="button" data-theme="navy" style="background: linear-gradient(135deg, #ffffff 50%, #084168 50%)"></button>
+      <button type="button" data-theme="brick" style="background: #9c3b26"></button>
+      <button type="button" data-theme="dark" style="background: #1f2227"></button>
+      <button type="button" data-theme="blueprint" style="background: #0f2a44"></button>
+    </div>
+    <div class="lang-switch">
+      <button type="button" data-lang="en" title="English" aria-label="English"><svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><clipPath id="flagUkClip"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#flagUkClip)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg></button>
+      <button type="button" data-lang="el" title="Ελληνικά" aria-label="Ελληνικά"><svg viewBox="0 0 27 18" preserveAspectRatio="none" aria-hidden="true"><rect width="27" height="18" fill="#0D5EAF"/><path d="M0 3h27M0 7h27M0 11h27M0 15h27" stroke="#fff" stroke-width="2"/><rect width="10" height="10" fill="#0D5EAF"/><path d="M0 5h10M5 0v10" stroke="#fff" stroke-width="2"/></svg></button>
+      <button type="button" data-lang="fr" title="Français" aria-label="Français"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="1" height="2" fill="#0055A4"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#EF4135"/></svg></button>
+      <button type="button" data-lang="de" title="Deutsch" aria-label="Deutsch"><svg viewBox="0 0 5 3" preserveAspectRatio="none" aria-hidden="true"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#DD0000"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg></button>
+      <button type="button" data-lang="es" title="Español" aria-label="Español"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="3" height="2" fill="#AA151B"/><rect y="0.5" width="3" height="1" fill="#F1BF00"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<div class="app">
+  <aside class="controls">
+    <h2 data-i18n="grpSupports"></h2>
+    <div class="shape-grid support-grid" id="supportButtons"></div>
+
+    <h2 data-i18n="grpSegments"></h2>
+    <div class="pick-row"><span data-i18n="nSegLabel"></span><div class="tabs" id="nSegButtons"></div></div>
+    <div class="pick-row"><span data-i18n="segPick"></span><div class="tabs" id="segTabs"></div></div>
+    <div class="ctl">
+      <div class="ctl-head">
+        <span data-i18n="lLabel"></span>
+        <span class="num-row"><input class="num" type="text" inputmode="decimal" id="lBox"><span class="unit">m</span></span>
+      </div>
+      <input type="range" id="lRange">
+      <div class="ctl-range"><span id="lMin"></span><span id="lMax"></span></div>
+    </div>
+    <div class="ctl">
+      <div class="ctl-head">
+        <span data-i18n="dOutLabel"></span>
+        <span class="num-row"><input class="num" type="text" inputmode="decimal" id="dBox"><span class="unit">cm</span></span>
+      </div>
+      <input type="range" id="dRange">
+      <div class="ctl-range"><span id="dMin"></span><span id="dMax"></span></div>
+    </div>
+    <div class="ctl">
+      <div class="ctl-head">
+        <span data-i18n="dInLabel"></span>
+        <span class="num-row"><input class="num" type="text" inputmode="decimal" id="diBox"><span class="unit">cm</span></span>
+      </div>
+      <input type="range" id="diRange">
+      <div class="ctl-range"><span id="diMin"></span><span id="diMax"></span></div>
+    </div>
+    <div class="btn-row"><button type="button" class="small-btn" id="sameBtn" data-i18n="btnSame"></button></div>
+    <div class="ctl-hint" data-i18n="segHint"></div>
+
+    <h2 data-i18n="grpTorques"></h2>
+    <div class="pick-row"><span data-i18n="nodePick"></span><div class="tabs" id="nodeTabs"></div></div>
+    <div class="ctl" id="torqueCtl">
+      <div class="ctl-head">
+        <span id="tLabel"></span>
+        <span class="num-row"><input class="num" type="text" inputmode="decimal" id="tBox"><span class="unit">kNm</span></span>
+      </div>
+      <input type="range" id="tRange">
+      <div class="ctl-range"><span id="tMin"></span><span id="tMax"></span></div>
+    </div>
+    <div class="note" id="fixedNote" data-i18n="lblFixedNode"></div>
+    <div class="ctl-hint" data-i18n="torqueHint"></div>
+
+    <h2 data-i18n="grpMaterial"></h2>
+    <div class="ctl">
+      <div class="ctl-head">
+        <span data-i18n="gLabel"></span>
+        <span class="num-row"><input class="num" type="text" inputmode="decimal" id="gBox"><span class="unit">GPa</span></span>
+      </div>
+      <input type="range" id="gRange">
+      <div class="ctl-range"><span id="gMin"></span><span id="gMax"></span></div>
+    </div>
+
+    <h2 data-i18n="grpShow"></h2>
+    <div class="toggles" id="toggles"></div>
+    <div class="ctl">
+      <div class="ctl-head">
+        <span data-i18n="magLabel"></span>
+        <span class="num-row"><span class="unit">×</span><input class="num" type="text" inputmode="decimal" id="magBox"></span>
+      </div>
+      <input type="range" id="magRange" min="0" max="5" step="0.01">
+      <div class="ctl-range"><span>×1</span><span>×100000</span></div>
+      <div class="btn-row"><button type="button" class="small-btn" id="magFit" data-i18n="btnFit"></button></div>
+      <div class="ctl-hint" data-i18n="magHint"></div>
+    </div>
+
+  </aside>
+
+  <main class="main">
+    <div class="status-bar" id="statusBar"></div>
+    <div class="views">
+      <div class="panel">
+        <div class="panel-head"><span class="cap" data-i18n="capShaft"></span></div>
+        <div id="shaftSvg"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><span class="cap" data-i18n="capSection"></span><span class="cap-hint" data-i18n="capSectionHint"></span></div>
+        <div id="secSvg"></div>
+      </div>
+    </div>
+    <div class="numbers" id="numbers"></div>
+  </main>
+</div>
+
+<footer>
+  <div data-i18n="footer"></div>
+  <div class="build-version">v1.0 (29/11/2026)</div>
+</footer>
+
+<script>
+'use strict';
+
+// Version for the students, so that it cannot solve the exams. Of the numerical results it keeps
+// only the largest shear stress (its card and the status line). It has no reactions, no values on
+// the diagrams, no cards of segments, nodes, position x and formulas, and no self-check. The code
+// of all these is not hidden but deleted: make_students_version.py copies this file, removes every
+// block between the lines "// [lite: cut] begin" and "// [lite: cut] end", and sets LITE = true.
+const LITE = false;
+
+
+// =====================================================================
+// (0) Every visible string
+// =====================================================================
+
+const I18N = {
+  el: {
+    title: 'Στρέψη: ροπές, στροφές και τάσεις σε ράβδο κυκλικής διατομής',
+    theme_navy: 'Λευκό και μπλε (προεπιλογή)',
+    theme_brick: 'Κεραμιδί',
+    theme_dark: 'Σκούρο',
+    theme_blueprint: 'Μπλε σχεδίου (blueprint)',
+    course: 'Αριστοτέλης Ε. Χαραλαμπάκης · Τμήμα Πολιτικών Μηχανικών, Πανεπιστήμιο Δυτικής Αττικής',
+    grpSupports: 'Στήριξη',
+    grpSegments: 'Τμήματα της ράβδου',
+    grpTorques: 'Στρεπτικές ροπές',
+    grpMaterial: 'Υλικό',
+    grpShow: 'Εμφάνιση',
+    sup_left: 'Πάκτωση αριστερά',
+    sup_both: 'Αμφίπακτη',
+    sup_right: 'Πάκτωση δεξιά',
+    nSegLabel: 'Πλήθος τμημάτων',
+    segPick: 'Τμήμα',
+    lLabel: 'Μήκος <i>ℓ</i>',
+    dOutLabel: 'Διάμετρος <i>D</i>',
+    dInLabel: 'Εσωτερική διάμετρος <i>d</i>',
+    btnSame: 'Ίδια διατομή σε όλα τα τμήματα',
+    segHint: 'Με <i>d</i> = 0 η διατομή είναι συμπαγής. Ένα κλικ πάνω στη ράβδο επιλέγει το τμήμα και μετακινεί τη θέση <i>x</i> της διατομής.',
+    nodePick: 'Κόμβος',
+    torqueLabel: 'Ροπή',
+    torqueHint: 'Θετική όταν το διάνυσμα της ροπής (κανόνας του δεξιού χεριού) δείχνει προς τα θετικά <i>x</i>, δηλαδή προς τα δεξιά. Στις πακτώσεις η ροπή είναι αντίδραση και βγαίνει από τη λύση.',
+    lblFixedNode: 'Και οι δύο κόμβοι είναι πακτώσεις: δεν μένει κόμβος για εξωτερική ροπή.',
+    gLabel: 'Μέτρο διάτμησης <i>G</i>',
+    tg_twist: 'Συστροφή',
+    tg_hatch: 'Γραμμοσκίαση',
+    tg_tau: '<span>Διάγραμμα τ<sub>max</sub></span>',
+    capShaft: 'Ράβδος, στρεπτικές ροπές και διαγράμματα',
+    capSection: 'Διατομή στη θέση <i>x</i>',
+    capSectionHint: 'όψη από τα θετικά x',
+    lblTwist: 'συστροφή σε μεγέθυνση',
+    magLabel: 'Μεγέθυνση της συστροφής',
+    btnFit: 'Αυτόματη κλίμακα',
+    magHint: 'Η μεγέθυνση μένει σταθερή όταν αλλάζουν οι ροπές, ώστε οι γενέτειρες να γίνονται πιο επικλινείς όσο μεγαλώνει η στροφή, ώσπου η μεγαλύτερη στροφή στο σχήμα να φτάσει τις 180°· από εκεί και πέρα το σχήμα μένει ίδιο. Τον ίδιο κανόνα ακολουθούν τα διαγράμματα και τα βέλη των τάσεων. ×1 είναι η πραγματική συστροφή. Το πίσω μέρος των ελίκων φαίνεται αχνό.',
+    msgDeterminate: 'Στατικά ορισμένη ράβδος: η αντίδραση βγαίνει από την ισορροπία Σ<i>M</i><sub>t</sub> = 0.',
+    msgIndeterminate: 'Αμφίπακτη ράβδος, μία φορά υπερστατική: εκτός από την ισορροπία χρειάζεται και η συνθήκη συμβιβαστού, Σφ = 0 από πάκτωση σε πάκτωση.',
+    msgNoLoad: 'Χωρίς φόρτιση: δώσε στρεπτικές ροπές στους κόμβους.',
+    msgTauMax: 'Μέγιστη διατμητική τάση:',
+    lblInSeg: 'στο τμήμα',
+    msgClamped: 'Η τιμή περιορίστηκε στο επιτρεπτό εύρος.',
+    grpReactions: 'Αντιδράσεις',
+    grpSegTable: 'Τμήματα: διατομή, στρεπτική ροπή, τάση και στροφή',
+    grpNodes: 'Γωνίες στροφής των κόμβων',
+    grpCursor: 'Στη θέση x',
+    grpExtremes: 'Μέγιστες τιμές',
+    grpFormula: 'Τύποι',
+    colSeg: 'Τμήμα',
+    lblSum: 'Έλεγχος Σ<i>M</i> = 0:',
+    lblSolid: 'συμπαγής',
+    lblHollow: 'κοίλη',
+    nmReaction: 'αντίδραση της πάκτωσης (θετική όταν το διάνυσμά της δείχνει προς τα θετικά x)',
+    nmX: 'θέση της διατομής από το αριστερό άκρο',
+    nmSeg: 'τμήμα της ράβδου όπου βρίσκεται η διατομή',
+    nmMt: 'στρεπτική ροπή στη θέση x',
+    nmPhi: 'γωνία στροφής της διατομής',
+    nmTauR: 'διατμητική τάση στην περιφέρεια, r = D/2',
+    nmTauRi: 'διατμητική τάση στην εσωτερική παρειά, r = d/2',
+    nmGamma: 'μέγιστη διατμητική παραμόρφωση, γ = τ/G',
+    nmIp: 'πολική ροπή αδρανείας',
+    nmThin: 'προσέγγιση λεπτότοιχου σωλήνα, 2π r_m³ t, με το σφάλμα της',
+    nmTheta: 'ανηγμένη γωνία στροφής, θ = M_t/(G I_p)',
+    nmTauMax: 'μέγιστη διατμητική τάση της ράβδου',
+    nmPhiMax: 'μέγιστη γωνία στροφής, κατ’ απόλυτη τιμή',
+    fmlStress: 'Τάση:',
+    fmlTwist: 'Στροφή:',
+    fmlIp: 'Πολική ροπή αδρανείας:',
+    fmlCompat: 'Συμβιβαστό:',
+    fmlNumeric: 'Με αριθμούς:',
+    footer: 'Παραδοχές: ράβδος κυκλικής διατομής, συμπαγούς ή κοίλης, πρισματική κατά τμήματα. Οι διατομές μένουν επίπεδες και περιστρέφονται σαν στερεοί δίσκοι, και ισχύει ο νόμος του Hooke τ = Gγ. Οι συγκεντρώσεις τάσεων στις αλλαγές διατομής δεν λαμβάνονται υπόψη. Σύμβαση: η στρεπτική ροπή είναι θετική όταν το διάνυσμά της «εφελκύει» τη διατομή, και οι εξωτερικές ροπές όταν το διάνυσμά τους δείχνει προς τα θετικά x. Η συστροφή σχεδιάζεται σε μεγέθυνση. Μονάδες: m, cm, kNm, MPa, GPa, rad.'
+  },
+  en: {
+    title: 'Torsion: torques, twist and stresses in a circular shaft',
+    theme_navy: 'White and navy (default)',
+    theme_brick: 'Brick',
+    theme_dark: 'Dark',
+    theme_blueprint: 'Blueprint',
+    course: 'Aristotelis E. Charalampakis · Department of Civil Engineering, University of West Attica',
+    grpSupports: 'Supports',
+    grpSegments: 'Segments of the shaft',
+    grpTorques: 'Torques',
+    grpMaterial: 'Material',
+    grpShow: 'Display',
+    sup_left: 'Fixed at the left',
+    sup_both: 'Fixed at both ends',
+    sup_right: 'Fixed at the right',
+    nSegLabel: 'Number of segments',
+    segPick: 'Segment',
+    lLabel: 'Length <i>ℓ</i>',
+    dOutLabel: 'Diameter <i>D</i>',
+    dInLabel: 'Inner diameter <i>d</i>',
+    btnSame: 'Same section in all segments',
+    segHint: 'With <i>d</i> = 0 the section is solid. A click on the shaft selects the segment and moves the position <i>x</i> of the section.',
+    nodePick: 'Node',
+    torqueLabel: 'Torque',
+    torqueHint: 'Positive when the torque vector (right-hand rule) points towards positive <i>x</i>, that is to the right. At a fixed end the torque is a reaction, found by the solution.',
+    lblFixedNode: 'Both nodes are fixed: no node is left for an applied torque.',
+    gLabel: 'Shear modulus <i>G</i>',
+    tg_twist: 'Twist',
+    tg_hatch: 'Hatching',
+    tg_tau: '<span>Diagram of τ<sub>max</sub></span>',
+    capShaft: 'Shaft, torques and diagrams',
+    capSection: 'Section at position <i>x</i>',
+    capSectionHint: 'seen from positive x',
+    lblTwist: 'twist, magnified',
+    magLabel: 'Magnification of the twist',
+    btnFit: 'Automatic scale',
+    magHint: 'The magnification stays fixed while the torques change, so the generators steepen as the twist grows, until the largest drawn rotation reaches 180°; from there on the drawing stays the same. The diagrams and the stress arrows follow the same rule. ×1 is the real twist. The back of the helices is drawn faint.',
+    msgDeterminate: 'Statically determinate shaft: the reaction follows from equilibrium, Σ<i>M</i><sub>t</sub> = 0.',
+    msgIndeterminate: 'Shaft fixed at both ends, statically indeterminate to the first degree: besides equilibrium it needs the compatibility condition, Σφ = 0 from one fixed end to the other.',
+    msgNoLoad: 'No load: give torques at the nodes.',
+    msgTauMax: 'Largest shear stress:',
+    lblInSeg: 'in segment',
+    msgClamped: 'The value was limited to the allowed range.',
+    grpReactions: 'Reactions',
+    grpSegTable: 'Segments: section, torque, stress and twist',
+    grpNodes: 'Angles of twist at the nodes',
+    grpCursor: 'At position x',
+    grpExtremes: 'Largest values',
+    grpFormula: 'Formulas',
+    colSeg: 'Segment',
+    lblSum: 'Check Σ<i>M</i> = 0:',
+    lblSolid: 'solid',
+    lblHollow: 'hollow',
+    nmReaction: 'reaction of the fixed end (positive when its vector points towards positive x)',
+    nmX: 'position of the section from the left end',
+    nmSeg: 'segment of the shaft that holds the section',
+    nmMt: 'torque at position x',
+    nmPhi: 'angle of twist of the section',
+    nmTauR: 'shear stress at the surface, r = D/2',
+    nmTauRi: 'shear stress at the inner surface, r = d/2',
+    nmGamma: 'largest shear strain, γ = τ/G',
+    nmIp: 'polar moment of inertia',
+    nmThin: 'thin-walled tube approximation, 2π r_m³ t, with its error',
+    nmTheta: 'rate of twist, θ = M_t/(G I_p)',
+    nmTauMax: 'largest shear stress in the shaft',
+    nmPhiMax: 'largest angle of twist, in absolute value',
+    fmlStress: 'Stress:',
+    fmlTwist: 'Twist:',
+    fmlIp: 'Polar moment of inertia:',
+    fmlCompat: 'Compatibility:',
+    fmlNumeric: 'In numbers:',
+    footer: 'Assumptions: shaft of circular section, solid or hollow, prismatic in segments. Sections stay plane and rotate as rigid discs, and Hooke’s law τ = Gγ holds. Stress concentrations at changes of section are not considered. Convention: the internal torque is positive when its vector pulls away from the section, and an applied torque when its vector points towards positive x. The twist is drawn magnified. Units: m, cm, kNm, MPa, GPa, rad.'
+  },
+  fr: {
+    title: 'Torsion : couples, rotations et contraintes dans un arbre circulaire',
+    theme_navy: 'Blanc et bleu marine (par défaut)',
+    theme_brick: 'Brique',
+    theme_dark: 'Sombre',
+    theme_blueprint: 'Plan (blueprint)',
+    course: 'Aristotelis E. Charalampakis · Département de génie civil, Université de l’Attique de l’Ouest',
+    grpSupports: 'Appuis',
+    grpSegments: 'Tronçons de l’arbre',
+    grpTorques: 'Couples de torsion',
+    grpMaterial: 'Matériau',
+    grpShow: 'Affichage',
+    sup_left: 'Encastré à gauche',
+    sup_both: 'Bi-encastré',
+    sup_right: 'Encastré à droite',
+    nSegLabel: 'Nombre de tronçons',
+    segPick: 'Tronçon',
+    lLabel: 'Longueur <i>ℓ</i>',
+    dOutLabel: 'Diamètre <i>D</i>',
+    dInLabel: 'Diamètre intérieur <i>d</i>',
+    btnSame: 'Même section dans tous les tronçons',
+    segHint: 'Avec <i>d</i> = 0 la section est pleine. Un clic sur l’arbre choisit le tronçon et déplace la position <i>x</i> de la section.',
+    nodePick: 'Nœud',
+    torqueLabel: 'Couple',
+    torqueHint: 'Positif quand le vecteur du couple (règle de la main droite) pointe vers les <i>x</i> positifs, c’est-à-dire vers la droite. À un encastrement le couple est une réaction, donnée par la solution.',
+    lblFixedNode: 'Les deux nœuds sont encastrés : il ne reste aucun nœud pour un couple appliqué.',
+    gLabel: 'Module de cisaillement <i>G</i>',
+    tg_twist: 'Torsion de l’arbre',
+    tg_hatch: 'Hachures',
+    tg_tau: '<span>Diagramme de τ<sub>max</sub></span>',
+    capShaft: 'Arbre, couples de torsion et diagrammes',
+    capSection: 'Section à la position <i>x</i>',
+    capSectionHint: 'vue depuis les x positifs',
+    lblTwist: 'torsion amplifiée',
+    magLabel: 'Amplification de la torsion',
+    btnFit: 'Échelle automatique',
+    magHint: 'L’amplification reste fixe quand les couples changent, de sorte que les génératrices s’inclinent davantage quand la torsion augmente, jusqu’à ce que la plus grande rotation dessinée atteigne 180°\u00a0; au-delà, le dessin reste le même. Les diagrammes et les flèches des contraintes suivent la même règle. ×1 est la torsion réelle. L’arrière des hélices est dessiné en pâle.',
+    msgDeterminate: 'Arbre isostatique : la réaction découle de l’équilibre, Σ<i>M</i><sub>t</sub> = 0.',
+    msgIndeterminate: 'Arbre bi-encastré, hyperstatique d’ordre 1 : en plus de l’équilibre il faut la condition de compatibilité, Σφ = 0 d’un encastrement à l’autre.',
+    msgNoLoad: 'Pas de charge : donnez des couples aux nœuds.',
+    msgTauMax: 'Plus grande contrainte de cisaillement :',
+    lblInSeg: 'dans le tronçon',
+    msgClamped: 'La valeur a été limitée à la plage admise.',
+    grpReactions: 'Réactions',
+    grpSegTable: 'Tronçons : section, couple, contrainte et rotation',
+    grpNodes: 'Angles de rotation des nœuds',
+    grpCursor: 'À la position x',
+    grpExtremes: 'Valeurs maximales',
+    grpFormula: 'Formules',
+    colSeg: 'Tronçon',
+    lblSum: 'Vérification Σ<i>M</i> = 0 :',
+    lblSolid: 'pleine',
+    lblHollow: 'creuse',
+    nmReaction: 'réaction de l’encastrement (positive quand son vecteur pointe vers les x positifs)',
+    nmX: 'position de la section depuis l’extrémité gauche',
+    nmSeg: 'tronçon de l’arbre qui contient la section',
+    nmMt: 'couple de torsion à la position x',
+    nmPhi: 'angle de rotation de la section',
+    nmTauR: 'contrainte de cisaillement à la surface, r = D/2',
+    nmTauRi: 'contrainte de cisaillement à la paroi intérieure, r = d/2',
+    nmGamma: 'plus grande distorsion, γ = τ/G',
+    nmIp: 'moment quadratique polaire',
+    nmThin: 'approximation du tube mince, 2π r_m³ t, avec son erreur',
+    nmTheta: 'angle de torsion unitaire, θ = M_t/(G I_p)',
+    nmTauMax: 'plus grande contrainte de cisaillement de l’arbre',
+    nmPhiMax: 'plus grand angle de rotation, en valeur absolue',
+    fmlStress: 'Contrainte :',
+    fmlTwist: 'Rotation :',
+    fmlIp: 'Moment quadratique polaire :',
+    fmlCompat: 'Compatibilité :',
+    fmlNumeric: 'En chiffres :',
+    footer: 'Hypothèses : arbre de section circulaire, pleine ou creuse, prismatique par tronçons. Les sections restent planes et tournent comme des disques rigides, et la loi de Hooke τ = Gγ s’applique. Les concentrations de contraintes aux changements de section ne sont pas prises en compte. Convention : le couple intérieur est positif quand son vecteur sort de la section, et un couple appliqué quand son vecteur pointe vers les x positifs. La torsion est dessinée amplifiée. Unités : m, cm, kNm, MPa, GPa, rad.'
+  },
+  de: {
+    title: 'Torsion: Momente, Verdrehung und Spannungen in einer Welle mit Kreisquerschnitt',
+    theme_navy: 'Weiß und Marineblau (Standard)',
+    theme_brick: 'Ziegelrot',
+    theme_dark: 'Dunkel',
+    theme_blueprint: 'Blaupause',
+    course: 'Aristotelis E. Charalampakis · Fachbereich Bauingenieurwesen, Universität Westattika',
+    grpSupports: 'Lagerung',
+    grpSegments: 'Abschnitte der Welle',
+    grpTorques: 'Torsionsmomente',
+    grpMaterial: 'Werkstoff',
+    grpShow: 'Anzeige',
+    sup_left: 'Links eingespannt',
+    sup_both: 'Beidseitig eingespannt',
+    sup_right: 'Rechts eingespannt',
+    nSegLabel: 'Anzahl der Abschnitte',
+    segPick: 'Abschnitt',
+    lLabel: 'Länge <i>ℓ</i>',
+    dOutLabel: 'Durchmesser <i>D</i>',
+    dInLabel: 'Innendurchmesser <i>d</i>',
+    btnSame: 'Gleicher Querschnitt in allen Abschnitten',
+    segHint: 'Mit <i>d</i> = 0 ist der Querschnitt voll. Ein Klick auf die Welle wählt den Abschnitt und verschiebt die Stelle <i>x</i> des Querschnitts.',
+    nodePick: 'Knoten',
+    torqueLabel: 'Moment',
+    torqueHint: 'Positiv, wenn der Momentenvektor (Rechte-Hand-Regel) in positive <i>x</i>-Richtung zeigt, also nach rechts. An einer Einspannung ist das Moment eine Reaktion und folgt aus der Lösung.',
+    lblFixedNode: 'Beide Knoten sind eingespannt: Es bleibt kein Knoten für ein äußeres Moment.',
+    gLabel: 'Schubmodul <i>G</i>',
+    tg_twist: 'Verdrehung',
+    tg_hatch: 'Schraffur',
+    tg_tau: '<span>Verlauf von τ<sub>max</sub></span>',
+    capShaft: 'Welle, Torsionsmomente und Verläufe',
+    capSection: 'Querschnitt an der Stelle <i>x</i>',
+    capSectionHint: 'Blick aus positiver x-Richtung',
+    lblTwist: 'Verdrehung vergrößert',
+    magLabel: 'Überhöhung der Verdrehung',
+    btnFit: 'Automatischer Maßstab',
+    magHint: 'Die Überhöhung bleibt fest, wenn sich die Momente ändern, sodass die Mantellinien mit wachsender Verdrehung steiler werden, bis die größte gezeichnete Drehung 180° erreicht; danach bleibt die Zeichnung gleich. Die Verläufe und die Spannungspfeile folgen derselben Regel. ×1 ist die wirkliche Verdrehung. Die Rückseite der Schraubenlinien ist blass gezeichnet.',
+    msgDeterminate: 'Statisch bestimmte Welle: Die Reaktion folgt aus dem Gleichgewicht, Σ<i>M</i><sub>t</sub> = 0.',
+    msgIndeterminate: 'Beidseitig eingespannte Welle, einfach statisch unbestimmt: Neben dem Gleichgewicht braucht man die Verträglichkeitsbedingung, Σφ = 0 von Einspannung zu Einspannung.',
+    msgNoLoad: 'Keine Belastung: Geben Sie Torsionsmomente an den Knoten ein.',
+    msgTauMax: 'Größte Schubspannung:',
+    lblInSeg: 'im Abschnitt',
+    msgClamped: 'Der Wert wurde auf den zulässigen Bereich begrenzt.',
+    grpReactions: 'Reaktionen',
+    grpSegTable: 'Abschnitte: Querschnitt, Torsionsmoment, Spannung und Verdrehung',
+    grpNodes: 'Verdrehwinkel der Knoten',
+    grpCursor: 'An der Stelle x',
+    grpExtremes: 'Größtwerte',
+    grpFormula: 'Formeln',
+    colSeg: 'Abschnitt',
+    lblSum: 'Kontrolle Σ<i>M</i> = 0:',
+    lblSolid: 'voll',
+    lblHollow: 'hohl',
+    nmReaction: 'Reaktion der Einspannung (positiv, wenn ihr Vektor in positive x-Richtung zeigt)',
+    nmX: 'Stelle des Querschnitts, vom linken Ende gemessen',
+    nmSeg: 'Abschnitt der Welle, in dem der Querschnitt liegt',
+    nmMt: 'Torsionsmoment an der Stelle x',
+    nmPhi: 'Verdrehwinkel des Querschnitts',
+    nmTauR: 'Schubspannung am Rand, r = D/2',
+    nmTauRi: 'Schubspannung an der Innenwand, r = d/2',
+    nmGamma: 'größte Gleitung, γ = τ/G',
+    nmIp: 'polares Flächenträgheitsmoment',
+    nmThin: 'Näherung des dünnwandigen Rohrs, 2π r_m³ t, mit ihrem Fehler',
+    nmTheta: 'Verdrillung, θ = M_t/(G I_p)',
+    nmTauMax: 'größte Schubspannung der Welle',
+    nmPhiMax: 'größter Verdrehwinkel, dem Betrag nach',
+    fmlStress: 'Spannung:',
+    fmlTwist: 'Verdrehung:',
+    fmlIp: 'Polares Flächenträgheitsmoment:',
+    fmlCompat: 'Verträglichkeit:',
+    fmlNumeric: 'Mit Zahlen:',
+    footer: 'Annahmen: Welle mit Kreisquerschnitt, voll oder hohl, abschnittsweise prismatisch. Die Querschnitte bleiben eben und drehen sich wie starre Scheiben, und das Hookesche Gesetz τ = Gγ gilt. Spannungskonzentrationen an Querschnittsänderungen werden nicht berücksichtigt. Vorzeichen: Das Schnittmoment ist positiv, wenn sein Vektor vom Querschnitt weg zeigt, ein äußeres Moment, wenn sein Vektor in positive x-Richtung zeigt. Die Verdrehung ist vergrößert gezeichnet. Einheiten: m, cm, kNm, MPa, GPa, rad.'
+  },
+  es: {
+    title: 'Torsión: momentos, giros y tensiones en un eje de sección circular',
+    theme_navy: 'Blanco y azul marino (predeterminado)',
+    theme_brick: 'Ladrillo',
+    theme_dark: 'Oscuro',
+    theme_blueprint: 'Plano (blueprint)',
+    course: 'Aristotelis E. Charalampakis · Departamento de Ingeniería Civil, Universidad de Ática Occidental',
+    grpSupports: 'Apoyos',
+    grpSegments: 'Tramos del eje',
+    grpTorques: 'Momentos torsores',
+    grpMaterial: 'Material',
+    grpShow: 'Visualización',
+    sup_left: 'Empotrado a la izquierda',
+    sup_both: 'Biempotrado',
+    sup_right: 'Empotrado a la derecha',
+    nSegLabel: 'Número de tramos',
+    segPick: 'Tramo',
+    lLabel: 'Longitud <i>ℓ</i>',
+    dOutLabel: 'Diámetro <i>D</i>',
+    dInLabel: 'Diámetro interior <i>d</i>',
+    btnSame: 'Misma sección en todos los tramos',
+    segHint: 'Con <i>d</i> = 0 la sección es maciza. Un clic sobre el eje elige el tramo y mueve la posición <i>x</i> de la sección.',
+    nodePick: 'Nudo',
+    torqueLabel: 'Momento',
+    torqueHint: 'Positivo cuando el vector del momento (regla de la mano derecha) apunta hacia las <i>x</i> positivas, es decir, hacia la derecha. En un empotramiento el momento es una reacción y lo da la solución.',
+    lblFixedNode: 'Los dos nudos están empotrados: no queda ningún nudo para un momento aplicado.',
+    gLabel: 'Módulo de cortante <i>G</i>',
+    tg_twist: 'Giro',
+    tg_hatch: 'Rayado',
+    tg_tau: '<span>Diagrama de τ<sub>max</sub></span>',
+    capShaft: 'Eje, momentos torsores y diagramas',
+    capSection: 'Sección en la posición <i>x</i>',
+    capSectionHint: 'vista desde las x positivas',
+    lblTwist: 'giro ampliado',
+    magLabel: 'Ampliación del giro',
+    btnFit: 'Escala automática',
+    magHint: 'La ampliación queda fija cuando cambian los momentos, de modo que las generatrices se inclinan más cuando crece el giro, hasta que el mayor giro dibujado llega a 180°; a partir de ahí el dibujo no cambia. Los diagramas y las flechas de las tensiones siguen la misma regla. ×1 es el giro real. La parte trasera de las hélices se dibuja tenue.',
+    msgDeterminate: 'Eje isostático: la reacción se obtiene del equilibrio, Σ<i>M</i><sub>t</sub> = 0.',
+    msgIndeterminate: 'Eje biempotrado, hiperestático de grado 1: además del equilibrio hace falta la condición de compatibilidad, Σφ = 0 de un empotramiento al otro.',
+    msgNoLoad: 'Sin carga: introduzca momentos torsores en los nudos.',
+    msgTauMax: 'Mayor tensión tangencial:',
+    lblInSeg: 'en el tramo',
+    msgClamped: 'El valor se limitó al rango permitido.',
+    grpReactions: 'Reacciones',
+    grpSegTable: 'Tramos: sección, momento torsor, tensión y giro',
+    grpNodes: 'Ángulos de giro de los nudos',
+    grpCursor: 'En la posición x',
+    grpExtremes: 'Valores máximos',
+    grpFormula: 'Fórmulas',
+    colSeg: 'Tramo',
+    lblSum: 'Comprobación Σ<i>M</i> = 0:',
+    lblSolid: 'maciza',
+    lblHollow: 'hueca',
+    nmReaction: 'reacción del empotramiento (positiva cuando su vector apunta hacia las x positivas)',
+    nmX: 'posición de la sección desde el extremo izquierdo',
+    nmSeg: 'tramo del eje que contiene la sección',
+    nmMt: 'momento torsor en la posición x',
+    nmPhi: 'ángulo de giro de la sección',
+    nmTauR: 'tensión tangencial en la superficie, r = D/2',
+    nmTauRi: 'tensión tangencial en la pared interior, r = d/2',
+    nmGamma: 'mayor distorsión angular, γ = τ/G',
+    nmIp: 'momento polar de inercia',
+    nmThin: 'aproximación de tubo de pared delgada, 2π r_m³ t, con su error',
+    nmTheta: 'ángulo de torsión por unidad de longitud, θ = M_t/(G I_p)',
+    nmTauMax: 'mayor tensión tangencial del eje',
+    nmPhiMax: 'mayor ángulo de giro, en valor absoluto',
+    fmlStress: 'Tensión:',
+    fmlTwist: 'Giro:',
+    fmlIp: 'Momento polar de inercia:',
+    fmlCompat: 'Compatibilidad:',
+    fmlNumeric: 'Con números:',
+    footer: 'Hipótesis: eje de sección circular, maciza o hueca, prismático por tramos. Las secciones permanecen planas y giran como discos rígidos, y se cumple la ley de Hooke τ = Gγ. No se consideran las concentraciones de tensiones en los cambios de sección. Convenio: el momento torsor interno es positivo cuando su vector sale de la sección, y un momento aplicado cuando su vector apunta hacia las x positivas. El giro se dibuja ampliado. Unidades: m, cm, kNm, MPa, GPa, rad.'
+  }
+};
+
+
+// Languages of the interface, in the order of their buttons
+const LANGS = ['en', 'el', 'fr', 'de', 'es'];
+function niceCeil(v) {
+
+  const step = v < 5 ? 0.25 : v < 20 ? 0.5 : v < 100 ? 1 : 5;
+  return Math.ceil(v / step - 1e-9) * step;
+}
+
+function niceStep(raw) {
+
+  if (!(raw > 0)) return 1;
+
+  const p = Math.pow(10, Math.floor(Math.log10(raw)));
+  const m = raw / p;
+  return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * p;
+}
+
+// =====================================================================
+// (1) Torsion of a shaft of circular segments (pure functions, no DOM)
+// =====================================================================
+
+// Supports: which ends are fixed (left = node 0, right = node n)
+const SUPPORTS = {
+  left: { fixed: [true, false] },
+  both: { fixed: [true, true] },
+  right: { fixed: [false, true] }
+};
+
+const MAX_SEGMENTS = 4;
+
+// Section of a segment from its outer and inner diameter D, d (cm): Ip in cm⁴, and the
+// approximation of a thin-walled tube, 2π rm³ t
+function segmentSection(D, d) {
+
+  const R = D / 2, r = d / 2;
+  const Ip = Math.PI * (Math.pow(R, 4) - Math.pow(r, 4)) / 2;
+  const rm = (R + r) / 2, tw = R - r;
+  return { D, d, R, r, Ip, A: Math.PI * (R * R - r * r), rm, tw, IpThin: r > 0 ? 2 * Math.PI * Math.pow(rm, 3) * tw : NaN };
+}
+
+// Solves the shaft. st = { support, n, seg: [{ L (m), D, d (cm) }], T: [torques at the nodes 0..n,
+// kNm, positive along +x], G (GPa) }. The torque in segment j (nodes j−1 to j) is the sum of the
+// torques on its right, the right reaction included. Fixed at both ends: the right reaction comes
+// from the compatibility condition, the sum of Mt·ℓ/(G·Ip) from end to end equal to zero.
+// Units: G·Ip in kNm² (G in GPa = 10⁶ kN/m², Ip in cm⁴ = 10⁻⁸ m⁴), so φ in rad;
+// τ = 1000·Mt·r/Ip in MPa (Mt in kNm, r in cm, Ip in cm⁴).
+function solveShaft(st) {
+
+  const n = st.n;
+  const fixed = SUPPORTS[st.support].fixed;
+  const segs = [];
+  const x = [0];
+
+  for (let j = 0; j < n; j++) {
+    const sec = segmentSection(st.seg[j].D, st.seg[j].d);
+    sec.L = st.seg[j].L;
+    sec.GIp = st.G * sec.Ip * 0.01;
+    sec.f = sec.L / sec.GIp;
+    segs.push(sec);
+    x.push(x[j] + sec.L);
+  }
+
+  // A torque at a fixed end goes straight into the support: it is left out
+  const T = [];
+
+  for (let k = 0; k <= n; k++) T.push((k === 0 && fixed[0]) || (k === n && fixed[1]) ? 0 : st.T[k]);
+
+  const sumT = T.reduce((a, b) => a + b, 0);
+  const rightOf = j => T.slice(j).reduce((a, b) => a + b, 0);
+  let R0, Rn, F = 0, Q = 0;
+
+  if (fixed[0] && fixed[1]) {
+    for (let j = 1; j <= n; j++) {
+      F += segs[j - 1].f;
+      Q += segs[j - 1].f * rightOf(j);
+    }
+
+    Rn = -Q / F;
+    R0 = -sumT - Rn;
+  } else if (fixed[0]) {
+    Rn = 0;
+    R0 = -sumT;
+  } else {
+    R0 = 0;
+    Rn = -sumT;
+  }
+
+  const Mt = [];
+
+  for (let j = 1; j <= n; j++) Mt.push(rightOf(j) + Rn);
+
+  // Angles of twist at the nodes, from the fixed end
+  const phi = new Array(n + 1).fill(0);
+
+  if (fixed[0]) {
+    for (let j = 1; j <= n; j++) phi[j] = phi[j - 1] + Mt[j - 1] * segs[j - 1].f;
+  } else {
+    for (let j = n; j >= 1; j--) phi[j - 1] = phi[j] - Mt[j - 1] * segs[j - 1].f;
+  }
+
+  let tauMax = { v: 0, j: 0 }, phiMax = { v: 0, k: 0 };
+
+  segs.forEach((s, j) => {
+
+    s.Mt = Mt[j];
+    s.theta = Mt[j] / s.GIp;
+    s.dphi = Mt[j] * s.f;
+    s.tau = 1000 * Mt[j] * s.R / s.Ip;
+    s.tauIn = 1000 * Mt[j] * s.r / s.Ip;
+
+    if (Math.abs(s.tau) > Math.abs(tauMax.v) * (1 + 1e-12)) tauMax = { v: s.tau, j };
+  });
+
+  phi.forEach((p, k) => {
+
+    if (Math.abs(p) > Math.abs(phiMax.v) * (1 + 1e-12)) phiMax = { v: p, k };
+  });
+
+  return {
+    n, fixed, segs, x, Ltot: x[n], T, R0, Rn, Mt, phi, sumT, F, Q,
+    check: R0 + sumT + Rn,
+    degree: fixed[0] && fixed[1] ? 1 : 0,
+    tauMax, phiMax,
+    loaded: T.some(v => Math.abs(v) > 1e-12)
+  };
+}
+
+// Segment that holds the position x (m); a node belongs to the segment on its left
+function segmentAt(sol, xm) {
+
+  for (let j = 0; j < sol.n; j++) {
+    if (xm <= sol.x[j + 1] + 1e-9) return j;
+  }
+
+  return sol.n - 1;
+}
+
+// Angle of twist at x: linear in every segment
+function phiAt(sol, xm) {
+
+  const j = segmentAt(sol, xm);
+  return sol.phi[j] + sol.segs[j].theta * (xm - sol.x[j]);
+}
+
+// Magnification of the drawn twist that shows the largest angle as about 34°, rounded; it is set
+// once and then stays fixed while the torques change (×1 is the real twist)
+const MAG_RANGE = { min: 1, max: 100000 };
+
+function autoTwistMag(sol) {
+
+  const p = Math.abs(sol.phiMax.v);
+
+  if (!(p > 0)) return 100;
+
+  return Math.min(MAG_RANGE.max, Math.max(MAG_RANGE.min, Number((0.6 / p).toPrecision(2))));
+}
+
+function fmtMag(k) {
+
+  return k >= 100 ? k.toFixed(0) : String(Number(k.toPrecision(3)));
+}
+
+// Decimals for angles of twist, from the largest one: 0.00125 rad gives 5
+function phiDecimals(ref) {
+
+  return ref > 0 ? Math.min(8, Math.max(3, 2 - Math.floor(Math.log10(ref)))) : 4;
+}
+
+// =====================================================================
+// (3) Small helpers for numbers and SVG
+// =====================================================================
+
+const MINUS = '−';
+
+function fmt(v, d) {
+
+  if (v === null || v === undefined || !isFinite(v)) return '−';
+
+  let s = v.toFixed(d);
+
+  if (parseFloat(s) === 0) s = (0).toFixed(d);
+
+  return s.replace('-', MINUS);
+}
+
+function fmtSigned(v, d) {
+
+  const s = fmt(v, d);
+  return v > 0 && parseFloat(v.toFixed(d)) !== 0 ? '+' + s : s;
+}
+
+// Adaptive number of decimals for section properties
+function fmtProp(v) {
+
+  const a = Math.abs(v);
+  return fmt(v, a >= 1e5 ? 0 : a >= 1e4 ? 1 : a >= 100 ? 2 : 3);
+}
+
+// Value for a text box: plain ASCII, at most 3 decimals, no trailing zeros
+function fmtBox(v) {
+
+  return String(parseFloat(v.toFixed(3)));
+}
+
+// Accepts "2.5", "2,5", "−2,5"
+function parseNumber(text) {
+
+  const s = String(text).trim().replace(/−/g, '-').replace(',', '.');
+
+  if (!/^[+-]?(\d+\.?\d*|\.\d+)$/.test(s)) return NaN;
+
+  return parseFloat(s);
+}
+
+function t(key) {
+
+  return I18N[state.lang][key] || I18N.en[key] || I18N.el[key] || key;
+}
+
+function hs(base, sub) {
+
+  return `${base}<sub>${sub}</sub>`;
+}
+
+function ss(base, sub) {
+
+  return `${base}<tspan baseline-shift="sub" font-size="72%">${sub}</tspan>`;
+}
+
+function n1(v) {
+
+  return v.toFixed(1);
+}
+
+function svgText(out, x, y, content, opt = {}) {
+
+  const size = opt.size || 15;
+  const anchor = opt.anchor || 'start';
+  const cls = 'lbl' + (opt.cls ? ' ' + opt.cls : '');
+  out.push(`<text x="${n1(x)}" y="${n1(y)}" font-size="${size}" text-anchor="${anchor}" class="${cls}">${content}</text>`);
+}
+
+function svgLine(out, x1, y1, x2, y2, stroke, width = 1, extra = '') {
+
+  out.push(`<line x1="${n1(x1)}" y1="${n1(y1)}" x2="${n1(x2)}" y2="${n1(y2)}" stroke="${stroke}" stroke-width="${width}"${extra}/>`);
+}
+
+function svgPolygon(out, pts, fill, stroke, width = 1, extra = '') {
+
+  out.push(`<polygon points="${pts.map(p => n1(p[0]) + ',' + n1(p[1])).join(' ')}" fill="${fill}" stroke="${stroke}" stroke-width="${width}"${extra}/>`);
+}
+
+function arrowMarker(id, color, size) {
+
+  return `<marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="${size}" markerHeight="${size}" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="${color}"/></marker>`;
+}
+
+// Diverging colours: compression blue, tension orange, neutral grey midpoint
+const COLOR = {
+  ink: '#1d2733',
+  muted: '#5f6b78',
+  navy: '#084168',
+  sky: '#009bd9',
+  comp: [42, 120, 214],
+  tens: [235, 104, 52],
+  neutral: [240, 239, 236],
+  compDark: '#1c5cab',
+  tensDark: '#b4501f',
+  kernel: '#8a6500',
+  kernelFill: 'rgba(242, 193, 78, 0.38)',
+  na: '#7b2d8e',
+  dim: '#4f5d6b',
+  axis: '#9aa8b5',
+  zero: '#6b6f75',
+  dd: '#33383e',
+  paper: '#ffffff',         // fill of small circles and marks
+  sectionFill: '#e9eef3',   // the section without the stress colours
+  solidBase: '#dbe4ec',     // base of the stress solid
+  inactive: '#e3e7eb',      // inactive zone on the section
+  hatch: '#8b939c',         // hatching of the inactive zone
+  inactiveSolid: '#7d8792', // inactive zone on the base of the solid
+  icon: '#7fa6c4',          // fill of the section icons
+  compArrow: '#3d4752'      // components of a moment vector
+};
+
+// Colour themes, chosen with the round buttons at the top right. 'navy' is the default: white
+// panels and the colours of UniWA. The others follow the apps of the Structural Playground
+// (brick, dark, blueprint). A theme gives the CSS variables of the page (css) and the colours
+// of the drawings (svg, over the default ones). Compression stays blue and tension orange.
+const COLOR_DEFAULT = Object.assign({}, COLOR);
+
+const THEMES = {
+  navy: { css: {}, svg: {} },
+  brick: {
+    css: {
+      '--page': '#fbf8f3', '--panel': '#ffffff', '--header': '#ffffff', '--ink': '#2b2421', '--muted': '#7a6c64',
+      '--navy': '#8a3420', '--sky': '#d08b5b', '--line': '#e4d6ca', '--btn-border': '#cdb9aa', '--input-border': '#cdb9aa',
+      '--hover': '#f3ede6', '--info-bg': '#f3ede6', '--comp-bg': '#edf1f7', '--mixed-bg': '#fbeee6', '--edge-bg': '#f8f1e0'
+    },
+    svg: {
+      ink: '#2b2421', muted: '#7a6c64', navy: '#8a3420', sky: '#d08b5b', neutral: [244, 238, 231], dim: '#5b4d45',
+      axis: '#b8a497', sectionFill: '#efe6dd', solidBase: '#e8ddd2', icon: '#d6a58c', compArrow: '#4a3d36'
+    }
+  },
+  dark: {
+    css: {
+      'color-scheme': 'dark', '--page': '#16181c', '--panel': '#1f2227', '--header': '#1f2227', '--ink': '#e6e9ee',
+      '--muted': '#9aa3ad', '--navy': '#9cc4ee', '--sky': '#5b9bd5', '--line': '#343941', '--comp': '#4a90e2',
+      '--tens': '#f08050', '--kernel': '#e0b040', '--na': '#d9a0e8', '--ok': '#6cc070', '--amber': '#e0a445',
+      '--on-accent': '#10151b', '--btn': '#262a30', '--btn-border': '#4a515b', '--input-bg': '#16181c',
+      '--input-border': '#4a515b', '--hover': '#2c333c', '--bad-bg': '#3a3020', '--info-bg': '#22303d',
+      '--comp-bg': '#1f2d3d', '--mixed-bg': '#3a2a22', '--edge-bg': '#352e1c', '--warn-bg': '#3a3020',
+      '--warn-ink': '#f0c680', '--readout-bg': 'rgba(31, 34, 39, 0.92)', '--comp-ink': '#8cbcf5', '--tens-ink': '#ffa77a',
+      '--zero-ink': '#a7adb4', '--dd-ink': '#e0e3e8', '--load-ink': '#e0b040', '--halo': '#1f2227', '--logo-bg': '#ffffff'
+    },
+    svg: {
+      ink: '#e6e9ee', muted: '#9aa3ad', navy: '#9cc4ee', sky: '#5b9bd5', comp: [74, 144, 226], tens: [240, 128, 80],
+      neutral: [58, 64, 72], compDark: '#8cbcf5', tensDark: '#ffa77a', kernel: '#e0b040', kernelFill: 'rgba(224, 176, 64, 0.28)',
+      na: '#d9a0e8', dim: '#b3bcc6', axis: '#5b636e', zero: '#a7adb4', dd: '#e0e3e8', paper: '#1f2227',
+      sectionFill: '#2c3138', solidBase: '#3a4048', inactive: '#353a41', hatch: '#8b939c', inactiveSolid: '#9aa3ad',
+      icon: '#5f86a8', compArrow: '#c4ccd6'
+    }
+  },
+  blueprint: {
+    css: {
+      'color-scheme': 'dark', '--page': '#0c2238', '--panel': '#0f2a44', '--header': '#0f2a44', '--ink': '#eaf4ff',
+      '--muted': '#9bb8d3', '--navy': '#bfe0ff', '--sky': '#6fb4f0', '--line': '#1f4567', '--comp': '#6eb4ff',
+      '--tens': '#ff9a5a', '--kernel': '#ffd27a', '--na': '#f0a8ff', '--ok': '#7fd68a', '--amber': '#ffc66b',
+      '--on-accent': '#0c2238', '--btn': '#12314f', '--btn-border': '#3a638a', '--input-bg': '#0c2238',
+      '--input-border': '#3a638a', '--hover': '#1a3d60', '--bad-bg': '#3b3a2a', '--info-bg': '#163656',
+      '--comp-bg': '#16385a', '--mixed-bg': '#3a2f36', '--edge-bg': '#33392a', '--warn-bg': '#3b3a2a',
+      '--warn-ink': '#ffd899', '--readout-bg': 'rgba(15, 42, 68, 0.92)', '--comp-ink': '#a8d4ff', '--tens-ink': '#ffb38a',
+      '--zero-ink': '#9bb8d3', '--dd-ink': '#eaf4ff', '--load-ink': '#ffd27a', '--halo': '#0f2a44', '--logo-bg': '#ffffff'
+    },
+    svg: {
+      ink: '#eaf4ff', muted: '#9bb8d3', navy: '#bfe0ff', sky: '#6fb4f0', comp: [110, 180, 255], tens: [255, 150, 90],
+      neutral: [29, 68, 104], compDark: '#a8d4ff', tensDark: '#ffb38a', kernel: '#ffd27a', kernelFill: 'rgba(255, 210, 122, 0.25)',
+      na: '#f0a8ff', dim: '#b9d3ea', axis: '#3f6a92', zero: '#9bb8d3', dd: '#eaf4ff', paper: '#0f2a44',
+      sectionFill: '#1d4468', solidBase: '#1d4468', inactive: '#22466a', hatch: '#7f9fbf', inactiveSolid: '#9bb8d3',
+      icon: '#6fa3d6', compArrow: '#cfe3f7'
+    }
+  }
+};
+
+function isTheme(name) {
+
+  return Object.keys(THEMES).includes(name);
+}
+
+// The colours of a theme into COLOR (the user interface themes the page itself)
+function setThemeColors(name) {
+
+  Object.assign(COLOR, COLOR_DEFAULT, THEMES[isTheme(name) ? name : 'navy'].svg);
+}
+
+// A stress below this (MPa) rounds to 0.00: it prints in neutral grey, so that a value
+// that is zero up to round-off (e.g. N on the boundary of the core) does not flicker
+const ZERO_STRESS = 0.005;
+
+function signCls(v) {
+
+  return Math.abs(v) < ZERO_STRESS ? 'zero' : v > 0 ? 'tens' : 'comp';
+}
+
+function signColor(v) {
+
+  return Math.abs(v) < ZERO_STRESS ? COLOR.zero : v > 0 ? COLOR.tensDark : COLOR.compDark;
+}
+
+function rgb(c) {
+
+  return `rgb(${Math.round(c[0])},${Math.round(c[1])},${Math.round(c[2])})`;
+}
+
+function stressColor(s, S) {
+
+  if (!(S > 0)) return rgb(COLOR.neutral);
+
+  const k = Math.min(1, Math.abs(s) / S);
+  const pole = s < 0 ? COLOR.comp : COLOR.tens;
+  return rgb(COLOR.neutral.map((c, i) => c + (pole[i] - c) * k));
+}
+
+// Colours of the shear stresses: one hue, from the neutral colour (τ = 0) to teal (τ = τref)
+COLOR.shear = COLOR_DEFAULT.shear = [18, 150, 128];
+COLOR.shearDark = COLOR_DEFAULT.shearDark = '#0e6e5d';
+THEMES.dark.svg.shear = [64, 196, 168];
+THEMES.dark.svg.shearDark = '#7fe0c8';
+THEMES.dark.css['--shear-ink'] = '#7fe0c8';
+THEMES.blueprint.svg.shear = [88, 214, 184];
+THEMES.blueprint.svg.shearDark = '#9df0d8';
+THEMES.blueprint.css['--shear-ink'] = '#9df0d8';
+
+function shearColor(v, S) {
+
+  if (!(S > 0)) return rgb(COLOR.neutral);
+
+  const k = Math.min(1, Math.abs(v) / S);
+  return rgb(COLOR.neutral.map((c, i) => c + (COLOR.shear[i] - c) * k));
+}
+
+// Names of the nodes: Greek capitals in Greek (Α, Β, Γ, Δ), Latin otherwise
+function nodeNames() {
+
+  return state.lang === 'el' ? ['Α', 'Β', 'Γ', 'Δ', 'Ε'] : ['A', 'B', 'C', 'D', 'E'];
+}
+
+// =====================================================================
+// (4) State
+// =====================================================================
+
+const state = {
+  support: 'both',
+  n: 3,
+  seg: [
+    { L: 1, D: 10, d: 0 },
+    { L: 2, D: 12, d: 0 },
+    { L: 3, D: 8, d: 5 },
+    { L: 1.5, D: 10, d: 0 }
+  ],
+  T: [0, -3, 2, 0, 0],   // kNm at the nodes, positive along +x
+  G: 80,                 // GPa
+  segSel: 0,
+  node: 1,
+  xc: 0.5,               // m, position of the section on the right
+  clampedNote: false,
+
+  twistMag: 0,          // magnification of the drawn twist; 0 until it is first fitted
+  scales: {},           // scales of the diagrams, see drawScale
+  show: { twist: true, hatch: true, tau: true },
+  lang: 'en',
+  theme: 'navy'
+};
+
+const L_RANGE = { min: 0.1, max: 10, step: 0.05 };
+const D_RANGE = { min: 1, max: 60, step: 0.1 };
+const T_RANGE = { min: -50, max: 50, step: 0.1 };
+const G_RANGE = { min: 1, max: 200, step: 1 };
+const MIN_WALL = 0.2;    // cm: the inner diameter stays below D − 0.2
+
+// Scale of a drawing: the value that fills it. It is set at twice the first value, so that the
+// drawing can grow with the loads and the eye sees the change; it rises only when a value would
+// overflow, so that from there on the drawing keeps its full size and only the numbers change.
+// The button "Automatic scale" and the examples set it again.
+function drawScale(key, current) {
+
+  const s = state.scales;
+
+  if (!(current > 0)) return s[key] > 0 ? s[key] : 1;
+
+  if (!(s[key] > 0)) s[key] = 2 * current;
+  else if (current > s[key]) s[key] = current;
+
+  return s[key];
+}
+
+function currentSolution() {
+
+  return solveShaft(state);
+}
+// =====================================================================
+// (5) Drawing: the shaft with its torques, and the diagrams below it
+// =====================================================================
+
+const SH = { W: 1000, x0: 130, x1: 870, yA: 120, hMax: 46, zone: 150, top: 240 };
+
+function svgIt(s) {
+
+  return `<tspan font-style="italic">${s}</tspan>`;
+}
+
+// Torque vector in the usual notation: a line with two arrowheads at its end
+function vecArrow(out, xa, xb, y, color, w = 2.4) {
+
+  const dir = xb >= xa ? 1 : -1;
+  svgLine(out, xa, y, xb - dir * 4, y, color, w);
+
+  for (const back of [0, 12]) {
+    const tip = xb - dir * back;
+    svgPolygon(out, [[tip, y], [tip - dir * 13, y - 6], [tip - dir * 13, y + 6]], color, 'none', 0);
+  }
+}
+
+// Fixed end: a wall with hatching on its outer side (side = −1 at the left, +1 at the right)
+function drawWall(out, x, side) {
+
+  const y0 = SH.yA - SH.hMax - 22, y1 = SH.yA + SH.hMax + 22;
+  svgLine(out, x, y0, x, y1, COLOR.ink, 2.6);
+
+  for (let y = y0 + 8; y <= y1; y += 11) svgLine(out, x, y, x + side * 12, y - 10, COLOR.dim, 1);
+}
+
+// Reaction of a fixed end: a torque vector outside the wall, pointing along +x when R > 0
+function drawReaction(out, xw, side, R, name, lenOf) {
+
+  if (Math.abs(R) < 1e-9) return;
+
+  const len = lenOf(R);
+  const near = xw + side * 16, far = near + side * len;
+
+  if ((R > 0) === (side < 0)) {
+    vecArrow(out, far, near, SH.yA, COLOR.kernel);
+  } else {
+    vecArrow(out, near, far, SH.yA, COLOR.kernel);
+  }
+
+  svgText(out, (near + far) / 2, SH.yA - SH.hMax - 32, `${ss(svgIt('M'), name)} = ${fmt(Math.abs(R), 2)} kNm`, { size: 14, cls: 'kern', anchor: 'middle' });
+}
+
+// Values on a diagram: on every step, or at the nodes of a linear diagram
+function diagramValues(out, X, pieces, yb, amp, ref, linear, dec) {
+
+  const Y = v => yb - amp * v / ref;
+  const label = (x, v, anchor) => {
+
+    if (Math.abs(v) < ref * 1e-9) return;
+
+    out.push(`<text x="${n1(x)}" y="${n1(v >= 0 ? Y(v) - 7 : Y(v) + 17)}" font-size="13" text-anchor="${anchor}" class="lbl bold">${fmt(v, dec)}</text>`);
+  };
+
+  if (linear) {
+    const last = pieces.length - 1;
+    label(X(pieces[0].xa), pieces[0].va, 'start');
+    pieces.forEach((p, i) => label(X(p.xb), p.vb, i === last ? 'end' : 'middle'));
+  } else {
+    for (const p of pieces) label((X(p.xa) + X(p.xb)) / 2, p.va, 'middle');
+  }
+}
+
+// Diagram in a band: pieces [{ xa, xb, va, vb }], linear between the ends of each piece
+function drawDiagram(out, X, pieces, yb, amp, ref, color, name, unit) {
+
+  const Y = v => ref > 0 ? yb - amp * v / ref : yb;
+
+  for (const p of pieces) {
+    const parts = p.va * p.vb < 0
+      ? (xz => [[p.xa, xz, p.va, 0], [xz, p.xb, 0, p.vb]])(p.xa + (p.xb - p.xa) * p.va / (p.va - p.vb))
+      : [[p.xa, p.xb, p.va, p.vb]];
+
+    for (const [xa, xb, va, vb] of parts) {
+      const vm = (va + vb) / 2;
+
+      if (!(ref > 0) || Math.abs(vm) < ref * 1e-9) continue;
+
+      svgPolygon(out, [[X(xa), yb], [X(xa), Y(va)], [X(xb), Y(vb)], [X(xb), yb]], rgb(vm > 0 ? COLOR.tens : COLOR.comp), 'none', 0, ' fill-opacity="0.14"');
+
+      if (state.show.hatch) {
+        for (let px = X(xa) + 6; px < X(xb) - 2; px += 12) {
+          const v = va + (vb - va) * (px - X(xa)) / (X(xb) - X(xa));
+          svgLine(out, px, yb, px, Y(v), color, 0.8, ' stroke-opacity="0.7"');
+        }
+      }
+
+      // The sign in a small circle, where there is room for it
+      const cy = (yb + Y(vm)) / 2;
+
+      if (X(xb) - X(xa) > 44 && Math.abs(Y(vm) - yb) > 26) {
+        const cx = (X(xa) + X(xb)) / 2;
+        out.push(`<circle cx="${n1(cx)}" cy="${n1(cy)}" r="9" fill="${COLOR.paper}" stroke="${color}" stroke-width="1.2"/>`);
+        out.push(`<text x="${n1(cx)}" y="${n1(cy + 5)}" font-size="15" text-anchor="middle" fill="${color}" font-weight="700">${vm > 0 ? '+' : MINUS}</text>`);
+      }
+    }
+  }
+
+  // Outline, with the jumps at the nodes
+  const pts = [[X(pieces[0].xa), yb]];
+
+  for (const p of pieces) pts.push([X(p.xa), Y(p.va)], [X(p.xb), Y(p.vb)]);
+
+  pts.push([X(pieces[pieces.length - 1].xb), yb]);
+  out.push(`<polyline points="${pts.map(q => n1(q[0]) + ',' + n1(q[1])).join(' ')}" fill="none" stroke="${color}" stroke-width="1.8" stroke-linejoin="round"/>`);
+  svgLine(out, X(pieces[0].xa), yb, X(pieces[pieces.length - 1].xb), yb, COLOR.ink, 1.4);
+  svgText(out, SH.x1 + 24, yb - 2, `[${name}]`, { size: 16, cls: 'bold' });
+  svgText(out, SH.x1 + 24, yb + 16, unit, { size: 12, cls: 'muted' });
+}
+
+function renderShaft(sol) {
+
+  const { W, x0, x1, yA, hMax, zone, top } = SH;
+  const out = [];
+  const names = nodeNames();
+  const X = xm => x0 + (x1 - x0) * xm / sol.Ltot;
+  const Dmax = Math.max(...sol.segs.map(s => s.D));
+  const hOf = D => Math.max(6, hMax * D / Dmax);
+  const bands = state.show.tau ? 3 : 2;
+  const H = top + zone * bands + 30;
+  out.push('<defs>' + arrowMarker('ahD', COLOR.dim, 9) + '</defs>');
+
+  // Guides at the nodes, through all the diagrams
+  for (let k = 0; k <= sol.n; k++) svgLine(out, X(sol.x[k]), top - 6, X(sol.x[k]), H - 30, COLOR.axis, 0.8, ' stroke-dasharray="3 4"');
+
+  // The segments, the selected one outlined last
+  const order = sol.segs.map((s, j) => j).filter(j => j !== state.segSel).concat([state.segSel]);
+
+  for (const j of order) {
+    const s = sol.segs[j];
+    const xa = X(sol.x[j]), xb = X(sol.x[j + 1]), h = hOf(s.D);
+    const sel = j === state.segSel;
+    out.push(`<rect x="${n1(xa)}" y="${n1(yA - h)}" width="${n1(xb - xa)}" height="${n1(2 * h)}" fill="${COLOR.sectionFill}" stroke="${sel ? COLOR.sky : COLOR.ink}" stroke-width="${sel ? 2.6 : 1.5}"/>`);
+
+    if (s.d > 0) {
+      const hi = h * s.d / s.D;
+
+      for (const sy of [-1, 1]) svgLine(out, xa, yA + sy * hi, xb, yA + sy * hi, COLOR.dim, 1.1, ' stroke-dasharray="6 4"');
+    }
+  }
+
+  svgLine(out, x0 - 24, yA, x1 + 24, yA, COLOR.axis, 1, ' stroke-dasharray="12 4 2 4"');
+
+  // Twist: twelve generators on the surface, straight before the twist and helices after it. Seen
+  // from the side, a generator at angle ψ from the front shows at height h·sin ψ, and a rotation φ
+  // about +x turns ψ into ψ − k·φ, with k the magnification. k stays fixed while the torques change,
+  // so the helices steepen as the torques grow; ×1 is the real twist. The back half is drawn faint.
+  if (state.show.twist && sol.loaded && state.twistMag > 0) {
+    const mag = state.twistMag;
+    const back = [], front = [];
+
+    for (let deg = 0; deg < 360; deg += 30) {
+      const p0 = deg * Math.PI / 180;
+      let pts = [], vis = null;
+      const flush = () => {
+
+        if (pts.length > 1) (vis ? front : back).push(pts.map(q => n1(q[0]) + ',' + n1(q[1])).join(' '));
+
+        pts = [];
+      };
+
+      for (let j = 0; j < sol.n; j++) {
+        const s = sol.segs[j], h = hOf(s.D);
+
+        if (Math.cos(p0) > 0.02) svgLine(out, X(sol.x[j]), yA - h * Math.sin(p0), X(sol.x[j + 1]), yA - h * Math.sin(p0), COLOR.axis, 0.9, ' stroke-dasharray="4 4"');
+
+        // Enough points for a smooth helix: one every 3° of drawn rotation
+        const N = Math.min(3000, Math.max(30, Math.ceil(Math.abs(mag * s.dphi) / (3 * Math.PI / 180))));
+
+        for (let i = 0; i <= N; i++) {
+          const xm = sol.x[j] + s.L * i / N;
+          const ps = p0 - mag * (sol.phi[j] + s.theta * (xm - sol.x[j]));
+          const P = [X(xm), yA - h * Math.sin(ps)];
+          const v = Math.cos(ps) > 0;
+
+          if (vis === null) vis = v;
+
+          if (v !== vis) {
+            pts.push(P);
+            flush();
+            vis = v;
+          }
+
+          pts.push(P);
+        }
+      }
+
+      flush();
+    }
+
+    for (const p of back) out.push(`<polyline points="${p}" fill="none" stroke="${COLOR.navy}" stroke-width="0.8" stroke-opacity="0.22"/>`);
+
+    for (const p of front) out.push(`<polyline points="${p}" fill="none" stroke="${COLOR.navy}" stroke-width="1.4" stroke-opacity="0.9"/>`);
+
+    let label = `${t('lblTwist')} ×${fmtMag(mag)}`;
+    if (!LITE) label += ` · |φ|${'<tspan baseline-shift="sub" font-size="72%">max</tspan>'} = ${fmt(Math.abs(sol.phiMax.v) * 180 / Math.PI, 4)}°`;
+    svgText(out, x1, 20, label, { size: 13, cls: 'muted', anchor: 'end' });
+  }
+
+  // Supports
+  if (sol.fixed[0]) drawWall(out, X(0), -1);
+
+  if (sol.fixed[1]) drawWall(out, X(sol.Ltot), 1);
+
+  // Applied torques, and the reactions (only in the full version)
+  const Tref = Math.max(1e-9, ...sol.T.map(Math.abs), Math.abs(sol.R0), Math.abs(sol.Rn));
+  const lenOf = v => 34 + 50 * Math.abs(v) / Tref;
+
+  for (let k = 0; k <= sol.n; k++) {
+    const v = sol.T[k];
+
+    if (Math.abs(v) < 1e-12) continue;
+
+    const xk = X(sol.x[k]), xe = xk + Math.sign(v) * lenOf(v);
+    vecArrow(out, xk, xe, yA, COLOR.na);
+    out.push(`<circle cx="${n1(xk)}" cy="${yA}" r="4" fill="${COLOR.paper}" stroke="${COLOR.na}" stroke-width="1.6"/>`);
+    svgText(out, (xk + xe) / 2, yA - hMax - 10, `${ss(svgIt('M'), names[k])} = ${fmt(Math.abs(v), 2)} kNm`, { size: 14, cls: 'na', anchor: 'middle' });
+  }
+
+  if (!LITE) {
+    if (sol.fixed[0]) drawReaction(out, X(0), -1, sol.R0, names[0], lenOf);
+
+    if (sol.fixed[1]) drawReaction(out, X(sol.Ltot), 1, sol.Rn, names[sol.n], lenOf);
+  }
+
+  // Names of the nodes and lengths of the segments
+  for (let k = 0; k <= sol.n; k++) svgText(out, X(sol.x[k]), yA + hMax + 30, svgIt(names[k]), { size: 16, cls: 'bold', anchor: 'middle' });
+
+  const yd = yA + hMax + 56;
+
+  for (let j = 0; j < sol.n; j++) {
+    const xa = X(sol.x[j]), xb = X(sol.x[j + 1]), xm = (xa + xb) / 2;
+    svgLine(out, xm, yd, xa + 1, yd, COLOR.dim, 1, ' marker-end="url(#ahD)"');
+    svgLine(out, xm, yd, xb - 1, yd, COLOR.dim, 1, ' marker-end="url(#ahD)"');
+    svgText(out, xm, yd - 6, `${fmt(sol.segs[j].L, 2)} m`, { size: 13, cls: 'muted', anchor: 'middle' });
+  }
+
+  for (let k = 0; k <= sol.n; k++) svgLine(out, X(sol.x[k]), yd - 8, X(sol.x[k]), yd + 8, COLOR.dim, 1);
+
+  // Diagrams of the torque, the angle of twist and the largest shear stress
+  const dec = phiDecimals(Math.abs(sol.phiMax.v));
+  const bandsList = [
+    { pieces: sol.segs.map((s, j) => ({ xa: sol.x[j], xb: sol.x[j + 1], va: s.Mt, vb: s.Mt })), color: COLOR.navy, name: ss(svgIt('M'), 't'), unit: 'kNm', linear: false, dec: 2 },
+    { pieces: sol.segs.map((s, j) => ({ xa: sol.x[j], xb: sol.x[j + 1], va: sol.phi[j], vb: sol.phi[j + 1] })), color: COLOR.na, name: 'φ', unit: 'rad', linear: true, dec },
+    { pieces: sol.segs.map((s, j) => ({ xa: sol.x[j], xb: sol.x[j + 1], va: s.tau, vb: s.tau })), color: COLOR.shearDark, name: ss('τ', 'max'), unit: 'MPa', linear: false, dec: 2 }
+  ].slice(0, bands);
+  const amp = zone / 2 - 26;
+
+  bandsList.forEach((b, i) => {
+
+    const yb = top + zone * i + zone / 2 + 6;
+    const cur = Math.max(...b.pieces.map(p => Math.max(Math.abs(p.va), Math.abs(p.vb))));
+    const ref = cur > 0 ? drawScale(['Mt', 'phi', 'tau'][i], cur) : 0;
+    drawDiagram(out, X, b.pieces, yb, amp, ref, b.color, b.name, b.unit);
+    if (!LITE && ref > 0) diagramValues(out, X, b.pieces, yb, amp, ref, b.linear, b.dec);
+  });
+
+  // Position of the section shown on the right
+  const xc = X(Math.min(state.xc, sol.Ltot));
+  svgLine(out, xc, yA - hMax - 2, xc, H - 26, COLOR.sky, 1.5, ' stroke-dasharray="6 4"');
+  svgPolygon(out, [[xc, H - 26], [xc - 6, H - 16], [xc + 6, H - 16]], COLOR.sky, 'none', 0);
+  svgText(out, Math.min(x1, Math.max(x0, xc)), H - 2, `${svgIt('x')} = ${fmt(state.xc, 2)} m`, { size: 13, cls: 'muted', anchor: 'middle' });
+  return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img">${out.join('')}</svg>`;
+}
+
+// =====================================================================
+// (6) Drawing: the section at x, with τ(r) along a diameter
+// =====================================================================
+
+const SC = { W: 610, H: 520, cx: 285, cy: 255, Rmax: 185 };
+
+function renderSection(sol) {
+
+  const out = [];
+  const names = nodeNames();
+  const j = segmentAt(sol, state.xc);
+  const s = sol.segs[j];
+  const Dmax = Math.max(...sol.segs.map(q => q.D));
+  const Rp = SC.Rmax * s.D / Dmax, rp = Rp * s.d / s.D;
+  const { cx, cy } = SC;
+  // The arrows reach their full length at the scale Sfull; the colours are full at half of it
+  const Sfull = sol.loaded ? drawScale('tauSec', Math.abs(sol.tauMax.v)) : 0;
+  const Sref = Sfull / 2;
+  const sgn = Math.abs(s.Mt) < 1e-12 ? 0 : Math.sign(s.Mt);
+  const k = Sfull > 0 ? Math.min(1, Math.abs(s.tau) / Sfull) : 0;
+  out.push('<defs>' + `<radialGradient id="tauGrad" cx="${cx}" cy="${cy}" r="${n1(Rp)}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${shearColor(0, 1)}"/><stop offset="1" stop-color="${shearColor(0.6 * s.tau, Sref)}"/></radialGradient>` + arrowMarker('ahS', COLOR.shearDark, 9) + arrowMarker('ahM', COLOR.na, 12) + '</defs>');
+  out.push(`<circle cx="${cx}" cy="${cy}" r="${n1(Rp)}" fill="url(#tauGrad)" stroke="${COLOR.ink}" stroke-width="1.8"/>`);
+
+  if (rp > 0) out.push(`<circle cx="${cx}" cy="${cy}" r="${n1(rp)}" fill="${COLOR.paper}" stroke="${COLOR.ink}" stroke-width="1.5"/>`);
+
+  svgLine(out, cx - Rp - 16, cy, cx + Rp + 16, cy, COLOR.axis, 1, ' stroke-dasharray="10 4 2 4"');
+  out.push(`<circle cx="${cx}" cy="${cy}" r="2.5" fill="${COLOR.ink}"/>`);
+  svgText(out, cx + 6, cy + 17, svgIt('C'), { size: 13, cls: 'muted' });
+
+  if (sgn !== 0 && Sref > 0) {
+    // τ(r) = Mt·r/Ip along the horizontal diameter, at right angles to it. Seen from +x, a
+    // positive torque turns counter-clockwise: the stresses point up on the right half.
+    const Lb = 0.55 * SC.Rmax * k;
+    const up = -sgn;
+    const nA = 9;
+
+    for (const side of [-1, 1]) {
+      for (let i = 1; i <= nA; i++) {
+        const rho = rp + (Rp - rp) * i / nA;
+        const len = Lb * rho / Rp;
+
+        if (len < 7) continue;
+
+        svgLine(out, cx + side * rho, cy, cx + side * rho, cy + side * up * len, COLOR.shearDark, 1.3, ' marker-end="url(#ahS)"');
+      }
+
+      svgLine(out, cx, cy, cx + side * Rp, cy + side * up * Lb, COLOR.shearDark, 1.1, rp > 0 ? ' stroke-dasharray="4 3"' : '');
+
+      if (rp > 0) svgLine(out, cx + side * rp, cy + side * up * Lb * rp / Rp, cx + side * Rp, cy + side * up * Lb, COLOR.shearDark, 1.8);
+    }
+
+    let tauLabel = ss('τ', 'max');
+    if (!LITE) tauLabel += ` = ${fmt(Math.abs(s.tau), 2)} MPa`;
+    svgText(out, cx + Rp + 10, cy + up * Lb + 5, tauLabel, { size: 14, cls: 'shear' });
+
+    // Arrows just outside the rim, tangent to it, on the diagonals
+    const La = Math.max(12, 0.3 * SC.Rmax * k);
+
+    for (const deg of [45, 135, 225, 315]) {
+      const a = deg * Math.PI / 180;
+      const px = cx + (Rp + 10) * Math.cos(a), py = cy - (Rp + 10) * Math.sin(a);
+      const tx = -Math.sin(a) * sgn, ty = -Math.cos(a) * sgn;
+      svgLine(out, px - tx * La / 2, py - ty * La / 2, px + tx * La / 2, py + ty * La / 2, COLOR.shearDark, 2, ' marker-end="url(#ahS)"');
+    }
+
+    // Sense of the torque: an arc outside the section, at the top
+    const Ra = Rp + 22;
+    const pa = deg => [cx + Ra * Math.cos(deg * Math.PI / 180), cy - Ra * Math.sin(deg * Math.PI / 180)];
+    const [a0, a1] = sgn > 0 ? [62, 118] : [118, 62];
+    const p0 = pa(a0), p1 = pa(a1);
+    out.push(`<path d="M${n1(p0[0])},${n1(p0[1])} A${n1(Ra)},${n1(Ra)} 0 0 ${sgn > 0 ? 0 : 1} ${n1(p1[0])},${n1(p1[1])}" fill="none" stroke="${COLOR.na}" stroke-width="2.4" marker-end="url(#ahM)"/>`);
+    let mLabel = ss(svgIt('M'), 't');
+    if (!LITE) mLabel += ` = ${fmt(s.Mt, 2)} kNm`;
+    const pl = pa(90);
+    svgText(out, pl[0], pl[1] - 12, mLabel, { size: 14, cls: 'na', anchor: 'middle' });
+  }
+
+  // The rotation of the section, magnified as on the shaft: a radius that starts at the top and
+  // turns counter-clockwise for a positive angle of twist (seen from +x)
+  if (state.show.twist && sol.loaded && state.twistMag > 0) {
+    const a = Math.PI / 2 + state.twistMag * phiAt(sol, state.xc);
+    const r0 = rp > 0 ? rp : 0;
+    svgLine(out, cx, cy - r0, cx, cy - Rp, COLOR.axis, 1.2, ' stroke-dasharray="4 3"');
+    svgLine(out, cx + r0 * Math.cos(a), cy - r0 * Math.sin(a), cx + Rp * Math.cos(a), cy - Rp * Math.sin(a), COLOR.navy, 2.2);
+    out.push(`<circle cx="${n1(cx + Rp * Math.cos(a))}" cy="${n1(cy - Rp * Math.sin(a))}" r="4.5" fill="${COLOR.navy}" stroke="${COLOR.paper}" stroke-width="1.5"/>`);
+  }
+
+  svgText(out, 14, SC.H - 12, `${svgIt('x')} = ${fmt(state.xc, 2)} m · ${names[j]}${names[j + 1]} · ${t(s.d > 0 ? 'lblHollow' : 'lblSolid')} · ${svgIt('D')} = ${fmt(s.D, 2)} cm${s.d > 0 ? ', ' + svgIt('d') + ' = ' + fmt(s.d, 2) + ' cm' : ''}`, { size: 14, cls: 'muted' });
+  return `<svg viewBox="0 0 ${SC.W} ${SC.H}" xmlns="http://www.w3.org/2000/svg" role="img">${out.join('')}</svg>`;
+}
+// =====================================================================
+// (8) Numbers, formulas and status messages
+// =====================================================================
+
+// Small numbers in powers of ten: 6.95·10⁻⁵
+function fmtSci(v, digits = 3) {
+
+  if (!isFinite(v)) return '−';
+
+  if (v === 0) return '0';
+
+  let e = Math.floor(Math.log10(Math.abs(v)));
+  let m = v / Math.pow(10, e);
+
+  if (Math.abs(parseFloat(m.toFixed(digits - 1))) >= 10) {
+    e += 1;
+    m /= 10;
+  }
+
+  const sup = String(e).replace('-', '⁻').replace(/\d/g, c => '⁰¹²³⁴⁵⁶⁷⁸⁹'[c]);
+  return `${fmt(m, digits - 1)}·10${sup}`;
+}
+
+function renderNumbers(sol) {
+
+  const rowHtml = row => `<tr title="${row[3] ? t(row[3]).replace(/<[^>]*>/g, '') : ''}"><td class="sym">${row[0]}</td><td class="val">${row[1]}</td><td class="unit">${row[2]}</td></tr>`;
+  const card = (title, rows, extra = '', cls = '') => `<div class="card ${cls}"><h3>${t(title)}</h3><table>${rows.map(rowHtml).join('')}</table>${extra}</div>`;
+  const it = s => `<i>${s}</i>`;
+  const names = nodeNames();
+  const segName = j => names[j] + names[j + 1];
+  const html = [];
+
+  const dec = phiDecimals(Math.abs(sol.phiMax.v));
+  const reactions = [];
+
+  if (sol.fixed[0]) reactions.push([hs(it('M'), names[0]), fmtSigned(sol.R0, 3), 'kNm', 'nmReaction']);
+
+  if (sol.fixed[1]) reactions.push([hs(it('M'), names[sol.n]), fmtSigned(sol.Rn, 3), 'kNm', 'nmReaction']);
+
+  html.push(card('grpReactions', reactions, `<div class="kv">${t('lblSum')} <b>${fmt(sol.check, 6)}</b> kNm</div>`));
+
+  // The largest shear stress: the only number of the students' version
+  const ext = [[hs('|τ|', 'max'), fmt(Math.abs(sol.tauMax.v), 2), 'MPa', 'nmTauMax']];
+  ext.push([hs('|φ|', 'max'), fmt(Math.abs(sol.phiMax.v), dec), 'rad', 'nmPhiMax']);
+  html.push(card('grpExtremes', ext, sol.loaded ? `<div class="kv">${hs('|τ|', 'max')} ${t('lblInSeg')} <b>${segName(sol.tauMax.j)}</b></div>` : ''));
+
+  if (LITE) return html.join('');
+
+  html.push(card('grpNodes', sol.phi.map((p, k) => [hs('φ', names[k]), fmt(p, dec), 'rad', 'nmPhi'])));
+
+  // The section at x
+  const j = segmentAt(sol, state.xc), s = sol.segs[j];
+  const cur = [
+    [it('x'), fmt(state.xc, 3), 'm', 'nmX'],
+    [t('colSeg'), `${segName(j)}, ${t(s.d > 0 ? 'lblHollow' : 'lblSolid')}`, '', 'nmSeg'],
+    [hs(it('M'), 't'), fmt(s.Mt, 3), 'kNm', 'nmMt'],
+    ['φ', fmt(phiAt(sol, state.xc), dec), 'rad', 'nmPhi'],
+    [hs(it('I'), 'p'), fmtProp(s.Ip), 'cm⁴', 'nmIp']
+  ];
+
+  if (s.d > 0) cur.push([`2π${hs(it('r'), 'm')}³${it('t')}`, `${fmtProp(s.IpThin)} (${fmtSigned(100 * (s.IpThin - s.Ip) / s.Ip, 2)}%)`, 'cm⁴', 'nmThin']);
+
+  cur.push([`τ(${it('D')}/2)`, fmt(s.tau, 2), 'MPa', 'nmTauR']);
+
+  if (s.d > 0) cur.push([`τ(${it('d')}/2)`, fmt(s.tauIn, 2), 'MPa', 'nmTauRi']);
+
+  cur.push([hs('γ', 'max'), fmtSci(s.tau / (1000 * state.G)), 'rad', 'nmGamma']);
+  html.push(card('grpCursor', cur));
+  html.push(renderSegTable(sol));
+
+  // Formulas, and the numbers of the section at x
+  const lines = [];
+  const Mt = hs(it('M'), 't'), Ip = hs(it('I'), 'p');
+  lines.push(`<div class="formula"><span class="lead">${t('fmlStress')}</span>τ(${it('r')}) = ${Mt}${it('r')}/${Ip}, &nbsp; ${hs('τ', 'max')} = ${Mt}${it('R')}/${Ip}</div>`);
+  lines.push(`<div class="formula"><span class="lead">${t('fmlTwist')}</span>φ = ${Mt}${it('ℓ')}/(${it('G')}${Ip}), &nbsp; θ = Δφ/Δ${it('x')} = ${Mt}/(${it('G')}${Ip})</div>`);
+  lines.push(`<div class="formula"><span class="lead">${t('fmlIp')}</span>${Ip} = π${it('R')}⁴/2, &nbsp; ${Ip} = π(${it('R')}⁴ ${MINUS} ${it('r')}⁴)/2, &nbsp; ${Ip} ≈ 2π${hs(it('r'), 'm')}³${it('t')}</div>`);
+
+  if (sol.degree === 1) {
+    const MR = hs(it('M'), names[sol.n]), ML = hs(it('M'), names[0]);
+    lines.push(`<div class="formula"><span class="lead">${t('fmlCompat')}</span>Σ(${hs(it('M'), 'i')}⁰ + ${MR})${hs(it('ℓ'), 'i')}/(${it('G')}${hs(it('I'), 'p,i')}) = 0 &nbsp;⇒&nbsp; ${MR} = ${MINUS}(${fmt(sol.Q, phiDecimals(Math.abs(sol.Q)) + 1)})/(${fmt(sol.F, phiDecimals(sol.F) + 1)}) = ${fmtSigned(sol.Rn, 3)} kNm, &nbsp; ${ML} = ${MINUS}Σ${it('M')} ${MINUS} ${MR} = ${fmtSigned(sol.R0, 3)} kNm</div>`);
+  }
+
+  lines.push(`<div class="formula"><span class="lead">${t('fmlNumeric')}</span>${segName(j)}: &nbsp; ${hs('τ', 'max')} = (${fmt(s.Mt, 3)})(${fmt(s.R, 3)})/(${fmtProp(s.Ip)}) = ${fmt(s.tau, 2)} MPa, &nbsp; Δφ = (${fmt(s.Mt, 3)})(${fmt(s.L, 2)})/(${fmtProp(s.GIp)}) = ${fmt(s.dphi, dec)} rad</div>`);
+  html.push(`<div class="card full"><h3>${t('grpFormula')}</h3>${lines.join('')}</div>`);
+
+  return html.join('');
+}
+
+// All the segments in one table
+function renderSegTable(sol) {
+
+  const names = nodeNames();
+  const it = s => `<i>${s}</i>`;
+  const dec = phiDecimals(Math.abs(sol.phiMax.v));
+  const decT = phiDecimals(Math.max(...sol.segs.map(s => Math.abs(s.theta))));
+  const head = [t('colSeg'), `${it('ℓ')} (m)`, `${it('D')} (cm)`, `${it('d')} (cm)`, `${hs(it('I'), 'p')} (cm⁴)`, `${it('G')}${hs(it('I'), 'p')} (kNm²)`, `${hs(it('M'), 't')} (kNm)`, 'θ (rad/m)', 'Δφ (rad)', `${hs('τ', 'max')} (MPa)`];
+  const rows = sol.segs.map((s, j) => `<tr${j === state.segSel ? ' class="sel"' : ''}><td>${names[j]}${names[j + 1]}</td><td>${fmt(s.L, 2)}</td><td>${fmt(s.D, 2)}</td><td>${fmt(s.d, 2)}</td><td>${fmtProp(s.Ip)}</td><td>${fmtProp(s.GIp)}</td><td class="strong">${fmt(s.Mt, 3)}</td><td>${fmt(s.theta, decT)}</td><td>${fmt(s.dphi, dec)}</td><td class="strong">${fmt(s.tau, 2)}</td></tr>`);
+  return `<div class="card full"><h3>${t('grpSegTable')}</h3><div class="table-wrap"><table class="seg-table"><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr>${rows.join('')}</table></div></div>`;
+}
+
+function renderStatus(sol) {
+
+  const msgs = [];
+  const names = nodeNames();
+
+  if (!sol.loaded) {
+    msgs.push(`<span class="msg warn">${t('msgNoLoad')}</span>`);
+  } else {
+    msgs.push(`<span class="msg ${sol.degree ? 'edge' : 'info'}">${t(sol.degree ? 'msgIndeterminate' : 'msgDeterminate')}</span>`);
+    msgs.push(`<span class="msg comp">${t('msgTauMax')} ${hs('|τ|', 'max')} = ${fmt(Math.abs(sol.tauMax.v), 2)} MPa, ${t('lblInSeg')} ${names[sol.tauMax.j]}${names[sol.tauMax.j + 1]}</span>`);
+  }
+
+  if (state.clampedNote) msgs.push(`<span class="msg warn">${t('msgClamped')}</span>`);
+
+  return msgs.join('');
+}
+
+// =====================================================================
+// (10) User interface
+// =====================================================================
+
+if (typeof document !== 'undefined') {
+  const $ = id => document.getElementById(id);
+  const el = {
+    supportButtons: $('supportButtons'), nSegButtons: $('nSegButtons'), segTabs: $('segTabs'), nodeTabs: $('nodeTabs'),
+    torqueCtl: $('torqueCtl'), fixedNote: $('fixedNote'), tLabel: $('tLabel'), sameBtn: $('sameBtn'),
+    toggles: $('toggles'), statusBar: $('statusBar'), shaftSvg: $('shaftSvg'), secSvg: $('secSvg'), numbers: $('numbers'),
+    langButtons: document.querySelectorAll('.lang-switch button'), themeButtons: $('themeButtons')
+  };
+  const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+
+  const update = () => {
+
+    const sol = currentSolution();
+    state.xc = clamp(state.xc, 0, sol.Ltot);
+
+    // The magnification of the twist is fitted once, then stays fixed while the torques change
+    if (!(state.twistMag > 0)) {
+      state.twistMag = autoTwistMag(sol);
+      syncMag();
+    }
+
+    // From 180° on, the drawn twist keeps its size: the magnification comes down
+    const pm = Math.abs(sol.phiMax.v);
+
+    if (sol.loaded && pm > 0 && state.twistMag * pm > Math.PI) {
+      state.twistMag = Math.max(MAG_RANGE.min, Number((0.99 * Math.PI / pm).toPrecision(2)));
+      syncMag();
+    }
+
+    el.shaftSvg.innerHTML = renderShaft(sol);
+    el.secSvg.innerHTML = renderSection(sol);
+    el.numbers.innerHTML = renderNumbers(sol);
+    el.statusBar.innerHTML = renderStatus(sol);
+  };
+
+  const seg = () => state.seg[state.segSel];
+  const fixedNode = k => (k === 0 && SUPPORTS[state.support].fixed[0]) || (k === state.n && SUPPORTS[state.support].fixed[1]);
+  const freeNodes = () => [...Array(state.n + 1).keys()].filter(k => !fixedNode(k));
+
+  // Torques at fixed nodes and beyond the last node are dropped; the selected node must be free
+  const tidyNodes = () => {
+
+    for (let k = 0; k < state.T.length; k++) {
+      if (k > state.n || fixedNode(k)) state.T[k] = 0;
+    }
+
+    state.segSel = Math.min(state.segSel, state.n - 1);
+
+    if (state.node > state.n || fixedNode(state.node)) {
+      const free = freeNodes();
+      state.node = free.length ? free[0] : 0;
+    }
+  };
+
+  // Number controls: length, diameters of the selected segment, torque of the selected node, G
+  const controls = [
+    { box: $('lBox'), range: $('lRange'), lo: $('lMin'), hi: $('lMax'), unit: ' m', limits: () => L_RANGE, get: () => seg().L, set: v => { seg().L = v; } },
+    {
+      box: $('dBox'), range: $('dRange'), lo: $('dMin'), hi: $('dMax'), unit: ' cm', limits: () => D_RANGE, get: () => seg().D,
+      set: v => {
+
+        seg().D = v;
+        seg().d = Math.min(seg().d, Math.max(0, v - MIN_WALL));
+      }
+    },
+    { box: $('diBox'), range: $('diRange'), lo: $('diMin'), hi: $('diMax'), unit: ' cm', limits: () => ({ min: 0, max: Math.max(0, Math.round((seg().D - MIN_WALL) * 10) / 10), step: 0.1 }), get: () => seg().d, set: v => { seg().d = v; } },
+    { box: $('tBox'), range: $('tRange'), lo: $('tMin'), hi: $('tMax'), unit: ' kNm', limits: () => T_RANGE, get: () => state.T[state.node], set: v => { state.T[state.node] = v; } },
+    { box: $('gBox'), range: $('gRange'), lo: $('gMin'), hi: $('gMax'), unit: ' GPa', limits: () => G_RANGE, get: () => state.G, set: v => { state.G = v; } }
+  ];
+
+  const syncControls = skip => {
+
+    for (const c of controls) {
+      const r = c.limits();
+      const v = clamp(c.get(), r.min, r.max);
+
+      if (v !== c.get()) c.set(v);
+
+      c.range.min = r.min;
+      c.range.max = r.max;
+      c.range.step = r.step;
+      c.range.value = v;
+      c.lo.textContent = `${fmt(r.min, r.min !== 0 && Math.abs(r.min) < 1 ? 1 : 0)}${c.unit}`;
+      c.hi.textContent = `${fmt(r.max, Math.abs(r.max % 1) > 1e-9 ? 1 : 0)}${c.unit}`;
+
+      if (c !== skip) {
+        c.box.value = fmtBox(v);
+        c.box.classList.remove('bad');
+      }
+    }
+  };
+
+  for (const c of controls) {
+    c.range.addEventListener('input', () => {
+
+      c.set(parseFloat(c.range.value));
+      state.clampedNote = false;
+      syncControls();
+      update();
+    });
+    c.box.addEventListener('input', () => {
+
+      const v = parseNumber(c.box.value);
+
+      if (!isFinite(v)) {
+        c.box.classList.add('bad');
+        return;
+      }
+
+      const r = c.limits();
+      state.clampedNote = v < r.min || v > r.max;
+      c.set(clamp(v, r.min, r.max));
+      syncControls(c);
+      c.box.classList.toggle('bad', state.clampedNote);
+      update();
+    });
+    c.box.addEventListener('change', () => {
+
+      state.clampedNote = false;
+      syncControls();
+      update();
+    });
+  }
+
+  // Supports: three buttons with small icons
+  const supportIcon = id => {
+
+    const f = SUPPORTS[id].fixed;
+    const wall = (x, s) => `<path d="M${x} 5 L${x} 27" stroke="${COLOR.ink}" stroke-width="2"/>` + [9, 14, 19, 24].map(y => `<path d="M${x} ${y} L${x + s * 4} ${y - 4}" stroke="${COLOR.dim}" stroke-width="1"/>`).join('');
+    return `<svg viewBox="0 0 40 32"><rect x="8" y="12" width="24" height="8" fill="${COLOR.icon}" stroke="${COLOR.navy}" stroke-width="1"/>${f[0] ? wall(8, -1) : ''}${f[1] ? wall(32, 1) : ''}</svg>`;
+  };
+
+  const buildSupportButtons = () => {
+
+    el.supportButtons.innerHTML = '';
+
+    for (const id of Object.keys(SUPPORTS)) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.innerHTML = `${supportIcon(id)}<span>${t('sup_' + id)}</span>`;
+      btn.classList.toggle('active', id === state.support);
+      btn.addEventListener('click', () => {
+
+        state.support = id;
+        tidyNodes();
+        buildSupportButtons();
+        buildTabs();
+        syncControls();
+        update();
+      });
+      el.supportButtons.appendChild(btn);
+    }
+  };
+
+  // Number of segments, selected segment and selected node
+  const tabButton = (parent, label, active, onClick, disabled = false) => {
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.innerHTML = label;
+    btn.classList.toggle('active', active);
+    btn.classList.toggle('fixed', disabled);
+    btn.disabled = disabled;
+    btn.addEventListener('click', onClick);
+    parent.appendChild(btn);
+  };
+
+  const selectSegment = j => {
+
+    const sol = currentSolution();
+    state.segSel = j;
+    state.xc = (sol.x[j] + sol.x[j + 1]) / 2;
+    buildTabs();
+    syncControls();
+    update();
+  };
+
+  const buildTabs = () => {
+
+    const names = nodeNames();
+    el.nSegButtons.innerHTML = '';
+    el.segTabs.innerHTML = '';
+    el.nodeTabs.innerHTML = '';
+
+    for (let n = 1; n <= MAX_SEGMENTS; n++) {
+      tabButton(el.nSegButtons, String(n), n === state.n, () => {
+
+        state.n = n;
+        tidyNodes();
+        buildTabs();
+        syncControls();
+        update();
+      });
+    }
+
+    for (let j = 0; j < state.n; j++) tabButton(el.segTabs, names[j] + names[j + 1], j === state.segSel, () => selectSegment(j));
+
+    for (let k = 0; k <= state.n; k++) {
+      tabButton(el.nodeTabs, names[k], k === state.node && !fixedNode(k), () => {
+
+        state.node = k;
+        buildTabs();
+        syncControls();
+      }, fixedNode(k));
+    }
+
+    const hasFree = freeNodes().length > 0;
+    el.torqueCtl.style.display = hasFree ? '' : 'none';
+    el.fixedNote.style.display = hasFree ? 'none' : '';
+    el.tLabel.innerHTML = `${t('torqueLabel')} <i>M</i><sub>${names[state.node]}</sub>`;
+  };
+
+  // The section of the selected segment in all the segments
+  el.sameBtn.addEventListener('click', () => {
+
+    const { D, d } = seg();
+
+    for (const s of state.seg) Object.assign(s, { D, d });
+
+    syncControls();
+    update();
+  });
+
+  // A click or a drag on the shaft moves the section x; on the shaft itself it also selects the segment
+  let dragging = false;
+
+  const moveCursor = (e, select) => {
+
+    const svg = el.shaftSvg.querySelector('svg');
+
+    if (!svg) return;
+
+    const r = svg.getBoundingClientRect();
+    const vb = svg.viewBox.baseVal;
+    const vx = (e.clientX - r.left) / r.width * vb.width;
+    const vy = (e.clientY - r.top) / r.height * vb.height;
+    const sol = currentSolution();
+    let xm = clamp((vx - SH.x0) / (SH.x1 - SH.x0) * sol.Ltot, 0, sol.Ltot);
+
+    // Snap to a node within 6 px
+    for (const xk of sol.x) {
+      if (Math.abs(xk - xm) * (SH.x1 - SH.x0) / sol.Ltot < 6) xm = xk;
+    }
+
+    state.xc = xm;
+
+    if (select && vy < SH.yA + SH.hMax + 12) {
+      const j = Math.min(segmentAt(sol, xm + 1e-6), sol.n - 1);
+
+      if (j !== state.segSel) {
+        state.segSel = j;
+        buildTabs();
+        syncControls();
+      }
+    }
+
+    update();
+  };
+
+  el.shaftSvg.addEventListener('pointerdown', e => {
+
+    dragging = true;
+    el.shaftSvg.setPointerCapture(e.pointerId);
+    moveCursor(e, true);
+  });
+  el.shaftSvg.addEventListener('pointermove', e => {
+
+    if (dragging) moveCursor(e, false);
+  });
+
+  for (const type of ['pointerup', 'pointercancel']) el.shaftSvg.addEventListener(type, () => { dragging = false; });
+
+  // Magnification of the twist: a logarithmic slider from ×1 (the real twist) to ×100000
+  const magBox = $('magBox'), magRange = $('magRange');
+
+  function syncMag() {
+
+    magRange.value = Math.log10(state.twistMag);
+    magBox.value = fmtMag(state.twistMag);
+    magBox.classList.remove('bad');
+  }
+
+  magRange.addEventListener('input', () => {
+
+    state.twistMag = Number(Math.pow(10, parseFloat(magRange.value)).toPrecision(2));
+    magBox.value = fmtMag(state.twistMag);
+    magBox.classList.remove('bad');
+    update();
+  });
+  magBox.addEventListener('input', () => {
+
+    const v = parseNumber(magBox.value);
+
+    if (!(v >= MAG_RANGE.min && v <= MAG_RANGE.max)) {
+      magBox.classList.add('bad');
+      return;
+    }
+
+    state.twistMag = v;
+    magRange.value = Math.log10(v);
+    magBox.classList.remove('bad');
+    update();
+  });
+  magBox.addEventListener('change', syncMag);
+  $('magFit').addEventListener('click', () => {
+
+    state.twistMag = 0;
+    state.scales = {};
+    update();
+  });
+
+  // Display toggles
+  const TOGGLES = ['twist', 'hatch', 'tau'];
+
+  const buildToggles = () => {
+
+    el.toggles.innerHTML = '';
+
+    for (const key of TOGGLES) {
+      const label = document.createElement('label');
+      label.innerHTML = `<input type="checkbox"${state.show[key] ? ' checked' : ''}> ${t('tg_' + key)}`;
+      label.querySelector('input').addEventListener('change', e => {
+
+        state.show[key] = e.target.checked;
+        update();
+      });
+      el.toggles.appendChild(label);
+    }
+  };
+
+
+  // Colour themes
+  const applyTheme = () => {
+
+    const root = document.documentElement;
+
+    for (const theme of Object.values(THEMES)) {
+      for (const key of Object.keys(theme.css)) root.style.removeProperty(key);
+    }
+
+    for (const [key, value] of Object.entries(THEMES[state.theme].css)) root.style.setProperty(key, value);
+
+    root.dataset.theme = state.theme;
+    setThemeColors(state.theme);
+    el.themeButtons.querySelectorAll('button').forEach(btn => btn.classList.toggle('active', btn.dataset.theme === state.theme));
+  };
+
+  el.themeButtons.querySelectorAll('button').forEach(btn => btn.addEventListener('click', () => {
+
+    state.theme = btn.dataset.theme;
+
+    try { localStorage.setItem('torsionShaft.theme', state.theme); } catch (e) { /* storage unavailable */ }
+
+    applyTheme();
+    buildSupportButtons();
+    update();
+  }));
+
+  // Language
+  const applyLanguage = () => {
+
+    document.documentElement.lang = state.lang;
+    document.querySelectorAll('[data-i18n]').forEach(node => { node.innerHTML = t(node.dataset.i18n); });
+    document.title = t('title');
+    el.langButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.lang === state.lang));
+    el.themeButtons.querySelectorAll('button').forEach(btn => {
+
+      btn.title = t('theme_' + btn.dataset.theme);
+      btn.setAttribute('aria-label', btn.title);
+    });
+    buildSupportButtons();
+    buildTabs();
+    buildToggles();
+  };
+
+  const setLanguage = lang => {
+
+    state.lang = lang;
+
+    try { localStorage.setItem('torsionShaft.lang', lang); } catch (e) { /* storage unavailable */ }
+
+    applyLanguage();
+    update();
+  };
+
+  el.langButtons.forEach(btn => btn.addEventListener('click', () => setLanguage(btn.dataset.lang)));
+
+  try {
+    const saved = localStorage.getItem('torsionShaft.lang');
+
+    if (LANGS.includes(saved)) state.lang = saved;
+
+    const savedTheme = localStorage.getItem('torsionShaft.theme');
+
+    if (isTheme(savedTheme)) state.theme = savedTheme;
+  } catch (e) {
+    state.lang = 'en';
+  }
+
+  // Optional address parameters, e.g. ?support=left&n=2&x=1.5&lang=en&theme=dark
+  const query = new URLSearchParams(location.search);
+  const queryLang = query.get('lang');
+
+  if (LANGS.includes(queryLang)) state.lang = queryLang;
+
+  if (isTheme(query.get('theme'))) state.theme = query.get('theme');
+
+
+  if (SUPPORTS[query.get('support')]) state.support = query.get('support');
+
+  const queryN = parseInt(query.get('n'), 10);
+
+  if (queryN >= 1 && queryN <= MAX_SEGMENTS) state.n = queryN;
+
+  const queryX = parseNumber(query.get('x') || '');
+
+  if (isFinite(queryX)) state.xc = queryX;
+
+  tidyNodes();
+
+  applyTheme();
+  applyLanguage();
+  syncControls();
+  update();
+}
+</script>
+</body>
+</html>

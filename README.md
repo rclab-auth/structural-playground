@@ -11,8 +11,15 @@ Each app has its own chapter below, complete on its own : subject, inputs, outpu
 | Subject | App | File | What it shows |
 |---|---|---|---|
 | Reinforced concrete | [Rectangular section under flexure](#rectangular-section-under-flexure) | [section-flexure.html](section-flexure.html) | Design and assessment of a rectangular section in bending with or without a small axial force, at the ultimate limit state. Cross-section, side view, strain profile, stress profile and internal forces on common levels, with compression reinforcement when ξ would exceed 0.45 |
+| Strength of materials | [Simple bending](#simple-bending) | [simple-bending.html](simple-bending.html) | Normal stresses of a beam in bending. Beam with an overhang or cantilever, bending moment and shear diagrams, the section at any position with its stress profile, allowable tensile and compressive stresses, allowable moments and radius of curvature |
+| Strength of materials | [Beam deflection](#beam-deflection) | [beam-deflection.html](beam-deflection.html) | Elastic curve of a beam with segments of different stiffness, under point loads, couples and linearly varying loads, for six kinds of supports (also statically indeterminate). Exact solution, diagrams of M*, θ and y, and the formulas with generalized functions |
+| Strength of materials | [Eccentric axial loading](#eccentric-axial-loading) | [eccentric-loading.html](eccentric-loading.html) | Normal stresses of any section under an eccentric axial force. Neutral axis, core (kern) with its vertices and antipolar lines, rotatable 3D stress solid and stress diagram. Also a material without tensile strength, with its inactive zone |
+| Strength of materials | [Oblique bending](#oblique-bending) | [oblique-bending.html](oblique-bending.html) | Normal stresses of any section under a bending moment at any angle. Loading plane, principal axes, neutral axis between the moment vector and the weaker principal axis, rotatable 3D stress solid and stress diagram |
+| Strength of materials | [Column buckling](#column-buckling) | [column-buckling.html](column-buckling.html) | Critical load of a column for four kinds of supports, the steels S235 to S460 and the materials of the classical Tetmajer table, after Euler and Tetmajer. Buckled shape with its points of contraflexure, critical stress against slenderness, critical load against length, and the temperature rise that makes a restrained column buckle |
+| Strength of materials | [Torsion](#torsion) | [torsion.html](torsion.html) | Shaft of up to four circular segments, solid or hollow, fixed at one or both ends, under torques at the nodes. Generators drawn as helices with a fixed magnification, diagrams of torque, angle of twist and largest shear stress, and the section at any position with its shear stresses |
+| Strength of materials | [Shear stress](#shear-stress) | [shear-stress.html](shear-stress.html) | Shear stresses of any section under shear forces V<sub>y</sub>, V<sub>z</sub> (Jourawski). The section coloured by the shear stress, a cut that moves across it, and the distributions τ<sub>xy</sub> and τ<sub>xz</sub> |
 
-More apps will follow in the same style, for reinforced concrete and for other subjects such as strength of materials.
+More apps will follow in the same style.
 
 ## Rectangular section under flexure
 
@@ -48,14 +55,185 @@ Two modes, chosen with the buttons above the controls : **Design** (M and N give
 - Assessment : x from the equilibrium F<sub>c</sub> + F<sub>s2</sub> = F<sub>s1</sub> - N with σ<sub>s</sub> = E<sub>s</sub>·ε<sub>s</sub> ≤ f<sub>yd</sub>, then M<sub>R</sub> = F<sub>c</sub>·z + F<sub>s2</sub>·(d - d<sub>2</sub>) + N·y<sub>s1</sub>
 - γ<sub>c</sub> = 1.5, γ<sub>s</sub> = 1.15, E<sub>s</sub> = 200 GPa, steel without hardening, c<sub>tot</sub> = d<sub>2</sub> = 5 cm
 
+## Simple bending
+
+**Subject :** strength of materials · **File :** [simple-bending.html](simple-bending.html)
+
+**Inputs**
+
+- Supports : pin and roller anywhere along the beam (so also a beam with an overhang), or a cantilever fixed at the left or at the right
+- Length ℓ (0.5 to 20 m) and up to four loads : point forces P (up to ±1000 kN), couples M (up to ±1000 kNm) and distributed loads that vary linearly from q<sub>1</sub> to q<sub>2</sub> (up to ±300 kN/m)
+- Section : rectangle, I, T, channel (U), box, circle or ring, with its dimensions in cm, and a turn by 180° about the beam axis
+- Modulus of elasticity E (1 to 250 GPa), allowable tensile and compressive stress (1 to 600 MPa)
+- The position x of the section shown, by dragging along the beam, and a fibre y of the section
+
+**Outputs**
+
+- Beam with its loads and reactions, diagrams of the bending moment M* and the shear force Q with the largest positive and negative moments
+- Section at x coloured by the normal stress, neutral axis through the centroid, stress profile, and the stress at the chosen fibre
+- Section properties (A, I<sub>z</sub>, extreme fibres, section moduli), largest tensile and compressive stresses along the beam, allowable moments for both signs, utilization, radius of curvature R = EI/M*
+
+**Method**
+
+- Reactions from equilibrium, M*(x) exactly as piecewise polynomials, extremes where Q = 0
+- σ = M*·y/I<sub>z</sub>, with y downwards from the centroid and M* positive when the bottom fibre is in tension
+- Sections with principal axes y, z only (the angle and Z sections bend obliquely : see the oblique bending app)
+
+## Beam deflection
+
+**Subject :** strength of materials · **File :** [beam-deflection.html](beam-deflection.html)
+
+**Inputs**
+
+- Supports : simply supported, cantilever fixed at the left or at the right, fixed and roller, pin and fixed, fixed at both ends
+- Up to three segments with their lengths (0.2 to 12 m) and stiffness k·EI (k = 0.25 to 5, e.g. 2EI)
+- Up to four loads : point forces P (up to ±500 kN), couples M (up to ±500 kNm) and distributed loads that vary linearly from q<sub>1</sub> to q<sub>2</sub> (up to ±200 kN/m)
+- Modulus of elasticity E (1 to 250 GPa) and second moment of area I (10 to 200 000 cm⁴), whose product EI is shown next to them
+
+**Outputs**
+
+- Beam with its loads, reactions and the elastic curve drawn magnified, with the largest deflection
+- Diagrams of M*, θ in rad and y in mm, all positive downwards as the y axis
+- Reactions, largest deflection and its position, largest moment, the readings at any position x
+- M*(x) and EI·y(x) written with generalized functions (Macaulay), and the end conditions
+
+**Method**
+
+- EI·y″ = -M*, integrated exactly as polynomials on every interval between load points and changes of stiffness
+- The unknowns EI·y(0), EI·θ(0) and the reactions at the left end follow from the four end conditions, so statically indeterminate beams need no extra step
+- Euler-Bernoulli, small deformations, linear elastic material, unyielding supports
+
+## Eccentric axial loading
+
+**Subject :** strength of materials · **File :** [eccentric-loading.html](eccentric-loading.html)
+
+**Inputs**
+
+- Section : rectangle, I, T, channel (U), angle (L), Z, box, circle or ring, with its dimensions (up to 150 cm)
+- Axial force N (tension positive, up to ±2000 kN) and its eccentricities y<sub>N</sub>, z<sub>N</sub>, typed or by clicking and dragging the point N on the section
+- Material : elastic, or without tensile strength (plain concrete, masonry, soil)
+
+**Outputs**
+
+- Section with stress colours and contours, neutral axis with its intercepts, core (kern) with its vertices and their antipolar lines, convex envelope and principal axes
+- Rotatable 3D stress solid and stress diagram normal to the neutral axis
+- Section properties (A, centroid, I<sub>y</sub>, I<sub>z</sub>, I<sub>yz</sub>, radii of gyration, principal axes), moments M<sub>z</sub>* = N·y<sub>N</sub> and M<sub>y</sub> = N·z<sub>N</sub>, extreme stresses and their points, position of N relative to the core
+- Without tensile strength : inactive zone, its boundary line δδ, compressed area and the stresses of the compressed zone, compared with the elastic solution
+- Tour of the core : N runs along the boundary of the core and the neutral axis rolls around the section
+
+**Method**
+
+- σ = N/A + [(M<sub>z</sub>*·I<sub>y</sub> - M<sub>y</sub>·I<sub>yz</sub>)·y + (M<sub>y</sub>·I<sub>z</sub> - M<sub>z</sub>*·I<sub>yz</sub>)·z] / (I<sub>y</sub>·I<sub>z</sub> - I<sub>yz</sub>²), so y and z need not be principal axes
+- Exact areas and second moments of polygons and circles
+- Core : the antipoles of the edges of the convex envelope of the section
+- Without tensile strength : the linear stress field of the compressed zone alone, found iteratively from its equilibrium (∫σ dA = N, ∫σ·y dA = N·y<sub>N</sub>, ∫σ·z dA = N·z<sub>N</sub>)
+- Linear elastic material, plane sections, small deformations. Axes : x along the beam towards the viewer, y downwards, z to the right, origin at the centroid C
+
+## Oblique bending
+
+**Subject :** strength of materials · **File :** [oblique-bending.html](oblique-bending.html)
+
+**Inputs**
+
+- Section : rectangle, I, T, channel (U), angle (L), Z, box, circle or ring, with its dimensions (up to 150 cm)
+- Bending moment M (up to ±300 kNm) and the angle θ (-180° to 180°) of its vector with the z axis, positive towards y. θ is also the angle of the trace of the loading plane with y. The moment vector also turns by clicking or dragging on the section
+- Buttons : moment vector on a principal axis, and a full turn of θ
+
+**Outputs**
+
+- Section with stress colours and contours, moment vector with its components, trace of the loading plane, principal axes with the weaker one marked, neutral axis with its angle β, and the sector between the moment vector and the weaker principal axis, where the neutral axis always lies
+- Rotatable 3D stress solid with the translucent loading plane, and stress diagram normal to the neutral axis
+- Section properties with θ<sub>p</sub>, I<sub>y′</sub>, I<sub>z′</sub>; moment components M<sub>y</sub>, M<sub>z</sub>, M<sub>z</sub>* and, for non-principal axes, M<sub>y′</sub>, M<sub>z′</sub>*; extreme stresses and their points; angles β, β - θ and β′
+- The stress formula in general form (Swain), in the principal axes and with numbers
+
+**Method**
+
+- M<sub>z</sub> = M·cosθ, M<sub>y</sub> = M·sinθ, M<sub>z</sub>* = -M<sub>z</sub>, and the general formula above with N = 0
+- Principal axes : tan 2θ<sub>p</sub> = -2I<sub>yz</sub>/(I<sub>y</sub> - I<sub>z</sub>), |θ<sub>p</sub>| ≤ 45°, counter-clockwise
+- Neutral axis through the centroid, tan β′ = (I<sub>z′</sub>/I<sub>y′</sub>)·tan θ′ in the principal axes : it lies between the moment vector and the principal axis with the smaller second moment of area
+- Linear elastic material, plane sections, small deformations. Axes as in the eccentric loading app
+
+## Column buckling
+
+**Subject :** strength of materials · **File :** [column-buckling.html](column-buckling.html)
+
+**Inputs**
+
+- Supports : pinned at both ends (β = 1), cantilever (β = 2), fixed and pinned (β = 0.7), fixed at both ends (β = 0.5), and the length ℓ (0.2 to 20 m)
+- Section : rectangle, I, T, channel (U), angle (L), Z, box, circle or ring, with its dimensions
+- Material : the structural steels S235, S275, S355, S420 and S460 of EN 10025, and the classical Tetmajer table (three old steels, nickel steel, wrought iron, cast iron, aluminium alloys and three kinds of timber)
+- Compressive load P (0 to 5000 kN), safety factor k (1 to 10) and coefficient of thermal expansion α (0 to 50 ×10⁻⁶/°C)
+
+**Outputs**
+
+- Column with its supports, buckled shape, points of contraflexure and buckling length ℓ<sub>a</sub>, and the section with the axis it buckles about
+- Critical stress against slenderness, with the ranges of short, intermediate and slender columns, and the point of the column
+- Critical load against length, with the longest column that carries k·P
+- Section properties, β, ℓ<sub>a</sub>, λ, the constants of the material, σ<sub>cr</sub>, P<sub>cr</sub>, P<sub>cr</sub>/k and the temperature rise ΔT<sub>cr</sub> that makes a restrained column buckle
+
+**Method**
+
+- Buckling about the principal axis with the smallest second moment of area, λ = ℓ<sub>a</sub>/i<sub>min</sub>
+- Euler σ<sub>cr</sub> = π²E/λ² for λ ≥ λ<sub>A</sub>, Tetmajer σ<sub>cr</sub> = a - bλ (+ cλ² for cast iron) for λ<sub>Δ</sub> ≤ λ < λ<sub>A</sub>, σ<sub>Δ</sub> below λ<sub>Δ</sub>; E of each material from the continuity of the two at λ<sub>A</sub>
+- The steels S235 to S460 are not in the classical tables : their line follows the rule of the steels of the table, σ = f<sub>y</sub> at λ<sub>Δ</sub> = 60 and continuity with Euler at λ<sub>A</sub> = 100, with E = 210 GPa
+- Straight column, centric load, the same supports in both planes
+
+## Torsion
+
+**Subject :** strength of materials · **File :** [torsion.html](torsion.html)
+
+**Inputs**
+
+- Supports : fixed at the left, at the right or at both ends
+- Up to four segments, each with its length ℓ (0.1 to 10 m), diameter D (1 to 60 cm) and inner diameter d (d = 0 : solid)
+- Torques at the free nodes (up to ±50 kNm), positive when the vector points towards positive x, and the shear modulus G (1 to 200 GPa)
+- The position x of the section shown, by dragging along the shaft
+
+**Outputs**
+
+- Shaft with its torque vectors, reactions and the twist : twelve generators that become helices, with a magnification that stays fixed while the torques change (×1 is the real twist), so the helices steepen as the torques grow
+- Diagrams of the torque M<sub>t</sub>, the angle of twist φ and the largest shear stress τ<sub>max</sub>
+- Section at x with the shear stresses along a diameter and at the rim, the sense of the torque, and a radius turned by the (magnified) angle of twist
+- Reactions, angles of twist at the nodes, a table of the segments (I<sub>p</sub>, GI<sub>p</sub>, M<sub>t</sub>, θ, Δφ, τ<sub>max</sub>), the thin-walled tube approximation, and the compatibility condition with numbers
+
+**Method**
+
+- τ = M<sub>t</sub>·r/I<sub>p</sub>, φ = M<sub>t</sub>·ℓ/(G·I<sub>p</sub>), I<sub>p</sub> = π(R⁴ - r⁴)/2
+- Fixed at both ends : one redundant reaction, from the condition that the angle of twist adds up to zero from one end to the other
+- Circular sections that stay plane and rotate as rigid discs, Hooke's law τ = Gγ, no stress concentrations at changes of section
+
+## Shear stress
+
+**Subject :** strength of materials · **File :** [shear-stress.html](shear-stress.html)
+
+**Inputs**
+
+- Section : rectangle, I, T, channel (U), angle (L), Z, box, circle, ring, or a trough (⊔)
+- Shear forces V<sub>y</sub> and V<sub>z</sub> (up to ±1000 kN each)
+- A horizontal or vertical cut, moved by clicking or dragging on the section
+
+**Outputs**
+
+- Section coloured by the shear stress, with arrows, the part cut off and the force V
+- Distributions of τ<sub>xy</sub> along the height and τ<sub>xz</sub> along the width, with the flange stresses extended to the axis of the web
+- At the cut : width b, area A<sup>u</sup> and first moment S<sup>u</sup> of the part cut off, and the stress, on both sides when the cut meets a change of width
+
+**Method**
+
+- Jourawski : τ·b = (V<sub>y</sub>·I<sub>y</sub> - V<sub>z</sub>·I<sub>yz</sub>)·S<sub>z</sub>/D + (V<sub>z</sub>·I<sub>z</sub> - V<sub>y</sub>·I<sub>yz</sub>)·S<sub>y</sub>/D, D = I<sub>y</sub>·I<sub>z</sub> - I<sub>yz</sub>², the mean stress across the cut
+- The part cut off is split into connected pieces, so flanges carry their own flow; closed sections are solved from their symmetry; circle and ring exactly
+- Equilibrium ∫τ dA = V checked for every section
+
 ## Common conventions
 
 - Design apps follow the Eurocodes. Each app states its code, assumptions and method in its own chapter
 - Compression negative, tension positive. In profiles tension is drawn to the left and compression to the right
 - Positive bending moment : tension at the bottom. Negative moment : the drawing is mirrored
-- Section dimensions in cm, forces in kN, moments in kNm, stresses in MPa, strains in ‰
-- English and Greek interface (EN / GR switch at the top right)
-- Four colour themes, chosen with the round buttons at the top right : Brick, Slate, Dark and Blueprint
+- Section dimensions in cm, forces in kN, moments in kNm, stresses in MPa, strains in ‰. Lengths of beams, columns and shafts in m, deflections in mm, moduli E and G in GPa
+- The scales of the strength of materials drawings start at half size and stay fixed while the loads change, so the change shows; a drawing that reaches its full size keeps it and only the numbers change. A button fits the scales again
+- English and Greek interface (EN / GR switch at the top right). The strength of materials apps are also in French, German and Spanish, chosen with flag buttons, and open in English
+- Four colour themes, chosen with the round buttons at the top right : Brick, Slate, Dark and Blueprint. The strength of materials apps have White and navy, their default, in place of Slate
+- The strength of materials apps show their version and date at the bottom right, e.g. v1.0 (29/11/2026), so that a copy can be told from the latest one
 
 ## Disclaimer
 
