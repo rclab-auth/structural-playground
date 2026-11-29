@@ -114,7 +114,7 @@ Two modes, chosen with the buttons above the controls : **Design** (M and N give
 
 **Outputs**
 
-- Beam with its loads and reactions, diagrams of the bending moment M* and the shear force Q, both positive downwards (positive upwards in American English), with the largest positive and negative moments
+- Beam with its loads and reactions, diagrams of the bending moment M* and the shear force Q, both positive downwards (positive upwards in American English), with the largest positive and negative moments and the values at the position x on the diagrams themselves
 - Section at x coloured by the normal stress, neutral axis through the centroid, stress profile, and the stress at the fibre under the pointer or the chosen one
 - Section properties (A, I<sub>z</sub>, extreme fibres, section moduli), largest tensile and compressive stresses along the beam, allowable moments for both signs, utilization, radius of curvature R = EI/M*
 
@@ -138,7 +138,7 @@ Two modes, chosen with the buttons above the controls : **Design** (M and N give
 **Outputs**
 
 - Beam with its loads, reactions and the elastic curve drawn magnified, with the largest deflection
-- Diagrams of M*, θ in rad and y in mm, all positive downwards as the y axis (M* positive upwards in American English)
+- Diagrams of M*, θ in rad and y in mm, all positive downwards as the y axis (M* positive upwards in American English), with their values at the position x on the diagrams themselves
 - Reactions, largest deflection and its position, largest moment, the readings at any position x
 - M*(x), EI·θ(x) and EI·y(x) from the double integration, as functions of two, three or more branches, one per interval; M*(x) and EI·y(x) also with generalized functions (Macaulay); the end conditions. x in m, M* in kNm, EI·θ in kNm², EI·y in kNm³
 
@@ -255,13 +255,13 @@ Two modes, chosen with the buttons above the controls : **Design** (M and N give
 
 - Section : rectangle, I, T, channel (U), angle (L), Z, box, circle, ring, or a trough (⊔)
 - Shear forces V<sub>y</sub> and V<sub>z</sub> (up to ±1000 kN each)
-- A horizontal or vertical cut, moved by clicking or dragging on the section
+- A horizontal and a vertical cut, both shown and moved together by clicking or dragging on the section; the chosen one (horizontal or vertical) also by its slider
 
 **Outputs**
 
 - Section coloured by the shear stress, with arrows, the part cut off and the force V. In the sections made of walls the arrows, the colours and the read-out at the pointer show only the component along each wall (τ<sub>xz</sub> in the flanges, τ<sub>xy</sub> in the webs); the other one is ignored
-- Distributions of τ<sub>xy</sub> along the height and τ<sub>xz</sub> along the width, with the flange stresses extended to the axis of the web
-- At the cut : width b, area A<sup>u</sup> and first moment S<sup>u</sup> of the part cut off, and the stress, on both sides when the cut meets a change of width
+- Distributions of τ<sub>xy</sub> along the height, beside the section, and τ<sub>xz</sub> along the width, below it, each at the scale of the section, so that each cut runs on into its diagram, where its stresses are written; the flange stresses extended to the axis of the web
+- At the chosen cut : width b, area A<sup>u</sup> and first moment S<sup>u</sup> of the part cut off (hatched), and the stress, on both sides when the cut meets a change of width
 
 **Method**
 
@@ -282,7 +282,9 @@ Two modes, chosen with the buttons above the controls : **Design** (M and N give
 - Four colour themes, the same in every app, chosen with the round buttons at the top right : Slate (the default), Brick, Dark and Blueprint
 - The language and the theme are shared by all the apps : a choice made in one app applies to the others, also to those already open in other tabs
 - The assumptions of each app are listed at the bottom of the left pane
-- Every app shows its version and date in bold under the flags at the top right, e.g. v1.0.4 (29/11/2026); all the apps share one version number, so that a copy can be told from the latest one, followed by a note that it is a teaching aid, in the language of the page
+- The members (beams, columns) are drawn first, under everything else, in one dark colour of the theme, the same in every app
+- The print preview opens in landscape
+- Every app shows its version and date in bold under the flags at the top right, e.g. v1.0.5 (29/11/2026); all the apps share one version number, so that a copy can be told from the latest one, followed by a note that it is a teaching aid, in the language of the page
 
 ## Disclaimer
 
