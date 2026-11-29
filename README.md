@@ -2,28 +2,34 @@
 
 Interactive single-page web apps for teaching structural engineering : strength of materials, reinforced concrete and other courses of the civil engineering curriculum. Move a slider and the drawing and every number follow at once.
 
-Each app is one self-contained HTML file : no installation, no server, no internet connection. Download the file and open it in Chrome (or any modern browser).
+Each app is one self-contained HTML file : no installation, no server. Run it in the browser from GitHub Pages (the **Run in the browser** links below), or download the file and open it offline in Chrome or any modern browser.
 
 ## Apps
 
 Each app has its own chapter below, complete on its own : subject, inputs, outputs, method and assumptions.
 
-| Subject | App | File | What it shows |
-|---|---|---|---|
-| Reinforced concrete | [Rectangular section under flexure](#rectangular-section-under-flexure) | [section-flexure.html](section-flexure.html) | Design and assessment of a rectangular section in bending with or without a small axial force, at the ultimate limit state. Cross-section, side view, strain profile, stress profile and internal forces on common levels, with compression reinforcement when ξ would exceed 0.45 |
-| Strength of materials | [Simple bending](#simple-bending) | [simple-bending.html](simple-bending.html) | Normal stresses of a beam in bending. Beam with an overhang or cantilever, bending moment and shear diagrams, the section at any position with its stress profile, allowable tensile and compressive stresses, allowable moments and radius of curvature |
-| Strength of materials | [Beam deflection](#beam-deflection) | [beam-deflection.html](beam-deflection.html) | Elastic curve of a beam with segments of different stiffness, under point loads, couples and linearly varying loads, for six kinds of supports (also statically indeterminate). Exact solution, diagrams of M*, θ and y, and the formulas with generalized functions |
-| Strength of materials | [Eccentric axial loading](#eccentric-axial-loading) | [eccentric-loading.html](eccentric-loading.html) | Normal stresses of any section under an eccentric axial force. Neutral axis, core (kern) with its vertices and antipolar lines, rotatable 3D stress solid and stress diagram. Also a material without tensile strength, with its inactive zone |
-| Strength of materials | [Oblique bending](#oblique-bending) | [oblique-bending.html](oblique-bending.html) | Normal stresses of any section under a bending moment at any angle. Loading plane, principal axes, neutral axis between the moment vector and the weaker principal axis, rotatable 3D stress solid and stress diagram |
-| Strength of materials | [Column buckling](#column-buckling) | [column-buckling.html](column-buckling.html) | Critical load of a column for four kinds of supports, the steels S235 to S460 and the materials of the classical Tetmajer table, after Euler and Tetmajer. Buckled shape with its points of contraflexure, critical stress against slenderness, critical load against length, and the temperature rise that makes a restrained column buckle |
-| Strength of materials | [Torsion](#torsion) | [torsion.html](torsion.html) | Shaft of up to four circular segments, solid or hollow, fixed at one or both ends, under torques at the nodes. Generators drawn as helices with a fixed magnification, diagrams of torque, angle of twist and largest shear stress, and the section at any position with its shear stresses |
-| Strength of materials | [Shear stress](#shear-stress) | [shear-stress.html](shear-stress.html) | Shear stresses of any section under shear forces V<sub>y</sub>, V<sub>z</sub> (Jourawski). The section coloured by the shear stress, a cut that moves across it, and the distributions τ<sub>xy</sub> and τ<sub>xz</sub> |
+<table>
+<thead>
+<tr><th>Subject</th><th>Preview</th><th>App</th><th>File</th><th>What it shows</th></tr>
+</thead>
+<tbody>
+<tr><td rowspan="2" valign="middle" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="images/subject-reinforced-concrete-dark.svg"><img src="images/subject-reinforced-concrete-light.svg" alt="Reinforced concrete"></picture></td><td><a href="#rectangular-section-under-flexure"><img src="images/thumb-section-rect-flexure.png" width="160" alt="Rectangular section under flexure"></a></td><td><a href="#rectangular-section-under-flexure">Rectangular section under flexure</a></td><td><a href="section-rect-flexure.html">section-rect-flexure.html</a><br><a href="https://rclab-auth.github.io/structural-playground/section-rect-flexure.html">Run in the browser</a></td><td>Design and assessment of a rectangular section in bending with or without a small axial force, at the ultimate limit state. Cross-section, side view, strain profile, stress profile and internal forces on common levels, with compression reinforcement when ξ would exceed 0.45</td></tr>
+<tr><td><a href="#t-beam-section-under-flexure"><img src="images/thumb-section-tee-flexure.png" width="160" alt="T-beam section under flexure"></a></td><td><a href="#t-beam-section-under-flexure">T-beam section under flexure</a></td><td><a href="section-tee-flexure.html">section-tee-flexure.html</a><br><a href="https://rclab-auth.github.io/structural-playground/section-tee-flexure.html">Run in the browser</a></td><td>Design and assessment of a T-beam section in bending with or without axial force, at the ultimate limit state. Compressed zone in the flange only or also in the web, flange and web forces, the flange in tension under negative moment, with compression reinforcement when ξ would exceed 0.45</td></tr>
+<tr><td rowspan="7" valign="middle" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="images/subject-strength-of-materials-dark.svg"><img src="images/subject-strength-of-materials-light.svg" alt="Strength of materials"></picture></td><td><a href="#simple-bending"><img src="images/thumb-simple-bending.png" width="160" alt="Simple bending"></a></td><td><a href="#simple-bending">Simple bending</a></td><td><a href="simple-bending.html">simple-bending.html</a><br><a href="https://rclab-auth.github.io/structural-playground/simple-bending.html">Run in the browser</a></td><td>Normal stresses of a beam in bending. Beam with an overhang or cantilever, bending moment and shear diagrams, the section at any position with its stress profile, allowable tensile and compressive stresses, allowable moments and radius of curvature</td></tr>
+<tr><td><a href="#beam-deflection"><img src="images/thumb-beam-deflection.png" width="160" alt="Beam deflection"></a></td><td><a href="#beam-deflection">Beam deflection</a></td><td><a href="beam-deflection.html">beam-deflection.html</a><br><a href="https://rclab-auth.github.io/structural-playground/beam-deflection.html">Run in the browser</a></td><td>Elastic curve of a beam with segments of different stiffness, under point loads, couples and linearly varying loads, for six kinds of supports (also statically indeterminate). Exact solution, diagrams of M*, θ and y, and the formulas with generalized functions</td></tr>
+<tr><td><a href="#eccentric-axial-loading"><img src="images/thumb-eccentric-loading.png" width="160" alt="Eccentric axial loading"></a></td><td><a href="#eccentric-axial-loading">Eccentric axial loading</a></td><td><a href="eccentric-loading.html">eccentric-loading.html</a><br><a href="https://rclab-auth.github.io/structural-playground/eccentric-loading.html">Run in the browser</a></td><td>Normal stresses of any section under an eccentric axial force. Neutral axis, core (kern) with its vertices and antipolar lines, rotatable 3D stress solid and stress diagram. Also a material without tensile strength, with its inactive zone</td></tr>
+<tr><td><a href="#oblique-bending"><img src="images/thumb-oblique-bending.png" width="160" alt="Oblique bending"></a></td><td><a href="#oblique-bending">Oblique bending</a></td><td><a href="oblique-bending.html">oblique-bending.html</a><br><a href="https://rclab-auth.github.io/structural-playground/oblique-bending.html">Run in the browser</a></td><td>Normal stresses of any section under a bending moment at any angle. Loading plane, principal axes, neutral axis between the moment vector and the weaker principal axis, rotatable 3D stress solid and stress diagram</td></tr>
+<tr><td><a href="#column-buckling"><img src="images/thumb-column-buckling.png" width="160" alt="Column buckling"></a></td><td><a href="#column-buckling">Column buckling</a></td><td><a href="column-buckling.html">column-buckling.html</a><br><a href="https://rclab-auth.github.io/structural-playground/column-buckling.html">Run in the browser</a></td><td>Critical load of a column for four kinds of supports, the steels S235 to S460 and the materials of the classical Tetmajer table, after Euler and Tetmajer. Buckled shape with its points of contraflexure, critical stress against slenderness, critical load against length, and the temperature rise that makes a restrained column buckle</td></tr>
+<tr><td><a href="#torsion"><img src="images/thumb-torsion.png" width="160" alt="Torsion"></a></td><td><a href="#torsion">Torsion</a></td><td><a href="torsion.html">torsion.html</a><br><a href="https://rclab-auth.github.io/structural-playground/torsion.html">Run in the browser</a></td><td>Shaft of up to four circular segments, solid or hollow, fixed at one or both ends, under torques at the nodes. Generators drawn as helices with a fixed magnification, diagrams of torque, angle of twist and largest shear stress, and the section at any position with its shear stresses</td></tr>
+<tr><td><a href="#shear-stress"><img src="images/thumb-shear-stress.png" width="160" alt="Shear stress"></a></td><td><a href="#shear-stress">Shear stress</a></td><td><a href="shear-stress.html">shear-stress.html</a><br><a href="https://rclab-auth.github.io/structural-playground/shear-stress.html">Run in the browser</a></td><td>Shear stresses of any section under shear forces V<sub>y</sub>, V<sub>z</sub> (Jourawski). The section coloured by the shear stress, a cut that moves across it, and the distributions τ<sub>xy</sub> and τ<sub>xz</sub></td></tr>
+</tbody>
+</table>
 
 More apps will follow in the same style.
 
 ## Rectangular section under flexure
 
-**Subject :** reinforced concrete · **File :** [section-flexure.html](section-flexure.html) · **Code :** Eurocode 2 (EN 1992-1-1)
+**Subject :** reinforced concrete · **File :** [section-rect-flexure.html](section-rect-flexure.html) · **Run :** [in the browser](https://rclab-auth.github.io/structural-playground/section-rect-flexure.html) · **Code :** Eurocode 2 (EN 1992-1-1)
 
 Two modes, chosen with the buttons above the controls : **Design** (M and N given, reinforcement required) and **Assessment** (reinforcement and N given, moment resistance M<sub>R</sub> required).
 
@@ -32,8 +38,8 @@ Two modes, chosen with the buttons above the controls : **Design** (M and N give
 - Width b (20 to 40 cm) and height h (40 to 100 cm), in steps of 5 cm
 - Concrete class C12/15 to C50/60, with α<sub>cc</sub> = 0.85 or 1.00
 - Steel B500C
-- Design : moment M (any sign, up to ±1000 kNm) and axial force N (tension positive, up to ±500 kN)
-- Assessment : tension bars (2 to 8, Ø12 to Ø25), compression bars (none or up to 8) and axial force N, for positive moment
+- Design : moment M, of either sign; the slider reaches the moment that, without compression reinforcement and with N = 0, would put the neutral axis at the tension reinforcement (x = d, ±0.48·b·d²·f<sub>cd</sub>, rounded to 100 kNm), so it follows the section and the concrete, and axial force N from -1000 kN (compression) to +200 kN (tension)
+- Assessment : tension bars (2 to 8, Ø12 to Ø25), compression bars (none or up to 8) and axial force N (-1000 to +200 kN), for positive moment
 
 **Outputs**
 
@@ -55,9 +61,46 @@ Two modes, chosen with the buttons above the controls : **Design** (M and N give
 - Assessment : x from the equilibrium F<sub>c</sub> + F<sub>s2</sub> = F<sub>s1</sub> - N with σ<sub>s</sub> = E<sub>s</sub>·ε<sub>s</sub> ≤ f<sub>yd</sub>, then M<sub>R</sub> = F<sub>c</sub>·z + F<sub>s2</sub>·(d - d<sub>2</sub>) + N·y<sub>s1</sub>
 - γ<sub>c</sub> = 1.5, γ<sub>s</sub> = 1.15, E<sub>s</sub> = 200 GPa, steel without hardening, c<sub>tot</sub> = d<sub>2</sub> = 5 cm
 
+## T-beam section under flexure
+
+**Subject :** reinforced concrete · **File :** [section-tee-flexure.html](section-tee-flexure.html) · **Run :** [in the browser](https://rclab-auth.github.io/structural-playground/section-tee-flexure.html) · **Code :** Eurocode 2 (EN 1992-1-1)
+
+Two modes, chosen with the buttons above the controls : **Design** (M and N given, reinforcement required) and **Assessment** (reinforcement and N given, moment resistance M<sub>R</sub> required).
+
+**Inputs**
+
+- Effective width b<sub>eff</sub> (50 to 250 cm, steps of 5 cm), flange thickness h<sub>f</sub> (10 to 30 cm, steps of 1 cm), web width b<sub>w</sub> (20 to 40 cm) and height h (40 to 100 cm), in steps of 5 cm; b<sub>eff</sub> ≥ b<sub>w</sub> and h<sub>f</sub> ≤ h - 15 cm are kept by moving the other slider
+- Concrete class C12/15 to C50/60, with α<sub>cc</sub> = 0.85 or 1.00
+- Steel B500C
+- Design : moment M, of either sign; the slider reaches the moment that, without compression reinforcement and with N = 0, would put the neutral axis at the tension reinforcement (x = d, on the T for positive and on the web b<sub>w</sub> for negative moment, rounded to 100 kNm), so it follows the section and the concrete, and axial force N from -1000 kN (compression) to +200 kN (tension)
+- Assessment : tension bars (2 to 8, Ø12 to Ø25), compression bars (none or up to 8) and axial force N (-1000 to +200 kN), for positive moment
+
+**Outputs**
+
+- Drawing in five columns that share the same levels : the T section with its compressed zone (flange only or flange and web), side view with the flange, strains ε, stresses σ, forces F (flange and web forces and their resultant when the web is compressed)
+- Case : 0.8x ≤ h<sub>f</sub> (rectangle b<sub>eff</sub>·h), 0.8x > h<sub>f</sub> (flange and web compressed) or M < 0 (rectangle b<sub>w</sub>·h, flange in tension)
+- Centroid y<sub>cg</sub> of the T, y<sub>s1</sub>, M<sub>f</sub> and, when the web is compressed, M<sub>w</sub>, μ<sub>w</sub>, s<sub>w</sub>, F<sub>f</sub>, F<sub>w</sub>
+- Neutral axis depth x, lever arm z, ε<sub>s1</sub>, σ<sub>s1</sub> and, when needed, ε<sub>s2</sub>, σ<sub>s2</sub>
+- Design : required reinforcement A<sub>s1</sub> and A<sub>s2</sub>, with ρ and ρ<sub>min</sub> on b<sub>w</sub> and A<sub>s,max</sub> on the gross area of the T
+- Assessment : moment resistance M<sub>R</sub>, with the steel stresses from the strain profile (the steel may not yield)
+- Dimensionless quantities μ, μ<sub>lim</sub>, ξ, ζ, ω
+- Checks (case, ξ ≤ 0.45, ξ ≤ 0.617, minimum and maximum reinforcement, bars in one layer in b<sub>w</sub>) and an indicative choice of bars (Ø14 to Ø20)
+
+**Method**
+
+- b<sub>eff</sub> is given, not computed from the plan
+- Concrete fails first : ε<sub>c</sub> = -3.5 ‰ at the extreme compression fibre; equivalent rectangular stress block, λ = 0.8, η = 1.0
+- M > 0 : N acts at the centroid of the T, y<sub>s1</sub> = y<sub>cg</sub> - c<sub>tot</sub>, M<sub>s1</sub> = M - N·y<sub>s1</sub>; M < 0 : rectangle b<sub>w</sub>·h, y<sub>s1</sub> = h/2 - c<sub>tot</sub>
+- M<sub>f</sub> = b<sub>eff</sub>·h<sub>f</sub>·f<sub>cd</sub>·(d - h<sub>f</sub>/2). M<sub>s1</sub> ≤ M<sub>f</sub> : rectangle b<sub>eff</sub>·h, μ = M<sub>s1</sub> / (b<sub>eff</sub>·d²·f<sub>cd</sub>), ζ = 0.5 + √(0.25 - μ/2), A<sub>s1</sub> = (M<sub>s1</sub>/z + N) / f<sub>yd</sub>
+- M<sub>s1</sub> > M<sub>f</sub> : the whole flange carries F<sub>f</sub> = f<sub>cd</sub>·b<sub>eff</sub>·h<sub>f</sub> at d - h<sub>f</sub>/2, the web below it M<sub>w</sub> = M<sub>s1</sub> - M<sub>f</sub> = f<sub>cd</sub>·b<sub>w</sub>·s<sub>w</sub>·(d - h<sub>f</sub> - s<sub>w</sub>/2), x = (h<sub>f</sub> + s<sub>w</sub>)/0.8, A<sub>s1</sub> = (F<sub>f</sub> + F<sub>w</sub> + N) / f<sub>yd</sub>
+- x > 0.45·d : x is kept at 0.45·d, M<sub>lim</sub> = 0.295·f<sub>cd</sub>·b<sub>w</sub>·d² + f<sub>cd</sub>·(b<sub>eff</sub> - b<sub>w</sub>)·h<sub>f</sub>·(d - h<sub>f</sub>/2) (b<sub>eff</sub> alone when the block stays in the flange), the remaining moment is taken by A<sub>s2</sub> with lever arm d - d<sub>2</sub>
+- Assessment : x from the equilibrium F<sub>c</sub> + F<sub>s2</sub> = F<sub>s1</sub> - N with the block 0.8·x on the T (b<sub>eff</sub> down to h<sub>f</sub>, then b<sub>w</sub>) and σ<sub>s</sub> = E<sub>s</sub>·ε<sub>s</sub> ≤ f<sub>yd</sub>, then M<sub>R</sub> = F<sub>c</sub>·z + F<sub>s2</sub>·(d - d<sub>2</sub>) + N·y<sub>s1</sub>
+- Checked against the TK5200 handout 03, the slides 11 (examples 2.1 to 2.6), the general applications 2 to 5 and the T-beam examples of the whiteboards
+- γ<sub>c</sub> = 1.5, γ<sub>s</sub> = 1.15, E<sub>s</sub> = 200 GPa, steel without hardening, c<sub>tot</sub> = d<sub>2</sub> = 5 cm
+
 ## Simple bending
 
-**Subject :** strength of materials · **File :** [simple-bending.html](simple-bending.html)
+**Subject :** strength of materials · **File :** [simple-bending.html](simple-bending.html) · **Run :** [in the browser](https://rclab-auth.github.io/structural-playground/simple-bending.html)
 
 **Inputs**
 
@@ -81,7 +124,7 @@ Two modes, chosen with the buttons above the controls : **Design** (M and N give
 
 ## Beam deflection
 
-**Subject :** strength of materials · **File :** [beam-deflection.html](beam-deflection.html)
+**Subject :** strength of materials · **File :** [beam-deflection.html](beam-deflection.html) · **Run :** [in the browser](https://rclab-auth.github.io/structural-playground/beam-deflection.html)
 
 **Inputs**
 
@@ -105,7 +148,7 @@ Two modes, chosen with the buttons above the controls : **Design** (M and N give
 
 ## Eccentric axial loading
 
-**Subject :** strength of materials · **File :** [eccentric-loading.html](eccentric-loading.html)
+**Subject :** strength of materials · **File :** [eccentric-loading.html](eccentric-loading.html) · **Run :** [in the browser](https://rclab-auth.github.io/structural-playground/eccentric-loading.html)
 
 **Inputs**
 
@@ -131,7 +174,7 @@ Two modes, chosen with the buttons above the controls : **Design** (M and N give
 
 ## Oblique bending
 
-**Subject :** strength of materials · **File :** [oblique-bending.html](oblique-bending.html)
+**Subject :** strength of materials · **File :** [oblique-bending.html](oblique-bending.html) · **Run :** [in the browser](https://rclab-auth.github.io/structural-playground/oblique-bending.html)
 
 **Inputs**
 
@@ -155,7 +198,7 @@ Two modes, chosen with the buttons above the controls : **Design** (M and N give
 
 ## Column buckling
 
-**Subject :** strength of materials · **File :** [column-buckling.html](column-buckling.html)
+**Subject :** strength of materials · **File :** [column-buckling.html](column-buckling.html) · **Run :** [in the browser](https://rclab-auth.github.io/structural-playground/column-buckling.html)
 
 **Inputs**
 
@@ -180,7 +223,7 @@ Two modes, chosen with the buttons above the controls : **Design** (M and N give
 
 ## Torsion
 
-**Subject :** strength of materials · **File :** [torsion.html](torsion.html)
+**Subject :** strength of materials · **File :** [torsion.html](torsion.html) · **Run :** [in the browser](https://rclab-auth.github.io/structural-playground/torsion.html)
 
 **Inputs**
 
@@ -204,7 +247,7 @@ Two modes, chosen with the buttons above the controls : **Design** (M and N give
 
 ## Shear stress
 
-**Subject :** strength of materials · **File :** [shear-stress.html](shear-stress.html)
+**Subject :** strength of materials · **File :** [shear-stress.html](shear-stress.html) · **Run :** [in the browser](https://rclab-auth.github.io/structural-playground/shear-stress.html)
 
 **Inputs**
 
@@ -231,9 +274,12 @@ Two modes, chosen with the buttons above the controls : **Design** (M and N give
 - Positive bending moment : tension at the bottom. Negative moment : the drawing is mirrored
 - Section dimensions in cm, forces in kN, moments in kNm, stresses in MPa, strains in ‰. Lengths of beams, columns and shafts in m, deflections in mm, moduli E and G in GPa
 - The scales of the strength of materials drawings start at half size and stay fixed while the loads change, so the change shows; a drawing that reaches its full size keeps it and only the numbers change. A button fits the scales again
-- English and Greek interface (EN / GR switch at the top right). The strength of materials apps are also in French, German and Spanish, chosen with flag buttons, and open in English
-- Four colour themes, chosen with the round buttons at the top right : Brick, Slate, Dark and Blueprint. The strength of materials apps have White and navy, their default, in place of Slate
-- The strength of materials apps show their version and date at the bottom left, e.g. v1.1 (29/11/2026), so that a copy can be told from the latest one, followed by a note that they are teaching aids, in the language of the page
+- Eleven languages, chosen with the flag buttons at the top right : British English (the default), American English, Greek, French, German, Spanish, Italian, Russian, Simplified Chinese, Korean and Japanese
+- In American English the bending moment diagrams follow the American convention, positive moments upwards; in all other languages M* is drawn on the tension side, positive downwards
+- Four colour themes, the same in every app, chosen with the round buttons at the top right : Slate (the default), Brick, Dark and Blueprint
+- The language and the theme are shared by all the apps : a choice made in one app applies to the others, also to those already open in other tabs
+- The assumptions of each app are listed at the bottom of the left pane
+- Every app shows its version and date in bold under the flags at the top right, e.g. v1.2 (29/11/2026), so that a copy can be told from the latest one, followed by a note that it is a teaching aid, in the language of the page
 
 ## Disclaimer
 
