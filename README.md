@@ -292,8 +292,9 @@ These apps are teaching aids. They are not design software and must not be used 
 
 ## Authors
 
-- Vassilis K. Papanikolaou, Associate Professor, Laboratory of Reinforced Concrete and Masonry Structures, School of Civil Engineering, Aristotle University of Thessaloniki
-- Aristotelis E. Charalampakis, Assistant Professor, Department of Civil Engineering, University of West Attica
+<p><img src="images/author-papanikolaou.png" width="72" align="left" hspace="12" alt=""><b>Vassilis K. Papanikolaou</b><br>Associate Professor, Laboratory of Reinforced Concrete and Masonry Structures<br>School of Civil Engineering, Aristotle University of Thessaloniki<br clear="left"></p>
+
+<p><img src="images/author-charalampakis.png" width="72" align="left" hspace="12" alt=""><b>Aristotelis E. Charalampakis</b><br>Assistant Professor, Department of Civil Engineering<br>University of West Attica<br clear="left"></p>
 
 ## License
 
