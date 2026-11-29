@@ -29,11 +29,9 @@ Each app has its own chapter below, complete on its own : subject, inputs, outpu
 
 More apps will follow in the same style.
 
-## Rectangular section under flexure
+## <a href="https://rclab-auth.github.io/structural-playground/section-rect-flexure.html"><img src="images/thumb-section-rect-flexure.png" width="140" align="absmiddle" alt=""></a> Rectangular section under flexure
 
 **Subject :** reinforced concrete · **File :** [section-rect-flexure.html](section-rect-flexure.html) · **Run :** [in the browser](https://rclab-auth.github.io/structural-playground/section-rect-flexure.html) · **Code :** Eurocode 2 (EN 1992-1-1)
-
-<a href="https://rclab-auth.github.io/structural-playground/section-rect-flexure.html"><img src="images/thumb-section-rect-flexure.png" width="480" alt="section-rect-flexure"></a>
 
 Two modes, chosen with the buttons above the controls : **Design** (M and N given, reinforcement required) and **Assessment** (reinforcement and N given, moment resistance M<sub>R</sub> required).
 
@@ -65,11 +63,9 @@ Two modes, chosen with the buttons above the controls : **Design** (M and N give
 - Assessment : x from the equilibrium F<sub>c</sub> + F<sub>s2</sub> = F<sub>s1</sub> - N with σ<sub>s</sub> = E<sub>s</sub>·ε<sub>s</sub> ≤ f<sub>yd</sub>, then M<sub>R</sub> = F<sub>c</sub>·z + F<sub>s2</sub>·(d - d<sub>2</sub>) + N·y<sub>s1</sub>
 - γ<sub>c</sub> = 1.5, γ<sub>s</sub> = 1.15, E<sub>s</sub> = 200 GPa, steel without hardening, c<sub>tot</sub> = d<sub>2</sub> = 5 cm
 
-## T-beam section under flexure
+## <a href="https://rclab-auth.github.io/structural-playground/section-tee-flexure.html"><img src="images/thumb-section-tee-flexure.png" width="140" align="absmiddle" alt=""></a> T-beam section under flexure
 
 **Subject :** reinforced concrete · **File :** [section-tee-flexure.html](section-tee-flexure.html) · **Run :** [in the browser](https://rclab-auth.github.io/structural-playground/section-tee-flexure.html) · **Code :** Eurocode 2 (EN 1992-1-1)
-
-<a href="https://rclab-auth.github.io/structural-playground/section-tee-flexure.html"><img src="images/thumb-section-tee-flexure.png" width="480" alt="section-tee-flexure"></a>
 
 Two modes, chosen with the buttons above the controls : **Design** (M and N given, reinforcement required) and **Assessment** (reinforcement and N given, moment resistance M<sub>R</sub> required).
 
@@ -104,11 +100,9 @@ Two modes, chosen with the buttons above the controls : **Design** (M and N give
 - Checked against the TK5200 handout 03, the slides 11 (examples 2.1 to 2.6), the general applications 2 to 5 and the T-beam examples of the whiteboards
 - γ<sub>c</sub> = 1.5, γ<sub>s</sub> = 1.15, E<sub>s</sub> = 200 GPa, steel without hardening, c<sub>tot</sub> = d<sub>2</sub> = 5 cm
 
-## Simple bending
+## <a href="https://rclab-auth.github.io/structural-playground/simple-bending.html"><img src="images/thumb-simple-bending.png" width="140" align="absmiddle" alt=""></a> Simple bending
 
 **Subject :** strength of materials · **File :** [simple-bending.html](simple-bending.html) · **Run :** [in the browser](https://rclab-auth.github.io/structural-playground/simple-bending.html)
-
-<a href="https://rclab-auth.github.io/structural-playground/simple-bending.html"><img src="images/thumb-simple-bending.png" width="480" alt="simple-bending"></a>
 
 **Inputs**
 
@@ -130,11 +124,9 @@ Two modes, chosen with the buttons above the controls : **Design** (M and N give
 - σ = M*·y/I<sub>z</sub>, with y downwards from the centroid and M* positive when the bottom fibre is in tension
 - Sections with principal axes y, z only (the angle and Z sections bend obliquely : see the oblique bending app)
 
-## Beam deflection
+## <a href="https://rclab-auth.github.io/structural-playground/beam-deflection.html"><img src="images/thumb-beam-deflection.png" width="140" align="absmiddle" alt=""></a> Beam deflection
 
 **Subject :** strength of materials · **File :** [beam-deflection.html](beam-deflection.html) · **Run :** [in the browser](https://rclab-auth.github.io/structural-playground/beam-deflection.html)
-
-<a href="https://rclab-auth.github.io/structural-playground/beam-deflection.html"><img src="images/thumb-beam-deflection.png" width="480" alt="beam-deflection"></a>
 
 **Inputs**
 
@@ -156,11 +148,9 @@ Two modes, chosen with the buttons above the controls : **Design** (M and N give
 - The unknowns EI·y(0), EI·θ(0) and the reactions at the left end follow from the four end conditions, so statically indeterminate beams need no extra step
 - Euler-Bernoulli, small deformations, linear elastic material, unyielding supports
 
-## Eccentric axial loading
+## <a href="https://rclab-auth.github.io/structural-playground/eccentric-loading.html"><img src="images/thumb-eccentric-loading.png" width="140" align="absmiddle" alt=""></a> Eccentric axial loading
 
 **Subject :** strength of materials · **File :** [eccentric-loading.html](eccentric-loading.html) · **Run :** [in the browser](https://rclab-auth.github.io/structural-playground/eccentric-loading.html)
-
-<a href="https://rclab-auth.github.io/structural-playground/eccentric-loading.html"><img src="images/thumb-eccentric-loading.png" width="480" alt="eccentric-loading"></a>
 
 **Inputs**
 
@@ -184,11 +174,9 @@ Two modes, chosen with the buttons above the controls : **Design** (M and N give
 - Without tensile strength : the linear stress field of the compressed zone alone, found iteratively from its equilibrium (∫σ dA = N, ∫σ·y dA = N·y<sub>N</sub>, ∫σ·z dA = N·z<sub>N</sub>)
 - Linear elastic material, plane sections, small deformations. Axes : x along the beam towards the viewer, y downwards, z to the right, origin at the centroid C
 
-## Oblique bending
+## <a href="https://rclab-auth.github.io/structural-playground/oblique-bending.html"><img src="images/thumb-oblique-bending.png" width="140" align="absmiddle" alt=""></a> Oblique bending
 
 **Subject :** strength of materials · **File :** [oblique-bending.html](oblique-bending.html) · **Run :** [in the browser](https://rclab-auth.github.io/structural-playground/oblique-bending.html)
-
-<a href="https://rclab-auth.github.io/structural-playground/oblique-bending.html"><img src="images/thumb-oblique-bending.png" width="480" alt="oblique-bending"></a>
 
 **Inputs**
 
@@ -210,11 +198,9 @@ Two modes, chosen with the buttons above the controls : **Design** (M and N give
 - Neutral axis through the centroid, tan β′ = (I<sub>z′</sub>/I<sub>y′</sub>)·tan θ′ in the principal axes : it lies between the moment vector and the principal axis with the smaller second moment of area
 - Linear elastic material, plane sections, small deformations. Axes as in the eccentric loading app
 
-## Column buckling
+## <a href="https://rclab-auth.github.io/structural-playground/column-buckling.html"><img src="images/thumb-column-buckling.png" width="140" align="absmiddle" alt=""></a> Column buckling
 
 **Subject :** strength of materials · **File :** [column-buckling.html](column-buckling.html) · **Run :** [in the browser](https://rclab-auth.github.io/structural-playground/column-buckling.html)
-
-<a href="https://rclab-auth.github.io/structural-playground/column-buckling.html"><img src="images/thumb-column-buckling.png" width="480" alt="column-buckling"></a>
 
 **Inputs**
 
@@ -237,11 +223,9 @@ Two modes, chosen with the buttons above the controls : **Design** (M and N give
 - The steels S235 to S460 are not in the classical tables : their line follows the rule of the steels of the table, σ = f<sub>y</sub> at λ<sub>Δ</sub> = 60 and continuity with Euler at λ<sub>A</sub> = 100, with E = 210 GPa
 - Straight column, centric load, the same supports in both planes
 
-## Torsion
+## <a href="https://rclab-auth.github.io/structural-playground/torsion.html"><img src="images/thumb-torsion.png" width="140" align="absmiddle" alt=""></a> Torsion
 
 **Subject :** strength of materials · **File :** [torsion.html](torsion.html) · **Run :** [in the browser](https://rclab-auth.github.io/structural-playground/torsion.html)
-
-<a href="https://rclab-auth.github.io/structural-playground/torsion.html"><img src="images/thumb-torsion.png" width="480" alt="torsion"></a>
 
 **Inputs**
 
@@ -263,11 +247,9 @@ Two modes, chosen with the buttons above the controls : **Design** (M and N give
 - Fixed at both ends : one redundant reaction, from the condition that the angle of twist adds up to zero from one end to the other
 - Circular sections that stay plane and rotate as rigid discs, Hooke's law τ = Gγ, no stress concentrations at changes of section
 
-## Shear stress
+## <a href="https://rclab-auth.github.io/structural-playground/shear-stress.html"><img src="images/thumb-shear-stress.png" width="140" align="absmiddle" alt=""></a> Shear stress
 
 **Subject :** strength of materials · **File :** [shear-stress.html](shear-stress.html) · **Run :** [in the browser](https://rclab-auth.github.io/structural-playground/shear-stress.html)
-
-<a href="https://rclab-auth.github.io/structural-playground/shear-stress.html"><img src="images/thumb-shear-stress.png" width="480" alt="shear-stress"></a>
 
 **Inputs**
 
