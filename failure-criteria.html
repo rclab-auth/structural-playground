@@ -1,0 +1,3033 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="version" content="v1.0.7 (30/11/2026)">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Failure criteria: Rankine, Tresca, von Mises</title>
+<style>
+  :root {
+    --page: #f4f6f9;
+    --panel: #ffffff;
+    --ink: #1f2933;
+    --muted: #66727f;
+    --head: #1f3f5f;
+    --navy: #2f5d8a;
+    --sky: #7fa6cc;
+    --line: #d5dde6;
+    --comp: #2f5d8a;
+    --tens: #d40000;
+    --kernel: #1f3f5f;
+    --na: #1f3f5f;
+    --ok: #2e7d32;
+    --amber: #b26a00;
+    --header: #ffffff;
+    --on-accent: #ffffff;
+    --btn: #ffffff;
+    --btn-border: #b9c4d0;
+    --input-bg: #ffffff;
+    --input-border: #b9c4d0;
+    --hover: #e7edf3;
+    --bad-bg: #fff7e8;
+    --info-bg: #eaeff4;
+    --comp-bg: #eaf0f6;
+    --mixed-bg: #fbeaea;
+    --edge-bg: #e9eef4;
+    --warn-bg: #fff4e0;
+    --warn-ink: #6b4000;
+    --readout-bg: rgba(255, 255, 255, 0.92);
+    --comp-ink: #2f5d8a;
+    --tens-ink: #b00000;
+    --zero-ink: #6b6f75;
+    --dd-ink: #1f3f5f;
+    --load-ink: #1f2933;
+    --halo: #ffffff;
+    --logo-bg: transparent;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font-family: system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 15px;
+  }
+
+  /* Header grid: logo | title over author line | dots and flags over the version line, which
+     shares the baseline of the author line */
+  header {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    column-gap: 16px;
+    align-items: center;
+    padding: 10px 18px 10px 14px;
+    background: var(--header);
+    border-bottom: 3px solid var(--navy);
+    box-shadow: 0 2px 0 var(--sky);
+    margin-bottom: 2px;
+  }
+
+  header .logo { grid-row: 1 / 3; width: 72px; height: 72px; flex-shrink: 0; background: var(--logo-bg); border-radius: 50%; }
+
+  header .titles { display: contents; }
+  header h1 { grid-column: 2 / 4; grid-row: 1; align-self: end; min-width: 0; white-space: nowrap; }   /* one line, it may pass under the free space left of the flags */
+  header .course { grid-column: 2; grid-row: 2; align-self: baseline; min-width: 0; }
+
+  header h1 {
+    margin: 0;
+    font-size: 24px;
+    color: var(--head);
+    font-weight: 700;
+    letter-spacing: 0.1px;
+  }
+
+  header .course { margin-top: 3px; font-size: 14px; color: var(--muted); }
+  header .author { margin-top: 2px; font-size: 14px; color: var(--head); font-weight: 600; }
+
+  .lang-switch {
+    display: flex;
+    border: 1px solid var(--navy);
+    border-radius: 6px;
+    overflow: hidden;
+    flex-shrink: 0;
+    align-self: flex-start;
+    margin-top: 4px;
+  }
+
+  .lang-switch button {
+    border: 0;
+    background: transparent;
+    color: var(--navy);
+    padding: 5px 9px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .lang-switch button.active { background: var(--navy); color: var(--on-accent); }
+
+  .top-right { display: contents; }
+  .top-controls { grid-column: 3; grid-row: 1; justify-self: end; align-self: start; margin-top: 4px; display: flex; align-items: center; gap: 12px; }
+  .top-right .lang-switch { margin-top: 0; }
+
+  .theme-switch { display: flex; gap: 8px; }
+
+  .theme-switch button {
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    border-radius: 50%;
+    border: 2px solid #000000;
+    cursor: pointer;
+  }
+
+  .theme-switch button.active { border-color: #ffffff; outline: 2px solid #000000; outline-offset: 0; }
+
+  .app {
+    display: grid;
+    grid-template-columns: 318px minmax(0, 1fr);
+    gap: 14px;
+    padding: 12px 18px;
+  }
+
+  .controls {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 10px 14px 12px 14px;
+    align-self: start;
+  }
+
+  .side { align-self: start; min-width: 0; }
+
+  .assumptions {
+    padding: 8px 4px 0 4px;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+
+  .controls h2 {
+    font-size: 15px;
+    color: var(--head);
+    margin: 14px 0 6px 0;
+    padding-bottom: 3px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .controls h2:first-child { margin-top: 2px; }
+
+  .shape-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+  }
+
+  .shape-grid button {
+    border: 1px solid var(--btn-border);
+    background: var(--btn);
+    color: var(--ink);
+    border-radius: 6px;
+    padding: 4px 2px 3px 2px;
+    font-size: 12px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    line-height: 1.15;
+  }
+
+  .shape-grid button svg { width: 40px; height: 32px; }
+  .shape-grid button:hover { border-color: var(--sky); }
+  .shape-grid button.active { border-color: var(--navy); background: var(--hover); font-weight: 600; box-shadow: inset 0 0 0 1px var(--navy); }
+
+  .ctl { margin: 6px 0 10px 0; }
+
+  .ctl-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .ctl-hint { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  .ctl-range {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  input[type=range] { width: 100%; margin: 4px 0 0 0; accent-color: var(--navy); }
+
+  input.num {
+    width: 84px;
+    font-size: 15px;
+    padding: 2px 5px;
+    border: 1px solid var(--input-border);
+    background: var(--input-bg);
+    color: var(--ink);
+    border-radius: 4px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    font-family: inherit;
+  }
+
+  input.num.bad { border-color: var(--amber); background: var(--bad-bg); }
+
+  .num-row { display: flex; align-items: center; gap: 5px; }
+  .unit { color: var(--muted); font-size: 13px; min-width: 24px; }
+
+  .btn-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+
+  .small-btn {
+    border: 1px solid var(--navy);
+    background: var(--btn);
+    color: var(--navy);
+    border-radius: 5px;
+    padding: 3px 9px;
+    font-size: 13px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .small-btn:hover { background: var(--hover); }
+  .small-btn.on { background: var(--navy); color: var(--on-accent); }
+
+  .segmented { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+
+  .segmented button {
+    border: 1px solid var(--btn-border);
+    background: var(--btn);
+    color: var(--ink);
+    border-radius: 6px;
+    padding: 5px 4px;
+    font-size: 13.5px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .segmented button:hover { border-color: var(--sky); }
+  .segmented button.active { border-color: var(--navy); background: var(--hover); font-weight: 600; box-shadow: inset 0 0 0 1px var(--navy); }
+
+  .toggles { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 8px; font-size: 13.5px; }
+  .toggles label { display: flex; align-items: center; gap: 5px; cursor: pointer; }
+  .toggles input { accent-color: var(--navy); margin: 0; }
+
+  .examples { display: flex; flex-direction: column; gap: 5px; }
+  .examples button { text-align: left; }
+
+  .note { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+
+  .main { min-width: 0; }
+
+  .status-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    align-items: center;
+    min-height: 32px;
+    margin-bottom: 6px;
+  }
+
+  .msg {
+    padding: 4px 10px;
+    border-radius: 5px;
+    font-size: 14px;
+    border-left: 4px solid;
+  }
+
+  .msg.info { background: var(--info-bg); border-color: var(--sky); }
+  .msg.comp { background: var(--comp-bg); border-color: var(--comp); }
+  .msg.mixed { background: var(--mixed-bg); border-color: var(--tens); }
+  .msg.edge { background: var(--edge-bg); border-color: var(--kernel); }
+  .msg.warn { background: var(--warn-bg); border-color: var(--amber); color: var(--warn-ink); }
+
+  .views {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 6px 8px 6px 8px;
+    position: relative;
+    min-width: 0;
+  }
+
+  .panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    min-height: 30px;
+    padding: 0 4px;
+  }
+
+  .panel-head .cap { font-weight: 700; color: var(--head); font-size: 15.5px; }
+  .panel-head .cap-hint { font-weight: 400; color: var(--muted); font-size: 13px; margin-left: 6px; }
+
+  .panel svg { display: block; width: 100%; height: auto; touch-action: none; user-select: none; }
+
+  /* Pointer over the drawings: a cross where a drawing answers to it, the plain arrow elsewhere */
+  #diagSvg { cursor: default; }
+  #secSvg { cursor: crosshair; }
+  #solidSvg { cursor: grab; }
+  #solidSvg.dragging { cursor: grabbing; }
+
+  .colorbar { display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .colorbar .bar { width: 150px; height: 10px; border-radius: 3px; border: 1px solid var(--btn-border); }
+
+  .readout {
+    position: absolute;
+    left: 14px;
+    bottom: 10px;
+    background: var(--readout-bg);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 2px 8px;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    pointer-events: none;
+    min-height: 22px;
+  }
+
+  .readout:empty { display: none; }
+
+  .lower { margin-top: 12px; }
+
+  .numbers {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(232px, 1fr));
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 6px 10px 8px 10px;
+  }
+
+  .card h3 { margin: 0 0 4px 0; font-size: 14px; color: var(--head); }
+
+  .card table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .card td { padding: 1px 0; font-size: 14px; vertical-align: baseline; }
+  .card td.sym { white-space: nowrap; padding-right: 6px; }
+  .card td.val { text-align: right; font-weight: 600; white-space: nowrap; }
+  .card td.unit { padding-left: 5px; white-space: nowrap; width: 1%; }
+  .card tr[title] { cursor: help; }
+  .card.wide { grid-column: span 2; }
+  .card.full { grid-column: 1 / -1; }
+
+  .formula { font-size: 15px; margin: 3px 0; line-height: 1.55; }
+  .formula .lead { color: var(--muted); font-size: 13px; margin-right: 6px; }
+
+  .kv { font-size: 13.5px; margin-top: 4px; color: var(--muted); }
+
+  .pos-in { color: var(--comp); font-weight: 600; }
+  .pos-edge { color: var(--kernel); font-weight: 600; }
+  .pos-out { color: var(--tens-ink); font-weight: 600; }
+
+  svg text { font-family: system-ui, "Segoe UI", Roboto, Arial, sans-serif; }
+
+  svg .lbl {
+    fill: var(--ink);
+    paint-order: stroke;
+    stroke: var(--halo);
+    stroke-width: 4px;
+    stroke-linejoin: round;
+  }
+
+  svg .lbl.na { fill: var(--na); font-weight: 600; }
+  svg .lbl.kern { fill: var(--kernel); font-weight: 600; }
+  svg .lbl.comp { fill: var(--comp-ink); font-weight: 600; }
+  svg .lbl.tens { fill: var(--tens-ink); font-weight: 600; }
+  svg .lbl.navy { fill: var(--navy); font-weight: 600; }
+  svg .lbl.zero { fill: var(--zero-ink); font-weight: 600; }
+  svg .lbl.dd { fill: var(--dd-ink); font-weight: 700; }
+  svg .lbl.muted { fill: var(--muted); }
+  svg .lbl.bold { font-weight: 700; }
+
+  @media (max-width: 1280px) {
+    .views { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  @media (max-width: 980px) {
+    header { grid-template-columns: auto minmax(0, 1fr); row-gap: 6px; }
+    header h1 { grid-column: 2; white-space: normal; }
+    header .top-controls { grid-column: 1 / -1; grid-row: 3; }
+    header .build-version { grid-column: 1 / -1; grid-row: 4; white-space: normal; }
+    .app { grid-template-columns: minmax(0, 1fr); }
+    .card.wide { grid-column: auto; }
+  }
+
+  /* Language buttons as flags (site_finish.py) */
+  .lang-switch button { padding: 3px 5px; line-height: 0; }
+  .lang-switch button svg { display: block; width: 24px; height: 16px; border-radius: 2px; }
+  .lang-switch button:not(.active) svg { opacity: 0.5; filter: saturate(0.55); }
+  .lang-switch button:hover svg { opacity: 1; filter: none; }
+  .build-version { grid-column: 3; grid-row: 2; justify-self: end; align-self: baseline; text-align: right; font-size: 12px; line-height: 1.35; color: var(--muted); white-space: nowrap; }
+  .build-stamp { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  .mode-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px; }
+  .mode-grid button {
+    border: 1px solid var(--btn-border);
+    background: var(--btn);
+    color: var(--ink);
+    border-radius: 6px;
+    padding: 6px 4px;
+    font: inherit;
+    font-size: 13.5px;
+    cursor: pointer;
+  }
+  .mode-grid button:hover { border-color: var(--sky); }
+  .mode-grid button.active { border-color: var(--navy); background: var(--hover); font-weight: 600; box-shadow: inset 0 0 0 1px var(--navy); }
+  .views { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+  .pos-ok { color: var(--ok); }
+  .pos-fail { color: var(--tens-ink); }
+
+  @media (max-width: 1280px) {
+    .views { grid-template-columns: minmax(0, 1fr); }
+  }
+  /* Pointer over the drawings */
+  #planeSvg { cursor: crosshair; }
+  /* Structural Playground suite : header, flags and hints identical in every app (keep in sync across files) */
+  header { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto auto; column-gap: 16px; row-gap: 0; align-items: center; padding: 10px 18px 8px 14px; background: transparent; border-bottom: 2px solid var(--head); box-shadow: none; margin-bottom: 0; }
+  header .logo { grid-column: 1; grid-row: 1 / 3; width: 72px; height: 72px; }
+  header .titles { display: contents; }
+  header h1 { grid-column: 2; grid-row: 1; align-self: end; min-width: 0; white-space: nowrap; margin: 0; font-size: 24px; font-weight: 700; letter-spacing: normal; color: var(--head); }
+  header .subtitle, header .course { grid-column: 2; grid-row: 2; align-self: baseline; min-width: 0; margin: 2px 0 0 0; font-size: 13px; font-weight: 400; color: var(--muted); }
+  header .top-right { display: contents; }
+  header .top-controls { grid-column: 3; grid-row: 1; justify-self: end; align-self: center; display: flex; align-items: center; gap: 12px; margin: 0; }
+  header .build-version { grid-column: 3; grid-row: 2; justify-self: end; align-self: baseline; text-align: right; font-size: 12px; line-height: 1.35; color: var(--muted); white-space: nowrap; margin: 0; }
+  .build-stamp { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .lang-switch { display: flex; gap: 2px; padding: 1px; border: 0; border-radius: 6px; overflow: hidden; flex-shrink: 0; margin: 0; }
+  .lang-switch button { border: 0; background: transparent; padding: 3px; border-radius: 4px; line-height: 0; cursor: pointer; }
+  .lang-switch button svg { display: block; width: 24px; height: 16px; border-radius: 2px; }
+  .lang-switch button:not(.active) svg { opacity: 0.5; filter: saturate(0.55); }
+  .lang-switch button:hover svg { opacity: 1; filter: none; }
+  .lang-switch button.active { background: transparent; box-shadow: inset 0 0 0 1.5px var(--ink); }   /* the chosen flag: an outline only, black in the light themes */
+  .lang-switch button[data-lang="ko"] svg, .lang-switch button[data-lang="ja"] svg { box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15); }   /* white flags: a faint outline */
+  @media (max-width: 1100px) {
+    header h1 { white-space: normal; }
+    header .top-controls { grid-column: 1 / -1; grid-row: 3; justify-self: end; flex-wrap: wrap; justify-content: flex-end; margin-top: 8px; }
+    header .build-version { grid-column: 1 / -1; grid-row: 4; white-space: normal; margin-top: 4px; }
+  }
+  .ctl-hint { margin-top: 6px; }
+  @page { size: landscape; }   /* print preview in landscape */
+</style>
+</head>
+<body>
+
+<header>
+  <img class="logo" alt="" src="data:image/png;base64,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">
+  <div class="titles">
+    <h1 data-i18n="title"></h1>
+    <div class="course" data-i18n="course"></div>
+  </div>
+  <div class="top-right">
+    <div class="top-controls">
+    <div class="theme-switch" id="themeButtons">
+      <button type="button" data-theme="slate" style="background: #2f5d8a"></button>
+      <button type="button" data-theme="brick" style="background: #9c3b26"></button>
+      <button type="button" data-theme="dark" style="background: #1f2227"></button>
+      <button type="button" data-theme="blueprint" style="background: #0f2a44"></button>
+    </div>
+    <div class="lang-switch">
+      <button type="button" data-lang="en" title="English (UK)" aria-label="English (UK)"><svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><clipPath id="flagUkClip"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#flagUkClip)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg></button>
+      <button type="button" data-lang="us" title="English (US)" aria-label="English (US)"><svg viewBox="0 0 7410 3900" preserveAspectRatio="none" aria-hidden="true"><rect width="7410" height="3900" fill="#B22234"/><path d="M0,450H7410M0,1050H7410M0,1650H7410M0,2250H7410M0,2850H7410M0,3450H7410" stroke="#fff" stroke-width="300"/><rect width="2964" height="2100" fill="#3C3B6E"/></svg></button>
+      <button type="button" data-lang="el" title="Ελληνικά" aria-label="Ελληνικά"><svg viewBox="0 0 27 18" preserveAspectRatio="none" aria-hidden="true"><rect width="27" height="18" fill="#0D5EAF"/><path d="M0 3h27M0 7h27M0 11h27M0 15h27" stroke="#fff" stroke-width="2"/><rect width="10" height="10" fill="#0D5EAF"/><path d="M0 5h10M5 0v10" stroke="#fff" stroke-width="2"/></svg></button>
+      <button type="button" data-lang="fr" title="Français" aria-label="Français"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="1" height="2" fill="#0055A4"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#EF4135"/></svg></button>
+      <button type="button" data-lang="de" title="Deutsch" aria-label="Deutsch"><svg viewBox="0 0 5 3" preserveAspectRatio="none" aria-hidden="true"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#DD0000"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg></button>
+      <button type="button" data-lang="es" title="Español" aria-label="Español"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="3" height="2" fill="#AA151B"/><rect y="0.5" width="3" height="1" fill="#F1BF00"/></svg></button>
+      <button type="button" data-lang="it" title="Italiano" aria-label="Italiano"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#CE2B37"/></svg></button>
+      <button type="button" data-lang="ru" title="Русский" aria-label="Русский"><svg viewBox="0 0 9 6" preserveAspectRatio="none" aria-hidden="true"><rect width="9" height="2" fill="#fff"/><rect y="2" width="9" height="2" fill="#0039A6"/><rect y="4" width="9" height="2" fill="#D52B1E"/></svg></button>
+      <button type="button" data-lang="zh" title="简体中文" aria-label="简体中文"><svg viewBox="0 0 30 20" preserveAspectRatio="none" aria-hidden="true"><defs><path id="flagCnStar" d="M0,-1 L0.588,0.809 L-0.951,-0.309 L0.951,-0.309 L-0.588,0.809 Z" fill="#FFDE00"/></defs><rect width="30" height="20" fill="#EE1C25"/><use href="#flagCnStar" transform="translate(5,5) scale(3)"/><use href="#flagCnStar" transform="translate(10,2) rotate(23.036)"/><use href="#flagCnStar" transform="translate(12,4) rotate(45.87)"/><use href="#flagCnStar" transform="translate(12,7) rotate(69.945)"/><use href="#flagCnStar" transform="translate(10,9) rotate(20.66)"/></svg></button>
+      <button type="button" data-lang="ko" title="한국어" aria-label="한국어"><svg viewBox="0 0 36 24" preserveAspectRatio="none" aria-hidden="true"><rect width="36" height="24" fill="#fff"/><g transform="translate(18 12) rotate(33.69)"><circle r="6" fill="#0047A0"/><path d="M-6,0A6,6 0 0 1 6,0A3,3 0 0 1 0,0A3,3 0 0 0 -6,0Z" fill="#CD2E3A"/><g fill="#000"><rect x="-12" y="-3" width="1" height="6"/><rect x="-10.5" y="-3" width="1" height="6"/><rect x="-9" y="-3" width="1" height="6"/><rect x="8" y="-3" width="1" height="6"/><rect x="9.5" y="-3" width="1" height="6"/><rect x="11" y="-3" width="1" height="6"/></g></g><g transform="translate(18 12) rotate(-33.69)" fill="#000"><rect x="-12" y="-3" width="1" height="6"/><rect x="-10.5" y="-3" width="1" height="6"/><rect x="-9" y="-3" width="1" height="6"/><rect x="8" y="-3" width="1" height="6"/><rect x="9.5" y="-3" width="1" height="6"/><rect x="11" y="-3" width="1" height="6"/></g></svg></button>
+      <button type="button" data-lang="ja" title="日本語" aria-label="日本語"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="3" height="2" fill="#fff"/><circle cx="1.5" cy="1" r="0.6" fill="#BC002D"/></svg></button>
+    </div>
+    </div>
+    <div class="build-version"><span class="build-stamp">v1.0.7 (30/11/2026)</span> · <span data-i18n="disclaimer"></span></div>
+  </div>
+</header>
+
+<div class="app">
+  <div class="side">
+  <aside class="controls">
+    <h2 data-i18n="grpMode"></h2>
+    <div class="mode-grid" id="modeButtons"></div>
+    <div class="ctl-hint" id="modeHint"></div>
+
+    <h2 data-i18n="grpStress"></h2>
+    <div id="inputs"></div>
+    <div class="ctl-hint" data-i18n="stressHint"></div>
+    <div id="input3"></div>
+    <div class="ctl-hint" data-i18n="s3Hint"></div>
+
+    <h2 data-i18n="grpMaterial"></h2>
+    <div id="material"></div>
+    <div class="ctl-hint" data-i18n="materialHint"></div>
+
+    <h2 data-i18n="grpShow"></h2>
+    <div class="toggles" id="toggles"></div>
+    <div class="btn-row"><button type="button" class="small-btn" id="scaleFit" data-i18n="btnFit"></button></div>
+
+  </aside>
+  <div class="assumptions" data-i18n="footer"></div>
+  </div>
+
+  <main class="main">
+    <div class="status-bar" id="statusBar"></div>
+    <div class="views">
+      <div class="panel">
+        <div class="panel-head"><span class="cap" id="capPlane"></span><span class="cap-hint" data-i18n="capPlaneHint"></span></div>
+        <div id="planeSvg"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><span class="cap" data-i18n="capSolid"></span><span class="cap-hint" data-i18n="capSolidHint"></span></div>
+        <div id="solidSvg"></div>
+        <div class="btn-row">
+          <button type="button" class="small-btn" data-view="general" data-i18n="btnViewGeneral"></button>
+          <button type="button" class="small-btn" data-view="axis" data-i18n="btnViewAxis"></button>
+          <button type="button" class="small-btn" data-view="top" data-i18n="btnViewTop"></button>
+        </div>
+      </div>
+    </div>
+    <div class="views lower">
+      <div class="panel">
+        <div class="panel-head"><span class="cap" data-i18n="capMohr"></span><span class="cap-hint" data-i18n="capMohrHint"></span></div>
+        <div id="mohrSvg"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><span class="cap" data-i18n="capBars"></span><span class="cap-hint" data-i18n="capBarsHint"></span></div>
+        <div id="barSvg"></div>
+      </div>
+    </div>
+    <div class="numbers" id="numbers"></div>
+  </main>
+</div>
+
+<script>
+'use strict';
+
+// =====================================================================
+// (0) Every visible string, in the eleven languages of the page
+// =====================================================================
+
+const I18N = {
+  en: {
+    title: 'Failure criteria: Rankine, Tresca, von Mises',
+    theme_slate: 'Slate',
+    theme_brick: 'Brick',
+    theme_dark: 'Dark',
+    theme_blueprint: 'Blueprint',
+    course: 'Aristotelis E. Charalampakis · Department of Civil Engineering, University of West Attica',
+    grpMode: 'What is given',
+    mode_xy: 'σ<sub>x</sub>, σ<sub>y</sub>, τ<sub>xy</sub>',
+    mode_pr: 'Principal σ<sub>1</sub>, σ<sub>2</sub>',
+    hint_xy: 'Plane stress in a system <i>Oxy</i>; the principal stresses follow as in the Mohr circle.',
+    hint_pr: 'The principal stresses directly. You can also drag the point on the σ<sub>1</sub>–σ<sub>2</sub> diagram.',
+    grpStress: 'State of stress',
+    sxLabel: 'Normal stress σ<sub>x</sub>',
+    syLabel: 'Normal stress σ<sub>y</sub>',
+    txyLabel: 'Shear stress τ<sub>xy</sub>',
+    s1Label: 'Principal stress σ<sub>1</sub>',
+    s2Label: 'Principal stress σ<sub>2</sub>',
+    stressHint: 'Tensile stresses are positive.',
+    szLabel: 'Normal stress σ<sub>z</sub> = σ<sub>3</sub>',
+    s3Label: 'Principal stress σ<sub>3</sub>',
+    s3Hint: 'The third principal stress, normal to the plane; σ<sub>3</sub> = 0 gives plane stress.',
+    grpMaterial: 'Material',
+    syieldLabel: 'Yield stress σ<sub>Y</sub>',
+    materialHint: 'For a brittle material, the limit of the Rankine criterion is the ultimate stress σ<sub>u</sub>.',
+    grpShow: 'Display',
+    tg_rankine: 'Rankine',
+    tg_tresca: 'Tresca',
+    tg_mises: 'von Mises',
+    tg_ray: 'Proportional loading',
+    tg_values: 'Values on the drawings',
+    btnFit: 'Automatic scale',
+    lblTrescaGen: 'Triaxial stress: τ<sub>eq</sub> = max(|σ<sub>1</sub> − σ<sub>2</sub>|, |σ<sub>2</sub> − σ<sub>3</sub>|, |σ<sub>1</sub> − σ<sub>3</sub>|)/2.',
+    capPlane: 'Failure envelopes in the plane σ<sub>1</sub>–σ<sub>2</sub>',
+    capPlane3: 'Section of the failure surfaces at σ<sub>3</sub> = {v} MPa',
+    capSolid: 'Failure surfaces in the space σ<sub>1</sub>, σ<sub>2</sub>, σ<sub>3</sub>',
+    capSolidHint: 'drag to turn',
+    btnViewGeneral: 'General view',
+    btnViewAxis: 'Along the axis σ<sub>1</sub> = σ<sub>2</sub> = σ<sub>3</sub>',
+    btnViewTop: 'Top view (σ<sub>3</sub> = 0)',
+    lblHydro: 'σ<tspan baseline-shift="sub" font-size="72%">1</tspan> = σ<tspan baseline-shift="sub" font-size="72%">2</tspan> = σ<tspan baseline-shift="sub" font-size="72%">3</tspan>',
+    lblPi: 'π-plane',
+    tg_pi: 'π-plane',
+    capPlaneHint: 'drag for the principal stresses',
+    capMohr: 'The Mohr circles and the Tresca limit',
+    capMohrHint: 'τ<sub>eq</sub>: the radius of the largest circle',
+    capBars: 'Utilisation of each criterion',
+    capBarsHint: 'failure when it exceeds 1',
+    lblLimit: 'limit τ = σ<tspan baseline-shift="sub" font-size="72%">Y</tspan>/2',
+    lblFail: 'failure',
+    grpPrincipal: 'Principal stresses',
+    grpRankine: 'Rankine: maximum normal stress',
+    grpTresca: 'Tresca: maximum shear stress',
+    grpMises: 'von Mises: maximum distortion energy',
+    grpCompare: 'Comparison of the criteria',
+    grpFormula: 'The relations with numbers',
+    nmS1: 'Largest principal stress in the plane',
+    nmS2: 'Smallest principal stress in the plane',
+    nmS3: 'The third principal stress (plane stress)',
+    nmTh1: 'Angle of principal axis 1 from x (counter-clockwise)',
+    nmSeqR: 'Equivalent stress: the principal stress largest in magnitude',
+    nmSF: 'Safety factor achieved',
+    nmSYmin: 'The smallest yield stress for no failure',
+    nmTeq: 'Equivalent shear stress: the largest of all the Mohr circles',
+    nmTall: 'The maximum shear stress at yield in uniaxial tension',
+    nmSeqM: 'Von Mises equivalent stress',
+    nmLoadF: 'The loading can grow proportionally up to this factor',
+    lblSame: 'σ<sub>1</sub>, σ<sub>2</sub> have the same sign: τ<sub>eq</sub> = max(|σ<sub>1</sub>|/2, |σ<sub>2</sub>|/2).',
+    lblOpp: 'σ<sub>1</sub>, σ<sub>2</sub> have opposite signs: τ<sub>eq</sub> = |σ<sub>1</sub> − σ<sub>2</sub>|/2.',
+    lblSafe: 'no failure',
+    lblUnsafe: 'failure',
+    lblMostCons: 'The most conservative criterion (smallest SF): <b>{c}</b>.',
+    lblAtFail: 'With proportional growth, failure comes at:',
+    lblNoLoad: 'No loading: the safety factor is infinite.',
+    fmlPrincipal: 'Principal stresses:',
+    fmlRankine: 'Rankine:',
+    fmlTresca: 'Tresca:',
+    fmlMises: 'von Mises:',
+    msgDuctile: 'Rankine: for brittle materials (tension). Tresca and von Mises: for ductile materials; Tresca is the more conservative of the two.',
+    msgSafeAll: 'No criterion predicts failure.',
+    msgFailSome: 'Failure by: {c}.',
+    msgShear: 'Pure shear: here Tresca and von Mises differ most, by 2/√3 = 1.155 (15.5 %).',
+    msgRay3d: 'With σ<sub>3</sub> ≠ 0 the proportional loading leaves the plane of the section; the failure points are shown in 3D.',
+    msgHydro: 'Hydrostatic stress: on the axis σ<sub>1</sub> = σ<sub>2</sub> = σ<sub>3</sub> Tresca and von Mises never predict failure (infinite cylinder and prism); only Rankine does.',
+    msgClamped: 'The value was limited to the allowed range.',
+    footer: '<b>Assumptions</b><br>Isotropic material with the same yield stress in tension and in compression<br>Rankine: largest normal stress; Tresca: largest shear stress; von Mises: distortion energy<br>Safety factors for a proportional increase of all the stresses<br>σ<sub>3</sub> normal to the plane, zero in plane stress',
+    disclaimer: 'Teaching aid. Not intended for the design or assessment of real structures.'
+  },
+  us: {
+    title: 'Failure criteria: Rankine, Tresca, von Mises',
+    theme_slate: 'Slate',
+    theme_brick: 'Brick',
+    theme_dark: 'Dark',
+    theme_blueprint: 'Blueprint',
+    course: 'Aristotelis E. Charalampakis · Department of Civil Engineering, University of West Attica',
+    grpMode: 'What is given',
+    mode_xy: 'σ<sub>x</sub>, σ<sub>y</sub>, τ<sub>xy</sub>',
+    mode_pr: 'Principal σ<sub>1</sub>, σ<sub>2</sub>',
+    hint_xy: 'Plane stress in a system <i>Oxy</i>; the principal stresses follow as in the Mohr circle.',
+    hint_pr: 'The principal stresses directly. You can also drag the point on the σ<sub>1</sub>–σ<sub>2</sub> diagram.',
+    grpStress: 'State of stress',
+    sxLabel: 'Normal stress σ<sub>x</sub>',
+    syLabel: 'Normal stress σ<sub>y</sub>',
+    txyLabel: 'Shear stress τ<sub>xy</sub>',
+    s1Label: 'Principal stress σ<sub>1</sub>',
+    s2Label: 'Principal stress σ<sub>2</sub>',
+    stressHint: 'Tensile stresses are positive.',
+    szLabel: 'Normal stress σ<sub>z</sub> = σ<sub>3</sub>',
+    s3Label: 'Principal stress σ<sub>3</sub>',
+    s3Hint: 'The third principal stress, normal to the plane; σ<sub>3</sub> = 0 gives plane stress.',
+    grpMaterial: 'Material',
+    syieldLabel: 'Yield stress σ<sub>Y</sub>',
+    materialHint: 'For a brittle material, the limit of the Rankine criterion is the ultimate stress σ<sub>u</sub>.',
+    grpShow: 'Display',
+    tg_rankine: 'Rankine',
+    tg_tresca: 'Tresca',
+    tg_mises: 'von Mises',
+    tg_ray: 'Proportional loading',
+    tg_values: 'Values on the drawings',
+    btnFit: 'Automatic scale',
+    lblTrescaGen: 'Triaxial stress: τ<sub>eq</sub> = max(|σ<sub>1</sub> − σ<sub>2</sub>|, |σ<sub>2</sub> − σ<sub>3</sub>|, |σ<sub>1</sub> − σ<sub>3</sub>|)/2.',
+    capPlane: 'Failure envelopes in the plane σ<sub>1</sub>–σ<sub>2</sub>',
+    capPlane3: 'Section of the failure surfaces at σ<sub>3</sub> = {v} MPa',
+    capSolid: 'Failure surfaces in the space σ<sub>1</sub>, σ<sub>2</sub>, σ<sub>3</sub>',
+    capSolidHint: 'drag to turn',
+    btnViewGeneral: 'General view',
+    btnViewAxis: 'Along the axis σ<sub>1</sub> = σ<sub>2</sub> = σ<sub>3</sub>',
+    btnViewTop: 'Top view (σ<sub>3</sub> = 0)',
+    lblHydro: 'σ<tspan baseline-shift="sub" font-size="72%">1</tspan> = σ<tspan baseline-shift="sub" font-size="72%">2</tspan> = σ<tspan baseline-shift="sub" font-size="72%">3</tspan>',
+    lblPi: 'π-plane',
+    tg_pi: 'π-plane',
+    capPlaneHint: 'drag for the principal stresses',
+    capMohr: 'The Mohr circles and the Tresca limit',
+    capMohrHint: 'τ<sub>eq</sub>: the radius of the largest circle',
+    capBars: 'Utilisation of each criterion',
+    capBarsHint: 'failure when it exceeds 1',
+    lblLimit: 'limit τ = σ<tspan baseline-shift="sub" font-size="72%">Y</tspan>/2',
+    lblFail: 'failure',
+    grpPrincipal: 'Principal stresses',
+    grpRankine: 'Rankine: maximum normal stress',
+    grpTresca: 'Tresca: maximum shear stress',
+    grpMises: 'von Mises: maximum distortion energy',
+    grpCompare: 'Comparison of the criteria',
+    grpFormula: 'The relations with numbers',
+    nmS1: 'Largest principal stress in the plane',
+    nmS2: 'Smallest principal stress in the plane',
+    nmS3: 'The third principal stress (plane stress)',
+    nmTh1: 'Angle of principal axis 1 from x (counter-clockwise)',
+    nmSeqR: 'Equivalent stress: the principal stress largest in magnitude',
+    nmSF: 'Safety factor achieved',
+    nmSYmin: 'The smallest yield stress for no failure',
+    nmTeq: 'Equivalent shear stress: the largest of all the Mohr circles',
+    nmTall: 'The maximum shear stress at yield in uniaxial tension',
+    nmSeqM: 'Von Mises equivalent stress',
+    nmLoadF: 'The loading can grow proportionally up to this factor',
+    lblSame: 'σ<sub>1</sub>, σ<sub>2</sub> have the same sign: τ<sub>eq</sub> = max(|σ<sub>1</sub>|/2, |σ<sub>2</sub>|/2).',
+    lblOpp: 'σ<sub>1</sub>, σ<sub>2</sub> have opposite signs: τ<sub>eq</sub> = |σ<sub>1</sub> − σ<sub>2</sub>|/2.',
+    lblSafe: 'no failure',
+    lblUnsafe: 'failure',
+    lblMostCons: 'The most conservative criterion (smallest SF): <b>{c}</b>.',
+    lblAtFail: 'With proportional growth, failure comes at:',
+    lblNoLoad: 'No loading: the safety factor is infinite.',
+    fmlPrincipal: 'Principal stresses:',
+    fmlRankine: 'Rankine:',
+    fmlTresca: 'Tresca:',
+    fmlMises: 'von Mises:',
+    msgDuctile: 'Rankine: for brittle materials (tension). Tresca and von Mises: for ductile materials; Tresca is the more conservative of the two.',
+    msgSafeAll: 'No criterion predicts failure.',
+    msgFailSome: 'Failure by: {c}.',
+    msgShear: 'Pure shear: here Tresca and von Mises differ most, by 2/√3 = 1.155 (15.5 %).',
+    msgRay3d: 'With σ<sub>3</sub> ≠ 0 the proportional loading leaves the plane of the section; the failure points are shown in 3D.',
+    msgHydro: 'Hydrostatic stress: on the axis σ<sub>1</sub> = σ<sub>2</sub> = σ<sub>3</sub> Tresca and von Mises never predict failure (infinite cylinder and prism); only Rankine does.',
+    msgClamped: 'The value was limited to the allowed range.',
+    footer: '<b>Assumptions</b><br>Isotropic material with the same yield stress in tension and in compression<br>Rankine: largest normal stress; Tresca: largest shear stress; von Mises: distortion energy<br>Safety factors for a proportional increase of all the stresses<br>σ<sub>3</sub> normal to the plane, zero in plane stress',
+    disclaimer: 'Teaching aid. Not intended for the design or assessment of real structures.'
+  },
+  el: {
+    title: 'Κριτήρια αστοχίας: Rankine, Tresca, von Mises',
+    theme_slate: 'Γκρι μπλε',
+    theme_brick: 'Κεραμιδί',
+    theme_dark: 'Σκούρο',
+    theme_blueprint: 'Μπλε σχεδίου (blueprint)',
+    course: 'Αριστοτέλης Ε. Χαραλαμπάκης · Τμήμα Πολιτικών Μηχανικών, Πανεπιστήμιο Δυτικής Αττικής',
+    grpMode: 'Τι δίνεται',
+    mode_xy: 'σ<sub>x</sub>, σ<sub>y</sub>, τ<sub>xy</sub>',
+    mode_pr: 'Κύριες σ<sub>1</sub>, σ<sub>2</sub>',
+    hint_xy: 'Επίπεδη ένταση σε σύστημα <i>Oxy</i>· οι κύριες τάσεις προκύπτουν όπως στον κύκλο του Mohr.',
+    hint_pr: 'Οι κύριες τάσεις απευθείας. Μπορείτε και να σύρετε το σημείο στο διάγραμμα σ<sub>1</sub>–σ<sub>2</sub>.',
+    grpStress: 'Εντατική κατάσταση',
+    sxLabel: 'Ορθή τάση σ<sub>x</sub>',
+    syLabel: 'Ορθή τάση σ<sub>y</sub>',
+    txyLabel: 'Διατμητική τάση τ<sub>xy</sub>',
+    s1Label: 'Κύρια τάση σ<sub>1</sub>',
+    s2Label: 'Κύρια τάση σ<sub>2</sub>',
+    stressHint: 'Θετικές οι εφελκυστικές τάσεις.',
+    szLabel: 'Ορθή τάση σ<sub>z</sub> = σ<sub>3</sub>',
+    s3Label: 'Κύρια τάση σ<sub>3</sub>',
+    s3Hint: 'Η τρίτη κύρια τάση, κάθετη στο επίπεδο· με σ<sub>3</sub> = 0 η ένταση είναι επίπεδη.',
+    grpMaterial: 'Υλικό',
+    syieldLabel: 'Όριο διαρροής σ<sub>Δ</sub>',
+    materialHint: 'Για ψαθυρό υλικό, στο κριτήριο Rankine το όριο είναι η τάση θραύσης σ<sub>θρ</sub>.',
+    grpShow: 'Εμφάνιση',
+    tg_rankine: 'Rankine',
+    tg_tresca: 'Tresca',
+    tg_mises: 'von Mises',
+    tg_ray: 'Αναλογική φόρτιση',
+    tg_values: 'Τιμές στα σχέδια',
+    btnFit: 'Αυτόματη κλίμακα',
+    lblTrescaGen: 'Τριαξονική ένταση: τ<sub>ισ</sub> = max(|σ<sub>1</sub> − σ<sub>2</sub>|, |σ<sub>2</sub> − σ<sub>3</sub>|, |σ<sub>1</sub> − σ<sub>3</sub>|)/2.',
+    capPlane: 'Περιβάλλουσες αστοχίας στο επίπεδο σ<sub>1</sub>–σ<sub>2</sub>',
+    capPlane3: 'Τομή των επιφανειών αστοχίας στο σ<sub>3</sub> = {v} MPa',
+    capSolid: 'Επιφάνειες αστοχίας στον χώρο σ<sub>1</sub>, σ<sub>2</sub>, σ<sub>3</sub>',
+    capSolidHint: 'σύρετε για περιστροφή',
+    btnViewGeneral: 'Γενική άποψη',
+    btnViewAxis: 'Κατά τον άξονα σ<sub>1</sub> = σ<sub>2</sub> = σ<sub>3</sub>',
+    btnViewTop: 'Κάτοψη (σ<sub>3</sub> = 0)',
+    lblHydro: 'σ<tspan baseline-shift="sub" font-size="72%">1</tspan> = σ<tspan baseline-shift="sub" font-size="72%">2</tspan> = σ<tspan baseline-shift="sub" font-size="72%">3</tspan>',
+    lblPi: 'π-επίπεδο',
+    tg_pi: 'π-επίπεδο',
+    capPlaneHint: 'σύρετε για τις κύριες τάσεις',
+    capMohr: 'Οι κύκλοι του Mohr και το όριο του Tresca',
+    capMohrHint: 'τ<sub>ισ</sub>: η ακτίνα του μεγαλύτερου κύκλου',
+    capBars: 'Βαθμός εκμετάλλευσης κάθε κριτηρίου',
+    capBarsHint: 'αστοχία όταν ξεπεράσει το 1',
+    lblLimit: 'όριο τ = σ<tspan baseline-shift="sub" font-size="72%">Δ</tspan>/2',
+    lblFail: 'αστοχία',
+    grpPrincipal: 'Κύριες τάσεις',
+    grpRankine: 'Rankine: μέγιστη ορθή τάση',
+    grpTresca: 'Tresca: μέγιστη διατμητική τάση',
+    grpMises: 'von Mises: μέγιστη στροφική ενέργεια',
+    grpCompare: 'Σύγκριση των κριτηρίων',
+    grpFormula: 'Οι σχέσεις με αριθμούς',
+    nmS1: 'Μέγιστη κύρια τάση στο επίπεδο',
+    nmS2: 'Ελάχιστη κύρια τάση στο επίπεδο',
+    nmS3: 'Η τρίτη κύρια τάση (επίπεδη ένταση)',
+    nmTh1: 'Γωνία του κύριου άξονα 1 από τον x (Α.Δ.Ω.)',
+    nmSeqR: 'Ισοδύναμη τάση: η μέγιστη κατ’ απόλυτη τιμή κύρια τάση',
+    nmSF: 'Υλοποιούμενος συντελεστής ασφαλείας',
+    nmSYmin: 'Το ελάχιστο όριο διαρροής ώστε να μην αστοχεί',
+    nmTeq: 'Ισοδύναμη διατμητική τάση: η μέγιστη από όλους τους κύκλους του Mohr',
+    nmTall: 'Η μέγιστη διατμητική τάση στη διαρροή σε μονοαξονικό εφελκυσμό',
+    nmSeqM: 'Ισοδύναμη τάση von Mises',
+    nmLoadF: 'Η φόρτιση μπορεί να αυξηθεί αναλογικά μέχρι αυτόν τον συντελεστή',
+    lblSame: 'Οι σ<sub>1</sub>, σ<sub>2</sub> είναι ομόσημες: τ<sub>ισ</sub> = max(|σ<sub>1</sub>|/2, |σ<sub>2</sub>|/2).',
+    lblOpp: 'Οι σ<sub>1</sub>, σ<sub>2</sub> είναι ετερόσημες: τ<sub>ισ</sub> = |σ<sub>1</sub> − σ<sub>2</sub>|/2.',
+    lblSafe: 'δεν αστοχεί',
+    lblUnsafe: 'αστοχεί',
+    lblMostCons: 'Το πιο συντηρητικό κριτήριο (μικρότερος SF): <b>{c}</b>.',
+    lblAtFail: 'Με αναλογική αύξηση, η αστοχία έρχεται σε:',
+    lblNoLoad: 'Χωρίς φόρτιση: ο συντελεστής ασφαλείας είναι άπειρος.',
+    fmlPrincipal: 'Κύριες τάσεις:',
+    fmlRankine: 'Rankine:',
+    fmlTresca: 'Tresca:',
+    fmlMises: 'von Mises:',
+    msgDuctile: 'Rankine: για ψαθυρά υλικά (εφελκυσμός). Tresca και von Mises: για όλκιμα υλικά· ο Tresca είναι ο πιο συντηρητικός από τους δύο.',
+    msgSafeAll: 'Κανένα κριτήριο δεν προβλέπει αστοχία.',
+    msgFailSome: 'Αστοχία κατά: {c}.',
+    msgShear: 'Καθαρή διάτμηση: εδώ τα Tresca και von Mises διαφέρουν περισσότερο, κατά 2/√3 = 1.155 (15.5 %).',
+    msgRay3d: 'Με σ<sub>3</sub> ≠ 0 η αναλογική φόρτιση βγαίνει από το επίπεδο της τομής· τα σημεία αστοχίας φαίνονται στο 3Δ.',
+    msgHydro: 'Υδροστατική ένταση: πάνω στον άξονα σ<sub>1</sub> = σ<sub>2</sub> = σ<sub>3</sub> οι Tresca και von Mises δεν προβλέπουν ποτέ αστοχία (άπειρος κύλινδρος και πρίσμα)· μόνο ο Rankine.',
+    msgClamped: 'Η τιμή περιορίστηκε στο επιτρεπτό όριο.',
+    footer: '<b>Παραδοχές</b><br>Ισότροπο υλικό, με την ίδια τάση διαρροής σε εφελκυσμό και σε θλίψη<br>Rankine: μέγιστη ορθή τάση· Tresca: μέγιστη διατμητική τάση· von Mises: ενέργεια παραμόρφωσης<br>Συντελεστές ασφαλείας για αναλογική αύξηση όλων των τάσεων<br>Η σ<sub>3</sub> κάθετη στο επίπεδο, μηδέν στην επίπεδη ένταση',
+    disclaimer: 'Εκπαιδευτικό εργαλείο. Δεν συνιστάται για εκπόνηση μελετών ή έλεγχο πραγματικών κατασκευών.'
+  },
+  fr: {
+    title: 'Critères de rupture : Rankine, Tresca, von Mises',
+    theme_slate: 'Ardoise',
+    theme_brick: 'Brique',
+    theme_dark: 'Sombre',
+    theme_blueprint: 'Plan (blueprint)',
+    course: 'Aristotelis E. Charalampakis · Département de génie civil, Université de l’Attique de l’Ouest',
+    grpMode: 'Données',
+    mode_xy: 'σ<sub>x</sub>, σ<sub>y</sub>, τ<sub>xy</sub>',
+    mode_pr: 'Principales σ<sub>1</sub>, σ<sub>2</sub>',
+    hint_xy: 'État plan de contrainte dans un repère <i>Oxy</i> ; les contraintes principales s’obtiennent comme dans le cercle de Mohr.',
+    hint_pr: 'Les contraintes principales directement. Vous pouvez aussi faire glisser le point sur le diagramme σ<sub>1</sub>–σ<sub>2</sub>.',
+    grpStress: 'État de contrainte',
+    sxLabel: 'Contrainte normale σ<sub>x</sub>',
+    syLabel: 'Contrainte normale σ<sub>y</sub>',
+    txyLabel: 'Contrainte de cisaillement τ<sub>xy</sub>',
+    s1Label: 'Contrainte principale σ<sub>1</sub>',
+    s2Label: 'Contrainte principale σ<sub>2</sub>',
+    stressHint: 'Les contraintes de traction sont positives.',
+    szLabel: 'Contrainte normale σ<sub>z</sub> = σ<sub>3</sub>',
+    s3Label: 'Contrainte principale σ<sub>3</sub>',
+    s3Hint: 'La troisième contrainte principale, normale au plan ; σ<sub>3</sub> = 0 donne un état plan de contrainte.',
+    grpMaterial: 'Matériau',
+    syieldLabel: 'Limite d’élasticité σ<sub>Y</sub>',
+    materialHint: 'Pour un matériau fragile, la limite du critère de Rankine est la contrainte de rupture σ<sub>u</sub>.',
+    grpShow: 'Affichage',
+    tg_rankine: 'Rankine',
+    tg_tresca: 'Tresca',
+    tg_mises: 'von Mises',
+    tg_ray: 'Chargement proportionnel',
+    tg_values: 'Valeurs sur les dessins',
+    btnFit: 'Échelle automatique',
+    lblTrescaGen: 'État triaxial : τ<sub>eq</sub> = max(|σ<sub>1</sub> − σ<sub>2</sub>|, |σ<sub>2</sub> − σ<sub>3</sub>|, |σ<sub>1</sub> − σ<sub>3</sub>|)/2.',
+    capPlane: 'Enveloppes de rupture dans le plan σ<sub>1</sub>–σ<sub>2</sub>',
+    capPlane3: 'Section des surfaces de rupture à σ<sub>3</sub> = {v} MPa',
+    capSolid: 'Surfaces de rupture dans l’espace σ<sub>1</sub>, σ<sub>2</sub>, σ<sub>3</sub>',
+    capSolidHint: 'faire glisser pour tourner',
+    btnViewGeneral: 'Vue générale',
+    btnViewAxis: 'Selon l’axe σ<sub>1</sub> = σ<sub>2</sub> = σ<sub>3</sub>',
+    btnViewTop: 'Vue de dessus (σ<sub>3</sub> = 0)',
+    lblHydro: 'σ<tspan baseline-shift="sub" font-size="72%">1</tspan> = σ<tspan baseline-shift="sub" font-size="72%">2</tspan> = σ<tspan baseline-shift="sub" font-size="72%">3</tspan>',
+    lblPi: 'plan π',
+    tg_pi: 'plan π',
+    capPlaneHint: 'faire glisser pour les contraintes principales',
+    capMohr: 'Les cercles de Mohr et la limite de Tresca',
+    capMohrHint: 'τ<sub>eq</sub> : le rayon du plus grand cercle',
+    capBars: 'Taux d’utilisation de chaque critère',
+    capBarsHint: 'rupture au-delà de 1',
+    lblLimit: 'limite τ = σ<tspan baseline-shift="sub" font-size="72%">Y</tspan>/2',
+    lblFail: 'rupture',
+    grpPrincipal: 'Contraintes principales',
+    grpRankine: 'Rankine : contrainte normale maximale',
+    grpTresca: 'Tresca : contrainte de cisaillement maximale',
+    grpMises: 'von Mises : énergie de distorsion maximale',
+    grpCompare: 'Comparaison des critères',
+    grpFormula: 'Les relations avec les nombres',
+    nmS1: 'Plus grande contrainte principale dans le plan',
+    nmS2: 'Plus petite contrainte principale dans le plan',
+    nmS3: 'La troisième contrainte principale (état plan)',
+    nmTh1: 'Angle de l’axe principal 1 à partir de x (sens trigonométrique)',
+    nmSeqR: 'Contrainte équivalente : la contrainte principale la plus grande en valeur absolue',
+    nmSF: 'Coefficient de sécurité obtenu',
+    nmSYmin: 'La plus petite limite d’élasticité sans rupture',
+    nmTeq: 'Contrainte de cisaillement équivalente : la plus grande de tous les cercles de Mohr',
+    nmTall: 'La contrainte de cisaillement maximale à la limite d’élasticité en traction simple',
+    nmSeqM: 'Contrainte équivalente de von Mises',
+    nmLoadF: 'Le chargement peut croître proportionnellement jusqu’à ce coefficient',
+    lblSame: 'σ<sub>1</sub>, σ<sub>2</sub> de même signe : τ<sub>eq</sub> = max(|σ<sub>1</sub>|/2, |σ<sub>2</sub>|/2).',
+    lblOpp: 'σ<sub>1</sub>, σ<sub>2</sub> de signes opposés : τ<sub>eq</sub> = |σ<sub>1</sub> − σ<sub>2</sub>|/2.',
+    lblSafe: 'pas de rupture',
+    lblUnsafe: 'rupture',
+    lblMostCons: 'Le critère le plus conservatif (plus petit SF) : <b>{c}</b>.',
+    lblAtFail: 'Avec une croissance proportionnelle, la rupture survient à :',
+    lblNoLoad: 'Pas de chargement : le coefficient de sécurité est infini.',
+    fmlPrincipal: 'Contraintes principales :',
+    fmlRankine: 'Rankine :',
+    fmlTresca: 'Tresca :',
+    fmlMises: 'von Mises :',
+    msgDuctile: 'Rankine : pour les matériaux fragiles (traction). Tresca et von Mises : pour les matériaux ductiles ; Tresca est le plus conservatif des deux.',
+    msgSafeAll: 'Aucun critère ne prévoit la rupture.',
+    msgFailSome: 'Rupture selon : {c}.',
+    msgShear: 'Cisaillement pur : ici Tresca et von Mises diffèrent le plus, d’un facteur 2/√3 = 1,155 (15,5 %).',
+    msgRay3d: 'Avec σ<sub>3</sub> ≠ 0, le chargement proportionnel sort du plan de la section ; les points de rupture sont montrés en 3D.',
+    msgHydro: 'Contrainte hydrostatique : sur l’axe σ<sub>1</sub> = σ<sub>2</sub> = σ<sub>3</sub>, Tresca et von Mises ne prévoient jamais la rupture (cylindre et prisme infinis) ; seul Rankine la prévoit.',
+    msgClamped: 'La valeur a été limitée à la plage admise.',
+    footer: '<b>Hypothèses</b><br>Matériau isotrope, de même limite d’élasticité en traction et en compression<br>Rankine : plus grande contrainte normale ; Tresca : plus grand cisaillement ; von Mises : énergie de distorsion<br>Coefficients de sécurité pour une augmentation proportionnelle de toutes les contraintes<br>σ<sub>3</sub> normale au plan, nulle en état plan de contrainte',
+    disclaimer: 'Outil pédagogique. Déconseillé pour le dimensionnement ou la vérification d’ouvrages réels.'
+  },
+  de: {
+    title: 'Versagenskriterien: Rankine, Tresca, von Mises',
+    theme_slate: 'Schiefergrau',
+    theme_brick: 'Ziegelrot',
+    theme_dark: 'Dunkel',
+    theme_blueprint: 'Blaupause',
+    course: 'Aristotelis E. Charalampakis · Fachbereich Bauingenieurwesen, Universität Westattika',
+    grpMode: 'Gegeben',
+    mode_xy: 'σ<sub>x</sub>, σ<sub>y</sub>, τ<sub>xy</sub>',
+    mode_pr: 'Haupt- σ<sub>1</sub>, σ<sub>2</sub>',
+    hint_xy: 'Ebener Spannungszustand im System <i>Oxy</i>; die Hauptspannungen folgen wie im Mohrschen Kreis.',
+    hint_pr: 'Die Hauptspannungen direkt. Der Punkt kann auch im Diagramm σ<sub>1</sub>–σ<sub>2</sub> gezogen werden.',
+    grpStress: 'Spannungszustand',
+    sxLabel: 'Normalspannung σ<sub>x</sub>',
+    syLabel: 'Normalspannung σ<sub>y</sub>',
+    txyLabel: 'Schubspannung τ<sub>xy</sub>',
+    s1Label: 'Hauptspannung σ<sub>1</sub>',
+    s2Label: 'Hauptspannung σ<sub>2</sub>',
+    stressHint: 'Zugspannungen sind positiv.',
+    szLabel: 'Normalspannung σ<sub>z</sub> = σ<sub>3</sub>',
+    s3Label: 'Hauptspannung σ<sub>3</sub>',
+    s3Hint: 'Die dritte Hauptspannung, senkrecht zur Ebene; σ<sub>3</sub> = 0 ergibt einen ebenen Spannungszustand.',
+    grpMaterial: 'Werkstoff',
+    syieldLabel: 'Streckgrenze σ<sub>Y</sub>',
+    materialHint: 'Bei sprödem Werkstoff ist die Grenze des Rankine-Kriteriums die Bruchspannung σ<sub>u</sub>.',
+    grpShow: 'Anzeige',
+    tg_rankine: 'Rankine',
+    tg_tresca: 'Tresca',
+    tg_mises: 'von Mises',
+    tg_ray: 'Proportionale Belastung',
+    tg_values: 'Werte in den Zeichnungen',
+    btnFit: 'Automatischer Maßstab',
+    lblTrescaGen: 'Dreiachsiger Zustand: τ<sub>eq</sub> = max(|σ<sub>1</sub> − σ<sub>2</sub>|, |σ<sub>2</sub> − σ<sub>3</sub>|, |σ<sub>1</sub> − σ<sub>3</sub>|)/2.',
+    capPlane: 'Versagensgrenzen in der Ebene σ<sub>1</sub>–σ<sub>2</sub>',
+    capPlane3: 'Schnitt der Versagensflächen bei σ<sub>3</sub> = {v} MPa',
+    capSolid: 'Versagensflächen im Raum σ<sub>1</sub>, σ<sub>2</sub>, σ<sub>3</sub>',
+    capSolidHint: 'ziehen zum Drehen',
+    btnViewGeneral: 'Gesamtansicht',
+    btnViewAxis: 'Entlang der Achse σ<sub>1</sub> = σ<sub>2</sub> = σ<sub>3</sub>',
+    btnViewTop: 'Draufsicht (σ<sub>3</sub> = 0)',
+    lblHydro: 'σ<tspan baseline-shift="sub" font-size="72%">1</tspan> = σ<tspan baseline-shift="sub" font-size="72%">2</tspan> = σ<tspan baseline-shift="sub" font-size="72%">3</tspan>',
+    lblPi: 'π-Ebene',
+    tg_pi: 'π-Ebene',
+    capPlaneHint: 'ziehen für die Hauptspannungen',
+    capMohr: 'Die Mohrschen Kreise und die Tresca-Grenze',
+    capMohrHint: 'τ<sub>eq</sub>: der Radius des größten Kreises',
+    capBars: 'Ausnutzung jedes Kriteriums',
+    capBarsHint: 'Versagen, wenn größer als 1',
+    lblLimit: 'Grenze τ = σ<tspan baseline-shift="sub" font-size="72%">Y</tspan>/2',
+    lblFail: 'Versagen',
+    grpPrincipal: 'Hauptspannungen',
+    grpRankine: 'Rankine: größte Normalspannung',
+    grpTresca: 'Tresca: größte Schubspannung',
+    grpMises: 'von Mises: größte Gestaltänderungsenergie',
+    grpCompare: 'Vergleich der Kriterien',
+    grpFormula: 'Die Beziehungen mit Zahlen',
+    nmS1: 'Größte Hauptspannung in der Ebene',
+    nmS2: 'Kleinste Hauptspannung in der Ebene',
+    nmS3: 'Die dritte Hauptspannung (ebener Spannungszustand)',
+    nmTh1: 'Winkel der Hauptachse 1 ab x (gegen den Uhrzeigersinn)',
+    nmSeqR: 'Vergleichsspannung: die betragsmäßig größte Hauptspannung',
+    nmSF: 'Vorhandene Sicherheit',
+    nmSYmin: 'Die kleinste Streckgrenze ohne Versagen',
+    nmTeq: 'Vergleichsschubspannung: die größte aller Mohrschen Kreise',
+    nmTall: 'Die größte Schubspannung beim Fließen im einachsigen Zug',
+    nmSeqM: 'Vergleichsspannung nach von Mises',
+    nmLoadF: 'Die Belastung kann proportional bis zu diesem Faktor steigen',
+    lblSame: 'σ<sub>1</sub>, σ<sub>2</sub> gleichen Vorzeichens: τ<sub>eq</sub> = max(|σ<sub>1</sub>|/2, |σ<sub>2</sub>|/2).',
+    lblOpp: 'σ<sub>1</sub>, σ<sub>2</sub> verschiedenen Vorzeichens: τ<sub>eq</sub> = |σ<sub>1</sub> − σ<sub>2</sub>|/2.',
+    lblSafe: 'kein Versagen',
+    lblUnsafe: 'Versagen',
+    lblMostCons: 'Das konservativste Kriterium (kleinstes SF): <b>{c}</b>.',
+    lblAtFail: 'Bei proportionaler Steigerung tritt Versagen ein bei:',
+    lblNoLoad: 'Keine Belastung: die Sicherheit ist unendlich.',
+    fmlPrincipal: 'Hauptspannungen:',
+    fmlRankine: 'Rankine:',
+    fmlTresca: 'Tresca:',
+    fmlMises: 'von Mises:',
+    msgDuctile: 'Rankine: für spröde Werkstoffe (Zug). Tresca und von Mises: für duktile Werkstoffe; Tresca ist das konservativere der beiden.',
+    msgSafeAll: 'Kein Kriterium sagt Versagen voraus.',
+    msgFailSome: 'Versagen nach: {c}.',
+    msgShear: 'Reiner Schub: hier unterscheiden sich Tresca und von Mises am meisten, um 2/√3 = 1,155 (15,5 %).',
+    msgRay3d: 'Mit σ<sub>3</sub> ≠ 0 verlässt die proportionale Belastung die Schnittebene; die Versagenspunkte zeigt die 3D-Ansicht.',
+    msgHydro: 'Hydrostatischer Zustand: auf der Achse σ<sub>1</sub> = σ<sub>2</sub> = σ<sub>3</sub> sagen Tresca und von Mises nie Versagen voraus (unendlicher Zylinder und Prisma); nur Rankine.',
+    msgClamped: 'Der Wert wurde auf den zulässigen Bereich begrenzt.',
+    footer: '<b>Annahmen</b><br>Isotroper Werkstoff mit gleicher Fließgrenze bei Zug und Druck<br>Rankine: größte Normalspannung; Tresca: größte Schubspannung; von Mises: Gestaltänderungsenergie<br>Sicherheitsfaktoren für eine proportionale Steigerung aller Spannungen<br>σ<sub>3</sub> senkrecht zur Ebene, null im ebenen Spannungszustand',
+    disclaimer: 'Lehrmittel. Nicht empfohlen für die Bemessung oder Überprüfung realer Tragwerke.'
+  },
+  es: {
+    title: 'Criterios de fallo: Rankine, Tresca, von Mises',
+    theme_slate: 'Pizarra',
+    theme_brick: 'Ladrillo',
+    theme_dark: 'Oscuro',
+    theme_blueprint: 'Plano (blueprint)',
+    course: 'Aristotelis E. Charalampakis · Departamento de Ingeniería Civil, Universidad de Ática Occidental',
+    grpMode: 'Datos',
+    mode_xy: 'σ<sub>x</sub>, σ<sub>y</sub>, τ<sub>xy</sub>',
+    mode_pr: 'Principales σ<sub>1</sub>, σ<sub>2</sub>',
+    hint_xy: 'Estado plano de tensiones en un sistema <i>Oxy</i>; las tensiones principales se obtienen como en el círculo de Mohr.',
+    hint_pr: 'Las tensiones principales directamente. También puede arrastrar el punto en el diagrama σ<sub>1</sub>–σ<sub>2</sub>.',
+    grpStress: 'Estado tensional',
+    sxLabel: 'Tensión normal σ<sub>x</sub>',
+    syLabel: 'Tensión normal σ<sub>y</sub>',
+    txyLabel: 'Tensión tangencial τ<sub>xy</sub>',
+    s1Label: 'Tensión principal σ<sub>1</sub>',
+    s2Label: 'Tensión principal σ<sub>2</sub>',
+    stressHint: 'Las tensiones de tracción son positivas.',
+    szLabel: 'Tensión normal σ<sub>z</sub> = σ<sub>3</sub>',
+    s3Label: 'Tensión principal σ<sub>3</sub>',
+    s3Hint: 'La tercera tensión principal, normal al plano; σ<sub>3</sub> = 0 da un estado plano de tensiones.',
+    grpMaterial: 'Material',
+    syieldLabel: 'Límite elástico σ<sub>Y</sub>',
+    materialHint: 'Para un material frágil, el límite del criterio de Rankine es la tensión de rotura σ<sub>u</sub>.',
+    grpShow: 'Visualización',
+    tg_rankine: 'Rankine',
+    tg_tresca: 'Tresca',
+    tg_mises: 'von Mises',
+    tg_ray: 'Carga proporcional',
+    tg_values: 'Valores en los dibujos',
+    btnFit: 'Escala automática',
+    lblTrescaGen: 'Estado triaxial: τ<sub>eq</sub> = max(|σ<sub>1</sub> − σ<sub>2</sub>|, |σ<sub>2</sub> − σ<sub>3</sub>|, |σ<sub>1</sub> − σ<sub>3</sub>|)/2.',
+    capPlane: 'Envolventes de fallo en el plano σ<sub>1</sub>–σ<sub>2</sub>',
+    capPlane3: 'Sección de las superficies de fallo en σ<sub>3</sub> = {v} MPa',
+    capSolid: 'Superficies de fallo en el espacio σ<sub>1</sub>, σ<sub>2</sub>, σ<sub>3</sub>',
+    capSolidHint: 'arrastre para girar',
+    btnViewGeneral: 'Vista general',
+    btnViewAxis: 'Según el eje σ<sub>1</sub> = σ<sub>2</sub> = σ<sub>3</sub>',
+    btnViewTop: 'Vista superior (σ<sub>3</sub> = 0)',
+    lblHydro: 'σ<tspan baseline-shift="sub" font-size="72%">1</tspan> = σ<tspan baseline-shift="sub" font-size="72%">2</tspan> = σ<tspan baseline-shift="sub" font-size="72%">3</tspan>',
+    lblPi: 'plano π',
+    tg_pi: 'plano π',
+    capPlaneHint: 'arrastre para las tensiones principales',
+    capMohr: 'Los círculos de Mohr y el límite de Tresca',
+    capMohrHint: 'τ<sub>eq</sub>: el radio del círculo mayor',
+    capBars: 'Grado de utilización de cada criterio',
+    capBarsHint: 'fallo cuando supera 1',
+    lblLimit: 'límite τ = σ<tspan baseline-shift="sub" font-size="72%">Y</tspan>/2',
+    lblFail: 'fallo',
+    grpPrincipal: 'Tensiones principales',
+    grpRankine: 'Rankine: tensión normal máxima',
+    grpTresca: 'Tresca: tensión tangencial máxima',
+    grpMises: 'von Mises: energía de distorsión máxima',
+    grpCompare: 'Comparación de los criterios',
+    grpFormula: 'Las relaciones con números',
+    nmS1: 'Mayor tensión principal en el plano',
+    nmS2: 'Menor tensión principal en el plano',
+    nmS3: 'La tercera tensión principal (estado plano)',
+    nmTh1: 'Ángulo del eje principal 1 desde x (antihorario)',
+    nmSeqR: 'Tensión equivalente: la tensión principal mayor en valor absoluto',
+    nmSF: 'Coeficiente de seguridad obtenido',
+    nmSYmin: 'El menor límite elástico sin fallo',
+    nmTeq: 'Tensión tangencial equivalente: la mayor de todos los círculos de Mohr',
+    nmTall: 'La tensión tangencial máxima en la fluencia a tracción uniaxial',
+    nmSeqM: 'Tensión equivalente de von Mises',
+    nmLoadF: 'La carga puede crecer proporcionalmente hasta este factor',
+    lblSame: 'σ<sub>1</sub>, σ<sub>2</sub> del mismo signo: τ<sub>eq</sub> = max(|σ<sub>1</sub>|/2, |σ<sub>2</sub>|/2).',
+    lblOpp: 'σ<sub>1</sub>, σ<sub>2</sub> de signos opuestos: τ<sub>eq</sub> = |σ<sub>1</sub> − σ<sub>2</sub>|/2.',
+    lblSafe: 'no falla',
+    lblUnsafe: 'falla',
+    lblMostCons: 'El criterio más conservador (menor SF): <b>{c}</b>.',
+    lblAtFail: 'Con un aumento proporcional, el fallo llega en:',
+    lblNoLoad: 'Sin carga: el coeficiente de seguridad es infinito.',
+    fmlPrincipal: 'Tensiones principales:',
+    fmlRankine: 'Rankine:',
+    fmlTresca: 'Tresca:',
+    fmlMises: 'von Mises:',
+    msgDuctile: 'Rankine: para materiales frágiles (tracción). Tresca y von Mises: para materiales dúctiles; Tresca es el más conservador de los dos.',
+    msgSafeAll: 'Ningún criterio predice el fallo.',
+    msgFailSome: 'Fallo según: {c}.',
+    msgShear: 'Cortante puro: aquí Tresca y von Mises difieren más, en 2/√3 = 1,155 (15,5 %).',
+    msgRay3d: 'Con σ<sub>3</sub> ≠ 0 la carga proporcional sale del plano de la sección; los puntos de fallo se ven en 3D.',
+    msgHydro: 'Estado hidrostático: sobre el eje σ<sub>1</sub> = σ<sub>2</sub> = σ<sub>3</sub> Tresca y von Mises nunca predicen el fallo (cilindro y prisma infinitos); solo Rankine.',
+    msgClamped: 'El valor se limitó al rango permitido.',
+    footer: '<b>Hipótesis</b><br>Material isótropo con el mismo límite elástico en tracción y en compresión<br>Rankine: máxima tensión normal; Tresca: máxima tensión tangencial; von Mises: energía de distorsión<br>Coeficientes de seguridad para un aumento proporcional de todas las tensiones<br>σ<sub>3</sub> normal al plano, nula en estado plano de tensiones',
+    disclaimer: 'Herramienta didáctica. No se recomienda para el cálculo o la comprobación de estructuras reales.'
+  },
+  it: {
+    title: 'Criteri di resistenza: Rankine, Tresca, von Mises',
+    theme_slate: 'Ardesia',
+    theme_brick: 'Mattone',
+    theme_dark: 'Scuro',
+    theme_blueprint: 'Cianografia (blueprint)',
+    course: 'Aristotelis E. Charalampakis · Dipartimento di Ingegneria Civile, Università dell’Attica Occidentale',
+    grpMode: 'Dati',
+    mode_xy: 'σ<sub>x</sub>, σ<sub>y</sub>, τ<sub>xy</sub>',
+    mode_pr: 'Principali σ<sub>1</sub>, σ<sub>2</sub>',
+    hint_xy: 'Stato piano di tensione in un sistema <i>Oxy</i>; le tensioni principali si ottengono come nel cerchio di Mohr.',
+    hint_pr: 'Le tensioni principali direttamente. Si può anche trascinare il punto sul diagramma σ<sub>1</sub>–σ<sub>2</sub>.',
+    grpStress: 'Stato tensionale',
+    sxLabel: 'Tensione normale σ<sub>x</sub>',
+    syLabel: 'Tensione normale σ<sub>y</sub>',
+    txyLabel: 'Tensione tangenziale τ<sub>xy</sub>',
+    s1Label: 'Tensione principale σ<sub>1</sub>',
+    s2Label: 'Tensione principale σ<sub>2</sub>',
+    stressHint: 'Le tensioni di trazione sono positive.',
+    szLabel: 'Tensione normale σ<sub>z</sub> = σ<sub>3</sub>',
+    s3Label: 'Tensione principale σ<sub>3</sub>',
+    s3Hint: 'La terza tensione principale, normale al piano; σ<sub>3</sub> = 0 dà uno stato piano di tensione.',
+    grpMaterial: 'Materiale',
+    syieldLabel: 'Tensione di snervamento σ<sub>Y</sub>',
+    materialHint: 'Per un materiale fragile, il limite del criterio di Rankine è la tensione di rottura σ<sub>u</sub>.',
+    grpShow: 'Visualizzazione',
+    tg_rankine: 'Rankine',
+    tg_tresca: 'Tresca',
+    tg_mises: 'von Mises',
+    tg_ray: 'Carico proporzionale',
+    tg_values: 'Valori sui disegni',
+    btnFit: 'Scala automatica',
+    lblTrescaGen: 'Stato triassiale: τ<sub>eq</sub> = max(|σ<sub>1</sub> − σ<sub>2</sub>|, |σ<sub>2</sub> − σ<sub>3</sub>|, |σ<sub>1</sub> − σ<sub>3</sub>|)/2.',
+    capPlane: 'Domini di resistenza nel piano σ<sub>1</sub>–σ<sub>2</sub>',
+    capPlane3: 'Sezione delle superfici di crisi a σ<sub>3</sub> = {v} MPa',
+    capSolid: 'Superfici di crisi nello spazio σ<sub>1</sub>, σ<sub>2</sub>, σ<sub>3</sub>',
+    capSolidHint: 'trascinare per ruotare',
+    btnViewGeneral: 'Vista generale',
+    btnViewAxis: 'Lungo l’asse σ<sub>1</sub> = σ<sub>2</sub> = σ<sub>3</sub>',
+    btnViewTop: 'Vista dall’alto (σ<sub>3</sub> = 0)',
+    lblHydro: 'σ<tspan baseline-shift="sub" font-size="72%">1</tspan> = σ<tspan baseline-shift="sub" font-size="72%">2</tspan> = σ<tspan baseline-shift="sub" font-size="72%">3</tspan>',
+    lblPi: 'piano π',
+    tg_pi: 'piano π',
+    capPlaneHint: 'trascinare per le tensioni principali',
+    capMohr: 'I cerchi di Mohr e il limite di Tresca',
+    capMohrHint: 'τ<sub>eq</sub>: il raggio del cerchio maggiore',
+    capBars: 'Grado di sfruttamento di ogni criterio',
+    capBarsHint: 'crisi quando supera 1',
+    lblLimit: 'limite τ = σ<tspan baseline-shift="sub" font-size="72%">Y</tspan>/2',
+    lblFail: 'crisi',
+    grpPrincipal: 'Tensioni principali',
+    grpRankine: 'Rankine: massima tensione normale',
+    grpTresca: 'Tresca: massima tensione tangenziale',
+    grpMises: 'von Mises: massima energia di distorsione',
+    grpCompare: 'Confronto dei criteri',
+    grpFormula: 'Le relazioni con i numeri',
+    nmS1: 'Massima tensione principale nel piano',
+    nmS2: 'Minima tensione principale nel piano',
+    nmS3: 'La terza tensione principale (stato piano)',
+    nmTh1: 'Angolo dell’asse principale 1 da x (antiorario)',
+    nmSeqR: 'Tensione equivalente: la tensione principale maggiore in valore assoluto',
+    nmSF: 'Coefficiente di sicurezza ottenuto',
+    nmSYmin: 'La minima tensione di snervamento senza crisi',
+    nmTeq: 'Tensione tangenziale equivalente: la maggiore di tutti i cerchi di Mohr',
+    nmTall: 'La massima tensione tangenziale allo snervamento in trazione monoassiale',
+    nmSeqM: 'Tensione equivalente di von Mises',
+    nmLoadF: 'Il carico può crescere proporzionalmente fino a questo fattore',
+    lblSame: 'σ<sub>1</sub>, σ<sub>2</sub> dello stesso segno: τ<sub>eq</sub> = max(|σ<sub>1</sub>|/2, |σ<sub>2</sub>|/2).',
+    lblOpp: 'σ<sub>1</sub>, σ<sub>2</sub> di segno opposto: τ<sub>eq</sub> = |σ<sub>1</sub> − σ<sub>2</sub>|/2.',
+    lblSafe: 'nessuna crisi',
+    lblUnsafe: 'crisi',
+    lblMostCons: 'Il criterio più cautelativo (SF minore): <b>{c}</b>.',
+    lblAtFail: 'Con una crescita proporzionale, la crisi arriva a:',
+    lblNoLoad: 'Nessun carico: il coefficiente di sicurezza è infinito.',
+    fmlPrincipal: 'Tensioni principali:',
+    fmlRankine: 'Rankine:',
+    fmlTresca: 'Tresca:',
+    fmlMises: 'von Mises:',
+    msgDuctile: 'Rankine: per materiali fragili (trazione). Tresca e von Mises: per materiali duttili; Tresca è il più cautelativo dei due.',
+    msgSafeAll: 'Nessun criterio prevede la crisi.',
+    msgFailSome: 'Crisi secondo: {c}.',
+    msgShear: 'Taglio puro: qui Tresca e von Mises differiscono di più, di 2/√3 = 1,155 (15,5 %).',
+    msgRay3d: 'Con σ<sub>3</sub> ≠ 0 il carico proporzionale esce dal piano della sezione; i punti di crisi sono mostrati in 3D.',
+    msgHydro: 'Stato idrostatico: sull’asse σ<sub>1</sub> = σ<sub>2</sub> = σ<sub>3</sub> Tresca e von Mises non prevedono mai la crisi (cilindro e prisma infiniti); solo Rankine.',
+    msgClamped: 'Il valore è stato limitato all’intervallo consentito.',
+    footer: '<b>Ipotesi</b><br>Materiale isotropo con la stessa tensione di snervamento a trazione e a compressione<br>Rankine: massima tensione normale; Tresca: massima tensione tangenziale; von Mises: energia di distorsione<br>Coefficienti di sicurezza per un aumento proporzionale di tutte le tensioni<br>σ<sub>3</sub> normale al piano, nulla nello stato piano di tensione',
+    disclaimer: 'Strumento didattico. Sconsigliato per la progettazione o la verifica di strutture reali.'
+  },
+  ru: {
+    title: 'Критерии прочности: Ренкин, Треска, фон Мизес',
+    theme_slate: 'Сланцевая',
+    theme_brick: 'Кирпичная',
+    theme_dark: 'Тёмная',
+    theme_blueprint: 'Синька (blueprint)',
+    course: 'Aristotelis E. Charalampakis · Кафедра гражданского строительства, Университет Западной Аттики',
+    grpMode: 'Что задано',
+    mode_xy: 'σ<sub>x</sub>, σ<sub>y</sub>, τ<sub>xy</sub>',
+    mode_pr: 'Главные σ<sub>1</sub>, σ<sub>2</sub>',
+    hint_xy: 'Плоское напряжённое состояние в системе <i>Oxy</i>; главные напряжения находятся, как в круге Мора.',
+    hint_pr: 'Главные напряжения напрямую. Точку можно также перетаскивать на диаграмме σ<sub>1</sub>–σ<sub>2</sub>.',
+    grpStress: 'Напряжённое состояние',
+    sxLabel: 'Нормальное напряжение σ<sub>x</sub>',
+    syLabel: 'Нормальное напряжение σ<sub>y</sub>',
+    txyLabel: 'Касательное напряжение τ<sub>xy</sub>',
+    s1Label: 'Главное напряжение σ<sub>1</sub>',
+    s2Label: 'Главное напряжение σ<sub>2</sub>',
+    stressHint: 'Растягивающие напряжения положительны.',
+    szLabel: 'Нормальное напряжение σ<sub>z</sub> = σ<sub>3</sub>',
+    s3Label: 'Главное напряжение σ<sub>3</sub>',
+    s3Hint: 'Третье главное напряжение, нормальное к плоскости; при σ<sub>3</sub> = 0 напряжённое состояние плоское.',
+    grpMaterial: 'Материал',
+    syieldLabel: 'Предел текучести σ<sub>Y</sub>',
+    materialHint: 'Для хрупкого материала пределом в критерии Ренкина служит предел прочности σ<sub>u</sub>.',
+    grpShow: 'Отображение',
+    tg_rankine: 'Ренкин',
+    tg_tresca: 'Треска',
+    tg_mises: 'фон Мизес',
+    tg_ray: 'Пропорциональное нагружение',
+    tg_values: 'Значения на рисунках',
+    btnFit: 'Автоматический масштаб',
+    lblTrescaGen: 'Объёмное состояние: τ<sub>eq</sub> = max(|σ<sub>1</sub> − σ<sub>2</sub>|, |σ<sub>2</sub> − σ<sub>3</sub>|, |σ<sub>1</sub> − σ<sub>3</sub>|)/2.',
+    capPlane: 'Предельные кривые в плоскости σ<sub>1</sub>–σ<sub>2</sub>',
+    capPlane3: 'Сечение предельных поверхностей при σ<sub>3</sub> = {v} МПа',
+    capSolid: 'Предельные поверхности в пространстве σ<sub>1</sub>, σ<sub>2</sub>, σ<sub>3</sub>',
+    capSolidHint: 'перетаскивайте для поворота',
+    btnViewGeneral: 'Общий вид',
+    btnViewAxis: 'Вдоль оси σ<sub>1</sub> = σ<sub>2</sub> = σ<sub>3</sub>',
+    btnViewTop: 'Вид сверху (σ<sub>3</sub> = 0)',
+    lblHydro: 'σ<tspan baseline-shift="sub" font-size="72%">1</tspan> = σ<tspan baseline-shift="sub" font-size="72%">2</tspan> = σ<tspan baseline-shift="sub" font-size="72%">3</tspan>',
+    lblPi: 'π-плоскость',
+    tg_pi: 'π-плоскость',
+    capPlaneHint: 'перетаскивайте для главных напряжений',
+    capMohr: 'Круги Мора и предел по Треске',
+    capMohrHint: 'τ<sub>eq</sub>: радиус наибольшего круга',
+    capBars: 'Коэффициент использования каждого критерия',
+    capBarsHint: 'разрушение, если больше 1',
+    lblLimit: 'предел τ = σ<tspan baseline-shift="sub" font-size="72%">Y</tspan>/2',
+    lblFail: 'разрушение',
+    grpPrincipal: 'Главные напряжения',
+    grpRankine: 'Ренкин: наибольшее нормальное напряжение',
+    grpTresca: 'Треска: наибольшее касательное напряжение',
+    grpMises: 'фон Мизес: наибольшая энергия формоизменения',
+    grpCompare: 'Сравнение критериев',
+    grpFormula: 'Соотношения с числами',
+    nmS1: 'Наибольшее главное напряжение в плоскости',
+    nmS2: 'Наименьшее главное напряжение в плоскости',
+    nmS3: 'Третье главное напряжение (плоское состояние)',
+    nmTh1: 'Угол главной оси 1 от x (против часовой стрелки)',
+    nmSeqR: 'Эквивалентное напряжение: наибольшее по модулю главное напряжение',
+    nmSF: 'Достигнутый коэффициент запаса',
+    nmSYmin: 'Наименьший предел текучести без разрушения',
+    nmTeq: 'Эквивалентное касательное напряжение: наибольшее из всех кругов Мора',
+    nmTall: 'Наибольшее касательное напряжение при текучести в одноосном растяжении',
+    nmSeqM: 'Эквивалентное напряжение по фон Мизесу',
+    nmLoadF: 'Нагрузку можно пропорционально увеличить до этого множителя',
+    lblSame: 'σ<sub>1</sub>, σ<sub>2</sub> одного знака: τ<sub>eq</sub> = max(|σ<sub>1</sub>|/2, |σ<sub>2</sub>|/2).',
+    lblOpp: 'σ<sub>1</sub>, σ<sub>2</sub> разных знаков: τ<sub>eq</sub> = |σ<sub>1</sub> − σ<sub>2</sub>|/2.',
+    lblSafe: 'нет разрушения',
+    lblUnsafe: 'разрушение',
+    lblMostCons: 'Самый осторожный критерий (наименьший SF): <b>{c}</b>.',
+    lblAtFail: 'При пропорциональном росте разрушение наступает при:',
+    lblNoLoad: 'Нет нагрузки: коэффициент запаса бесконечен.',
+    fmlPrincipal: 'Главные напряжения:',
+    fmlRankine: 'Ренкин:',
+    fmlTresca: 'Треска:',
+    fmlMises: 'фон Мизес:',
+    msgDuctile: 'Ренкин: для хрупких материалов (растяжение). Треска и фон Мизес: для пластичных материалов; из двух более осторожный Треска.',
+    msgSafeAll: 'Ни один критерий не предсказывает разрушения.',
+    msgFailSome: 'Разрушение по: {c}.',
+    msgShear: 'Чистый сдвиг: здесь Треска и фон Мизес расходятся сильнее всего, в 2/√3 = 1,155 раза (15,5 %).',
+    msgRay3d: 'При σ<sub>3</sub> ≠ 0 пропорциональное нагружение выходит из плоскости сечения; точки разрушения показаны в 3D.',
+    msgHydro: 'Гидростатическое состояние: на оси σ<sub>1</sub> = σ<sub>2</sub> = σ<sub>3</sub> критерии Треска и фон Мизеса никогда не предсказывают разрушения (бесконечные цилиндр и призма); только Ренкин.',
+    msgClamped: 'Значение ограничено допустимым диапазоном.',
+    footer: '<b>Допущения</b><br>Изотропный материал с одинаковым пределом текучести при растяжении и сжатии<br>Ренкин: наибольшее нормальное напряжение; Треска: наибольшее касательное; фон Мизес: энергия формоизменения<br>Коэффициенты запаса при пропорциональном росте всех напряжений<br>σ<sub>3</sub> нормально к плоскости, равно нулю при плоском напряжённом состоянии',
+    disclaimer: 'Учебное пособие. Не рекомендуется для проектирования или проверки реальных конструкций.'
+  },
+  zh: {
+    title: '强度准则：Rankine、Tresca、von Mises',
+    theme_slate: '石板蓝',
+    theme_brick: '砖红',
+    theme_dark: '深色',
+    theme_blueprint: '蓝图',
+    course: 'Aristotelis E. Charalampakis · 西阿提卡大学土木工程系',
+    grpMode: '已知量',
+    mode_xy: 'σ<sub>x</sub>、σ<sub>y</sub>、τ<sub>xy</sub>',
+    mode_pr: '主应力 σ<sub>1</sub>、σ<sub>2</sub>',
+    hint_xy: '坐标系 <i>Oxy</i> 中的平面应力；主应力按莫尔圆求得。',
+    hint_pr: '直接给出主应力。也可在 σ<sub>1</sub>–σ<sub>2</sub> 图上拖动该点。',
+    grpStress: '应力状态',
+    sxLabel: '正应力 σ<sub>x</sub>',
+    syLabel: '正应力 σ<sub>y</sub>',
+    txyLabel: '切应力 τ<sub>xy</sub>',
+    s1Label: '主应力 σ<sub>1</sub>',
+    s2Label: '主应力 σ<sub>2</sub>',
+    stressHint: '拉应力为正。',
+    szLabel: '正应力 σ<sub>z</sub> = σ<sub>3</sub>',
+    s3Label: '主应力 σ<sub>3</sub>',
+    s3Hint: '第三主应力，垂直于平面；σ<sub>3</sub> = 0 时为平面应力。',
+    grpMaterial: '材料',
+    syieldLabel: '屈服强度 σ<sub>Y</sub>',
+    materialHint: '对脆性材料，Rankine 准则的极限为强度极限 σ<sub>u</sub>。',
+    grpShow: '显示',
+    tg_rankine: 'Rankine',
+    tg_tresca: 'Tresca',
+    tg_mises: 'von Mises',
+    tg_ray: '比例加载',
+    tg_values: '图上数值',
+    btnFit: '自动比例',
+    lblTrescaGen: '三向应力：τ<sub>eq</sub> = max(|σ<sub>1</sub> − σ<sub>2</sub>|, |σ<sub>2</sub> − σ<sub>3</sub>|, |σ<sub>1</sub> − σ<sub>3</sub>|)/2。',
+    capPlane: 'σ<sub>1</sub>–σ<sub>2</sub> 平面上的失效包络线',
+    capPlane3: '失效面在 σ<sub>3</sub> = {v} MPa 处的截面',
+    capSolid: '主应力空间 σ<sub>1</sub>、σ<sub>2</sub>、σ<sub>3</sub> 中的失效面',
+    capSolidHint: '拖动以旋转',
+    btnViewGeneral: '总体视图',
+    btnViewAxis: '沿 σ<sub>1</sub> = σ<sub>2</sub> = σ<sub>3</sub> 轴',
+    btnViewTop: '俯视（σ<sub>3</sub> = 0）',
+    lblHydro: 'σ<tspan baseline-shift="sub" font-size="72%">1</tspan> = σ<tspan baseline-shift="sub" font-size="72%">2</tspan> = σ<tspan baseline-shift="sub" font-size="72%">3</tspan>',
+    lblPi: 'π 平面',
+    tg_pi: 'π 平面',
+    capPlaneHint: '拖动以设定主应力',
+    capMohr: '莫尔圆与 Tresca 极限',
+    capMohrHint: 'τ<sub>eq</sub>：最大圆的半径',
+    capBars: '各准则的利用率',
+    capBarsHint: '超过 1 即失效',
+    lblLimit: '极限 τ = σ<tspan baseline-shift="sub" font-size="72%">Y</tspan>/2',
+    lblFail: '失效',
+    grpPrincipal: '主应力',
+    grpRankine: 'Rankine：最大正应力',
+    grpTresca: 'Tresca：最大切应力',
+    grpMises: 'von Mises：最大畸变能',
+    grpCompare: '准则比较',
+    grpFormula: '代入数值的公式',
+    nmS1: '平面内最大主应力',
+    nmS2: '平面内最小主应力',
+    nmS3: '第三主应力（平面应力）',
+    nmTh1: '主轴 1 与 x 轴的夹角（逆时针）',
+    nmSeqR: '等效应力：绝对值最大的主应力',
+    nmSF: '实际安全系数',
+    nmSYmin: '不失效所需的最小屈服强度',
+    nmTeq: '等效切应力：所有莫尔圆中最大的',
+    nmTall: '单向拉伸屈服时的最大切应力',
+    nmSeqM: 'von Mises 等效应力',
+    nmLoadF: '载荷可按比例增大至此倍数',
+    lblSame: 'σ<sub>1</sub>、σ<sub>2</sub> 同号：τ<sub>eq</sub> = max(|σ<sub>1</sub>|/2, |σ<sub>2</sub>|/2)。',
+    lblOpp: 'σ<sub>1</sub>、σ<sub>2</sub> 异号：τ<sub>eq</sub> = |σ<sub>1</sub> − σ<sub>2</sub>|/2。',
+    lblSafe: '不失效',
+    lblUnsafe: '失效',
+    lblMostCons: '最保守的准则（SF 最小）：<b>{c}</b>。',
+    lblAtFail: '按比例增大时，失效发生于：',
+    lblNoLoad: '无载荷：安全系数为无穷大。',
+    fmlPrincipal: '主应力：',
+    fmlRankine: 'Rankine：',
+    fmlTresca: 'Tresca：',
+    fmlMises: 'von Mises：',
+    msgDuctile: 'Rankine：用于脆性材料（受拉）。Tresca 与 von Mises：用于塑性材料；两者中 Tresca 更保守。',
+    msgSafeAll: '没有任何准则预测失效。',
+    msgFailSome: '按以下准则失效：{c}。',
+    msgShear: '纯剪切：此时 Tresca 与 von Mises 差别最大，相差 2/√3 = 1.155 倍（15.5 %）。',
+    msgRay3d: 'σ<sub>3</sub> ≠ 0 时，比例加载离开截面所在平面；失效点见 3D 图。',
+    msgHydro: '静水应力：在 σ<sub>1</sub> = σ<sub>2</sub> = σ<sub>3</sub> 轴上，Tresca 与 von Mises 永不预测失效（无限长的圆柱和棱柱）；只有 Rankine 会。',
+    msgClamped: '数值已限制在允许范围内。',
+    footer: '<b>基本假定</b><br>各向同性材料，拉伸与压缩的屈服应力相同<br>Rankine：最大正应力；Tresca：最大切应力；von Mises：畸变能<br>安全系数按所有应力成比例增大计算<br>σ<sub>3</sub> 垂直于平面，平面应力时为零',
+    disclaimer: '教学工具。不建议用于实际结构的设计或验算。'
+  },
+  ko: {
+    title: '파손 기준: 랭킨, 트레스카, 폰 미제스',
+    theme_slate: '슬레이트',
+    theme_brick: '벽돌',
+    theme_dark: '다크',
+    theme_blueprint: '청사진',
+    course: 'Aristotelis E. Charalampakis · 서아티카 대학교 토목공학과',
+    grpMode: '주어진 값',
+    mode_xy: 'σ<sub>x</sub>, σ<sub>y</sub>, τ<sub>xy</sub>',
+    mode_pr: '주응력 σ<sub>1</sub>, σ<sub>2</sub>',
+    hint_xy: '좌표계 <i>Oxy</i> 의 평면응력; 주응력은 모어 원에서처럼 구합니다.',
+    hint_pr: '주응력을 직접 줍니다. σ<sub>1</sub>–σ<sub>2</sub> 선도에서 점을 끌 수도 있습니다.',
+    grpStress: '응력 상태',
+    sxLabel: '수직응력 σ<sub>x</sub>',
+    syLabel: '수직응력 σ<sub>y</sub>',
+    txyLabel: '전단응력 τ<sub>xy</sub>',
+    s1Label: '주응력 σ<sub>1</sub>',
+    s2Label: '주응력 σ<sub>2</sub>',
+    stressHint: '인장응력이 양수입니다.',
+    szLabel: '수직응력 σ<sub>z</sub> = σ<sub>3</sub>',
+    s3Label: '주응력 σ<sub>3</sub>',
+    s3Hint: '평면에 수직인 세 번째 주응력. σ<sub>3</sub> = 0이면 평면응력입니다.',
+    grpMaterial: '재료',
+    syieldLabel: '항복응력 σ<sub>Y</sub>',
+    materialHint: '취성 재료에서 랭킨 기준의 한계는 파단응력 σ<sub>u</sub> 입니다.',
+    grpShow: '표시',
+    tg_rankine: '랭킨',
+    tg_tresca: '트레스카',
+    tg_mises: '폰 미제스',
+    tg_ray: '비례 하중',
+    tg_values: '그림의 수치',
+    btnFit: '자동 축척',
+    lblTrescaGen: '3축 응력: τ<sub>eq</sub> = max(|σ<sub>1</sub> − σ<sub>2</sub>|, |σ<sub>2</sub> − σ<sub>3</sub>|, |σ<sub>1</sub> − σ<sub>3</sub>|)/2.',
+    capPlane: 'σ<sub>1</sub>–σ<sub>2</sub> 평면의 파손 포락선',
+    capPlane3: 'σ<sub>3</sub> = {v} MPa 에서의 파손면 단면',
+    capSolid: '주응력 공간 σ<sub>1</sub>, σ<sub>2</sub>, σ<sub>3</sub> 의 파손면',
+    capSolidHint: '끌어서 회전',
+    btnViewGeneral: '전체 보기',
+    btnViewAxis: 'σ<sub>1</sub> = σ<sub>2</sub> = σ<sub>3</sub> 축 방향',
+    btnViewTop: '평면도 (σ<sub>3</sub> = 0)',
+    lblHydro: 'σ<tspan baseline-shift="sub" font-size="72%">1</tspan> = σ<tspan baseline-shift="sub" font-size="72%">2</tspan> = σ<tspan baseline-shift="sub" font-size="72%">3</tspan>',
+    lblPi: 'π 평면',
+    tg_pi: 'π 평면',
+    capPlaneHint: '끌어서 주응력',
+    capMohr: '모어 원과 트레스카 한계',
+    capMohrHint: 'τ<sub>eq</sub>: 가장 큰 원의 반지름',
+    capBars: '각 기준의 이용률',
+    capBarsHint: '1 을 넘으면 파손',
+    lblLimit: '한계 τ = σ<tspan baseline-shift="sub" font-size="72%">Y</tspan>/2',
+    lblFail: '파손',
+    grpPrincipal: '주응력',
+    grpRankine: '랭킨: 최대 수직응력',
+    grpTresca: '트레스카: 최대 전단응력',
+    grpMises: '폰 미제스: 최대 비틀림 에너지',
+    grpCompare: '기준 비교',
+    grpFormula: '수치를 넣은 관계식',
+    nmS1: '평면 내 최대 주응력',
+    nmS2: '평면 내 최소 주응력',
+    nmS3: '세 번째 주응력 (평면응력)',
+    nmTh1: 'x 에서 잰 주축 1 의 각도 (반시계 방향)',
+    nmSeqR: '등가응력: 절댓값이 가장 큰 주응력',
+    nmSF: '실제 안전율',
+    nmSYmin: '파손되지 않기 위한 최소 항복응력',
+    nmTeq: '등가 전단응력: 모든 모어 원 중 가장 큰 값',
+    nmTall: '단축 인장 항복 시 최대 전단응력',
+    nmSeqM: '폰 미제스 등가응력',
+    nmLoadF: '하중을 이 배수까지 비례하여 늘릴 수 있습니다',
+    lblSame: 'σ<sub>1</sub>, σ<sub>2</sub> 가 같은 부호: τ<sub>eq</sub> = max(|σ<sub>1</sub>|/2, |σ<sub>2</sub>|/2).',
+    lblOpp: 'σ<sub>1</sub>, σ<sub>2</sub> 가 반대 부호: τ<sub>eq</sub> = |σ<sub>1</sub> − σ<sub>2</sub>|/2.',
+    lblSafe: '파손 없음',
+    lblUnsafe: '파손',
+    lblMostCons: '가장 보수적인 기준 (SF 최소): <b>{c}</b>.',
+    lblAtFail: '비례하여 늘리면 파손은 다음에서 생깁니다:',
+    lblNoLoad: '하중 없음: 안전율이 무한대입니다.',
+    fmlPrincipal: '주응력:',
+    fmlRankine: '랭킨:',
+    fmlTresca: '트레스카:',
+    fmlMises: '폰 미제스:',
+    msgDuctile: '랭킨: 취성 재료(인장)용. 트레스카와 폰 미제스: 연성 재료용이며, 둘 중 트레스카가 더 보수적입니다.',
+    msgSafeAll: '어느 기준도 파손을 예측하지 않습니다.',
+    msgFailSome: '파손 기준: {c}.',
+    msgShear: '순수 전단: 여기서 트레스카와 폰 미제스의 차이가 가장 크며, 2/√3 = 1.155 배(15.5 %)입니다.',
+    msgRay3d: 'σ<sub>3</sub> ≠ 0 이면 비례 하중이 단면의 평면을 벗어납니다; 파손점은 3D 에 표시됩니다.',
+    msgHydro: '정수압 응력: σ<sub>1</sub> = σ<sub>2</sub> = σ<sub>3</sub> 축 위에서는 트레스카와 폰 미제스가 파손을 예측하지 않습니다(무한 원기둥과 각기둥); 랭킨만 예측합니다.',
+    msgClamped: '값이 허용 범위로 제한되었습니다.',
+    footer: '<b>가정</b><br>인장과 압축의 항복응력이 같은 등방성 재료<br>Rankine: 최대 수직응력; Tresca: 최대 전단응력; von Mises: 뒤틀림 에너지<br>모든 응력이 비례하여 증가할 때의 안전율<br>σ<sub>3</sub>는 평면에 수직, 평면응력에서는 0',
+    disclaimer: '교육용 도구입니다. 실제 구조물의 설계나 검토에는 권장되지 않습니다.'
+  },
+  ja: {
+    title: '破損基準：ランキン、トレスカ、フォン・ミーゼス',
+    theme_slate: 'スレート',
+    theme_brick: 'れんが',
+    theme_dark: 'ダーク',
+    theme_blueprint: '青図',
+    course: 'Aristotelis E. Charalampakis · 西アッティカ大学 土木工学科',
+    grpMode: '与えるもの',
+    mode_xy: 'σ<sub>x</sub>、σ<sub>y</sub>、τ<sub>xy</sub>',
+    mode_pr: '主応力 σ<sub>1</sub>、σ<sub>2</sub>',
+    hint_xy: '座標系 <i>Oxy</i> での平面応力；主応力はモールの円と同様に求めます。',
+    hint_pr: '主応力を直接与えます。σ<sub>1</sub>–σ<sub>2</sub> 線図上で点をドラッグすることもできます。',
+    grpStress: '応力状態',
+    sxLabel: '垂直応力 σ<sub>x</sub>',
+    syLabel: '垂直応力 σ<sub>y</sub>',
+    txyLabel: 'せん断応力 τ<sub>xy</sub>',
+    s1Label: '主応力 σ<sub>1</sub>',
+    s2Label: '主応力 σ<sub>2</sub>',
+    stressHint: '引張応力を正とします。',
+    szLabel: '垂直応力 σ<sub>z</sub> = σ<sub>3</sub>',
+    s3Label: '主応力 σ<sub>3</sub>',
+    s3Hint: '平面に垂直な第3主応力。σ<sub>3</sub> = 0 のとき平面応力です。',
+    grpMaterial: '材料',
+    syieldLabel: '降伏応力 σ<sub>Y</sub>',
+    materialHint: '脆性材料では、ランキンの基準の限界は破断応力 σ<sub>u</sub> です。',
+    grpShow: '表示',
+    tg_rankine: 'ランキン',
+    tg_tresca: 'トレスカ',
+    tg_mises: 'ミーゼス',
+    tg_ray: '比例負荷',
+    tg_values: '図中の数値',
+    btnFit: '自動スケール',
+    lblTrescaGen: '三軸応力：τ<sub>eq</sub> = max(|σ<sub>1</sub> − σ<sub>2</sub>|, |σ<sub>2</sub> − σ<sub>3</sub>|, |σ<sub>1</sub> − σ<sub>3</sub>|)/2。',
+    capPlane: 'σ<sub>1</sub>–σ<sub>2</sub> 平面の破損曲線',
+    capPlane3: 'σ<sub>3</sub> = {v} MPa での破損曲面の断面',
+    capSolid: '主応力空間 σ<sub>1</sub>、σ<sub>2</sub>、σ<sub>3</sub> の破損曲面',
+    capSolidHint: 'ドラッグで回転',
+    btnViewGeneral: '全体図',
+    btnViewAxis: 'σ<sub>1</sub> = σ<sub>2</sub> = σ<sub>3</sub> 軸方向',
+    btnViewTop: '上面図（σ<sub>3</sub> = 0）',
+    lblHydro: 'σ<tspan baseline-shift="sub" font-size="72%">1</tspan> = σ<tspan baseline-shift="sub" font-size="72%">2</tspan> = σ<tspan baseline-shift="sub" font-size="72%">3</tspan>',
+    lblPi: 'π 平面',
+    tg_pi: 'π 平面',
+    capPlaneHint: 'ドラッグで主応力',
+    capMohr: 'モールの円とトレスカの限界',
+    capMohrHint: 'τ<sub>eq</sub>：最大の円の半径',
+    capBars: '各基準の利用率',
+    capBarsHint: '1 を超えると破損',
+    lblLimit: '限界 τ = σ<tspan baseline-shift="sub" font-size="72%">Y</tspan>/2',
+    lblFail: '破損',
+    grpPrincipal: '主応力',
+    grpRankine: 'ランキン：最大垂直応力',
+    grpTresca: 'トレスカ：最大せん断応力',
+    grpMises: 'ミーゼス：最大せん断ひずみエネルギー',
+    grpCompare: '基準の比較',
+    grpFormula: '数値を入れた関係式',
+    nmS1: '平面内の最大主応力',
+    nmS2: '平面内の最小主応力',
+    nmS3: '第3主応力（平面応力）',
+    nmTh1: '主軸 1 の x からの角度（反時計回り）',
+    nmSeqR: '相当応力：絶対値が最大の主応力',
+    nmSF: '得られる安全率',
+    nmSYmin: '破損しないための最小の降伏応力',
+    nmTeq: '相当せん断応力：すべてのモールの円のうち最大',
+    nmTall: '単軸引張の降伏時の最大せん断応力',
+    nmSeqM: 'ミーゼス相当応力',
+    nmLoadF: '負荷はこの倍率まで比例して増やせます',
+    lblSame: 'σ<sub>1</sub>、σ<sub>2</sub> が同符号：τ<sub>eq</sub> = max(|σ<sub>1</sub>|/2, |σ<sub>2</sub>|/2)。',
+    lblOpp: 'σ<sub>1</sub>、σ<sub>2</sub> が異符号：τ<sub>eq</sub> = |σ<sub>1</sub> − σ<sub>2</sub>|/2。',
+    lblSafe: '破損しない',
+    lblUnsafe: '破損する',
+    lblMostCons: '最も安全側の基準（SF が最小）：<b>{c}</b>。',
+    lblAtFail: '比例して増やすと、破損は次の値で生じます：',
+    lblNoLoad: '負荷なし：安全率は無限大です。',
+    fmlPrincipal: '主応力：',
+    fmlRankine: 'ランキン：',
+    fmlTresca: 'トレスカ：',
+    fmlMises: 'ミーゼス：',
+    msgDuctile: 'ランキン：脆性材料（引張）向け。トレスカとミーゼス：延性材料向けで、トレスカのほうが安全側です。',
+    msgSafeAll: 'どの基準も破損を予測しません。',
+    msgFailSome: '破損する基準：{c}。',
+    msgShear: '純せん断：ここでトレスカとミーゼスの差が最大で、2/√3 = 1.155 倍（15.5 %）です。',
+    msgRay3d: 'σ<sub>3</sub> ≠ 0 では比例負荷が断面の平面から外れます；破損点は 3D 図に示します。',
+    msgHydro: '静水応力：σ<sub>1</sub> = σ<sub>2</sub> = σ<sub>3</sub> の軸上では、トレスカとミーゼスは破損を予測しません（無限の円柱と角柱）；ランキンだけが予測します。',
+    msgClamped: '値は許容範囲内に制限されました。',
+    footer: '<b>仮定</b><br>引張と圧縮で降伏応力が等しい等方性材料<br>Rankine：最大垂直応力；Tresca：最大せん断応力；von Mises：せん断ひずみエネルギー<br>すべての応力を比例的に増加させたときの安全率<br>σ<sub>3</sub> は平面に垂直、平面応力では 0',
+    disclaimer: '教育用ツールです。実際の構造物の設計や照査には推奨されません。'
+  }
+};
+
+// Languages of the interface, in the order of their buttons, and their html lang codes
+const LANGS = ['en', 'us', 'el', 'fr', 'de', 'es', 'it', 'ru', 'zh', 'ko', 'ja'];
+const HTML_LANG = { en: 'en-GB', us: 'en-US', zh: 'zh-Hans' };
+
+// =====================================================================
+// (1) The failure criteria, plane stress (σ3 = 0); pure functions, no DOM
+// =====================================================================
+//   Rankine:   σισ = max(|σ1|, |σ2|, |σ3|)                          failure when σισ ≥ σΔ
+//   Tresca:    τισ = max(|σ1 − σ2|, |σ2 − σ3|, |σ1 − σ3|)/2           failure when τισ ≥ σΔ/2
+//              (plane: same signs max(|σ1|, |σ2|)/2, opposite signs |σ1 − σ2|/2)
+//   von Mises: σισ = (1/√2)·√((σ1−σ2)² + (σ1−σ3)² + (σ2−σ3)²)       failure when σισ ≥ σΔ
+//              (plane: √(σ1² + σ2² − σ1σ2))
+// The safety factor achieved is the limit over the equivalent value; all three are of degree 1 in
+// the stresses, so a proportional loading reaches failure at the stresses times SF.
+
+const DEG = Math.PI / 180;
+
+function principalPlane(sx, sy, txy) {
+
+  const c = (sx + sy) / 2;
+  const d = (sx - sy) / 2;
+  const R = Math.hypot(d, txy);
+  const scale = Math.max(Math.abs(sx), Math.abs(sy), Math.abs(txy), 1);
+  let th0;
+
+  if (Math.abs(d) <= 1e-12 * scale) th0 = Math.abs(txy) <= 1e-12 * scale ? 0 : (txy > 0 ? 45 : -45);
+  else th0 = 0.5 * Math.atan(2 * txy / (sx - sy)) / DEG;
+
+  // principal axis 1: the one nearest to the "stronger" of x, y
+  return { s1: c + R, s2: c - R, th1: sx >= sy ? th0 : th0 + 90 };
+}
+
+const rankineEq = (s1, s2, s3 = 0) => Math.max(Math.abs(s1), Math.abs(s2), Math.abs(s3));
+const trescaEq = (s1, s2, s3 = 0) => Math.max(Math.abs(s1 - s2), Math.abs(s2 - s3), Math.abs(s1 - s3)) / 2;
+const misesEq = (s1, s2, s3 = 0) => Math.sqrt(((s1 - s2) ** 2 + (s1 - s3) ** 2 + (s2 - s3) ** 2) / 2);
+
+// The three criteria for the principal stresses s1, s2, s3 (σ3 = 0 in plane stress) and the yield stress sY.
+// An equivalent value below 1e-9 of the stresses is round-off (e.g. hydrostatic stress for Tresca, von Mises).
+function criteria(s1, s2, sY, s3 = 0) {
+
+  const size = Math.max(Math.abs(s1), Math.abs(s2), Math.abs(s3), 1e-300);
+  const sf = (limit, eq) => (eq > 1e-9 * size && eq > 1e-12 ? limit / eq : Infinity);
+  const clean = v => (v > 1e-9 * size ? v : 0);
+  const r = rankineEq(s1, s2, s3);
+  const t = clean(trescaEq(s1, s2, s3));
+  const m = clean(misesEq(s1, s2, s3));
+  return {
+    rankine: { eq: r, limit: sY, SF: sf(sY, r), util: r / sY, minY: r },
+    tresca: { eq: t, limit: sY / 2, SF: sf(sY / 2, t), util: 2 * t / sY, minY: 2 * t, same: s1 * s2 >= 0, plane: s3 === 0 },
+    mises: { eq: m, limit: sY, SF: sf(sY, m), util: m / sY, minY: m }
+  };
+}
+
+// The other principal stress for failure by von Mises, with one of them known
+function misesOther(s1, sY) {
+
+  const disc = 4 * sY * sY - 3 * s1 * s1;
+
+  if (disc < 0) return [];
+
+  return [(s1 - Math.sqrt(disc)) / 2, (s1 + Math.sqrt(disc)) / 2];
+}
+
+// =====================================================================
+// (3) Small helpers for numbers and SVG
+// =====================================================================
+
+const MINUS = '−';
+
+function fmt(v, d) {
+
+  if (v === null || v === undefined || !isFinite(v)) return '−';
+
+  let s = v.toFixed(d);
+
+  if (parseFloat(s) === 0) s = (0).toFixed(d);
+
+  return s.replace('-', MINUS);
+}
+
+function fmtSigned(v, d) {
+
+  const s = fmt(v, d);
+  return v > 0 && parseFloat(v.toFixed(d)) !== 0 ? '+' + s : s;
+}
+
+// Adaptive number of decimals for section properties
+function fmtProp(v) {
+
+  const a = Math.abs(v);
+  return fmt(v, a >= 1e5 ? 0 : a >= 1e4 ? 1 : a >= 100 ? 2 : 3);
+}
+
+// Value for a text box: plain ASCII, at most 3 decimals, no trailing zeros
+function fmtBox(v) {
+
+  return String(parseFloat(v.toFixed(3)));
+}
+
+// Accepts "2.5", "2,5", "−2,5"
+function parseNumber(text) {
+
+  const s = String(text).trim().replace(/−/g, '-').replace(',', '.');
+
+  if (!/^[+-]?(\d+\.?\d*|\.\d+)$/.test(s)) return NaN;
+
+  return parseFloat(s);
+}
+
+function t(key) {
+
+  return I18N[state.lang][key] || I18N.en[key] || I18N.el[key] || key;
+}
+
+function hs(base, sub) {
+
+  return `${base}<sub>${sub}</sub>`;
+}
+
+function ss(base, sub) {
+
+  return `${base}<tspan baseline-shift="sub" font-size="72%">${sub}</tspan>`;
+}
+
+function n1(v) {
+
+  return v.toFixed(1);
+}
+
+function svgText(out, x, y, content, opt = {}) {
+
+  const size = opt.size || 15;
+  const anchor = opt.anchor || 'start';
+  const cls = 'lbl' + (opt.cls ? ' ' + opt.cls : '');
+  const transform = opt.rotate ? ` transform="rotate(-90 ${n1(x)} ${n1(y)})"` : '';
+  out.push(`<text x="${n1(x)}" y="${n1(y)}" font-size="${size}" text-anchor="${anchor}" class="${cls}"${transform}>${content}</text>`);
+}
+
+// =====================================================================
+// Label placement without overlaps. The labels of a drawing are queued with a priority and a
+// list of candidate positions; at the end each label, in order of priority, takes the first
+// candidate that is clear of the labels already placed, of the markers (circles) and of the
+// main lines, so that no two labels overlap whatever the load point and the view. An optional
+// label is left out when it finds no free place.
+// =====================================================================
+
+let measureCtx = null;
+
+// Width of a label (px), with the subscripts of ss() at 72 %
+function textWidth(content, size, weight) {
+
+  if (!measureCtx && typeof document !== 'undefined') measureCtx = document.createElement('canvas').getContext('2d');
+
+  const re = /<tspan([^>]*)>([^<]*)<\/tspan>|([^<]+)/g;
+  let w = 0;
+  let m;
+
+  while ((m = re.exec(content))) {
+    const attrs = m[1] || '';
+    const s = /font-size="72%"/.test(attrs) ? 0.72 * size : size;
+    const txt = (m[2] !== undefined ? m[2] : m[3]).replace(/&[a-z]+;/g, 'x');
+
+    if (measureCtx) {
+      measureCtx.font = `${/italic/.test(attrs) ? 'italic ' : ''}${weight} ${s}px system-ui, "Segoe UI", Roboto, Arial, sans-serif`;
+      w += measureCtx.measureText(txt).width;
+    } else {
+      w += txt.length * 0.6 * s;
+    }
+  }
+
+  return w;
+}
+
+function labelWeight(cls) {
+
+  if (!cls || cls === 'muted') return 400;
+
+  return cls === 'bold' || cls === 'dd' ? 700 : 600;
+}
+
+// Box of a label as the browser measures it (ascent and descent of the font included)
+function labelBox(x, y, content, size, anchor, weight, rotate) {
+
+  // Italic letters lean out of their measured width; a subscript lowers the box by ~0.4 em
+  const w = textWidth(content, size, weight) + (/italic/.test(content) ? 2.5 : 0);
+  const below = (/baseline-shift="sub"/.test(content) ? 0.7 : 0.27) * size;
+  const above = 1.07 * size;
+
+  if (rotate) {
+    const y2 = anchor === 'start' ? y : anchor === 'middle' ? y + w / 2 : y + w;
+    return { x1: x - above, x2: x + below, y1: y2 - w, y2 };
+  }
+
+  const x1 = anchor === 'start' ? x : anchor === 'middle' ? x - w / 2 : x - w;
+  return { x1: x1 - (/italic/.test(content) ? 1.2 : 0), x2: x1 + w, y1: y - above, y2: y + below };
+}
+
+function boxOverlap(a, b) {
+
+  return Math.max(0, Math.min(a.x2, b.x2) - Math.max(a.x1, b.x1)) * Math.max(0, Math.min(a.y2, b.y2) - Math.max(a.y1, b.y1));
+}
+
+// Does the segment cross the box (Liang–Barsky)?
+function segmentHitsBox(s, b) {
+
+  const dx = s[2] - s[0], dy = s[3] - s[1];
+  const pairs = [[-dx, s[0] - b.x1], [dx, b.x2 - s[0]], [-dy, s[1] - b.y1], [dy, b.y2 - s[1]]];
+  let t0 = 0, t1 = 1;
+
+  for (const [p, q] of pairs) {
+    if (Math.abs(p) < 1e-12) {
+      if (q < 0) return false;
+    } else {
+      const r = q / p;
+
+      if (p < 0) t0 = Math.max(t0, r); else t1 = Math.min(t1, r);
+
+      if (t0 > t1) return false;
+    }
+  }
+
+  return true;
+}
+
+// Candidates around a point (a marker of radius ≈ gap − 6): first the given ones, then eight
+// directions starting from the preferred angle (screen coordinates, y down), at growing distance
+function pointCands(px, py, gap, size, angle, first = []) {
+
+  const c = first.slice();
+
+  for (const g of [gap, gap + 10, gap + 24]) {
+    for (const k of [0, 1, -1, 2, -2, 3, -3, 4]) {
+      const a = angle + k * Math.PI / 4;
+      const dx = Math.cos(a), dy = Math.sin(a);
+      const anchor = dx > 0.38 ? 'start' : dx < -0.38 ? 'end' : 'middle';
+      c.push({ x: px + g * dx, y: py + g * dy + (dy > 0.38 ? 0.9 : dy < -0.38 ? -0.15 : 0.35) * size, anchor });
+    }
+  }
+
+  return c;
+}
+
+// Candidates beside a line from (x0, y0) to (x1, y1): at the given fractions, on both sides
+function lineCands(x0, y0, x1, y1, fracs, off, size) {
+
+  const len = Math.hypot(x1 - x0, y1 - y0) || 1;
+  const ux = (x1 - x0) / len, uy = (y1 - y0) / len;
+  const c = [];
+
+  for (const f of fracs) {
+    const t = f >= 0 && f <= 1 ? f * len : f < 0 ? len + f : f;   // f < 0: px from the end, f > 1: px from the start
+    const x = x0 + t * ux, y = y0 + t * uy;
+
+    for (const side of [1, -1]) {
+      const nx = side * uy, ny = -side * ux;
+      c.push({ x: x + off * nx, y: y + off * ny + 0.35 * size, anchor: nx > 0.4 ? 'start' : nx < -0.4 ? 'end' : 'middle' });
+    }
+  }
+
+  return c;
+}
+
+function labelLayer(W, H) {
+
+  const boxes = [];
+  const segs = [];
+  const queue = [];
+
+  return {
+    mark(x, y, r) { boxes.push({ x1: x - r, x2: x + r, y1: y - r, y2: y + r }); },
+    seg(x1, y1, x2, y2) { segs.push([x1, y1, x2, y2]); },
+    add(prio, cands, content, opt = {}) { queue.push({ prio, cands, content, opt, n: queue.length }); },
+
+    flush(out) {
+
+      queue.sort((a, b) => b.prio - a.prio || a.n - b.n);
+
+      for (const lb of queue) {
+        const size = lb.opt.size || 15;
+        const weight = labelWeight(lb.opt.cls);
+        let best = null;
+
+        lb.cands.forEach((c, i) => {
+
+          const anchor = c.anchor || lb.opt.anchor || 'start';
+          const b = labelBox(c.x, c.y, lb.content, size, anchor, weight, lb.opt.rotate);
+          const pad = { x1: b.x1 - 2, x2: b.x2 + 2, y1: b.y1 - 1, y2: b.y2 + 1 };
+          const inner = { x1: b.x1 - 1.5, x2: b.x2 + 1.5, y1: b.y1 + 0.3 * size, y2: b.y2 - 0.15 * size };
+          let hit = 0;
+
+          for (const o of boxes) hit += boxOverlap(pad, o);
+
+          let cost = 4 * hit + i * 0.5;
+
+          if (b.x1 < 2 || b.y1 < 2 || b.x2 > W - 2 || b.y2 > H - 2) cost += 1e6;
+
+          for (const s of segs) {
+            if (segmentHitsBox(s, inner)) cost += 60;
+          }
+
+          if (!best || cost < best.cost) best = { cost, hit, c, anchor, b };
+        });
+
+        if (!best || (lb.opt.optional && (best.hit > 4 || best.cost >= 1e6))) continue;
+
+        // No candidate inside the drawing (its point is out of view): the label is moved in
+        if (best.cost >= 1e6) {
+          const dx = Math.max(0, 3 - best.b.x1) - Math.max(0, best.b.x2 - (W - 3));
+          const dy = Math.max(0, 3 - best.b.y1) - Math.max(0, best.b.y2 - (H - 3));
+          best.c = { x: best.c.x + dx, y: best.c.y + dy };
+          best.b = { x1: best.b.x1 + dx, x2: best.b.x2 + dx, y1: best.b.y1 + dy, y2: best.b.y2 + dy };
+        }
+
+        boxes.push(best.b);
+        svgText(out, best.c.x, best.c.y, lb.content, Object.assign({}, lb.opt, { anchor: best.anchor }));
+      }
+    }
+  };
+}
+
+function svgLine(out, x1, y1, x2, y2, stroke, width = 1, extra = '') {
+
+  out.push(`<line x1="${n1(x1)}" y1="${n1(y1)}" x2="${n1(x2)}" y2="${n1(y2)}" stroke="${stroke}" stroke-width="${width}"${extra}/>`);
+}
+
+function svgPolygon(out, pts, fill, stroke, width = 1, extra = '') {
+
+  out.push(`<polygon points="${pts.map(p => n1(p[0]) + ',' + n1(p[1])).join(' ')}" fill="${fill}" stroke="${stroke}" stroke-width="${width}"${extra}/>`);
+}
+
+function arrowMarker(id, color, size) {
+
+  return `<marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="${size}" markerHeight="${size}" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="${color}"/></marker>`;
+}
+
+// Colour roles of the drawings, as in all the strength of materials apps: two-sign colour map
+// compression (comp) → neutral → tension (tens), the strong colour for the neutral axis and the
+// core outline, the primary fill (translucent) for the core, ink for the load, dim / guide (axis)
+// for dimensions and helper lines. These are the slate values; THEMES below gives the others.
+const COLOR = {
+  ink: '#1f2933',
+  muted: '#66727f',
+  navy: '#2f5d8a',          // primary line
+  sky: '#7fa6cc',
+  comp: [47, 93, 138],      // compression end of the colour map
+  tens: [212, 0, 0],        // tension end of the colour map
+  neutral: [227, 232, 238], // zero of the colour map
+  compDark: '#2f5d8a',      // compression lines and arrows
+  tensDark: '#d40000',      // tension lines and arrows
+  kernel: '#1f3f5f',        // strong: core outline
+  kernelFill: 'rgba(195, 206, 219, 0.5)', // primary fill, translucent
+  na: '#1f3f5f',            // strong: neutral axis
+  dim: '#4a5562',
+  axis: '#9aa7b5',          // guide
+  zero: '#6b6f75',
+  dd: '#1f3f5f',            // strong: the line δδ without tension
+  paper: '#ffffff',         // fill of small circles and marks
+  sectionFill: '#e3e8ee',   // the section without the stress colours
+  solidBase: '#d9e0e8',     // base of the stress solid
+  inactive: '#e3e7eb',      // inactive zone on the section
+  hatch: '#8b939c',         // hatching of the inactive zone
+  inactiveSolid: '#7d8792', // inactive zone on the base of the solid
+  icon: '#8fadcc',          // fill of the section icons
+  compArrow: '#3d4752'      // components of a moment vector
+};
+
+// Colour themes, chosen with the round buttons at the top right. 'slate' is the default (the
+// CSS and COLOR defaults above). The four themes are those of all the apps of the Structural
+// Playground, with the same palettes as section-rect-flexure.html. A theme gives the CSS variables
+// of the page (css) and the colours of the drawings (svg, over the default ones), with the same
+// colour roles in every theme (brick: compression warm dark grey, so that it is not the red of
+// tension).
+const COLOR_DEFAULT = Object.assign({}, COLOR);
+
+const THEMES = {
+  slate: { css: {}, svg: {} },
+  brick: {
+    css: {
+      '--page': '#fbf8f3', '--panel': '#ffffff', '--header': '#ffffff', '--ink': '#2b2421', '--muted': '#7a6c64',
+      '--head': '#6e2a1c', '--navy': '#9c3b26', '--sky': '#d08b5b', '--line': '#e4d6ca', '--btn-border': '#cdb9aa', '--input-border': '#cdb9aa',
+      '--hover': '#f3ede6', '--info-bg': '#f3ede6', '--comp-bg': '#f1ece8', '--mixed-bg': '#fbe9e7', '--edge-bg': '#f6e9df',
+      '--comp': '#5b4d45', '--tens': '#d40000', '--kernel': '#6e2a1c', '--na': '#6e2a1c', '--comp-ink': '#5b4d45',
+      '--tens-ink': '#b00000', '--zero-ink': '#7a6c64', '--dd-ink': '#6e2a1c', '--load-ink': '#2b2421'
+    },
+    svg: {
+      ink: '#2b2421', muted: '#7a6c64', navy: '#9c3b26', sky: '#d08b5b', comp: [91, 77, 69], tens: [212, 0, 0],
+      neutral: [240, 226, 214], compDark: '#5b4d45', tensDark: '#d40000', kernel: '#6e2a1c', kernelFill: 'rgba(227, 194, 171, 0.5)',
+      na: '#6e2a1c', dd: '#6e2a1c', zero: '#7a6c64', dim: '#5b4d45', axis: '#b8a497', sectionFill: '#f0e2d6',
+      solidBase: '#e8ddd2', icon: '#d6a58c', compArrow: '#4a3d36'
+    }
+  },
+  dark: {
+    css: {
+      'color-scheme': 'dark', '--page': '#16181c', '--panel': '#1f2227', '--header': '#1f2227', '--ink': '#e6e9ee',
+      '--muted': '#9aa3ad', '--head': '#9cc4ee', '--navy': '#7fb2e5', '--sky': '#5b9bd5', '--line': '#343941', '--comp': '#7fb2e5',
+      '--tens': '#ff5a4f', '--kernel': '#9cc4ee', '--na': '#9cc4ee', '--ok': '#6cc070', '--amber': '#e0a445',
+      '--on-accent': '#10151b', '--btn': '#262a30', '--btn-border': '#4a515b', '--input-bg': '#16181c',
+      '--input-border': '#4a515b', '--hover': '#2c333c', '--bad-bg': '#3a3020', '--info-bg': '#2a2f36',
+      '--comp-bg': '#1f2d3d', '--mixed-bg': '#3a2426', '--edge-bg': '#26303b', '--warn-bg': '#3a3020',
+      '--warn-ink': '#f0c680', '--readout-bg': 'rgba(31, 34, 39, 0.92)', '--comp-ink': '#7fb2e5', '--tens-ink': '#ff7a70',
+      '--zero-ink': '#a7adb4', '--dd-ink': '#9cc4ee', '--load-ink': '#e6e9ee', '--halo': '#1f2227', '--logo-bg': '#ffffff'
+    },
+    svg: {
+      ink: '#e6e9ee', muted: '#9aa3ad', navy: '#7fb2e5', sky: '#5b9bd5', comp: [127, 178, 229], tens: [255, 90, 79],
+      neutral: [58, 64, 72], compDark: '#7fb2e5', tensDark: '#ff5a4f', kernel: '#9cc4ee', kernelFill: 'rgba(86, 96, 108, 0.5)',
+      na: '#9cc4ee', dim: '#b3bcc6', axis: '#5b636e', zero: '#a7adb4', dd: '#9cc4ee', paper: '#1f2227',
+      sectionFill: '#3a4048', solidBase: '#3a4048', inactive: '#353a41', hatch: '#8b939c', inactiveSolid: '#9aa3ad',
+      icon: '#5f86a8', compArrow: '#c4ccd6'
+    }
+  },
+  blueprint: {
+    css: {
+      'color-scheme': 'dark', '--page': '#0c2238', '--panel': '#0f2a44', '--header': '#0f2a44', '--ink': '#eaf4ff',
+      '--muted': '#9bb8d3', '--head': '#bfe0ff', '--navy': '#9fd0ff', '--sky': '#6fb4f0', '--line': '#1f4567', '--comp': '#9fd0ff',
+      '--tens': '#ff7b6b', '--kernel': '#bfe0ff', '--na': '#bfe0ff', '--ok': '#7fd68a', '--amber': '#ffc66b',
+      '--on-accent': '#0c2238', '--btn': '#12314f', '--btn-border': '#3a638a', '--input-bg': '#0c2238',
+      '--input-border': '#3a638a', '--hover': '#1a3d60', '--bad-bg': '#3b3a2a', '--info-bg': '#163656',
+      '--comp-bg': '#16385a', '--mixed-bg': '#3a2a3a', '--edge-bg': '#1a3d60', '--warn-bg': '#3b3a2a',
+      '--warn-ink': '#ffd899', '--readout-bg': 'rgba(15, 42, 68, 0.92)', '--comp-ink': '#9fd0ff', '--tens-ink': '#ff9a8c',
+      '--zero-ink': '#9bb8d3', '--dd-ink': '#bfe0ff', '--load-ink': '#eaf4ff', '--halo': '#0f2a44', '--logo-bg': '#ffffff'
+    },
+    svg: {
+      ink: '#eaf4ff', muted: '#9bb8d3', navy: '#9fd0ff', sky: '#6fb4f0', comp: [159, 208, 255], tens: [255, 123, 107],
+      neutral: [29, 68, 104], compDark: '#9fd0ff', tensDark: '#ff7b6b', kernel: '#bfe0ff', kernelFill: 'rgba(47, 99, 148, 0.5)',
+      na: '#bfe0ff', dim: '#b9d3ea', axis: '#3f6a92', zero: '#9bb8d3', dd: '#bfe0ff', paper: '#0f2a44',
+      sectionFill: '#1d4468', solidBase: '#1d4468', inactive: '#22466a', hatch: '#7f9fbf', inactiveSolid: '#9bb8d3',
+      icon: '#6fa3d6', compArrow: '#cfe3f7'
+    }
+  }
+};
+
+function isTheme(name) {
+
+  return Object.keys(THEMES).includes(name);
+}
+
+// The colours of a theme into COLOR (the user interface themes the page itself)
+function setThemeColors(name) {
+
+  Object.assign(COLOR, COLOR_DEFAULT, THEMES[isTheme(name) ? name : 'slate'].svg);
+}
+
+// A stress below this (MPa) rounds to 0.00: it prints in neutral grey, so that a value
+// that is zero up to round-off (e.g. N on the boundary of the core) does not flicker
+const ZERO_STRESS = 0.005;
+
+function signCls(v) {
+
+  return Math.abs(v) < ZERO_STRESS ? 'zero' : v > 0 ? 'tens' : 'comp';
+}
+
+function signColor(v) {
+
+  return Math.abs(v) < ZERO_STRESS ? COLOR.zero : v > 0 ? COLOR.tensDark : COLOR.compDark;
+}
+
+function rgb(c) {
+
+  return `rgb(${Math.round(c[0])},${Math.round(c[1])},${Math.round(c[2])})`;
+}
+
+function stressColor(s, S) {
+
+  if (!(S > 0)) return rgb(COLOR.neutral);
+
+  const k = Math.min(1, Math.abs(s) / S);
+  const pole = s < 0 ? COLOR.comp : COLOR.tens;
+  return rgb(COLOR.neutral.map((c, i) => c + (pole[i] - c) * k));
+}
+
+// Reference stress of all drawings: max|σ| per kN at the current eccentricity, times a
+// reference force that does not follow N. So when only N changes, the scale stays fixed
+// and the stresses grow or shrink in proportion, while the neutral axis does not move.
+function stressReference(ld) {
+
+  const S = Math.max(Math.abs(ld.max.v), Math.abs(ld.min.v));
+  return Math.abs(ld.N) > 0 ? S / Math.abs(ld.N) * state.nScale : 0;
+}
+
+// Colour stops of a linear ramp from lo to hi: the colour is linear in σ between
+// the neutral point and ±Sref, and saturated beyond, so these breakpoints make it exact
+function colourStops(lo, hi, Sref) {
+
+  const marks = [lo, hi];
+
+  for (const v of [-Sref, 0, Sref]) {
+    if (v > lo && v < hi) marks.push(v);
+  }
+
+  marks.sort((a, b) => a - b);
+  return marks.map(v => [(v - lo) / (hi - lo), stressColor(v, Sref)]);
+}
+
+// =====================================================================
+// (4) State
+// =====================================================================
+
+const state = {
+  lang: 'en',
+  theme: 'slate',
+  mode: 'xy',              // xy: σx, σy, τxy | pr: principal σ1, σ2
+  sx: 100, sy: -14, txy: 50,   // MPa
+  sz: 0,                   // MPa: the third principal stress σ3, normal to the plane (0: plane stress)
+  p1: 118.82, p2: -32.82,  // MPa, in the mode pr (any order)
+  p3: 0,                   // MPa, σ3 in the mode pr
+  sY: 300,                 // MPa
+  view3d: { az: -30, el: 25 },  // the 3D view: azimuth about σ3 and elevation, degrees
+  show: { rankine: true, tresca: true, mises: true, ray: true, pi: true, values: true },
+  views: {},
+  clampedNote: false
+};
+
+const S_RANGE = { min: -1000, max: 1000, step: 0.5 };
+const Y_RANGE = { min: 1, max: 1500, step: 1 };
+
+function solveState(st) {
+
+  const out = { mode: st.mode };
+
+  if (st.mode === 'xy') {
+    const p = principalPlane(st.sx, st.sy, st.txy);
+    out.s1 = p.s1;
+    out.s2 = p.s2;
+    out.th1 = p.th1;
+    out.px = p.s1;
+    out.py = p.s2;
+  } else {
+    out.s1 = Math.max(st.p1, st.p2);
+    out.s2 = Math.min(st.p1, st.p2);
+    out.th1 = null;
+    out.px = st.p1;   // the point as given on the plane σ1–σ2
+    out.py = st.p2;
+  }
+
+  out.s3 = st.mode === 'xy' ? st.sz : st.p3;
+  out.sY = st.sY;
+  out.c = criteria(out.s1, out.s2, st.sY, out.s3);
+  return out;
+}
+
+// =====================================================================
+// (5) Drawings: envelopes on the plane σ1–σ2, the Mohr circles, the utilisation bars
+// =====================================================================
+
+const PV = { W: 760, H: 640, m: 40 };
+const MV = { W: 700, H: 640, m: 40 };
+const BV = { W: 700, H: 330, left: 120, right: 30, top: 24, bottom: 46 };
+const lastDraw = { plane: null };
+const it2 = s => `<tspan font-style="italic">${s}</tspan>`;
+const CRIT = ['rankine', 'tresca', 'mises'];
+const critColor = k => ({ rankine: COLOR.kernel, tresca: COLOR.navy, mises: COLOR.na }[k]);
+const critCls = k => ({ rankine: 'kern', tresca: 'navy', mises: 'na' }[k]);
+const critName = k => t('tg_' + k);
+const yieldSym = () => (state.lang === 'el' ? 'Δ' : 'Y');
+
+function niceStepOf(span, target) {
+
+  const raw = Math.max(span, 1e-12) / target;
+  const p = Math.pow(10, Math.floor(Math.log10(raw)));
+  const f = raw / p;
+  return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * p;
+}
+
+// The envelopes of the three criteria in the plane σ1–σ2, at σ3 = s3, as polygons in stress coordinates:
+// Tresca and von Mises are the sections of a prism and a cylinder along σ1 = σ2 = σ3, so they shift by (s3, s3)
+function envelope(kind, sY, s3 = 0) {
+
+  if (kind === 'rankine') return [[sY, sY], [-sY, sY], [-sY, -sY], [sY, -sY]];
+
+  if (kind === 'tresca') return [[sY, 0], [sY, sY], [0, sY], [-sY, 0], [-sY, -sY], [0, -sY]].map(([a, b]) => [a + s3, b + s3]);
+
+  // von Mises: σ1² + σ2² − σ1σ2 = σΔ², with p = (σ1+σ2)/√2 = √2σΔcos t and q = (σ1−σ2)/√2 = √(2/3)σΔ sin t
+  const pts = [];
+
+  for (let i = 0; i < 180; i++) {
+    const tt = i / 180 * 2 * Math.PI;
+    const p = Math.SQRT2 * sY * Math.cos(tt);
+    const q = Math.sqrt(2 / 3) * sY * Math.sin(tt);
+    pts.push([(p + q) / Math.SQRT2 + s3, (p - q) / Math.SQRT2 + s3]);
+  }
+
+  return pts;
+}
+
+function planeView(sol) {
+
+  const need = Math.max(Math.abs(sol.px), Math.abs(sol.py), 1.2 * sol.sY + Math.abs(sol.s3),
+    state.show.ray && sol.s3 === 0 ? Math.max(...CRIT.filter(k => state.show[k] && isFinite(sol.c[k].SF)).map(k => Math.max(Math.abs(sol.px), Math.abs(sol.py)) * sol.c[k].SF), 0) : 0);
+  const half = Math.min(PV.W, PV.H) / 2 - PV.m;
+  let v = state.views.plane;
+
+  if (!v || need * v.s > half) {
+    v = { s: half / (need * (v ? 1.05 : 1.25)) };
+    state.views.plane = v;
+  }
+
+  return v;
+}
+
+function renderPlane(sol) {
+
+  const v = planeView(sol);
+  const cx = PV.W / 2;
+  const cy = PV.H / 2;
+  const X = a => cx + v.s * a;
+  const Y = b => cy - v.s * b;
+  const out = [];
+  const showV = state.show.values;
+  const ys = yieldSym();
+
+  out.push(`<svg viewBox="0 0 ${PV.W} ${PV.H}" xmlns="http://www.w3.org/2000/svg">`);
+  out.push(`<defs>${arrowMarker('plAx', COLOR.axis, 11)}</defs>`);
+
+  // grid
+  const half = (Math.min(PV.W, PV.H) / 2) / v.s;
+  const step = niceStepOf(2 * half, 8);
+
+  for (let a = -Math.floor(half / step) * step; a <= half; a += step) {
+    if (Math.abs(a) < step / 1000) continue;
+    svgLine(out, X(a), 8, X(a), PV.H - 8, COLOR.axis, 0.4, ' stroke-dasharray="2 4"');
+    svgLine(out, 8, Y(a), PV.W - 8, Y(a), COLOR.axis, 0.4, ' stroke-dasharray="2 4"');
+  }
+
+  svgLine(out, 8, cy, PV.W - 10, cy, COLOR.axis, 1.3, ' marker-end="url(#plAx)"');
+  svgLine(out, cx, PV.H - 8, cx, 10, COLOR.axis, 1.3, ' marker-end="url(#plAx)"');
+  svgText(out, PV.W - 14, cy - 8, ss('σ', '1'), { size: 17, anchor: 'end', cls: 'bold' });
+  svgText(out, cx + 8, 22, ss('σ', '2'), { size: 17, cls: 'bold' });
+  svgText(out, cx - 6, cy + 17, it2('O'), { size: 14, anchor: 'end' });
+
+  // ±σΔ on the axes
+  for (const s of [1, -1]) {
+    svgText(out, X(s * sol.sY) + 4, cy + 16, (s < 0 ? MINUS : '') + ss('σ', ys), { size: 13, cls: 'muted' });
+    svgText(out, cx + 6, Y(s * sol.sY) - 4, (s < 0 ? MINUS : '') + ss('σ', ys), { size: 13, cls: 'muted' });
+  }
+
+  // the diagonals: equal principal stresses, and pure shear σ2 = −σ1
+  svgLine(out, X(-half), Y(-half), X(half), Y(half), COLOR.axis, 0.8, ' stroke-dasharray="6 5"');
+  svgLine(out, X(-half), Y(half), X(half), Y(-half), COLOR.axis, 0.8, ' stroke-dasharray="1 4"');
+
+  // envelopes, von Mises filled as the safe region
+  const poly = pts => pts.map(p => n1(X(p[0])) + ',' + n1(Y(p[1]))).join(' ');
+  const legend = [];
+
+  for (const k of ['mises', 'tresca', 'rankine']) {
+    if (!state.show[k]) continue;
+
+    const fill = k === 'mises' ? COLOR.sectionFill : 'none';
+    out.push(`<polygon points="${poly(envelope(k, sol.sY, sol.s3))}" fill="${fill}" fill-opacity="0.6" stroke="${critColor(k)}" stroke-width="${k === 'rankine' ? 1.8 : 2.2}"${k === 'rankine' ? ' stroke-dasharray="8 5"' : ''}/>`);
+    legend.push(k);
+  }
+
+  // legend
+  // legend, with the safety factor of each criterion (the points on the ray are too close for labels)
+  legend.reverse().forEach((k, i) => {
+
+    const y = 24 + i * 22;
+    const sfv = sol.c[k].SF;
+    svgLine(out, 18, y - 5, 46, y - 5, critColor(k), 2.4, k === 'rankine' ? ' stroke-dasharray="8 5"' : '');
+    svgText(out, 52, y, critName(k) + (showV ? ' · SF = ' + (isFinite(sfv) ? fmt(sfv, 3) : '∞') : ''), { size: 14, cls: critCls(k) });
+  });
+
+  // the proportional loading: the ray from O through the state, and where it meets each envelope
+  const r0 = Math.hypot(sol.px, sol.py);
+
+  // (with σ3 ≠ 0 the scaled state leaves this section: the 3D view shows it)
+  if (state.show.ray && r0 > 1e-9 && sol.s3 === 0) {
+    const far = Math.max(...CRIT.filter(k => state.show[k] && isFinite(sol.c[k].SF)).map(k => sol.c[k].SF), 1) * 1.08;
+    svgLine(out, X(0), Y(0), X(sol.px * far), Y(sol.py * far), COLOR.sky, 1.6, ' stroke-dasharray="7 4"');
+
+    for (const k of CRIT) {
+      if (!state.show[k] || !isFinite(sol.c[k].SF)) continue;
+
+      const P = [X(sol.px * sol.c[k].SF), Y(sol.py * sol.c[k].SF)];
+      out.push(`<circle cx="${n1(P[0])}" cy="${n1(P[1])}" r="5" fill="${critColor(k)}" stroke="${COLOR.paper}" stroke-width="1.2"/>`);
+    }
+  }
+
+  // the largest σ1 by von Mises, at σ2 = σ1/2
+  if (state.show.mises && sol.s3 === 0) {
+    const a = 2 * sol.sY / Math.sqrt(3);
+    out.push(`<circle cx="${n1(X(a))}" cy="${n1(Y(a / 2))}" r="3.5" fill="none" stroke="${COLOR.na}" stroke-width="1.5"/>`);
+    out.push(`<circle cx="${n1(X(-a))}" cy="${n1(Y(-a / 2))}" r="3.5" fill="none" stroke="${COLOR.na}" stroke-width="1.5"/>`);
+  }
+
+  // the state
+  const P = [X(sol.px), Y(sol.py)];
+  out.push(`<circle cx="${n1(P[0])}" cy="${n1(P[1])}" r="7" fill="${COLOR.sky}" stroke="${COLOR.paper}" stroke-width="1.5"/>`);
+
+  if (showV) svgText(out, P[0] + 10, P[1] - 10, `(${fmt(sol.px, 2)}, ${fmt(sol.py, 2)})`, { size: 14, cls: 'bold' });
+
+  out.push('</svg>');
+  lastDraw.plane = { cx, cy, s: v.s };
+  return out.join('');
+}
+
+// Principal stresses from a point of the plane drawing
+function stressFromPlane(px, py) {
+
+  const g = lastDraw.plane;
+
+  if (!g) return null;
+
+  return [(px - g.cx) / g.s, (g.cy - py) / g.s];
+}
+
+// The three Mohr circles of the principal stresses σ1, σ2, σ3 = 0 and the Tresca limit τ = σΔ/2
+function renderMohr(sol) {
+
+  const s = [sol.s1, sol.s2, sol.s3];
+  const circles = [[s[0], s[1]], [s[0], s[2]], [s[1], s[2]]].map(([a, b]) => ({ c: (a + b) / 2, r: Math.abs(a - b) / 2, a, b }));
+  const big = circles.reduce((m, c) => (c.r > m.r ? c : m), circles[0]);
+  const lo = Math.min(sol.s2, sol.s3, 0, -0.1 * sol.sY);
+  const hi = Math.max(sol.s1, sol.s3, 0, 0.1 * sol.sY);
+  const tauMax = Math.max(big.r, sol.sY / 2);
+  const w = MV.W - 2 * MV.m - 20;
+  const h = MV.H - 2 * MV.m;
+  const fitS = Math.min(w / Math.max(hi - lo, 1e-9), h / Math.max(2 * tauMax, 1e-9));
+  let v = state.views.mohr;
+  const inside = q => q.xo + q.s * lo >= MV.m && q.xo + q.s * hi <= MV.W - MV.m && q.s * tauMax <= MV.H / 2 - MV.m / 2;
+
+  if (!v || !inside(v)) {
+    const sc = fitS * (v ? 1 : 0.85);
+    v = { s: sc, xo: MV.W / 2 - sc * (lo + hi) / 2 };
+    state.views.mohr = v;
+  }
+
+  const X = a => v.xo + v.s * a;
+  const yo = MV.H / 2;
+  const out = [];
+  const showV = state.show.values;
+  const ys = yieldSym();
+
+  out.push(`<svg viewBox="0 0 ${MV.W} ${MV.H}" xmlns="http://www.w3.org/2000/svg">`);
+  out.push(`<defs>${arrowMarker('mhAx', COLOR.axis, 11)}</defs>`);
+  svgLine(out, 10, yo, MV.W - 10, yo, COLOR.axis, 1.3, ' marker-end="url(#mhAx)"');
+  svgLine(out, X(0), MV.H - 10, X(0), 10, COLOR.axis, 1.3, ' marker-end="url(#mhAx)"');
+  svgText(out, MV.W - 14, yo - 8, 'σ', { size: 17, anchor: 'end', cls: 'bold' });
+  svgText(out, X(0) + 8, 22, 'τ', { size: 17, cls: 'bold' });
+
+  // the Tresca limit: τ = ±σΔ/2
+  const lim = v.s * sol.sY / 2;
+
+  if (state.show.tresca) {
+    for (const sg of [1, -1]) svgLine(out, 10, yo - sg * lim, MV.W - 10, yo - sg * lim, COLOR.tensDark, 1.5, ' stroke-dasharray="8 5"');
+    svgText(out, MV.W - 14, yo - lim - 7, t('lblLimit'), { size: 13, anchor: 'end', cls: 'tens' });
+  }
+
+  for (const c of circles) {
+    const isBig = c === big;
+    out.push(`<circle cx="${n1(X(c.c))}" cy="${n1(yo)}" r="${n1(Math.max(v.s * c.r, 0.5))}" fill="${COLOR.sectionFill}" fill-opacity="${isBig ? 0.55 : 0.25}" stroke="${isBig ? COLOR.navy : COLOR.muted}" stroke-width="${isBig ? 2.4 : 1.3}"/>`);
+  }
+
+  // τισ: the radius of the largest circle
+  if (big.r > 1e-9) {
+    svgLine(out, X(big.c), yo, X(big.c), yo - v.s * big.r, COLOR.navy, 1.8);
+    out.push(`<circle cx="${n1(X(big.c))}" cy="${n1(yo - v.s * big.r)}" r="4.5" fill="${COLOR.navy}"/>`);
+    svgText(out, X(big.c) + 8, yo - v.s * big.r - 8, ss('τ', state.lang === 'el' ? 'ισ' : 'eq') + (showV ? ' = ' + fmt(big.r, 2) : ''), { size: 14, cls: 'navy' });
+  }
+
+  // σ1, σ2, σ3 on the axis
+  const marks = [[sol.s1, '1'], [sol.s2, '2'], [sol.s3, '3']];
+
+  for (const [val, k] of marks) {
+    out.push(`<circle cx="${n1(X(val))}" cy="${n1(yo)}" r="4" fill="${COLOR.na}" stroke="${COLOR.paper}" stroke-width="1"/>`);
+    svgText(out, X(val) + (k === '2' ? -6 : 6), yo + (k === '3' ? -8 : 18), ss('σ', k) + (showV && (k !== '3' || val !== 0) ? ` = ${fmt(val, 2)}` : ''), { size: 13, anchor: k === '2' ? 'end' : 'start', cls: 'na' });
+  }
+
+  out.push('</svg>');
+  return out.join('');
+}
+
+// Utilisation σισ/σΔ (= 1/SF) of the three criteria
+function renderBars(sol) {
+
+  const out = [];
+  const utils = CRIT.map(k => sol.c[k].util);
+  const top = Math.max(1.25, ...utils.map(u => u * 1.08));
+  const x0 = BV.left;
+  const x1 = BV.W - BV.right;
+  const X = u => x0 + u / top * (x1 - x0);
+  const rowH = (BV.H - BV.top - BV.bottom) / 3;
+
+  out.push(`<svg viewBox="0 0 ${BV.W} ${BV.H}" xmlns="http://www.w3.org/2000/svg">`);
+  const step = niceStepOf(top, 6);
+
+  for (let u = 0; u <= top + 1e-9; u += step) {
+    svgLine(out, X(u), BV.top, X(u), BV.H - BV.bottom, COLOR.axis, 0.5, ' stroke-dasharray="2 4"');
+    svgText(out, X(u), BV.H - BV.bottom + 18, fmt(u, step < 0.1 ? 2 : 1), { size: 13, anchor: 'middle', cls: 'muted' });
+  }
+
+  CRIT.forEach((k, i) => {
+
+    const cr = sol.c[k];
+    const y = BV.top + i * rowH + rowH * 0.2;
+    const hgt = rowH * 0.6;
+    const fail = cr.util >= 1 - 1e-9;
+    out.push(`<rect x="${n1(x0)}" y="${n1(y)}" width="${n1(Math.max(0, X(cr.util) - x0))}" height="${n1(hgt)}" fill="${critColor(k)}" fill-opacity="${fail ? 0.9 : 0.55}" stroke="${critColor(k)}" stroke-width="1.2"/>`);
+    svgText(out, x0 - 10, y + hgt / 2 + 5, critName(k), { size: 14, anchor: 'end', cls: critCls(k) });
+    const lbl = `${fmt(cr.util, 3)} · SF = ${isFinite(cr.SF) ? fmt(cr.SF, 3) : '∞'}`;
+    svgText(out, X(cr.util) + 8, y + hgt / 2 + 5, lbl, { size: 13, cls: fail ? 'tens' : 'bold' });
+  });
+
+  svgLine(out, X(1), BV.top - 6, X(1), BV.H - BV.bottom, COLOR.tensDark, 2);
+  svgText(out, X(1) + 5, BV.top + 6, t('lblFail'), { size: 13, cls: 'tens' });
+  svgText(out, (x0 + x1) / 2, BV.H - 6, ss('σ', state.lang === 'el' ? 'ισ' : 'eq') + '/' + ss('σ', yieldSym()) + ' = 1/SF', { size: 14, anchor: 'middle', cls: 'muted' });
+  out.push('</svg>');
+  return out.join('');
+}
+
+// ---------------------------------------------------------------------
+// The failure surfaces in the space of the principal stresses:
+// the von Mises cylinder and the Tresca hexagonal prism along σ1 = σ2 = σ3, the Rankine cube, the π-plane,
+// the section at σ3, the state and its proportional loading. Orthographic view, turned with the pointer.
+// ---------------------------------------------------------------------
+
+const S3 = { W: 760, H: 640, m: 28 };
+const U3 = [1 / Math.SQRT2, -1 / Math.SQRT2, 0];                    // two axes of the deviatoric plane
+const W3 = [1 / Math.sqrt(6), 1 / Math.sqrt(6), -2 / Math.sqrt(6)];
+
+function projector(az, el) {
+
+  const a = az * DEG;
+  const e = el * DEG;
+  const ca = Math.cos(a);
+  const sa = Math.sin(a);
+  const ce = Math.cos(e);
+  const se = Math.sin(e);
+  // screen right, screen up, and the depth towards the viewer (right-handed σ1, σ2, σ3)
+  return ([X, Y, Z]) => ({ x: -sa * X + ca * Y, y: -se * (ca * X + sa * Y) + ce * Z, d: ce * (ca * X + sa * Y) + se * Z });
+}
+
+// A point of the cylinder of radius r about the hydrostatic axis: mean stress p, angle t in the deviatoric plane
+function onAxis(p, r, tDeg) {
+
+  const c = Math.cos(tDeg * DEG);
+  const s = Math.sin(tDeg * DEG);
+  return [0, 1, 2].map(i => p + r * (c * U3[i] + s * W3[i]));
+}
+
+function statePoint(sol) {
+
+  return sol.mode === 'pr' ? [state.p1, state.p2, sol.s3] : [sol.s1, sol.s2, sol.s3];
+}
+
+function renderSolid(sol) {
+
+  const Y = sol.sY;
+  const r = Math.sqrt(2 / 3) * Y;
+  const P0 = statePoint(sol);
+  const pm = (P0[0] + P0[1] + P0[2]) / 3;
+  const H = Math.max(1.15 * Y, Math.abs(pm) * 1.12);
+  const prj = projector(state.view3d.az, state.view3d.el);
+  const shown = CRIT.filter(k => state.show[k] && isFinite(sol.c[k].SF));
+  const rayFar = state.show.ray && shown.length ? Math.max(...shown.map(k => sol.c[k].SF)) * 1.06 : 1;
+  const need = Math.max(Math.sqrt(3 * H * H + r * r), 1.75 * Y, Math.hypot(...P0) * Math.max(1.06, Math.min(rayFar, 4)));
+  const half = Math.min(S3.W, S3.H) / 2 - S3.m;
+  let v = state.views.solid;
+
+  if (!v || need * v.s > half) {
+    v = { s: half / (need * (v ? 1.04 : 1.1)) };
+    state.views.solid = v;
+  }
+
+  const cx = S3.W / 2;
+  const cy = S3.H / 2 + 10;
+  const scr = p => {
+
+    const q = prj(p);
+    return { x: cx + v.s * q.x, y: cy - v.s * q.y, d: q.d };
+  };
+  const out = [];
+  const polys = [];
+  const showV = state.show.values;
+  const pts = arr => arr.map(q => n1(q.x) + ',' + n1(q.y)).join(' ');
+  const addPoly = (list, fill, opacity) => {
+
+    const q = list.map(scr);
+    polys.push({ d: q.reduce((a, b) => a + b.d, 0) / q.length, svg: `<polygon points="${pts(q)}" fill="${fill}" fill-opacity="${opacity}" stroke="none"/>` });
+  };
+  const line3 = (a, b, color, width, extra = '') => {
+
+    const p = scr(a);
+    const q = scr(b);
+    svgLine(out, p.x, p.y, q.x, q.y, color, width, extra);
+  };
+  const path3 = (list, color, width, extra = '') => {
+
+    out.push(`<polygon points="${pts(list.map(scr))}" fill="none" stroke="${color}" stroke-width="${width}"${extra}/>`);
+  };
+
+  out.push(`<svg viewBox="0 0 ${S3.W} ${S3.H}" xmlns="http://www.w3.org/2000/svg">`);
+  out.push(`<defs>${arrowMarker('s3Ax', COLOR.ink, 12)}</defs>`);
+
+  const rings = 8;
+  const seg = 48;
+  const ps = Array.from({ length: rings + 1 }, (_, k) => -H + 2 * H * k / rings);
+
+  // von Mises: the cylinder of radius √(2/3)σΔ
+  if (state.show.mises) {
+    for (let k = 0; k < rings; k++) {
+      for (let i = 0; i < seg; i++) {
+        const t0 = i * 360 / seg;
+        const t1 = (i + 1) * 360 / seg;
+        addPoly([onAxis(ps[k], r, t0), onAxis(ps[k], r, t1), onAxis(ps[k + 1], r, t1), onAxis(ps[k + 1], r, t0)], COLOR.na, 0.07);
+      }
+    }
+  }
+
+  // Tresca: the hexagonal prism inscribed in the cylinder (its vertices on the projections of the axes)
+  const hexT = [30, 90, 150, 210, 270, 330];
+
+  if (state.show.tresca) {
+    for (let k = 0; k < rings; k++) {
+      for (let i = 0; i < 6; i++) {
+        const t0 = hexT[i];
+        const t1 = hexT[(i + 1) % 6];
+        addPoly([onAxis(ps[k], r, t0), onAxis(ps[k], r, t1), onAxis(ps[k + 1], r, t1), onAxis(ps[k + 1], r, t0)], COLOR.navy, 0.07);
+      }
+    }
+  }
+
+  // the π-plane σ1 + σ2 + σ3 = 0, in wedges so that it sorts with the surfaces
+  if (state.show.pi) {
+    const R = 1.55 * r;
+
+    for (let i = 0; i < 36; i++) addPoly([[0, 0, 0], onAxis(0, R, i * 10), onAxis(0, R, (i + 1) * 10)], COLOR.sky, 0.1);
+  }
+
+  polys.sort((a, b) => a.d - b.d);
+  polys.forEach(p => out.push(p.svg));
+
+  // edges of the surfaces
+  if (state.show.mises) {
+    for (const p of [-H, 0, H]) path3(Array.from({ length: 72 }, (_, i) => onAxis(p, r, i * 5)), COLOR.na, p === 0 ? 1.2 : 1.6, p === 0 ? ' stroke-dasharray="5 4"' : '');
+
+    for (let i = 0; i < 12; i++) line3(onAxis(-H, r, i * 30 + 15), onAxis(H, r, i * 30 + 15), COLOR.na, 0.6, ' opacity="0.55"');
+  }
+
+  if (state.show.tresca) {
+    for (const p of [-H, 0, H]) path3(hexT.map(tt => onAxis(p, r, tt)), COLOR.navy, p === 0 ? 1.2 : 1.6, p === 0 ? ' stroke-dasharray="5 4"' : '');
+
+    for (const tt of hexT) line3(onAxis(-H, r, tt), onAxis(H, r, tt), COLOR.navy, 1.1, ' opacity="0.8"');
+  }
+
+  if (state.show.pi) {
+    const R = 1.55 * r;
+    path3(Array.from({ length: 72 }, (_, i) => onAxis(0, R, i * 5)), COLOR.sky, 1, ' opacity="0.6"');
+    const lp = scr(onAxis(0, R * 1.02, 300));
+    svgText(out, lp.x + 4, lp.y + 14, t('lblPi'), { size: 13, cls: 'muted' });
+  }
+
+  // Rankine: the cube |σi| ≤ σΔ
+  if (state.show.rankine) {
+    for (const a of [-Y, Y]) {
+      for (const b of [-Y, Y]) {
+        line3([-Y, a, b], [Y, a, b], COLOR.kernel, 1.2, ' stroke-dasharray="6 4"');
+        line3([a, -Y, b], [a, Y, b], COLOR.kernel, 1.2, ' stroke-dasharray="6 4"');
+        line3([a, b, -Y], [a, b, Y], COLOR.kernel, 1.2, ' stroke-dasharray="6 4"');
+      }
+    }
+  }
+
+  // the section at σ3 (the envelopes of the plane drawing)
+  for (const k of ['tresca', 'mises']) {
+    if (state.show[k]) path3(envelope(k, Y, sol.s3).map(([a, b]) => [a, b, sol.s3]), critColor(k), 2.6);
+  }
+
+  // axes σ1, σ2, σ3 and the hydrostatic axis
+  const A = Math.max(1.6 * Y, Math.hypot(...P0) * 1.08);
+  const O = scr([0, 0, 0]);
+
+  for (let i = 0; i < 3; i++) {
+    const e = [0, 0, 0];
+    const m = [0, 0, 0];
+    e[i] = A;
+    m[i] = -A;
+    line3([0, 0, 0], m, COLOR.axis, 1.1, ' stroke-dasharray="4 4"');
+    const q = scr(e);
+    out.push(`<line x1="${n1(O.x)}" y1="${n1(O.y)}" x2="${n1(q.x)}" y2="${n1(q.y)}" stroke="${COLOR.ink}" stroke-width="1.5" marker-end="url(#s3Ax)"/>`);
+    svgText(out, q.x + 6, q.y - 6, ss('σ', String(i + 1)), { size: 17, cls: 'bold' });
+  }
+
+  const hEnd = H * 1.18;
+  line3([-hEnd, -hEnd, -hEnd], [hEnd, hEnd, hEnd], COLOR.muted, 1.2, ' stroke-dasharray="9 5"');
+  const hl = scr([hEnd, hEnd, hEnd]);
+  svgText(out, hl.x + 6, hl.y - 4, t('lblHydro'), { size: 13, cls: 'muted' });
+
+  // the state, its trace on σ3 = 0, and the proportional loading
+  const P = scr(P0);
+  const F = scr([P0[0], P0[1], 0]);
+
+  if (Math.abs(P0[2]) > 1e-9) svgLine(out, P.x, P.y, F.x, F.y, COLOR.sky, 1.2, ' stroke-dasharray="3 3"');
+
+  if (state.show.ray && Math.hypot(...P0) > 1e-9 && shown.length) {
+    const far = scr(P0.map(c => c * rayFar));
+    svgLine(out, O.x, O.y, far.x, far.y, COLOR.sky, 1.6, ' stroke-dasharray="7 4"');
+
+    for (const k of shown) {
+      const Q = scr(P0.map(c => c * sol.c[k].SF));
+      out.push(`<circle cx="${n1(Q.x)}" cy="${n1(Q.y)}" r="5" fill="${critColor(k)}" stroke="${COLOR.paper}" stroke-width="1.2"/>`);
+    }
+  }
+
+  out.push(`<circle cx="${n1(P.x)}" cy="${n1(P.y)}" r="7" fill="${COLOR.sky}" stroke="${COLOR.paper}" stroke-width="1.5"/>`);
+
+  if (showV) svgText(out, P.x + 10, P.y - 10, `(${fmt(P0[0], 1)}, ${fmt(P0[1], 1)}, ${fmt(P0[2], 1)})`, { size: 13, cls: 'bold' });
+
+  out.push('</svg>');
+  return out.join('');
+}
+
+// =====================================================================
+// (8) Numbers, formulas and status messages
+// =====================================================================
+
+function renderNumbers(sol) {
+
+  const rowHtml = row => `<tr title="${row[3] ? t(row[3]).replace(/<[^>]*>/g, '') : ''}"><td class="sym">${row[0]}</td><td class="val">${row[1]}</td><td class="unit">${row[2]}</td></tr>`;
+  const card = (title, rows, extra = '', cls = '') => `<div class="card ${cls}"><h3>${t(title)}</h3><table>${rows.map(rowHtml).join('')}</table>${extra}</div>`;
+  const ys = yieldSym();
+  const eqSub = state.lang === 'el' ? 'ισ' : 'eq';
+  const sfTxt = v => (isFinite(v) ? fmt(v, 3) : '∞');
+  const verdict = cr => `<div class="kv"><b class="${cr.util >= 1 - 1e-9 ? 'pos-fail' : 'pos-ok'}">${t(cr.util >= 1 - 1e-9 ? 'lblUnsafe' : 'lblSafe')}</b></div>`;
+  const C = sol.c;
+  const html = [];
+
+  const pr = [
+    [hs('σ', '1'), fmt(sol.s1, 3), 'MPa', 'nmS1'],
+    [hs('σ', '2'), fmt(sol.s2, 3), 'MPa', 'nmS2'],
+    [hs('σ', '3'), fmt(sol.s3, 3), 'MPa', 'nmS3']
+  ];
+
+  if (sol.th1 !== null) pr.push([hs('θ', '1'), fmt(sol.th1, 2), '°', 'nmTh1']);
+
+  html.push(card('grpPrincipal', pr));
+  html.push(card('grpRankine', [
+    [hs('σ', eqSub) + ' = max|σ<sub>i</sub>|', fmt(C.rankine.eq, 3), 'MPa', 'nmSeqR'],
+    ['SF = ' + hs('σ', ys) + '/' + hs('σ', eqSub), sfTxt(C.rankine.SF), '', 'nmSF'],
+    [hs('σ', ys + ',min'), fmt(C.rankine.minY, 3), 'MPa', 'nmSYmin']
+  ], verdict(C.rankine)));
+  html.push(card('grpTresca', [
+    [hs('τ', eqSub), fmt(C.tresca.eq, 3), 'MPa', 'nmTeq'],
+    [hs('σ', ys) + '/2', fmt(C.tresca.limit, 3), 'MPa', 'nmTall'],
+    ['SF = (' + hs('σ', ys) + '/2)/' + hs('τ', eqSub), sfTxt(C.tresca.SF), '', 'nmSF'],
+    [hs('σ', ys + ',min') + ' = 2' + hs('τ', eqSub), fmt(C.tresca.minY, 3), 'MPa', 'nmSYmin']
+  ], `<div class="kv">${t(sol.s3 !== 0 ? 'lblTrescaGen' : C.tresca.same ? 'lblSame' : 'lblOpp')}</div>` + verdict(C.tresca)));
+  html.push(card('grpMises', [
+    [hs('σ', eqSub), fmt(C.mises.eq, 3), 'MPa', 'nmSeqM'],
+    ['SF = ' + hs('σ', ys) + '/' + hs('σ', eqSub), sfTxt(C.mises.SF), '', 'nmSF'],
+    [hs('σ', ys + ',min'), fmt(C.mises.minY, 3), 'MPa', 'nmSYmin']
+  ], verdict(C.mises)));
+
+  // Comparison: the most conservative criterion and the stresses at failure under proportional loading
+  const ductile = ['tresca', 'mises'];
+  const finite = CRIT.filter(k => isFinite(C[k].SF));
+  let extra;
+
+  if (!finite.length) extra = `<div class="kv">${t('lblNoLoad')}</div>`;
+  else {
+    const most = ductile.reduce((a, b) => (C[b].SF < C[a].SF ? b : a));
+    const atFail = finite.map(k => {
+
+      const f = C[k].SF;
+      const z = sol.s3 !== 0 ? `, ${hs('σ', '3')} = ${fmt(sol.s3 * f, 2)}` : '';
+      const vals = sol.mode === 'xy'
+        ? `${hs('σ', 'x')} = ${fmt(state.sx * f, 2)}, ${hs('σ', 'y')} = ${fmt(state.sy * f, 2)}, ${hs('τ', 'xy')} = ${fmt(state.txy * f, 2)}${z}`
+        : `${hs('σ', '1')} = ${fmt(sol.s1 * f, 2)}, ${hs('σ', '2')} = ${fmt(sol.s2 * f, 2)}${z}`;
+      return `<div class="kv"><b class="${critCls(k)}">${critName(k)}</b>: ${vals} MPa</div>`;
+    });
+    extra = `<div class="kv">${t('lblMostCons').replace('{c}', critName(most))}</div><div class="kv">${t('lblAtFail')}</div>${atFail.join('')}`;
+  }
+
+  html.push(card('grpCompare', CRIT.map(k => [critName(k), sfTxt(C[k].SF), 'SF', 'nmLoadF']), extra, 'wide'));
+  html.push(renderFormulas(sol));
+  return html.join('');
+}
+
+function renderFormulas(sol) {
+
+  const ys = yieldSym();
+  const eqSub = state.lang === 'el' ? 'ισ' : 'eq';
+  const p = v => (v < 0 ? `(${fmt(v, 3)})` : fmt(v, 3));
+  const C = sol.c;
+  const lines = [];
+  const f = (lead, body) => lines.push(`<div class="formula"><span class="lead">${t(lead)}</span>${body}</div>`);
+  const sf = v => (isFinite(v) ? fmt(v, 3) : '∞');
+
+  if (sol.mode === 'xy') {
+    const c = (state.sx + state.sy) / 2;
+    const R = Math.hypot((state.sx - state.sy) / 2, state.txy);
+    f('fmlPrincipal', `${hs('σ', '1,2')} = (${hs('σ', 'x')} + ${hs('σ', 'y')})/2 ± √[((${hs('σ', 'x')} − ${hs('σ', 'y')})/2)² + ${hs('τ', 'xy')}²] = (${p(state.sx)} + ${p(state.sy)})/2 ± √[((${p(state.sx)} − ${p(state.sy)})/2)² + ${p(state.txy)}²] = ${fmt(c, 3)} ± ${fmt(R, 3)} ⇒ ${hs('σ', '1')} = ${fmt(sol.s1, 3)}, ${hs('σ', '2')} = ${fmt(sol.s2, 3)} MPa`);
+  }
+
+  f('fmlRankine', `${hs('σ', eqSub)} = max(|${hs('σ', '1')}|, |${hs('σ', '2')}|, |${hs('σ', '3')}|) = ${fmt(C.rankine.eq, 3)} MPa, &nbsp; SF = ${fmt(sol.sY, 0)}/${fmt(C.rankine.eq, 3)} = ${sf(C.rankine.SF)}`);
+  const s3 = sol.s3;
+  const tr = s3 !== 0
+    ? `max(|${hs('σ', '1')} − ${hs('σ', '2')}|, |${hs('σ', '2')} − ${hs('σ', '3')}|, |${hs('σ', '1')} − ${hs('σ', '3')}|)/2 = max(${fmt(Math.abs(sol.s1 - sol.s2), 3)}, ${fmt(Math.abs(sol.s2 - s3), 3)}, ${fmt(Math.abs(sol.s1 - s3), 3)})/2`
+    : C.tresca.same
+      ? `max(|${hs('σ', '1')}|/2, |${hs('σ', '2')}|/2) = max(${fmt(Math.abs(sol.s1) / 2, 3)}, ${fmt(Math.abs(sol.s2) / 2, 3)})`
+      : `|${hs('σ', '1')} − ${hs('σ', '2')}|/2 = |${p(sol.s1)} − ${p(sol.s2)}|/2`;
+  f('fmlTresca', `${hs('τ', eqSub)} = ${tr} = ${fmt(C.tresca.eq, 3)} MPa, &nbsp; SF = (${hs('σ', ys)}/2)/${hs('τ', eqSub)} = (${fmt(sol.sY, 0)}/2)/${fmt(C.tresca.eq, 3)} = ${sf(C.tresca.SF)}`);
+  const vm = s3 !== 0
+    ? `(1/√2)·√[(${hs('σ', '1')} − ${hs('σ', '2')})² + (${hs('σ', '1')} − ${hs('σ', '3')})² + (${hs('σ', '2')} − ${hs('σ', '3')})²] = (1/√2)·√[${p(sol.s1 - sol.s2)}² + ${p(sol.s1 - s3)}² + ${p(sol.s2 - s3)}²]`
+    : `√(${hs('σ', '1')}² + ${hs('σ', '2')}² − ${hs('σ', '1')}${hs('σ', '2')}) = √(${p(sol.s1)}² + ${p(sol.s2)}² − ${p(sol.s1)}·${p(sol.s2)})`;
+  f('fmlMises', `${hs('σ', eqSub)} = ${vm} = ${fmt(C.mises.eq, 3)} MPa, &nbsp; SF = ${fmt(sol.sY, 0)}/${fmt(C.mises.eq, 3)} = ${sf(C.mises.SF)}`);
+  return `<div class="card full"><h3>${t('grpFormula')}</h3>${lines.join('')}</div>`;
+}
+
+function renderStatus(sol) {
+
+  const msgs = [`<span class="msg info">${t('msgDuctile')}</span>`];
+  const failing = CRIT.filter(k => sol.c[k].util >= 1 - 1e-9).map(critName);
+  msgs.push(failing.length ? `<span class="msg warn">${t('msgFailSome').replace('{c}', failing.join(', '))}</span>` : `<span class="msg comp">${t('msgSafeAll')}</span>`);
+
+  const hydro = Math.abs(sol.s1 - sol.s2) < 1e-9 * Math.max(1, Math.abs(sol.s1)) && Math.abs(sol.s1 - sol.s3) < 1e-9 * Math.max(1, Math.abs(sol.s1)) && Math.abs(sol.s1) > 1e-9;
+
+  if (hydro) msgs.push(`<span class="msg edge">${t('msgHydro')}</span>`);
+  else if (sol.s3 === 0 && Math.abs(sol.s1 + sol.s2) < 1e-9 * Math.max(1, Math.abs(sol.s1)) && Math.abs(sol.s1) > 1e-9) msgs.push(`<span class="msg edge">${t('msgShear')}</span>`);
+
+  if (sol.s3 !== 0 && state.show.ray) msgs.push(`<span class="msg info">${t('msgRay3d')}</span>`);
+
+  if (state.clampedNote) msgs.push(`<span class="msg warn">${t('msgClamped')}</span>`);
+
+  return msgs.join('');
+}
+
+// =====================================================================
+// (10) User interface
+// =====================================================================
+
+if (typeof document !== 'undefined') {
+  const $ = id => document.getElementById(id);
+  const el = {
+    modeButtons: $('modeButtons'), modeHint: $('modeHint'), inputs: $('inputs'), input3: $('input3'), material: $('material'), toggles: $('toggles'),
+    statusBar: $('statusBar'), planeSvg: $('planeSvg'), solidSvg: $('solidSvg'), mohrSvg: $('mohrSvg'), barSvg: $('barSvg'), numbers: $('numbers'),
+    capPlane: $('capPlane'),
+    langButtons: document.querySelectorAll('.lang-switch button'), themeButtons: $('themeButtons')
+  };
+  const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+
+  const update = () => {
+
+    const sol = solveState(state);
+    el.capPlane.innerHTML = sol.s3 === 0 ? t('capPlane') : t('capPlane3').replace('{v}', fmt(sol.s3, 1));
+    el.planeSvg.innerHTML = renderPlane(sol);
+    el.solidSvg.innerHTML = renderSolid(sol);
+    el.mohrSvg.innerHTML = renderMohr(sol);
+    el.barSvg.innerHTML = renderBars(sol);
+    el.numbers.innerHTML = renderNumbers(sol);
+    el.statusBar.innerHTML = renderStatus(sol);
+  };
+
+  // ---------------------------------------------------------------------
+  // Number controls (slider and box)
+  // ---------------------------------------------------------------------
+  const CONTROLS = {
+    xy: [
+      { key: 'sx', label: 'sxLabel', unit: 'MPa', r: S_RANGE },
+      { key: 'sy', label: 'syLabel', unit: 'MPa', r: S_RANGE },
+      { key: 'txy', label: 'txyLabel', unit: 'MPa', r: S_RANGE }
+    ],
+    pr: [
+      { key: 'p1', label: 's1Label', unit: 'MPa', r: S_RANGE },
+      { key: 'p2', label: 's2Label', unit: 'MPa', r: S_RANGE }
+    ],
+    material: [{ key: 'sY', label: 'syieldLabel', unit: 'MPa', r: Y_RANGE }],
+    third: { xy: [{ key: 'sz', label: 'szLabel', unit: 'MPa', r: S_RANGE }], pr: [{ key: 'p3', label: 's3Label', unit: 'MPa', r: S_RANGE }] }
+  };
+  let live = [];
+
+  const ctlHtml = c => `<div class="ctl">
+      <div class="ctl-head"><span>${t(c.label)}</span><span class="num-row"><input class="num" type="text" inputmode="decimal" id="box_${c.key}"><span class="unit">${c.unit}</span></span></div>
+      <input type="range" id="range_${c.key}">
+      <div class="ctl-range"><span id="lo_${c.key}"></span><span id="hi_${c.key}"></span></div>
+    </div>`;
+
+  const syncControl = c => {
+
+    state[c.key] = clamp(state[c.key], c.r.min, c.r.max);
+    c.range.min = c.r.min;
+    c.range.max = c.r.max;
+    c.range.step = c.r.step;
+    c.range.value = state[c.key];
+    c.lo.textContent = fmt(c.r.min, 0);
+    c.hi.textContent = fmt(c.r.max, 0);
+    c.box.value = fmtBox(state[c.key]);
+    c.box.classList.remove('bad');
+  };
+
+  const wireControl = c => {
+
+    c.box = $('box_' + c.key);
+    c.range = $('range_' + c.key);
+    c.lo = $('lo_' + c.key);
+    c.hi = $('hi_' + c.key);
+    syncControl(c);
+    c.range.addEventListener('input', () => {
+
+      state[c.key] = parseFloat(c.range.value);
+      state.clampedNote = false;
+      c.box.value = fmtBox(state[c.key]);
+      c.box.classList.remove('bad');
+      update();
+    });
+    c.box.addEventListener('input', () => {
+
+      const v = parseNumber(c.box.value);
+
+      if (!isFinite(v)) {
+        c.box.classList.add('bad');
+        return;
+      }
+
+      state.clampedNote = v < c.r.min || v > c.r.max;
+      state[c.key] = clamp(v, c.r.min, c.r.max);
+      c.box.classList.toggle('bad', state.clampedNote);
+      c.range.value = state[c.key];
+      update();
+    });
+    c.box.addEventListener('change', () => {
+
+      c.box.value = fmtBox(state[c.key]);
+      c.box.classList.remove('bad');
+      state.clampedNote = false;
+      update();
+    });
+  };
+
+  const buildInputs = () => {
+
+    el.inputs.innerHTML = CONTROLS[state.mode].map(ctlHtml).join('');
+    el.input3.innerHTML = CONTROLS.third[state.mode].map(ctlHtml).join('');
+    el.material.innerHTML = CONTROLS.material.map(ctlHtml).join('');
+    live = CONTROLS[state.mode].concat(CONTROLS.third[state.mode], CONTROLS.material).map(c => Object.assign({}, c));
+    live.forEach(wireControl);
+  };
+
+  const syncAll = () => live.forEach(syncControl);
+
+  // ---------------------------------------------------------------------
+  // Mode: σx, σy, τxy or the principal stresses
+  // ---------------------------------------------------------------------
+  const MODES = ['xy', 'pr'];
+
+  const setMode = m => {
+
+    if (m === state.mode) return;
+
+    // carry the state over: the principal stresses, or back to σx = σ1, σy = σ2, τxy = 0
+    const sol = solveState(state);
+
+    if (m === 'pr') {
+      state.p1 = parseFloat(sol.s1.toFixed(3));
+      state.p2 = parseFloat(sol.s2.toFixed(3));
+      state.p3 = state.sz;
+    } else {
+      state.sx = parseFloat(sol.s1.toFixed(3));
+      state.sy = parseFloat(sol.s2.toFixed(3));
+      state.txy = 0;
+      state.sz = state.p3;
+    }
+
+    state.mode = m;
+    buildModes();
+    buildInputs();
+  };
+
+  const buildModes = () => {
+
+    el.modeButtons.innerHTML = '';
+
+    for (const m of MODES) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.innerHTML = t('mode_' + m);
+      btn.classList.toggle('active', m === state.mode);
+      btn.addEventListener('click', () => {
+
+        setMode(m);
+        update();
+      });
+      el.modeButtons.appendChild(btn);
+    }
+
+    el.modeHint.innerHTML = t('hint_' + state.mode);
+  };
+
+  // ---------------------------------------------------------------------
+  // A drag on the plane σ1–σ2 sets the principal stresses
+  // ---------------------------------------------------------------------
+  const svgPoint = (host, W, H, e) => {
+
+    const svg = host.querySelector('svg');
+    const box = svg.getBoundingClientRect();
+    return [(e.clientX - box.left) * W / box.width, (e.clientY - box.top) * H / box.height];
+  };
+
+  let down = false;
+  const move = e => {
+
+    const [x, y] = svgPoint(el.planeSvg, PV.W, PV.H, e);
+    const p = stressFromPlane(x, y);
+
+    if (!p) return;
+
+    setMode('pr');
+    const snap = v => Math.round(v);
+    state.p1 = clamp(snap(p[0]), S_RANGE.min, S_RANGE.max);
+    state.p2 = clamp(snap(p[1]), S_RANGE.min, S_RANGE.max);
+    syncAll();
+    update();
+  };
+  el.planeSvg.addEventListener('pointerdown', e => {
+
+    down = true;
+    el.planeSvg.setPointerCapture(e.pointerId);
+    move(e);
+  });
+  el.planeSvg.addEventListener('pointermove', e => { if (down) move(e); });
+  el.planeSvg.addEventListener('pointerup', e => {
+
+    down = false;
+    el.planeSvg.releasePointerCapture(e.pointerId);
+  });
+  el.planeSvg.addEventListener('pointercancel', () => { down = false; });
+
+  // ---------------------------------------------------------------------
+  // The 3D view: turned by a drag, three preset views
+  // ---------------------------------------------------------------------
+  let turning = null;
+  el.solidSvg.addEventListener('pointerdown', e => {
+
+    turning = { x: e.clientX, y: e.clientY, az: state.view3d.az, el: state.view3d.el };
+    el.solidSvg.setPointerCapture(e.pointerId);
+    el.solidSvg.classList.add('dragging');
+  });
+  el.solidSvg.addEventListener('pointermove', e => {
+
+    if (!turning) return;
+
+    state.view3d.az = turning.az - (e.clientX - turning.x) * 0.5;
+    state.view3d.el = clamp(turning.el + (e.clientY - turning.y) * 0.5, -89, 89.9);
+    el.solidSvg.innerHTML = renderSolid(solveState(state));
+  });
+  const endTurn = e => {
+
+    turning = null;
+    el.solidSvg.classList.remove('dragging');
+
+    try { el.solidSvg.releasePointerCapture(e.pointerId); } catch (err) { /* not captured */ }
+  };
+  el.solidSvg.addEventListener('pointerup', endTurn);
+  el.solidSvg.addEventListener('pointercancel', endTurn);
+
+  const VIEWS = { general: { az: -30, el: 25 }, axis: { az: 45, el: Math.atan(1 / Math.SQRT2) / DEG }, top: { az: -90, el: 89.9 } };
+  document.querySelectorAll('[data-view]').forEach(btn => btn.addEventListener('click', () => {
+
+    state.view3d = Object.assign({}, VIEWS[btn.dataset.view]);
+    update();
+  }));
+
+  // ---------------------------------------------------------------------
+  // Display toggles, scale, examples
+  // ---------------------------------------------------------------------
+  const TOGGLES = ['rankine', 'tresca', 'mises', 'ray', 'pi', 'values'];
+
+  const buildToggles = () => {
+
+    el.toggles.innerHTML = '';
+
+    for (const key of TOGGLES) {
+      const label = document.createElement('label');
+      label.innerHTML = `<input type="checkbox"${state.show[key] ? ' checked' : ''}> ${t('tg_' + key)}`;
+      label.querySelector('input').addEventListener('change', e => {
+
+        state.show[key] = e.target.checked;
+        update();
+      });
+      el.toggles.appendChild(label);
+    }
+  };
+
+  $('scaleFit').addEventListener('click', () => {
+
+    state.views = {};
+    update();
+  });
+
+  // ---------------------------------------------------------------------
+  // Colour themes and language
+  // ---------------------------------------------------------------------
+  const applyTheme = () => {
+
+    const root = document.documentElement;
+
+    for (const theme of Object.values(THEMES)) {
+      for (const key of Object.keys(theme.css)) root.style.removeProperty(key);
+    }
+
+    for (const [key, value] of Object.entries(THEMES[state.theme].css)) root.style.setProperty(key, value);
+
+    root.dataset.theme = state.theme;
+    setThemeColors(state.theme);
+    el.themeButtons.querySelectorAll('button').forEach(btn => btn.classList.toggle('active', btn.dataset.theme === state.theme));
+  };
+
+  el.themeButtons.querySelectorAll('button').forEach(btn => btn.addEventListener('click', () => {
+
+    state.theme = btn.dataset.theme;
+
+    try { localStorage.setItem('structuralPlayground.theme', state.theme); } catch (e) { /* storage unavailable */ }
+
+    applyTheme();
+    update();
+  }));
+
+  const applyLanguage = () => {
+
+    document.documentElement.lang = HTML_LANG[state.lang] || state.lang;
+    document.querySelectorAll('[data-i18n]').forEach(node => { node.innerHTML = t(node.dataset.i18n); });
+    document.title = t('title');
+    el.langButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.lang === state.lang));
+    el.themeButtons.querySelectorAll('button').forEach(btn => {
+
+      btn.title = t('theme_' + btn.dataset.theme);
+      btn.setAttribute('aria-label', btn.title);
+    });
+    buildModes();
+    buildInputs();
+    buildToggles();
+  };
+
+  const setLanguage = lang => {
+
+    state.lang = lang;
+
+    try { localStorage.setItem('structuralPlayground.lang', lang); } catch (e) { /* storage unavailable */ }
+
+    applyLanguage();
+    update();
+  };
+
+  el.langButtons.forEach(btn => btn.addEventListener('click', () => setLanguage(btn.dataset.lang)));
+
+  try {
+    const saved = localStorage.getItem('structuralPlayground.lang');
+
+    if (LANGS.includes(saved)) state.lang = saved;
+
+    const savedTheme = localStorage.getItem('structuralPlayground.theme');
+
+    if (isTheme(savedTheme)) state.theme = savedTheme;
+  } catch (e) {
+    state.lang = 'en';
+  }
+
+  // Optional address parameters, e.g. ?lang=en&theme=dark
+  const query = new URLSearchParams(location.search);
+  const queryLang = query.get('lang');
+
+  if (LANGS.includes(queryLang)) state.lang = queryLang;
+
+  if (isTheme(query.get('theme'))) state.theme = query.get('theme');
+
+  if (MODES.includes(query.get('mode'))) state.mode = query.get('mode');
+
+  for (const key of ['az', 'el']) {
+    const v = parseNumber(query.get(key) || '');
+
+    if (isFinite(v)) state.view3d[key] = v;
+  }
+
+  for (const key of ['sx', 'sy', 'txy', 'sz', 'p1', 'p2', 'p3', 'sY']) {
+    const v = parseNumber(query.get(key) || '');
+
+    if (isFinite(v)) state[key] = v;
+  }
+
+  applyTheme();
+  applyLanguage();
+  update();
+}
+
+// Suite-wide : a language or theme chosen in another open Structural Playground app is applied here too
+window.addEventListener('storage', event => {
+  if (!event.newValue) return;
+  const selector = event.key === 'structuralPlayground.lang' ? '.lang-switch [data-lang="' + event.newValue + '"]'
+    : event.key === 'structuralPlayground.theme' ? '#themeButtons [data-theme="' + event.newValue + '"]' : null;
+  const button = selector && document.querySelector(selector);
+  if (button && !button.classList.contains('active')) button.click();
+});
+</script>
+</body>
+</html>
