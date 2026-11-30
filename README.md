@@ -295,7 +295,7 @@ Two modes, chosen with the buttons above the controls : **Design** (M and N give
 **Method**
 
 - Reactions from the equilibrium of the whole bar
-- At the section : N = ΣF·t, Q = -ΣF·n, M = ΣM<sub>Γ</sub>, where ΣF and ΣM<sub>Γ</sub> are the forces of the right part and their moment about the point Γ of the axis, t and n the tangent and the normal there
+- At the section : N = ΣF·t, Q = -ΣF·n, M = ΣM<sub>C</sub>, where ΣF and ΣM<sub>C</sub> are the forces of the right part and their moment about the point C of the axis, t and n the tangent and the normal there
 - Signs : N > 0 tension, Q > 0 clockwise, M > 0 when it stretches the lower (inner) fibres
 
 ## Axially loaded bars <a href="https://rclab-auth.github.io/structural-playground/axially-loaded-bars.html"><img src="images/thumb-axially-loaded-bars.png" width="380" align="right" alt=""></a>
