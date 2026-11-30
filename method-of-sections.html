@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="v1.0.7 (30/11/2026)">
+<meta name="version" content="v1.0.8 (30/11/2026)">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Method of sections and internal forces</title>
 <style>
@@ -500,7 +500,7 @@
       <button type="button" data-lang="ja" title="日本語" aria-label="日本語"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="3" height="2" fill="#fff"/><circle cx="1.5" cy="1" r="0.6" fill="#BC002D"/></svg></button>
     </div>
     </div>
-    <div class="build-version"><span class="build-stamp">v1.0.7 (30/11/2026)</span> · <span data-i18n="disclaimer"></span></div>
+    <div class="build-version"><span class="build-stamp">v1.0.8 (30/11/2026)</span> · <span data-i18n="disclaimer"></span></div>
   </div>
 </header>
 
@@ -594,12 +594,12 @@ const I18N = {
     capMain: 'Structure, reactions and section t–t',
     capMainHint: 'drag to move the section',
     capDiag: 'Diagrams of the internal forces',
-    capDiagHint: '<i>M</i> on the side of the stretched fibres, <i>Q</i> positive downwards',
-    capDiagHintUS: '<i>M</i> and <i>Q</i> positive upwards (US convention)',
+    capDiagHint: '<i>M</i> on the side of the stretched fibres, <i>V</i> positive downwards',
+    capDiagHintUS: '<i>M</i> and <i>V</i> positive upwards (US convention)',
     lblWhole: 'The structure with its loads and reactions',
     lblParts: 'The two parts: the internal forces are equal and opposite; on the right one, its forces are reduced to C (ΣF, ΣM)',
     lblN: 'Axial force <i>N</i> (kN)',
-    lblQ: 'Shear force <i>Q</i> (kN)',
+    lblQ: 'Shear force <i>V</i> (kN)',
     lblM: 'Bending moment <i>M</i> (kN·m)',
     grpReactions: 'Support reactions',
     lblCheck: 'Equilibrium check (residual)',
@@ -622,7 +622,7 @@ const I18N = {
     fmlN: 'Axial:',
     fmlQ: 'Shear:',
     fmlM: 'Moment:',
-    msgSign: 'The internal forces from the right part: <i>N</i> > 0 tension, <i>Q</i> > 0 clockwise, <i>M</i> > 0 stretches the lower fibres.',
+    msgSign: 'The internal forces from the right part: <i>N</i> > 0 tension, <i>V</i> > 0 clockwise, <i>M</i> > 0 stretches the lower fibres.',
     msgClamped: 'The value was limited to the allowed range.',
     footer: '<b>Assumptions</b><br>Statically determinate plane bar: straight, or a circular arch with a rise up to half the span<br>Reactions from the equilibrium of the whole bar<br>Internal forces from the equilibrium of the right part<br>Uniform load per metre of horizontal projection',
     disclaimer: 'Teaching aid. Not intended for the design or assessment of real structures.'
@@ -667,12 +667,12 @@ const I18N = {
     capMain: 'Structure, reactions and section t–t',
     capMainHint: 'drag to move the section',
     capDiag: 'Diagrams of the internal forces',
-    capDiagHint: '<i>M</i> on the side of the stretched fibers, <i>Q</i> positive downwards',
-    capDiagHintUS: '<i>M</i> and <i>Q</i> positive upwards (US convention)',
+    capDiagHint: '<i>M</i> on the side of the stretched fibers, <i>V</i> positive downwards',
+    capDiagHintUS: '<i>M</i> and <i>V</i> positive upwards (US convention)',
     lblWhole: 'The structure with its loads and reactions',
     lblParts: 'The two parts: the internal forces are equal and opposite; on the right one, its forces are reduced to C (ΣF, ΣM)',
     lblN: 'Axial force <i>N</i> (kN)',
-    lblQ: 'Shear force <i>Q</i> (kN)',
+    lblQ: 'Shear force <i>V</i> (kN)',
     lblM: 'Bending moment <i>M</i> (kN·m)',
     grpReactions: 'Support reactions',
     lblCheck: 'Equilibrium check (residual)',
@@ -695,7 +695,7 @@ const I18N = {
     fmlN: 'Axial:',
     fmlQ: 'Shear:',
     fmlM: 'Moment:',
-    msgSign: 'The internal forces from the right part: <i>N</i> > 0 tension, <i>Q</i> > 0 clockwise, <i>M</i> > 0 stretches the lower fibers.',
+    msgSign: 'The internal forces from the right part: <i>N</i> > 0 tension, <i>V</i> > 0 clockwise, <i>M</i> > 0 stretches the lower fibers.',
     msgClamped: 'The value was limited to the allowed range.',
     footer: '<b>Assumptions</b><br>Statically determinate plane bar: straight, or a circular arch with a rise up to half the span<br>Reactions from the equilibrium of the whole bar<br>Internal forces from the equilibrium of the right part<br>Uniform load per meter of horizontal projection',
     disclaimer: 'Teaching aid. Not intended for the design or assessment of real structures.'
@@ -740,12 +740,12 @@ const I18N = {
     capMain: 'Φορέας, αντιδράσεις και τομή t–t',
     capMainHint: 'σύρετε για να μετακινήσετε την τομή',
     capDiag: 'Διαγράμματα εσωτερικών δυνάμεων',
-    capDiagHint: 'η <i>M</i> στην πλευρά των εφελκυόμενων ινών, η <i>Q</i> θετική προς τα κάτω',
-    capDiagHintUS: 'οι <i>M</i> και <i>Q</i> θετικές προς τα πάνω (αμερικάνικη σύμβαση)',
+    capDiagHint: 'η <i>M</i> στην πλευρά των εφελκυόμενων ινών, η [<i>V</i> ή <i>Q</i>] θετική προς τα κάτω',
+    capDiagHintUS: 'οι <i>M</i> και [<i>V</i> ή <i>Q</i>] θετικές προς τα πάνω (αμερικάνικη σύμβαση)',
     lblWhole: 'Ο φορέας με τα φορτία και τις αντιδράσεις',
     lblParts: 'Τα δύο τμήματα: οι εσωτερικές δυνάμεις είναι ίσες και αντίθετες· στο δεξί, οι δυνάμεις του ανάγονται στο Γ (ΣF, ΣM)',
     lblN: 'Αξονική δύναμη <i>N</i> (kN)',
-    lblQ: 'Τέμνουσα δύναμη <i>Q</i> (kN)',
+    lblQ: 'Τέμνουσα δύναμη [<i>V</i> ή <i>Q</i>] (kN)',
     lblM: 'Ροπή κάμψης <i>M</i> (kN·m)',
     grpReactions: 'Αντιδράσεις στήριξης',
     lblCheck: 'Έλεγχος ισορροπίας (υπόλοιπο)',
@@ -768,7 +768,7 @@ const I18N = {
     fmlN: 'Αξονική:',
     fmlQ: 'Τέμνουσα:',
     fmlM: 'Ροπή:',
-    msgSign: 'Οι εσωτερικές δυνάμεις από το δεξί τμήμα: <i>N</i> > 0 εφελκυσμός, <i>Q</i> > 0 δεξιόστροφη, <i>M</i> > 0 εφελκύει τις κάτω ίνες.',
+    msgSign: 'Οι εσωτερικές δυνάμεις από το δεξί τμήμα: <i>N</i> > 0 εφελκυσμός, [<i>V</i> ή <i>Q</i>] > 0 δεξιόστροφη, <i>M</i> > 0 εφελκύει τις κάτω ίνες.',
     msgClamped: 'Η τιμή περιορίστηκε στο επιτρεπτό όριο.',
     footer: '<b>Παραδοχές</b><br>Ισοστατικός επίπεδος φορέας: ευθύγραμμος, ή κυκλικό τόξο με βέλος έως το μισό του ανοίγματος<br>Αντιδράσεις από την ισορροπία όλου του φορέα<br>Εσωτερικές δυνάμεις από την ισορροπία του δεξιού τμήματος<br>Ομοιόμορφο φορτίο ανά μέτρο οριζόντιας προβολής',
     disclaimer: 'Εκπαιδευτικό εργαλείο. Δεν συνιστάται για εκπόνηση μελετών ή έλεγχο πραγματικών κατασκευών.'
@@ -813,12 +813,12 @@ const I18N = {
     capMain: 'Structure, réactions et section t–t',
     capMainHint: 'faites glisser pour déplacer la section',
     capDiag: 'Diagrammes des efforts internes',
-    capDiagHint: '<i>M</i> du côté des fibres tendues, <i>Q</i> positif vers le bas',
-    capDiagHintUS: '<i>M</i> et <i>Q</i> positifs vers le haut (convention américaine)',
+    capDiagHint: '<i>M</i> du côté des fibres tendues, <i>V</i> positif vers le bas',
+    capDiagHintUS: '<i>M</i> et <i>V</i> positifs vers le haut (convention américaine)',
     lblWhole: 'La structure avec ses charges et ses réactions',
     lblParts: 'Les deux parties : les efforts internes sont égaux et opposés ; sur la droite, ses forces sont réduites en C (ΣF, ΣM)',
     lblN: 'Effort normal <i>N</i> (kN)',
-    lblQ: 'Effort tranchant <i>Q</i> (kN)',
+    lblQ: 'Effort tranchant <i>V</i> (kN)',
     lblM: 'Moment fléchissant <i>M</i> (kN·m)',
     grpReactions: 'Réactions d’appui',
     lblCheck: 'Vérification de l’équilibre (résidu)',
@@ -841,7 +841,7 @@ const I18N = {
     fmlN: 'Effort normal :',
     fmlQ: 'Effort tranchant :',
     fmlM: 'Moment :',
-    msgSign: 'Les efforts internes à partir de la partie droite : <i>N</i> > 0 traction, <i>Q</i> > 0 sens horaire, <i>M</i> > 0 tend les fibres inférieures.',
+    msgSign: 'Les efforts internes à partir de la partie droite : <i>N</i> > 0 traction, <i>V</i> > 0 sens horaire, <i>M</i> > 0 tend les fibres inférieures.',
     msgClamped: 'La valeur a été limitée à la plage admise.',
     footer: '<b>Hypothèses</b><br>Barre plane isostatique : droite, ou arc circulaire de flèche au plus la moitié de la portée<br>Réactions par l’équilibre de toute la barre<br>Efforts internes par l’équilibre de la partie droite<br>Charge uniforme par mètre de projection horizontale',
     disclaimer: 'Outil pédagogique. Déconseillé pour le dimensionnement ou la vérification d’ouvrages réels.'
@@ -886,12 +886,12 @@ const I18N = {
     capMain: 'Tragwerk, Auflagerkräfte und Schnitt t–t',
     capMainHint: 'ziehen, um den Schnitt zu verschieben',
     capDiag: 'Verläufe der Schnittgrößen',
-    capDiagHint: '<i>M</i> auf der Seite der gezogenen Fasern, <i>Q</i> positiv nach unten',
-    capDiagHintUS: '<i>M</i> und <i>Q</i> positiv nach oben (US-Konvention)',
+    capDiagHint: '<i>M</i> auf der Seite der gezogenen Fasern, <i>V</i> positiv nach unten',
+    capDiagHintUS: '<i>M</i> und <i>V</i> positiv nach oben (US-Konvention)',
     lblWhole: 'Das Tragwerk mit seinen Lasten und Auflagerkräften',
     lblParts: 'Die zwei Teile: die Schnittgrößen sind gleich und entgegengesetzt; am rechten Teil werden seine Kräfte nach C reduziert (ΣF, ΣM)',
     lblN: 'Normalkraft <i>N</i> (kN)',
-    lblQ: 'Querkraft <i>Q</i> (kN)',
+    lblQ: 'Querkraft <i>V</i> (kN)',
     lblM: 'Biegemoment <i>M</i> (kN·m)',
     grpReactions: 'Auflagerkräfte',
     lblCheck: 'Gleichgewichtskontrolle (Rest)',
@@ -914,7 +914,7 @@ const I18N = {
     fmlN: 'Normalkraft:',
     fmlQ: 'Querkraft:',
     fmlM: 'Moment:',
-    msgSign: 'Die Schnittgrößen aus dem rechten Teil: <i>N</i> > 0 Zug, <i>Q</i> > 0 im Uhrzeigersinn, <i>M</i> > 0 zieht die unteren Fasern.',
+    msgSign: 'Die Schnittgrößen aus dem rechten Teil: <i>N</i> > 0 Zug, <i>V</i> > 0 im Uhrzeigersinn, <i>M</i> > 0 zieht die unteren Fasern.',
     msgClamped: 'Der Wert wurde auf den zulässigen Bereich begrenzt.',
     footer: '<b>Annahmen</b><br>Statisch bestimmter ebener Stab: gerade, oder Kreisbogen mit einem Stich bis zur halben Spannweite<br>Auflagerkräfte aus dem Gleichgewicht des ganzen Stabs<br>Schnittgrößen aus dem Gleichgewicht des rechten Teils<br>Gleichlast je Meter horizontaler Projektion',
     disclaimer: 'Lehrmittel. Nicht empfohlen für die Bemessung oder Überprüfung realer Tragwerke.'
@@ -959,12 +959,12 @@ const I18N = {
     capMain: 'Estructura, reacciones y sección t–t',
     capMainHint: 'arrastre para mover la sección',
     capDiag: 'Diagramas de esfuerzos internos',
-    capDiagHint: '<i>M</i> del lado de las fibras traccionadas, <i>Q</i> positivo hacia abajo',
-    capDiagHintUS: '<i>M</i> y <i>Q</i> positivos hacia arriba (convención estadounidense)',
+    capDiagHint: '<i>M</i> del lado de las fibras traccionadas, <i>V</i> positivo hacia abajo',
+    capDiagHintUS: '<i>M</i> y <i>V</i> positivos hacia arriba (convención estadounidense)',
     lblWhole: 'La estructura con sus cargas y reacciones',
     lblParts: 'Las dos partes: los esfuerzos internos son iguales y opuestos; en la derecha, sus fuerzas se reducen a C (ΣF, ΣM)',
     lblN: 'Esfuerzo axil <i>N</i> (kN)',
-    lblQ: 'Esfuerzo cortante <i>Q</i> (kN)',
+    lblQ: 'Esfuerzo cortante <i>V</i> (kN)',
     lblM: 'Momento flector <i>M</i> (kN·m)',
     grpReactions: 'Reacciones de apoyo',
     lblCheck: 'Comprobación del equilibrio (residuo)',
@@ -987,7 +987,7 @@ const I18N = {
     fmlN: 'Axil:',
     fmlQ: 'Cortante:',
     fmlM: 'Momento:',
-    msgSign: 'Los esfuerzos internos desde la parte derecha: <i>N</i> > 0 tracción, <i>Q</i> > 0 horario, <i>M</i> > 0 tracciona las fibras inferiores.',
+    msgSign: 'Los esfuerzos internos desde la parte derecha: <i>N</i> > 0 tracción, <i>V</i> > 0 horario, <i>M</i> > 0 tracciona las fibras inferiores.',
     msgClamped: 'El valor se limitó al rango permitido.',
     footer: '<b>Hipótesis</b><br>Barra plana isostática: recta, o arco circular con flecha hasta la mitad de la luz<br>Reacciones por el equilibrio de toda la barra<br>Esfuerzos internos por el equilibrio de la parte derecha<br>Carga uniforme por metro de proyección horizontal',
     disclaimer: 'Herramienta didáctica. No se recomienda para el cálculo o la comprobación de estructuras reales.'
@@ -1032,12 +1032,12 @@ const I18N = {
     capMain: 'Struttura, reazioni e sezione t–t',
     capMainHint: 'trascinare per spostare la sezione',
     capDiag: 'Diagrammi delle sollecitazioni',
-    capDiagHint: '<i>M</i> dal lato delle fibre tese, <i>Q</i> positivo verso il basso',
-    capDiagHintUS: '<i>M</i> e <i>Q</i> positivi verso l’alto (convenzione statunitense)',
+    capDiagHint: '<i>M</i> dal lato delle fibre tese, <i>V</i> positivo verso il basso',
+    capDiagHintUS: '<i>M</i> e <i>V</i> positivi verso l’alto (convenzione statunitense)',
     lblWhole: 'La struttura con i carichi e le reazioni',
     lblParts: 'Le due parti: le sollecitazioni interne sono uguali e opposte; sulla destra, le sue forze sono ridotte in C (ΣF, ΣM)',
     lblN: 'Sforzo normale <i>N</i> (kN)',
-    lblQ: 'Taglio <i>Q</i> (kN)',
+    lblQ: 'Taglio <i>V</i> (kN)',
     lblM: 'Momento flettente <i>M</i> (kN·m)',
     grpReactions: 'Reazioni vincolari',
     lblCheck: 'Verifica dell’equilibrio (residuo)',
@@ -1060,7 +1060,7 @@ const I18N = {
     fmlN: 'Sforzo normale:',
     fmlQ: 'Taglio:',
     fmlM: 'Momento:',
-    msgSign: 'Le sollecitazioni interne dalla parte destra: <i>N</i> > 0 trazione, <i>Q</i> > 0 orario, <i>M</i> > 0 tende le fibre inferiori.',
+    msgSign: 'Le sollecitazioni interne dalla parte destra: <i>N</i> > 0 trazione, <i>V</i> > 0 orario, <i>M</i> > 0 tende le fibre inferiori.',
     msgClamped: 'Il valore è stato limitato all’intervallo ammesso.',
     footer: '<b>Ipotesi</b><br>Asta piana isostatica: rettilinea, o arco circolare con freccia fino a metà della luce<br>Reazioni dall’equilibrio dell’intera asta<br>Sollecitazioni interne dall’equilibrio della parte destra<br>Carico uniforme per metro di proiezione orizzontale',
     disclaimer: 'Strumento didattico. Sconsigliato per la progettazione o la verifica di strutture reali.'
@@ -1105,12 +1105,12 @@ const I18N = {
     capMain: 'Конструкция, реакции и сечение t–t',
     capMainHint: 'перетаскивайте, чтобы сдвинуть сечение',
     capDiag: 'Эпюры внутренних усилий',
-    capDiagHint: '<i>M</i> со стороны растянутых волокон, <i>Q</i> положительна вниз',
-    capDiagHintUS: '<i>M</i> и <i>Q</i> положительны вверх (американское правило)',
+    capDiagHint: '<i>M</i> со стороны растянутых волокон, <i>V</i> положительна вниз',
+    capDiagHintUS: '<i>M</i> и <i>V</i> положительны вверх (американское правило)',
     lblWhole: 'Конструкция с нагрузками и реакциями',
     lblParts: 'Две части: внутренние усилия равны и противоположны; на правой части её силы приведены к C (ΣF, ΣM)',
     lblN: 'Продольная сила <i>N</i> (kN)',
-    lblQ: 'Поперечная сила <i>Q</i> (kN)',
+    lblQ: 'Поперечная сила <i>V</i> (kN)',
     lblM: 'Изгибающий момент <i>M</i> (kN·m)',
     grpReactions: 'Опорные реакции',
     lblCheck: 'Проверка равновесия (невязка)',
@@ -1133,7 +1133,7 @@ const I18N = {
     fmlN: 'Продольная сила:',
     fmlQ: 'Поперечная сила:',
     fmlM: 'Момент:',
-    msgSign: 'Внутренние усилия из правой части: <i>N</i> > 0 растяжение, <i>Q</i> > 0 по часовой стрелке, <i>M</i> > 0 растягивает нижние волокна.',
+    msgSign: 'Внутренние усилия из правой части: <i>N</i> > 0 растяжение, <i>V</i> > 0 по часовой стрелке, <i>M</i> > 0 растягивает нижние волокна.',
     msgClamped: 'Значение ограничено допустимым диапазоном.',
     footer: '<b>Допущения</b><br>Статически определимый плоский стержень: прямой или круговая арка со стрелой до половины пролёта<br>Реакции из равновесия всего стержня<br>Внутренние усилия из равновесия правой части<br>Равномерная нагрузка на метр горизонтальной проекции',
     disclaimer: 'Учебное пособие. Не рекомендуется для проектирования или проверки реальных конструкций.'
@@ -1178,12 +1178,12 @@ const I18N = {
     capMain: '结构、支座反力与截面 t–t',
     capMainHint: '拖动以移动截面',
     capDiag: '内力图',
-    capDiagHint: '<i>M</i> 画在受拉纤维一侧，<i>Q</i> 以向下为正',
-    capDiagHintUS: '<i>M</i> 和 <i>Q</i> 以向上为正（美国约定）',
+    capDiagHint: '<i>M</i> 画在受拉纤维一侧，<i>V</i> 以向下为正',
+    capDiagHintUS: '<i>M</i> 和 <i>V</i> 以向上为正（美国约定）',
     lblWhole: '结构及其荷载和支座反力',
     lblParts: '两段：内力大小相等、方向相反；在右段上，其外力向 C 简化（ΣF、ΣM）',
     lblN: '轴力 <i>N</i> (kN)',
-    lblQ: '剪力 <i>Q</i> (kN)',
+    lblQ: '剪力 <i>V</i> (kN)',
     lblM: '弯矩 <i>M</i> (kN·m)',
     grpReactions: '支座反力',
     lblCheck: '平衡校核（残差）',
@@ -1206,7 +1206,7 @@ const I18N = {
     fmlN: '轴力：',
     fmlQ: '剪力：',
     fmlM: '弯矩：',
-    msgSign: '内力由右段求得：<i>N</i> > 0 受拉，<i>Q</i> > 0 顺时针，<i>M</i> > 0 使下侧纤维受拉。',
+    msgSign: '内力由右段求得：<i>N</i> > 0 受拉，<i>V</i> > 0 顺时针，<i>M</i> > 0 使下侧纤维受拉。',
     msgClamped: '数值已限制在允许范围内。',
     footer: '<b>基本假定</b><br>静定平面杆：直杆，或矢高不超过半跨的圆弧拱<br>支座反力由整体平衡求得<br>内力由右段平衡求得<br>均布荷载按每米水平投影计',
     disclaimer: '教学工具。不建议用于实际结构的设计或验算。'
@@ -1251,12 +1251,12 @@ const I18N = {
     capMain: '구조물, 반력과 단면 t–t',
     capMainHint: '끌어서 단면을 옮기세요',
     capDiag: '단면력 선도',
-    capDiagHint: '<i>M</i>은 인장 섬유 쪽에, <i>Q</i>는 아래쪽을 양으로 그림',
-    capDiagHintUS: '<i>M</i>과 <i>Q</i>는 위쪽을 양으로 그림(미국 관례)',
+    capDiagHint: '<i>M</i>은 인장 섬유 쪽에, <i>V</i>는 아래쪽을 양으로 그림',
+    capDiagHintUS: '<i>M</i>과 <i>V</i>는 위쪽을 양으로 그림(미국 관례)',
     lblWhole: '하중과 반력을 받는 구조물',
     lblParts: '두 부분: 단면력은 크기가 같고 방향이 반대입니다. 오른쪽 부분에서는 외력을 C로 환산합니다(ΣF, ΣM)',
     lblN: '축력 <i>N</i> (kN)',
-    lblQ: '전단력 <i>Q</i> (kN)',
+    lblQ: '전단력 <i>V</i> (kN)',
     lblM: '휨모멘트 <i>M</i> (kN·m)',
     grpReactions: '지점 반력',
     lblCheck: '평형 검토 (잔차)',
@@ -1279,7 +1279,7 @@ const I18N = {
     fmlN: '축력:',
     fmlQ: '전단력:',
     fmlM: '모멘트:',
-    msgSign: '오른쪽 부분에서 구한 단면력: <i>N</i> > 0 인장, <i>Q</i> > 0 시계 방향, <i>M</i> > 0 아래 섬유 인장.',
+    msgSign: '오른쪽 부분에서 구한 단면력: <i>N</i> > 0 인장, <i>V</i> > 0 시계 방향, <i>M</i> > 0 아래 섬유 인장.',
     msgClamped: '값이 허용 범위로 제한되었습니다.',
     footer: '<b>가정</b><br>정정 평면 부재: 직선, 또는 라이즈가 지간의 절반 이하인 원호 아치<br>반력은 부재 전체의 평형에서<br>단면력은 오른쪽 부분의 평형에서<br>수평 투영 1 m당 등분포 하중',
     disclaimer: '교육용 도구입니다. 실제 구조물의 설계나 검토에는 권장되지 않습니다.'
@@ -1324,12 +1324,12 @@ const I18N = {
     capMain: '構造、反力と断面 t–t',
     capMainHint: 'ドラッグして断面を移動',
     capDiag: '断面力図',
-    capDiagHint: '<i>M</i> は引張側に、<i>Q</i> は下向きを正として描く',
-    capDiagHintUS: '<i>M</i> と <i>Q</i> は上向きを正（米国の慣例）',
+    capDiagHint: '<i>M</i> は引張側に、<i>V</i> は下向きを正として描く',
+    capDiagHintUS: '<i>M</i> と <i>V</i> は上向きを正（米国の慣例）',
     lblWhole: '荷重と反力を受ける構造',
     lblParts: '2つの部分：断面力は大きさが等しく逆向き。右側部分では外力を C に集約（ΣF、ΣM）',
     lblN: '軸力 <i>N</i> (kN)',
-    lblQ: 'せん断力 <i>Q</i> (kN)',
+    lblQ: 'せん断力 <i>V</i> (kN)',
     lblM: '曲げモーメント <i>M</i> (kN·m)',
     grpReactions: '支点反力',
     lblCheck: 'つり合いの確認（残差）',
@@ -1352,7 +1352,7 @@ const I18N = {
     fmlN: '軸力：',
     fmlQ: 'せん断力：',
     fmlM: 'モーメント：',
-    msgSign: '右側部分から求めた断面力：<i>N</i> > 0 引張、<i>Q</i> > 0 時計回り、<i>M</i> > 0 下側繊維が引張。',
+    msgSign: '右側部分から求めた断面力：<i>N</i> > 0 引張、<i>V</i> > 0 時計回り、<i>M</i> > 0 下側繊維が引張。',
     msgClamped: '値は許容範囲に制限されました。',
     footer: '<b>仮定</b><br>静定の平面部材：直線、またはライズがスパンの半分以下の円弧アーチ<br>反力は部材全体のつり合いから<br>断面力は右側部分のつり合いから<br>水平投影1 mあたりの等分布荷重',
     disclaimer: '教育用ツールです。実際の構造物の設計や照査には推奨されません。'
@@ -1795,6 +1795,7 @@ const COLOR = {
   zero: '#6b6f75',
   dd: '#1f3f5f',            // strong: the line δδ without tension
   paper: '#ffffff',         // fill of small circles and marks
+  member: '#3d4a57',        // the member (beam, column): one colour in all the apps, drawn first
   sectionFill: '#e3e8ee',   // the section without the stress colours
   solidBase: '#d9e0e8',     // base of the stress solid
   inactive: '#e3e7eb',      // inactive zone on the section
@@ -1823,7 +1824,7 @@ const THEMES = {
       '--tens-ink': '#b00000', '--zero-ink': '#7a6c64', '--dd-ink': '#6e2a1c', '--load-ink': '#2b2421'
     },
     svg: {
-      ink: '#2b2421', muted: '#7a6c64', navy: '#9c3b26', sky: '#d08b5b', comp: [91, 77, 69], tens: [212, 0, 0],
+      member: '#5c3b22', ink: '#2b2421', muted: '#7a6c64', navy: '#9c3b26', sky: '#d08b5b', comp: [91, 77, 69], tens: [212, 0, 0],
       neutral: [240, 226, 214], compDark: '#5b4d45', tensDark: '#d40000', kernel: '#6e2a1c', kernelFill: 'rgba(227, 194, 171, 0.5)',
       na: '#6e2a1c', dd: '#6e2a1c', zero: '#7a6c64', dim: '#5b4d45', axis: '#b8a497', sectionFill: '#f0e2d6',
       solidBase: '#e8ddd2', icon: '#d6a58c', compArrow: '#4a3d36'
@@ -1841,7 +1842,7 @@ const THEMES = {
       '--zero-ink': '#a7adb4', '--dd-ink': '#9cc4ee', '--load-ink': '#e6e9ee', '--halo': '#1f2227', '--logo-bg': '#ffffff'
     },
     svg: {
-      ink: '#e6e9ee', muted: '#9aa3ad', navy: '#7fb2e5', sky: '#5b9bd5', comp: [127, 178, 229], tens: [255, 90, 79],
+      member: '#9aa3ad', ink: '#e6e9ee', muted: '#9aa3ad', navy: '#7fb2e5', sky: '#5b9bd5', comp: [127, 178, 229], tens: [255, 90, 79],
       neutral: [58, 64, 72], compDark: '#7fb2e5', tensDark: '#ff5a4f', kernel: '#9cc4ee', kernelFill: 'rgba(86, 96, 108, 0.5)',
       na: '#9cc4ee', dim: '#b3bcc6', axis: '#5b636e', zero: '#a7adb4', dd: '#9cc4ee', paper: '#1f2227',
       sectionFill: '#3a4048', solidBase: '#3a4048', inactive: '#353a41', hatch: '#8b939c', inactiveSolid: '#9aa3ad',
@@ -1860,7 +1861,7 @@ const THEMES = {
       '--zero-ink': '#9bb8d3', '--dd-ink': '#bfe0ff', '--load-ink': '#eaf4ff', '--halo': '#0f2a44', '--logo-bg': '#ffffff'
     },
     svg: {
-      ink: '#eaf4ff', muted: '#9bb8d3', navy: '#9fd0ff', sky: '#6fb4f0', comp: [159, 208, 255], tens: [255, 123, 107],
+      member: '#9bb8d3', ink: '#eaf4ff', muted: '#9bb8d3', navy: '#9fd0ff', sky: '#6fb4f0', comp: [159, 208, 255], tens: [255, 123, 107],
       neutral: [29, 68, 104], compDark: '#9fd0ff', tensDark: '#ff7b6b', kernel: '#bfe0ff', kernelFill: 'rgba(47, 99, 148, 0.5)',
       na: '#bfe0ff', dim: '#b9d3ea', axis: '#3f6a92', zero: '#9bb8d3', dd: '#bfe0ff', paper: '#0f2a44',
       sectionFill: '#1d4468', solidBase: '#1d4468', inactive: '#22466a', hatch: '#7f9fbf', inactiveSolid: '#9bb8d3',
@@ -1975,7 +1976,7 @@ const usConv = () => state.lang === 'us';
 
 function arrowDefs() {
 
-  return `<defs>${arrowMarker('mLd', COLOR.ink, 12)}${arrowMarker('mRe', COLOR.ink, 12)}${arrowMarker('mIn', COLOR.navy, 12)}${arrowMarker('mSum', COLOR.tensDark, 12)}${arrowMarker('mAx', COLOR.axis, 10)}</defs>`;
+  return `<defs>${arrowMarker('mLd', COLOR.ink, 12)}${arrowMarker('mRe', COLOR.ink, 12)}${arrowMarker('mIn', COLOR.navy, 12)}${arrowMarker('mSum', COLOR.tensDark, 12)}${arrowMarker('mAx', COLOR.axis, 10)}${arrowMarker('mHalo', COLOR.paper, 17)}</defs>`;
 }
 
 // The scale of the bar: the span into X0…X1, the rise into 170 px at most
@@ -1989,16 +1990,27 @@ function barScale() {
   return { k, x0, rise: g.kind === 'arch' ? g.f * k : 0 };
 }
 
-// An arrow that ends at (x, y), along the unit vector (ux, uy) of the screen, with the given length
-function arrowTo(out, x, y, ux, uy, len, color, marker, width = 2.6) {
+// An arrow from (x1, y1) to (x2, y2); with halo, a band of the paper colour under it, so that it
+// reads over the dark member
+function arrowLine(out, x1, y1, x2, y2, color, marker, width, halo) {
 
-  out.push(`<line x1="${n1(x - ux * len)}" y1="${n1(y - uy * len)}" x2="${n1(x)}" y2="${n1(y)}" stroke="${color}" stroke-width="${width}" marker-end="url(#${marker})"/>`);
+  const line = (c, w, m) => out.push(`<line x1="${n1(x1)}" y1="${n1(y1)}" x2="${n1(x2)}" y2="${n1(y2)}" stroke="${c}" stroke-width="${w}" marker-end="url(#${m})"/>`);
+
+  if (halo) line(COLOR.paper, width + 3.4, 'mHalo');
+
+  line(color, width, marker);
+}
+
+// An arrow that ends at (x, y), along the unit vector (ux, uy) of the screen, with the given length
+function arrowTo(out, x, y, ux, uy, len, color, marker, width = 2.6, halo = false) {
+
+  arrowLine(out, x - ux * len, y - uy * len, x, y, color, marker, width, halo);
 }
 
 // An arrow that starts at (x, y)
-function arrowFrom(out, x, y, ux, uy, len, color, marker, width = 2.6) {
+function arrowFrom(out, x, y, ux, uy, len, color, marker, width = 2.6, halo = false) {
 
-  out.push(`<line x1="${n1(x)}" y1="${n1(y)}" x2="${n1(x + ux * len)}" y2="${n1(y + uy * len)}" stroke="${color}" stroke-width="${width}" marker-end="url(#${marker})"/>`);
+  arrowLine(out, x, y, x + ux * len, y + uy * len, color, marker, width, halo);
 }
 
 // A curved arrow round (x, y): counter-clockwise for ccw > 0
@@ -2032,7 +2044,7 @@ function drawBar(out, xa, xb, dx, base, sc) {
     mid.push(`${n1(p.px)},${n1(p.py)}`);
   }
 
-  svgPolygon(out, top.concat(bot.reverse()), COLOR.sectionFill, COLOR.navy, 1.5);
+  svgPolygon(out, top.concat(bot.reverse()), COLOR.member, COLOR.ink, 1.4);
   out.push(`<polyline points="${mid.join(' ')}" fill="none" stroke="${COLOR.axis}" stroke-width="1" stroke-dasharray="7 4"/>`);
   return P;
 }
@@ -2155,10 +2167,10 @@ function drawReactions(out, P, re, showA, showB) {
     const px = B.px, py = s > 0 ? B.py + 8 : B.py;
     const hx = px - ux * 38, hy = py - uy * 38;
     arrowTo(out, hx, hy, ux, uy, 44, COLOR.ink, 'mRe');
-    // the label beyond the tail, turned towards the drawing near the right edge
-    const lx = hx - ux * 52, ly = hy - uy * 52 + 5;
+    // the label beside the tail (as V_A), turned towards the drawing near the right edge
+    const lx = hx - ux * 44, ly = hy - uy * 44 + 4;
     const right = lx > MW - 150;
-    svgText(out, lx + (right ? -4 : 4), ly, sub2(it2('R'), 'B') + val(re.RB), { size: 13, anchor: right ? 'end' : 'start', cls: 'bold' });
+    svgText(out, lx + (right ? -8 : 8), ly, sub2(it2('R'), 'B') + val(re.RB), { size: 13, anchor: right ? 'end' : 'start', cls: 'bold' });
   }
 }
 
@@ -2178,10 +2190,10 @@ function drawInternal(out, G, c, dirSign) {
 
   const tx = Math.cos(c.th), ty = -Math.sin(c.th);      // the tangent on the screen
   const nx = -Math.sin(c.th), ny = -Math.cos(c.th);     // the outer normal on the screen
-  // N: tension pulls the face outwards
+  // N: tension pulls the face outwards, compression pushes it into the part (over the member)
   if (Math.abs(c.N) > 1e-9) {
     const s = dirSign * Math.sign(c.N);
-    arrowFrom(out, G.px + tx * 6 * dirSign, G.py + ty * 6 * dirSign, tx * s, ty * s, 50, COLOR.navy, 'mIn');
+    arrowFrom(out, G.px + tx * 6 * dirSign, G.py + ty * 6 * dirSign, tx * s, ty * s, 50, COLOR.navy, 'mIn', 2.6, true);
     svgText(out, G.px + tx * (dirSign * 6 + 56 * s), G.py + ty * (dirSign * 6 + 56 * s) + 18, sub2(it2('N'), PT()), { size: 13, anchor: 'middle', cls: 'navy' });
   }
 
@@ -2189,8 +2201,9 @@ function drawInternal(out, G, c, dirSign) {
   if (Math.abs(c.Q) > 1e-9) {
     const s = -dirSign * Math.sign(c.Q);
     // along the face of the section, with its head on the axis of the bar (the point of the section)
-    arrowTo(out, G.px, G.py, nx * s, ny * s, 44, COLOR.navy, 'mIn');
-    svgText(out, G.px + nx * s * 60 + 8 * dirSign, G.py + ny * s * 60 + 4, sub2(it2('Q'), PT()), { size: 13, anchor: dirSign > 0 ? 'start' : 'end', cls: 'navy' });
+    arrowTo(out, G.px, G.py, nx * s, ny * s, 44, COLOR.navy, 'mIn', 2.6, true);
+    // the label at the tail
+    svgText(out, G.px - nx * s * 58 + 8 * dirSign, G.py - ny * s * 58 + 4, sub2(it2('V'), PT()), { size: 13, anchor: dirSign > 0 ? 'start' : 'end', cls: 'navy' });
   }
 
   // M: counter-clockwise +M on the left part, −M on the right part
@@ -2234,7 +2247,7 @@ function renderMain(sol) {
 
     if (state.show.values) {
       const c = sol.cut;
-      svgText(out, 16, sep + 42, `${sub2(it2('N'), PT())} = ${fmt(c.N, 2)} kN, ${sub2(it2('Q'), PT())} = ${fmt(c.Q, 2)} kN, ${sub2(it2('M'), PT())} = ${fmt(c.M, 2)} kN·m`, { size: 13, cls: 'navy' });
+      svgText(out, 16, sep + 42, `${sub2(it2('N'), PT())} = ${fmt(c.N, 2)} kN, ${sub2(it2('V'), PT())} = ${fmt(c.Q, 2)} kN, ${sub2(it2('M'), PT())} = ${fmt(c.M, 2)} kN·m`, { size: 13, cls: 'navy' });
 
       if (state.show.resultant) svgText(out, MW - 16, sep + 42, `Σ${it2('F')} = ${fmt(Math.hypot(c.SF[0], c.SF[1]), 2)} kN, Σ${it2('M')} = ${fmt(c.SM, 2)} kN·m`, { size: 13, anchor: 'end', cls: 'tens' });
     }
@@ -2349,12 +2362,12 @@ function renderNumbers(sol) {
     [iv('x'), fmt(state.cut, 3), 'm', 'nmX'],
     ['θ', fmt(c.th / DEG, 2), '°', 'nmTh'],
     [`${iv('N')}<sub>${PT()}</sub>`, two(c.N, ca.N), 'kN', 'nmN'],
-    [`${iv('Q')}<sub>${PT()}</sub>`, two(c.Q, ca.Q), 'kN', 'nmQ'],
+    [`${iv('V')}<sub>${PT()}</sub>`, two(c.Q, ca.Q), 'kN', 'nmQ'],
     [`${iv('M')}<sub>${PT()}</sub>`, two(c.M, ca.M), 'kN·m', 'nmM']
   ], `<div class="kv">${t('lblJump')}</div>`));
   html.push(card('grpExtremes', [
     [`max|${iv('N')}|`, `${fmt(sol.Nmax.v, 3)} <span class="unit">(x = ${fmt(sol.Nmax.x, 3)})</span>`, 'kN', ''],
-    [`max|${iv('Q')}|`, `${fmt(sol.Qmax.v, 3)} <span class="unit">(x = ${fmt(sol.Qmax.x, 3)})</span>`, 'kN', ''],
+    [`max|${iv('V')}|`, `${fmt(sol.Qmax.v, 3)} <span class="unit">(x = ${fmt(sol.Qmax.x, 3)})</span>`, 'kN', ''],
     [`max|${iv('M')}|`, `${fmt(sol.Mmax.v, 3)} <span class="unit">(x = ${fmt(sol.Mmax.x, 3)})</span>`, 'kN·m', '']
   ]));
 
@@ -2362,7 +2375,7 @@ function renderNumbers(sol) {
   const f = (lead, body) => lines.push(`<div class="formula"><span class="lead">${t(lead)}</span>${body}</div>`);
   const ct = Math.cos(c.th), st = Math.sin(c.th);
   f('fmlN', `${iv('N')}<sub>${PT()}</sub> = Σ${iv('F')}<sub>x</sub>cosθ + Σ${iv('F')}<sub>y</sub>sinθ = ${pN(c.SF[0], 3)}·${fmt(ct, 4)} + ${pN(c.SF[1], 3)}·${pN(st, 4)} = ${fmt(c.N, 3)} kN`);
-  f('fmlQ', `${iv('Q')}<sub>${PT()}</sub> = Σ${iv('F')}<sub>x</sub>sinθ − Σ${iv('F')}<sub>y</sub>cosθ = ${pN(c.SF[0], 3)}·${pN(st, 4)} − ${pN(c.SF[1], 3)}·${fmt(ct, 4)} = ${fmt(c.Q, 3)} kN`);
+  f('fmlQ', `${iv('V')}<sub>${PT()}</sub> = Σ${iv('F')}<sub>x</sub>sinθ − Σ${iv('F')}<sub>y</sub>cosθ = ${pN(c.SF[0], 3)}·${pN(st, 4)} − ${pN(c.SF[1], 3)}·${fmt(ct, 4)} = ${fmt(c.Q, 3)} kN`);
   f('fmlM', `${iv('M')}<sub>${PT()}</sub> = Σ${iv('M')}<sub>${PT()}</sub> = Σ[(${iv('x')}<sub>i</sub> − ${iv('x')}<sub>${PT()}</sub>)${iv('F')}<sub>y,i</sub> − (${iv('y')}<sub>i</sub> − ${iv('y')}<sub>${PT()}</sub>)${iv('F')}<sub>x,i</sub>] + Σ${iv('M')}<sub>i</sub> = ${fmt(c.M, 3)} kN·m`);
   html.push(`<div class="card full"><h3>${t('grpFormula')}</h3>${lines.join('')}</div>`);
   return html.join('');
