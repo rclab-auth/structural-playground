@@ -24,7 +24,7 @@ Each app has its own chapter below, complete on its own : subject, inputs, outpu
 <tr><td><a href="#column-buckling-">Column buckling</a></td><td align="center"><a href="https://rclab-auth.github.io/structural-playground/column-buckling.html"><img src="images/open-in-browser.svg" width="40" alt="Open column-buckling.html in the browser"></a></td><td><a href="column-buckling.html">column-buckling.html</a></td><td>Critical load of a column for four kinds of supports, the steels S235 to S460 and the materials of the classical Tetmajer table, after Euler and Tetmajer. Buckled shape with its points of contraflexure, critical stress against slenderness, critical load against length, and the temperature rise that makes a restrained column buckle</td></tr>
 <tr><td><a href="#torsion-">Torsion</a></td><td align="center"><a href="https://rclab-auth.github.io/structural-playground/torsion.html"><img src="images/open-in-browser.svg" width="40" alt="Open torsion.html in the browser"></a></td><td><a href="torsion.html">torsion.html</a></td><td>Shaft of up to four circular segments, solid or hollow, fixed at one or both ends, under torques at the nodes. Generators drawn as helices with a fixed magnification, diagrams of torque, angle of twist and largest shear stress, and the section at any position with its shear stresses</td></tr>
 <tr><td><a href="#shear-stress-">Shear stress</a></td><td align="center"><a href="https://rclab-auth.github.io/structural-playground/shear-stress.html"><img src="images/open-in-browser.svg" width="40" alt="Open shear-stress.html in the browser"></a></td><td><a href="shear-stress.html">shear-stress.html</a></td><td>Shear stresses of any section under shear forces V<sub>y</sub>, V<sub>z</sub> (Jourawski). The section coloured by the shear stress, a cut that moves across it, and the distributions τ<sub>xy</sub> and τ<sub>xz</sub></td></tr>
-<tr><td><a href="#method-of-sections-">Method of sections</a></td><td align="center"><a href="https://rclab-auth.github.io/structural-playground/method-of-sections.html"><img src="images/open-in-browser.svg" width="40" alt="Open method-of-sections.html in the browser"></a></td><td><a href="method-of-sections.html">method-of-sections.html</a></td><td>Internal forces of a plane bar by the method of sections. Straight beam or circular arch, simply supported with an inclined roller or cantilever, point forces at any angle, point moments and a uniform load; the section t–t moves along the bar, the two parts are shown apart with equal and opposite internal forces and the right part reduced to the section, with the diagrams N, Q, M</td></tr>
+<tr><td><a href="#method-of-sections-">Method of sections</a></td><td align="center"><a href="https://rclab-auth.github.io/structural-playground/method-of-sections.html"><img src="images/open-in-browser.svg" width="40" alt="Open method-of-sections.html in the browser"></a></td><td><a href="method-of-sections.html">method-of-sections.html</a></td><td>Internal forces of a plane bar by the method of sections. Straight beam or circular arch, simply supported with an inclined roller or cantilever, point forces at any angle, point moments and a uniform load; the section t–t moves along the bar, the two parts are shown apart with equal and opposite internal forces and the right part reduced to the section, with the diagrams N, V, M</td></tr>
 <tr><td><a href="#axially-loaded-bars-">Axially loaded bars</a></td><td align="center"><a href="https://rclab-auth.github.io/structural-playground/axially-loaded-bars.html"><img src="images/open-in-browser.svg" width="40" alt="Open axially-loaded-bars.html in the browser"></a></td><td><a href="axially-loaded-bars.html">axially-loaded-bars.html</a></td><td>Normal stresses and deformations of bars under axial load. A stepped or tapered bar, horizontal or hanging under its own weight, with the diagrams N(x), σ(x), u(x); the node of two bars, with small displacements against the exact geometry; bars in parallel or in series and their equivalent bar</td></tr>
 <tr><td><a href="#centroids-and-moments-of-inertia-">Centroids and moments of inertia</a></td><td align="center"><a href="https://rclab-auth.github.io/structural-playground/section-properties.html"><img src="images/open-in-browser.svg" width="40" alt="Open section-properties.html in the browser"></a></td><td><a href="section-properties.html">section-properties.html</a></td><td>Centroid and moments of inertia of a composite section. Up to ten parts (rectangles, triangles, trapezoids, circles, semicircles, quarter circles, parabolic spandrels), solid or holes, moved by dragging; the tables of the centroid and of Steiner, the principal axes, turned axes and the ellipse of inertia</td></tr>
 <tr><td><a href="#mohr-circle-">Mohr circle</a></td><td align="center"><a href="https://rclab-auth.github.io/structural-playground/mohr-circle.html"><img src="images/open-in-browser.svg" width="40" alt="Open mohr-circle.html in the browser"></a></td><td><a href="mohr-circle.html">mohr-circle.html</a></td><td>Transformation of plane stress and plane strain with the Mohr circle. Stresses, strains or a rosette of strain gauges; the principal values and axes, the element in the rotated system, and the stresses as functions of the angle θ</td></tr>
@@ -119,13 +119,13 @@ Two modes, chosen with the buttons above the controls : **Design** (M and N give
 
 **Outputs**
 
-- Beam with its loads and reactions, diagrams of the bending moment M* and the shear force Q, both positive downwards (positive upwards in American English), with the largest positive and negative moments and the values at the position x on the diagrams themselves
+- Beam with its loads and reactions, diagrams of the bending moment M* and the shear force V, both positive downwards (positive upwards in American English), with the largest positive and negative moments and the values at the position x on the diagrams themselves
 - Section at x coloured by the normal stress, neutral axis through the centroid, stress profile, and the stress at the fibre under the pointer or the chosen one
 - Section properties (A, I<sub>z</sub>, extreme fibres, section moduli), largest tensile and compressive stresses along the beam, allowable moments for both signs, utilization, radius of curvature R = EI/M*
 
 **Method**
 
-- Reactions from equilibrium, M*(x) exactly as piecewise polynomials, extremes where Q = 0
+- Reactions from equilibrium, M*(x) exactly as piecewise polynomials, extremes where V = 0
 - σ = M*·y/I<sub>z</sub>, with y downwards from the centroid and M* positive when the bottom fibre is in tension
 - Sections with principal axes y, z only (the angle and Z sections bend obliquely : see the oblique bending app)
 
@@ -288,15 +288,15 @@ Two modes, chosen with the buttons above the controls : **Design** (M and N give
 **Outputs**
 
 - The structure with its loads, the reactions and the section t–t
-- The two parts apart : the internal forces N, Q, M at the section, equal and opposite on the two faces, and the external forces of the right part reduced to the section (ΣF, ΣM)
-- Diagrams of the axial force N, the shear force Q and the bending moment M along the bar, with the values at the section and the largest ones
+- The two parts apart : the internal forces N, V, M at the section, equal and opposite on the two faces, and the external forces of the right part reduced to the section (ΣF, ΣM)
+- Diagrams of the axial force N, the shear force V and the bending moment M along the bar, with the values at the section and the largest ones
 - Reactions with an equilibrium check, the resultant of the right part, the internal forces just before and just after a load, and the relations with numbers
 
 **Method**
 
 - Reactions from the equilibrium of the whole bar
-- At the section : N = ΣF·t, Q = -ΣF·n, M = ΣM<sub>C</sub>, where ΣF and ΣM<sub>C</sub> are the forces of the right part and their moment about the point C of the axis, t and n the tangent and the normal there
-- Signs : N > 0 tension, Q > 0 clockwise, M > 0 when it stretches the lower (inner) fibres
+- At the section : N = ΣF·t, V = -ΣF·n, M = ΣM<sub>C</sub>, where ΣF and ΣM<sub>C</sub> are the forces of the right part and their moment about the point C of the axis, t and n the tangent and the normal there
+- Signs : N > 0 tension, V > 0 clockwise, M > 0 when it stretches the lower (inner) fibres
 
 ## Axially loaded bars <a href="https://rclab-auth.github.io/structural-playground/axially-loaded-bars.html"><img src="images/thumb-axially-loaded-bars.png" width="380" align="right" alt=""></a>
 
@@ -396,14 +396,15 @@ Two modes, chosen with the buttons above the controls : **Design** (M and N give
 - Section dimensions in cm, forces in kN, moments in kNm, stresses in MPa, strains in ‰. Lengths of beams, columns and shafts in m, deflections in mm, moduli E and G in GPa
 - The scales of the strength of materials drawings start at half size and stay fixed while the loads change, so the change shows; a drawing that reaches its full size keeps it and only the numbers change. A button fits the scales again
 - Eleven languages, chosen with the flag buttons at the top right : British English (the default), American English, Greek, French, German, Spanish, Italian, Russian, Simplified Chinese, Korean and Japanese
-- In American English the diagrams of M* and Q follow the American convention, positive upwards; in all other languages they follow the European one, positive downwards, with M* on the side of the tension
+- In American English the diagrams of M* and V follow the American convention, positive upwards; in all other languages they follow the European one, positive downwards, with M* on the side of the tension
+- The shear force is V, the international symbol; the Greek texts write [V ή Q], with the Q of the Greek textbooks, and V in the formulas and on the drawings
 - The pointer is a cross over the drawings that answer to it (a read-out, a click or a drag), a hand over a solid that turns by dragging, and the plain arrow elsewhere
 - Four colour themes, the same in every app, chosen with the round buttons at the top right : Slate (the default), Brick, Dark and Blueprint
 - The language and the theme are shared by all the apps : a choice made in one app applies to the others, also to those already open in other tabs
 - The assumptions of each app are listed at the bottom of the left pane
 - The members (beams, columns) are drawn first, under everything else, in one dark colour of the theme, the same in every app
 - The print preview opens in landscape
-- Every app shows its version and date in bold under the flags at the top right, e.g. v1.0.7 (30/11/2026); all the apps share one version number, so that a copy can be told from the latest one, followed by a note that it is a teaching aid, in the language of the page
+- Every app shows its version and date in bold under the flags at the top right, e.g. v1.0.8 (30/11/2026); all the apps share one version number, so that a copy can be told from the latest one, followed by a note that it is a teaching aid, in the language of the page
 
 ## Disclaimer
 

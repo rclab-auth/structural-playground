@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="v1.0.7 (30/11/2026)">
+<meta name="version" content="v1.0.8 (30/11/2026)">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ελαστική γραμμή</title>
 <style>
@@ -489,7 +489,7 @@
       <button type="button" data-lang="ja" title="日本語" aria-label="日本語"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="3" height="2" fill="#fff"/><circle cx="1.5" cy="1" r="0.6" fill="#BC002D"/></svg></button>
     </div>
     </div>
-    <div class="build-version"><span class="build-stamp">v1.0.7 (30/11/2026)</span> · <span data-i18n="disclaimer"></span></div>
+    <div class="build-version"><span class="build-stamp">v1.0.8 (30/11/2026)</span> · <span data-i18n="disclaimer"></span></div>
   </div>
 </header>
 
@@ -681,7 +681,7 @@ const I18N = {
     nmMmax: 'largest bending moment, in absolute value',
     nmX: 'position from the left end',
     nmM: 'bending moment (positive when the bottom fibre is in tension)',
-    nmQ: 'shear force, Q = dM*/dx',
+    nmQ: 'shear force, V = dM*/dx',
     nmTh: 'slope of the elastic curve, times EI',
     nmY: 'deflection, times EI (positive downwards)',
     nmThRad: 'slope in rad, with EI = E·I',
@@ -766,7 +766,7 @@ const I18N = {
     nmMmax: 'largest bending moment, in absolute value',
     nmX: 'position from the left end',
     nmM: 'bending moment (positive when the bottom fiber is in tension)',
-    nmQ: 'shear force, Q = dM*/dx',
+    nmQ: 'shear force, V = dM*/dx',
     nmTh: 'slope of the elastic curve, times EI',
     nmY: 'deflection, times EI (positive downwards)',
     nmThRad: 'slope in rad, with EI = E·I',
@@ -851,7 +851,7 @@ const I18N = {
     nmMmax: 'μέγιστη ροπή κάμψης, κατ’ απόλυτη τιμή',
     nmX: 'θέση από το αριστερό άκρο',
     nmM: 'ροπή κάμψης (θετική όταν εφελκύει την κάτω ίνα)',
-    nmQ: 'τέμνουσα δύναμη, Q = dM*/dx',
+    nmQ: 'τέμνουσα δύναμη, V = dM*/dx',
     nmTh: 'κλίση της ελαστικής γραμμής, επί EI',
     nmY: 'βέλος κάμψης, επί EI (θετικό προς τα κάτω)',
     nmThRad: 'κλίση σε rad, με EI = E·I',
@@ -936,7 +936,7 @@ const I18N = {
     nmMmax: 'plus grand moment fléchissant, en valeur absolue',
     nmX: 'position depuis l’extrémité gauche',
     nmM: 'moment fléchissant (positif quand la fibre inférieure est tendue)',
-    nmQ: 'effort tranchant, Q = dM*/dx',
+    nmQ: 'effort tranchant, V = dM*/dx',
     nmTh: 'pente de la déformée, multipliée par EI',
     nmY: 'flèche, multipliée par EI (positive vers le bas)',
     nmThRad: 'pente en rad, avec EI = E·I',
@@ -1021,7 +1021,7 @@ const I18N = {
     nmMmax: 'größtes Biegemoment, dem Betrag nach',
     nmX: 'Stelle, vom linken Ende gemessen',
     nmM: 'Biegemoment (positiv, wenn die untere Faser gezogen wird)',
-    nmQ: 'Querkraft, Q = dM*/dx',
+    nmQ: 'Querkraft, V = dM*/dx',
     nmTh: 'Neigung der Biegelinie, mal EI',
     nmY: 'Durchbiegung, mal EI (positiv nach unten)',
     nmThRad: 'Neigung in rad, mit EI = E·I',
@@ -1106,7 +1106,7 @@ const I18N = {
     nmMmax: 'mayor momento flector, en valor absoluto',
     nmX: 'posición desde el extremo izquierdo',
     nmM: 'momento flector (positivo cuando tracciona la fibra inferior)',
-    nmQ: 'esfuerzo cortante, Q = dM*/dx',
+    nmQ: 'esfuerzo cortante, V = dM*/dx',
     nmTh: 'pendiente de la elástica, multiplicada por EI',
     nmY: 'flecha, multiplicada por EI (positiva hacia abajo)',
     nmThRad: 'pendiente en rad, con EI = E·I',
@@ -1191,7 +1191,7 @@ const I18N = {
     nmMmax: 'momento flettente massimo, in valore assoluto',
     nmX: 'posizione dall’estremo sinistro',
     nmM: 'momento flettente (positivo quando tende la fibra inferiore)',
-    nmQ: 'taglio, Q = dM*/dx',
+    nmQ: 'taglio, V = dM*/dx',
     nmTh: 'rotazione della linea elastica, moltiplicata per EI',
     nmY: 'abbassamento, moltiplicato per EI (positivo verso il basso)',
     nmThRad: 'rotazione in rad, con EI = E·I',
@@ -1276,7 +1276,7 @@ const I18N = {
     nmMmax: 'наибольший изгибающий момент по абсолютной величине',
     nmX: 'расстояние от левого конца',
     nmM: 'изгибающий момент (положителен, когда растянуто нижнее волокно)',
-    nmQ: 'поперечная сила, Q = dM*/dx',
+    nmQ: 'поперечная сила, V = dM*/dx',
     nmTh: 'угол поворота сечения, умноженный на EI',
     nmY: 'прогиб, умноженный на EI (положителен вниз)',
     nmThRad: 'угол поворота в rad при EI = E·I',
@@ -1361,7 +1361,7 @@ const I18N = {
     nmMmax: '最大弯矩（绝对值）',
     nmX: '距左端的位置',
     nmM: '弯矩（下侧纤维受拉为正）',
-    nmQ: '剪力，Q = dM*/dx',
+    nmQ: '剪力，V = dM*/dx',
     nmTh: '截面转角乘以 EI',
     nmY: '挠度乘以 EI（向下为正）',
     nmThRad: '转角（rad），取 EI = E·I',
@@ -1446,7 +1446,7 @@ const I18N = {
     nmMmax: '휨모멘트의 최댓값 (절댓값)',
     nmX: '왼쪽 끝에서의 위치',
     nmM: '휨모멘트 (아래 섬유가 인장일 때 양)',
-    nmQ: '전단력, Q = dM*/dx',
+    nmQ: '전단력, V = dM*/dx',
     nmTh: '처짐각 × EI',
     nmY: '처짐 × EI (아래쪽이 양)',
     nmThRad: '처짐각 (rad), EI = E·I',
@@ -1531,7 +1531,7 @@ const I18N = {
     nmMmax: '曲げモーメントの最大値（絶対値）',
     nmX: '左端からの位置',
     nmM: '曲げモーメント（下縁が引張のとき正）',
-    nmQ: 'せん断力、Q = dM*/dx',
+    nmQ: 'せん断力、V = dM*/dx',
     nmTh: 'たわみ角 × EI',
     nmY: 'たわみ × EI（下向きを正）',
     nmThRad: 'たわみ角（rad）、EI = E·I',
@@ -2750,7 +2750,7 @@ function renderNumbers(sol) {
   html.push(card('grpCursor', [
     [it('x'), fmt(x, 3), 'm', 'nmX'],
     [`${it('M')}*`, fmt(poly.ev(iv.M, x), 3), 'kNm', 'nmM'],
-    [hs(it('Q'), 'y'), fmt(poly.ev(iv.Q, x), 3), 'kN', 'nmQ'],
+    [hs(it('V'), 'y'), fmt(poly.ev(iv.Q, x), 3), 'kN', 'nmQ'],
     ['θ = ' + it('y') + '′', fmt(toRad(th), decimalsFor(Math.abs(toRad(th)))), 'rad', 'nmThRad'],
     [it('y'), fmt(toMM(y), decimalsFor(Math.abs(toMM(y)))), 'mm', 'nmYmm'],
     [`${it('EI')}·${it('y')}`, fmt(y, decimalsFor(Math.abs(y))), 'kNm³', 'nmY'],
@@ -2767,7 +2767,7 @@ function renderNumbers(sol) {
   const kf = uniform ? k0 : 1;
   const ei = `${kf === 1 ? '' : fmtK(kf)}${it('EI')}<sub>z</sub>`;
   const note = uniform ? null : b => ` &nbsp;(${b.k === 1 ? '' : fmtK(b.k)}${it('EI')})`;
-  lines.push(`<div class="formula"><span class="lead">${t('fmlODE')}</span>${it('EI')}<sub>z</sub>${it('y')}″ = ${MINUS}${hs(it('M'), 'z')}*(${it('x')}), &nbsp; θ = ${it('y')}′, &nbsp; ${hs(it('Q'), 'y')} = d${hs(it('M'), 'z')}*/d${it('x')}</div>`);
+  lines.push(`<div class="formula"><span class="lead">${t('fmlODE')}</span>${it('EI')}<sub>z</sub>${it('y')}″ = ${MINUS}${hs(it('M'), 'z')}*(${it('x')}), &nbsp; θ = ${it('y')}′, &nbsp; ${hs(it('V'), 'y')} = d${hs(it('M'), 'z')}*/d${it('x')}</div>`);
   // The three functions side by side, in the order of the integration
   const blocks = [
     branchesHtml(`${hs(it('M'), 'z')}*(${it('x')})`, formulaBranches(sol, 'M')),

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="v1.0.7 (30/11/2026)">
+<meta name="version" content="v1.0.8 (30/11/2026)">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Απλή κάμψη</title>
 <style>
@@ -506,7 +506,7 @@
         <button type="button" data-lang="ja" title="日本語" aria-label="日本語"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="3" height="2" fill="#fff"/><circle cx="1.5" cy="1" r="0.6" fill="#BC002D"/></svg></button>
       </div>
     </div>
-    <div class="build-version"><span class="build-stamp">v1.0.7 (30/11/2026)</span> · <span data-i18n="disclaimer"></span></div>
+    <div class="build-version"><span class="build-stamp">v1.0.8 (30/11/2026)</span> · <span data-i18n="disclaimer"></span></div>
   </div>
 </header>
 
@@ -718,8 +718,8 @@ const I18N = {
     tg_hatch: 'Hatching',
     btnFit: 'Automatic scale',
     fitHint: 'The scales of the drawings stay fixed while the loads change, so you see them grow or shrink; once a drawing reaches its full size it stays there and only the values change. The button fits the scales again.',
-    tg_shear: 'Diagram of Q',
-    capBeam: 'Beam, loads and diagrams of M*, Q',
+    tg_shear: 'Diagram of V',
+    capBeam: 'Beam, loads and diagrams of M*, V',
     capSection: 'Normal stresses at position <i>x</i>',
     lblNA: 'N.A.',
     msgMax: 'Largest stresses:',
@@ -762,7 +762,7 @@ const I18N = {
     nmUtil: 'ratio of the largest stress to the allowable one (≤ 1)',
     nmX: 'position from the left end',
     nmM: 'bending moment (positive when the bottom fibre is in tension)',
-    nmQ: 'shear force, Q = dM*/dx',
+    nmQ: 'shear force, V = dM*/dx',
     nmSa: 'stress at the top fibre',
     nmSu: 'stress at the bottom fibre',
     nmSf: 'stress at the chosen fibre y',
@@ -770,7 +770,7 @@ const I18N = {
     fmlLaw: 'Fundamental law:',
     fmlCheck: 'Check:',
     fmlNumeric: 'In numbers:',
-    footer: '<b>Assumptions</b><br>Euler-Bernoulli, linear elastic material<br>Bending about the principal axis z (sections with principal axes y, z)<br>The y axis points down from the centroid<br>σ = M*·y/I<sub>z</sub>, with M* positive when the bottom fibre is in tension<br>M* drawn on the side of the tension (positive downwards)<br>Q also positive downwards<br>With the US flag, M* and Q are drawn positive upwards, as in the United States<br>Units: m, cm, kN, kNm, MPa, GPa',
+    footer: '<b>Assumptions</b><br>Euler-Bernoulli, linear elastic material<br>Bending about the principal axis z (sections with principal axes y, z)<br>The y axis points down from the centroid<br>σ = M*·y/I<sub>z</sub>, with M* positive when the bottom fibre is in tension<br>M* drawn on the side of the tension (positive downwards)<br>V also positive downwards<br>With the US flag, M* and V are drawn positive upwards, as in the United States<br>Units: m, cm, kN, kNm, MPa, GPa',
     disclaimer: 'Teaching aid. Not intended for the design or assessment of real structures.'
   },
   us: {
@@ -828,8 +828,8 @@ const I18N = {
     tg_hatch: 'Hatching',
     btnFit: 'Automatic scale',
     fitHint: 'The scales of the drawings stay fixed while the loads change, so you see them grow or shrink; once a drawing reaches its full size it stays there and only the values change. The button fits the scales again.',
-    tg_shear: 'Diagram of Q',
-    capBeam: 'Beam, loads and diagrams of M*, Q',
+    tg_shear: 'Diagram of V',
+    capBeam: 'Beam, loads and diagrams of M*, V',
     capSection: 'Normal stresses at position <i>x</i>',
     lblNA: 'N.A.',
     msgMax: 'Largest stresses:',
@@ -872,7 +872,7 @@ const I18N = {
     nmUtil: 'ratio of the largest stress to the allowable one (≤ 1)',
     nmX: 'position from the left end',
     nmM: 'bending moment (positive when the bottom fiber is in tension)',
-    nmQ: 'shear force, Q = dM*/dx',
+    nmQ: 'shear force, V = dM*/dx',
     nmSa: 'stress at the top fiber',
     nmSu: 'stress at the bottom fiber',
     nmSf: 'stress at the chosen fiber y',
@@ -880,7 +880,7 @@ const I18N = {
     fmlLaw: 'Fundamental law:',
     fmlCheck: 'Check:',
     fmlNumeric: 'In numbers:',
-    footer: '<b>Assumptions</b><br>Euler-Bernoulli, linear elastic material<br>Bending about the principal axis z (sections with principal axes y, z)<br>The y axis points down from the centroid<br>σ = M*·y/I<sub>z</sub>, with M* positive when the bottom fiber is in tension<br>M* diagram with positive moments plotted upward (American convention)<br>Q also plotted positive upward (American convention)<br>With the British flag, M* and Q are drawn positive downward (European convention)<br>Units: m, cm, kN, kNm, MPa, GPa',
+    footer: '<b>Assumptions</b><br>Euler-Bernoulli, linear elastic material<br>Bending about the principal axis z (sections with principal axes y, z)<br>The y axis points down from the centroid<br>σ = M*·y/I<sub>z</sub>, with M* positive when the bottom fiber is in tension<br>M* diagram with positive moments plotted upward (American convention)<br>V also plotted positive upward (American convention)<br>With the British flag, M* and V are drawn positive downward (European convention)<br>Units: m, cm, kN, kNm, MPa, GPa',
     disclaimer: 'Teaching aid. Not intended for the design or assessment of real structures.'
   },
   el: {
@@ -938,8 +938,8 @@ const I18N = {
     tg_hatch: 'Γραμμοσκίαση',
     btnFit: 'Αυτόματη κλίμακα',
     fitHint: 'Οι κλίμακες των σχεδίων μένουν σταθερές όταν αλλάζουν τα φορτία, ώστε να φαίνεται πώς μεγαλώνουν ή μικραίνουν· όταν ένα σχέδιο φτάσει το πλήρες μέγεθος, μένει σε αυτό και αλλάζουν μόνο οι τιμές. Το κουμπί ξαναπροσαρμόζει τις κλίμακες.',
-    tg_shear: 'Διάγραμμα Q',
-    capBeam: 'Δοκός, φορτία και διαγράμματα M*, Q',
+    tg_shear: 'Διάγραμμα [V ή Q]',
+    capBeam: 'Δοκός, φορτία και διαγράμματα M*, [V ή Q]',
     capSection: 'Ορθές τάσεις στη θέση <i>x</i>',
     lblNA: 'Ο.Γ.',
     msgMax: 'Μέγιστες τάσεις:',
@@ -982,7 +982,7 @@ const I18N = {
     nmUtil: 'λόγος της μέγιστης τάσης προς την επιτρεπόμενη (≤ 1)',
     nmX: 'θέση από το αριστερό άκρο',
     nmM: 'ροπή κάμψης (θετική όταν εφελκύει την κάτω ίνα)',
-    nmQ: 'τέμνουσα δύναμη, Q = dM*/dx',
+    nmQ: 'τέμνουσα δύναμη, V = dM*/dx',
     nmSa: 'τάση στην ανώτατη ίνα',
     nmSu: 'τάση στην κατώτατη ίνα',
     nmSf: 'τάση στην ίνα y που επιλέχθηκε',
@@ -990,7 +990,7 @@ const I18N = {
     fmlLaw: 'Θεμελιώδης νόμος:',
     fmlCheck: 'Έλεγχος:',
     fmlNumeric: 'Με αριθμούς:',
-    footer: '<b>Παραδοχές</b><br>Euler-Bernoulli, γραμμικά ελαστικό υλικό<br>Κάμψη γύρω από τον κύριο άξονα z (διατομές με κύριους άξονες y, z)<br>Ο άξονας y μετρά προς τα κάτω από το κ.β.<br>σ = M*·y/I<sub>z</sub>, με M* θετική όταν εφελκύει την κάτω ίνα<br>Το M* σχεδιάζεται από την πλευρά του εφελκυσμού (θετικό προς τα κάτω)<br>Το Q θετικό επίσης προς τα κάτω<br>Με την αμερικανική σημαία, τα M* και Q σχεδιάζονται θετικά προς τα πάνω, όπως στις ΗΠΑ<br>Μονάδες: m, cm, kN, kNm, MPa, GPa',
+    footer: '<b>Παραδοχές</b><br>Euler-Bernoulli, γραμμικά ελαστικό υλικό<br>Κάμψη γύρω από τον κύριο άξονα z (διατομές με κύριους άξονες y, z)<br>Ο άξονας y μετρά προς τα κάτω από το κ.β.<br>σ = M*·y/I<sub>z</sub>, με M* θετική όταν εφελκύει την κάτω ίνα<br>Το M* σχεδιάζεται από την πλευρά του εφελκυσμού (θετικό προς τα κάτω)<br>Το [V ή Q] θετικό επίσης προς τα κάτω<br>Με την αμερικανική σημαία, τα M* και [V ή Q] σχεδιάζονται θετικά προς τα πάνω, όπως στις ΗΠΑ<br>Μονάδες: m, cm, kN, kNm, MPa, GPa',
     disclaimer: 'Εκπαιδευτικό εργαλείο. Δεν συνιστάται για εκπόνηση μελετών ή έλεγχο πραγματικών κατασκευών.'
   },
   fr: {
@@ -1048,8 +1048,8 @@ const I18N = {
     tg_hatch: 'Hachures',
     btnFit: 'Échelle automatique',
     fitHint: 'Les échelles des dessins restent fixes quand les charges changent, pour qu’on les voie grandir ou diminuer\u00a0; quand un dessin atteint sa taille maximale, il y reste et seules les valeurs changent. Le bouton réajuste les échelles.',
-    tg_shear: 'Diagramme de Q',
-    capBeam: 'Poutre, charges et diagrammes de M*, Q',
+    tg_shear: 'Diagramme de V',
+    capBeam: 'Poutre, charges et diagrammes de M*, V',
     capSection: 'Contraintes normales à la position <i>x</i>',
     lblNA: 'A.N.',
     msgMax: 'Plus grandes contraintes :',
@@ -1092,7 +1092,7 @@ const I18N = {
     nmUtil: 'rapport de la plus grande contrainte à la contrainte admissible (≤ 1)',
     nmX: 'position depuis l’extrémité gauche',
     nmM: 'moment fléchissant (positif quand la fibre inférieure est tendue)',
-    nmQ: 'effort tranchant, Q = dM*/dx',
+    nmQ: 'effort tranchant, V = dM*/dx',
     nmSa: 'contrainte dans la fibre supérieure',
     nmSu: 'contrainte dans la fibre inférieure',
     nmSf: 'contrainte dans la fibre y choisie',
@@ -1100,7 +1100,7 @@ const I18N = {
     fmlLaw: 'Loi fondamentale :',
     fmlCheck: 'Vérification :',
     fmlNumeric: 'En chiffres :',
-    footer: '<b>Hypothèses</b><br>Euler-Bernoulli, matériau élastique linéaire<br>Flexion autour de l’axe principal z (sections à axes principaux y, z)<br>L’axe y est dirigé vers le bas depuis le centre de gravité<br>σ = M*·y/I<sub>z</sub>, avec M* positif quand la fibre inférieure est tendue<br>M* dessiné du côté de la traction (positif vers le bas)<br>Q positif également vers le bas<br>Avec le drapeau américain, M* et Q sont dessinés positifs vers le haut, comme aux États-Unis<br>Unités : m, cm, kN, kNm, MPa, GPa',
+    footer: '<b>Hypothèses</b><br>Euler-Bernoulli, matériau élastique linéaire<br>Flexion autour de l’axe principal z (sections à axes principaux y, z)<br>L’axe y est dirigé vers le bas depuis le centre de gravité<br>σ = M*·y/I<sub>z</sub>, avec M* positif quand la fibre inférieure est tendue<br>M* dessiné du côté de la traction (positif vers le bas)<br>V positif également vers le bas<br>Avec le drapeau américain, M* et V sont dessinés positifs vers le haut, comme aux États-Unis<br>Unités : m, cm, kN, kNm, MPa, GPa',
     disclaimer: 'Outil pédagogique. Déconseillé pour le dimensionnement ou la vérification d’ouvrages réels.'
   },
   de: {
@@ -1158,8 +1158,8 @@ const I18N = {
     tg_hatch: 'Schraffur',
     btnFit: 'Automatischer Maßstab',
     fitHint: 'Die Maßstäbe der Zeichnungen bleiben fest, wenn sich die Lasten ändern, damit man sie wachsen oder schrumpfen sieht; erreicht eine Zeichnung ihre volle Größe, bleibt sie dort und nur die Werte ändern sich. Die Schaltfläche passt die Maßstäbe neu an.',
-    tg_shear: 'Verlauf von Q',
-    capBeam: 'Balken, Lasten und Verläufe von M*, Q',
+    tg_shear: 'Verlauf von V',
+    capBeam: 'Balken, Lasten und Verläufe von M*, V',
     capSection: 'Normalspannungen an der Stelle <i>x</i>',
     lblNA: 'N.L.',
     msgMax: 'Größte Spannungen:',
@@ -1202,7 +1202,7 @@ const I18N = {
     nmUtil: 'Verhältnis der größten Spannung zur zulässigen (≤ 1)',
     nmX: 'Stelle, vom linken Ende gemessen',
     nmM: 'Biegemoment (positiv, wenn die untere Faser gezogen wird)',
-    nmQ: 'Querkraft, Q = dM*/dx',
+    nmQ: 'Querkraft, V = dM*/dx',
     nmSa: 'Spannung in der oberen Faser',
     nmSu: 'Spannung in der unteren Faser',
     nmSf: 'Spannung in der gewählten Faser y',
@@ -1210,7 +1210,7 @@ const I18N = {
     fmlLaw: 'Grundgesetz:',
     fmlCheck: 'Nachweis:',
     fmlNumeric: 'Mit Zahlen:',
-    footer: '<b>Annahmen</b><br>Euler-Bernoulli, linear-elastischer Werkstoff<br>Biegung um die Hauptachse z (Querschnitte mit Hauptachsen y, z)<br>Die y-Achse zeigt vom Schwerpunkt nach unten<br>σ = M*·y/I<sub>z</sub>, mit M* positiv, wenn die untere Faser gezogen wird<br>M* auf der Zugseite gezeichnet (positiv nach unten)<br>Q ebenfalls positiv nach unten<br>Mit der US-Flagge werden M* und Q positiv nach oben gezeichnet, wie in den USA<br>Einheiten: m, cm, kN, kNm, MPa, GPa',
+    footer: '<b>Annahmen</b><br>Euler-Bernoulli, linear-elastischer Werkstoff<br>Biegung um die Hauptachse z (Querschnitte mit Hauptachsen y, z)<br>Die y-Achse zeigt vom Schwerpunkt nach unten<br>σ = M*·y/I<sub>z</sub>, mit M* positiv, wenn die untere Faser gezogen wird<br>M* auf der Zugseite gezeichnet (positiv nach unten)<br>V ebenfalls positiv nach unten<br>Mit der US-Flagge werden M* und V positiv nach oben gezeichnet, wie in den USA<br>Einheiten: m, cm, kN, kNm, MPa, GPa',
     disclaimer: 'Lehrmittel. Nicht empfohlen für die Bemessung oder Überprüfung realer Tragwerke.'
   },
   es: {
@@ -1268,8 +1268,8 @@ const I18N = {
     tg_hatch: 'Rayado',
     btnFit: 'Escala automática',
     fitHint: 'Las escalas de los dibujos quedan fijas cuando cambian las cargas, para ver cómo crecen o disminuyen; cuando un dibujo alcanza su tamaño máximo, se queda así y solo cambian los valores. El botón vuelve a ajustar las escalas.',
-    tg_shear: 'Diagrama de Q',
-    capBeam: 'Viga, cargas y diagramas de M*, Q',
+    tg_shear: 'Diagrama de V',
+    capBeam: 'Viga, cargas y diagramas de M*, V',
     capSection: 'Tensiones normales en la posición <i>x</i>',
     lblNA: 'L.N.',
     msgMax: 'Mayores tensiones:',
@@ -1312,7 +1312,7 @@ const I18N = {
     nmUtil: 'cociente entre la mayor tensión y la admisible (≤ 1)',
     nmX: 'posición desde el extremo izquierdo',
     nmM: 'momento flector (positivo cuando tracciona la fibra inferior)',
-    nmQ: 'esfuerzo cortante, Q = dM*/dx',
+    nmQ: 'esfuerzo cortante, V = dM*/dx',
     nmSa: 'tensión en la fibra superior',
     nmSu: 'tensión en la fibra inferior',
     nmSf: 'tensión en la fibra y elegida',
@@ -1320,7 +1320,7 @@ const I18N = {
     fmlLaw: 'Ley fundamental:',
     fmlCheck: 'Comprobación:',
     fmlNumeric: 'Con números:',
-    footer: '<b>Hipótesis</b><br>Euler-Bernoulli, material elástico lineal<br>Flexión alrededor del eje principal z (secciones con ejes principales y, z)<br>El eje y apunta hacia abajo desde el centro de gravedad<br>σ = M*·y/I<sub>z</sub>, con M* positivo cuando tracciona la fibra inferior<br>M* dibujado del lado de la tracción (positivo hacia abajo)<br>Q positivo también hacia abajo<br>Con la bandera de EE. UU., M* y Q se dibujan positivos hacia arriba, como en Estados Unidos<br>Unidades: m, cm, kN, kNm, MPa, GPa',
+    footer: '<b>Hipótesis</b><br>Euler-Bernoulli, material elástico lineal<br>Flexión alrededor del eje principal z (secciones con ejes principales y, z)<br>El eje y apunta hacia abajo desde el centro de gravedad<br>σ = M*·y/I<sub>z</sub>, con M* positivo cuando tracciona la fibra inferior<br>M* dibujado del lado de la tracción (positivo hacia abajo)<br>V positivo también hacia abajo<br>Con la bandera de EE. UU., M* y V se dibujan positivos hacia arriba, como en Estados Unidos<br>Unidades: m, cm, kN, kNm, MPa, GPa',
     disclaimer: 'Herramienta didáctica. No se recomienda para el cálculo o la comprobación de estructuras reales.'
   },
   it: {
@@ -1378,8 +1378,8 @@ const I18N = {
     tg_hatch: 'Tratteggio',
     btnFit: 'Scala automatica',
     fitHint: 'Le scale dei disegni restano fisse mentre i carichi cambiano, così si vede come crescono o diminuiscono; quando un disegno raggiunge la dimensione piena vi rimane e cambiano solo i valori. Il pulsante riadatta le scale.',
-    tg_shear: 'Diagramma di Q',
-    capBeam: 'Trave, carichi e diagrammi di M*, Q',
+    tg_shear: 'Diagramma di V',
+    capBeam: 'Trave, carichi e diagrammi di M*, V',
     capSection: 'Tensioni normali nella posizione <i>x</i>',
     lblNA: 'A.N.',
     msgMax: 'Tensioni massime:',
@@ -1422,7 +1422,7 @@ const I18N = {
     nmUtil: 'rapporto tra la tensione massima e quella ammissibile (≤ 1)',
     nmX: 'posizione dall’estremo sinistro',
     nmM: 'momento flettente (positivo quando tende la fibra inferiore)',
-    nmQ: 'taglio, Q = dM*/dx',
+    nmQ: 'taglio, V = dM*/dx',
     nmSa: 'tensione nella fibra superiore',
     nmSu: 'tensione nella fibra inferiore',
     nmSf: 'tensione nella fibra y scelta',
@@ -1430,7 +1430,7 @@ const I18N = {
     fmlLaw: 'Legge fondamentale:',
     fmlCheck: 'Verifica:',
     fmlNumeric: 'Con i numeri:',
-    footer: '<b>Ipotesi</b><br>Euler-Bernoulli, materiale elastico lineare<br>Flessione attorno all’asse principale z (sezioni con assi principali y, z)<br>L’asse y è diretto verso il basso dal baricentro<br>σ = M*·y/I<sub>z</sub>, con M* positivo quando tende la fibra inferiore<br>M* disegnato dal lato teso (positivo verso il basso)<br>Q positivo anch’esso verso il basso<br>Con la bandiera degli Stati Uniti, M* e Q sono disegnati positivi verso l’alto, come negli USA<br>Unità: m, cm, kN, kNm, MPa, GPa',
+    footer: '<b>Ipotesi</b><br>Euler-Bernoulli, materiale elastico lineare<br>Flessione attorno all’asse principale z (sezioni con assi principali y, z)<br>L’asse y è diretto verso il basso dal baricentro<br>σ = M*·y/I<sub>z</sub>, con M* positivo quando tende la fibra inferiore<br>M* disegnato dal lato teso (positivo verso il basso)<br>V positivo anch’esso verso il basso<br>Con la bandiera degli Stati Uniti, M* e V sono disegnati positivi verso l’alto, come negli USA<br>Unità: m, cm, kN, kNm, MPa, GPa',
     disclaimer: 'Strumento didattico. Sconsigliato per la progettazione o la verifica di strutture reali.'
   },
   ru: {
@@ -1488,8 +1488,8 @@ const I18N = {
     tg_hatch: 'Штриховка',
     btnFit: 'Автомасштаб',
     fitHint: 'Масштабы чертежей не меняются при изменении нагрузок, чтобы было видно, как они растут или уменьшаются; когда чертёж достигает полного размера, он остаётся таким и меняются только значения. Кнопка заново подбирает масштабы.',
-    tg_shear: 'Эпюра Q',
-    capBeam: 'Балка, нагрузки и эпюры M*, Q',
+    tg_shear: 'Эпюра V',
+    capBeam: 'Балка, нагрузки и эпюры M*, V',
     capSection: 'Нормальные напряжения в сечении <i>x</i>',
     lblNA: 'Н.О.',
     msgMax: 'Наибольшие напряжения:',
@@ -1532,7 +1532,7 @@ const I18N = {
     nmUtil: 'отношение наибольшего напряжения к допускаемому (≤ 1)',
     nmX: 'расстояние от левого конца',
     nmM: 'изгибающий момент (положительный, если растянуто нижнее волокно)',
-    nmQ: 'поперечная сила, Q = dM*/dx',
+    nmQ: 'поперечная сила, V = dM*/dx',
     nmSa: 'напряжение в верхнем волокне',
     nmSu: 'напряжение в нижнем волокне',
     nmSf: 'напряжение в выбранном волокне y',
@@ -1540,7 +1540,7 @@ const I18N = {
     fmlLaw: 'Основная формула:',
     fmlCheck: 'Проверка:',
     fmlNumeric: 'В числах:',
-    footer: '<b>Допущения</b><br>Балка Эйлера–Бернулли, линейно-упругий материал<br>Изгиб относительно главной оси z (сечения с главными осями y, z)<br>Ось y направлена вниз от центра тяжести<br>σ = M*·y/I<sub>z</sub>, M* положителен, если растянуто нижнее волокно<br>M* откладывается со стороны растяжения (положительный вниз)<br>Q также положительна вниз<br>С флагом США M* и Q откладываются положительными вверх, как в США<br>Единицы: m, cm, kN, kNm, MPa, GPa',
+    footer: '<b>Допущения</b><br>Балка Эйлера–Бернулли, линейно-упругий материал<br>Изгиб относительно главной оси z (сечения с главными осями y, z)<br>Ось y направлена вниз от центра тяжести<br>σ = M*·y/I<sub>z</sub>, M* положителен, если растянуто нижнее волокно<br>M* откладывается со стороны растяжения (положительный вниз)<br>V также положительна вниз<br>С флагом США M* и V откладываются положительными вверх, как в США<br>Единицы: m, cm, kN, kNm, MPa, GPa',
     disclaimer: 'Учебное пособие. Не рекомендуется для проектирования или проверки реальных конструкций.'
   },
   zh: {
@@ -1598,8 +1598,8 @@ const I18N = {
     tg_hatch: '阴影线',
     btnFit: '自动比例',
     fitHint: '荷载变化时图形比例保持不变，以便看出其增大或减小；图形达到满幅后保持该大小，仅数值变化。此按钮重新调整比例。',
-    tg_shear: '剪力图 Q',
-    capBeam: '梁、荷载及 M*、Q 图',
+    tg_shear: '剪力图 V',
+    capBeam: '梁、荷载及 M*、V 图',
     capSection: '位置 <i>x</i> 处的正应力',
     lblNA: '中性轴',
     msgMax: '最大应力：',
@@ -1642,7 +1642,7 @@ const I18N = {
     nmUtil: '最大应力与许用应力之比（≤ 1）',
     nmX: '距左端的位置',
     nmM: '弯矩（下缘受拉为正）',
-    nmQ: '剪力，Q = dM*/dx',
+    nmQ: '剪力，V = dM*/dx',
     nmSa: '上边缘纤维的应力',
     nmSu: '下边缘纤维的应力',
     nmSf: '所选纤维 y 处的应力',
@@ -1650,7 +1650,7 @@ const I18N = {
     fmlLaw: '基本公式：',
     fmlCheck: '验算：',
     fmlNumeric: '代入数值：',
-    footer: '<b>基本假定</b><br>欧拉-伯努利梁，线弹性材料<br>绕主轴 z 弯曲（截面主轴为 y、z）<br>y 轴自形心向下<br>σ = M*·y/I<sub>z</sub>，下缘受拉时 M* 为正<br>M* 画在受拉一侧（向下为正）<br>Q 同样向下为正<br>选择美国国旗时，M* 和 Q 均向上为正（美国惯例）<br>单位：m, cm, kN, kNm, MPa, GPa',
+    footer: '<b>基本假定</b><br>欧拉-伯努利梁，线弹性材料<br>绕主轴 z 弯曲（截面主轴为 y、z）<br>y 轴自形心向下<br>σ = M*·y/I<sub>z</sub>，下缘受拉时 M* 为正<br>M* 画在受拉一侧（向下为正）<br>V 同样向下为正<br>选择美国国旗时，M* 和 V 均向上为正（美国惯例）<br>单位：m, cm, kN, kNm, MPa, GPa',
     disclaimer: '教学工具。不建议用于实际结构的设计或验算。'
   },
   ko: {
@@ -1708,8 +1708,8 @@ const I18N = {
     tg_hatch: '해칭',
     btnFit: '자동 축척',
     fitHint: '하중이 바뀌어도 그림의 축척은 고정되어 그림이 커지거나 작아지는 것을 볼 수 있습니다. 그림이 최대 크기에 이르면 그 크기를 유지하고 값만 바뀝니다. 이 버튼으로 축척을 다시 맞춥니다.',
-    tg_shear: '전단력도 Q',
-    capBeam: '보, 하중, M*·Q도',
+    tg_shear: '전단력도 V',
+    capBeam: '보, 하중, M*·V도',
     capSection: '위치 <i>x</i>의 수직응력',
     lblNA: '중립축',
     msgMax: '최대 응력:',
@@ -1752,7 +1752,7 @@ const I18N = {
     nmUtil: '최대 응력과 허용응력의 비 (≤ 1)',
     nmX: '왼쪽 끝으로부터의 위치',
     nmM: '휨모멘트 (하연 인장일 때 양)',
-    nmQ: '전단력, Q = dM*/dx',
+    nmQ: '전단력, V = dM*/dx',
     nmSa: '상연의 응력',
     nmSu: '하연의 응력',
     nmSf: '선택한 섬유 y의 응력',
@@ -1760,7 +1760,7 @@ const I18N = {
     fmlLaw: '기본식:',
     fmlCheck: '검토:',
     fmlNumeric: '수치:',
-    footer: '<b>가정</b><br>오일러-베르누이 보, 선형 탄성 재료<br>주축 z에 대한 휨 (주축 y, z를 갖는 단면)<br>y축은 도심에서 아래쪽<br>σ = M*·y/I<sub>z</sub>, 하연 인장일 때 M*는 양<br>M*는 인장 쪽에 그림 (양은 아래쪽)<br>Q도 아래쪽이 양<br>미국 국기를 선택하면 M*와 Q 모두 위쪽이 양 (미국 방식)<br>단위: m, cm, kN, kNm, MPa, GPa',
+    footer: '<b>가정</b><br>오일러-베르누이 보, 선형 탄성 재료<br>주축 z에 대한 휨 (주축 y, z를 갖는 단면)<br>y축은 도심에서 아래쪽<br>σ = M*·y/I<sub>z</sub>, 하연 인장일 때 M*는 양<br>M*는 인장 쪽에 그림 (양은 아래쪽)<br>V도 아래쪽이 양<br>미국 국기를 선택하면 M*와 V 모두 위쪽이 양 (미국 방식)<br>단위: m, cm, kN, kNm, MPa, GPa',
     disclaimer: '교육용 도구입니다. 실제 구조물의 설계나 검토에는 권장되지 않습니다.'
   },
   ja: {
@@ -1818,8 +1818,8 @@ const I18N = {
     tg_hatch: 'ハッチング',
     btnFit: '自動スケール',
     fitHint: '荷重を変えても図の縮尺は固定され、図の増減が見えます。図が最大の大きさに達するとその大きさを保ち、数値だけが変わります。このボタンで縮尺を合わせ直します。',
-    tg_shear: 'せん断力図 Q',
-    capBeam: 'はり、荷重、M*・Q 図',
+    tg_shear: 'せん断力図 V',
+    capBeam: 'はり、荷重、M*・V 図',
     capSection: '位置 <i>x</i> の垂直応力',
     lblNA: '中立軸',
     msgMax: '最大応力：',
@@ -1862,7 +1862,7 @@ const I18N = {
     nmUtil: '最大応力と許容応力度の比（≤ 1）',
     nmX: '左端からの位置',
     nmM: '曲げモーメント（下縁引張で正）',
-    nmQ: 'せん断力、Q = dM*/dx',
+    nmQ: 'せん断力、V = dM*/dx',
     nmSa: '上縁の応力',
     nmSu: '下縁の応力',
     nmSf: '選んだ繊維 y の応力',
@@ -1870,7 +1870,7 @@ const I18N = {
     fmlLaw: '基本式：',
     fmlCheck: '照査：',
     fmlNumeric: '数値：',
-    footer: '<b>仮定</b><br>オイラー・ベルヌーイばり、線形弾性材料<br>主軸 z まわりの曲げ（主軸 y, z をもつ断面）<br>y 軸は図心から下向き<br>σ = M*·y/I<sub>z</sub>、下縁引張のとき M* は正<br>M* は引張側に描く（正は下向き）<br>Q も下向き正<br>米国旗を選ぶと M* と Q はともに上向き正（米国の慣例）<br>単位：m, cm, kN, kNm, MPa, GPa',
+    footer: '<b>仮定</b><br>オイラー・ベルヌーイばり、線形弾性材料<br>主軸 z まわりの曲げ（主軸 y, z をもつ断面）<br>y 軸は図心から下向き<br>σ = M*·y/I<sub>z</sub>、下縁引張のとき M* は正<br>M* は引張側に描く（正は下向き）<br>V も下向き正<br>米国旗を選ぶと M* と V はともに上向き正（米国の慣例）<br>単位：m, cm, kN, kNm, MPa, GPa',
     disclaimer: '教育用ツールです。実際の構造物の設計や照査には推奨されません。'
   }
 };
@@ -3318,7 +3318,7 @@ function renderBeam(sol) {
   const dir = state.lang === 'us' ? -1 : 1;
   const list = [{ key: 'M', color: COLOR.primary, name: `${svgIt('M')}*`, unit: 'kNm', dir }];
 
-  if (state.show.shear) list.push({ key: 'Q', color: COLOR.primary, name: `${svgIt('Q')}`, unit: 'kN', dir });
+  if (state.show.shear) list.push({ key: 'Q', color: COLOR.primary, name: `${svgIt('V')}`, unit: 'kN', dir });
 
   const amp = zone / 2 - 24;
   const drawn = list.map((b, i) => {
@@ -3553,7 +3553,7 @@ function renderNumbers(sol, sec, bs) {
   html.push(card('grpCursor', [
     [it('x'), fmt(x, 3), 'm', 'nmX'],
     [`${it('M')}*`, fmt(M, 3), 'kNm', 'nmM'],
-    [hs(it('Q'), 'y'), fmt(valueAt(sol, 'Q', x), 3), 'kN', 'nmQ'],
+    [hs(it('V'), 'y'), fmt(valueAt(sol, 'Q', x), 3), 'kN', 'nmQ'],
     [`σ(${hs(it('y'), 'a')})`, fmt(bs.sig(M, bs.yT), 2), 'MPa', 'nmSa'],
     [`σ(${hs(it('y'), 'u')})`, fmt(bs.sig(M, bs.yB), 2), 'MPa', 'nmSu'],
     [`σ(${fmt(yf, 2)})`, fmt(bs.sig(M, yf), 2), 'MPa', 'nmSf'],
