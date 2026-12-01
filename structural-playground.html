@@ -5,7 +5,6 @@
 <meta name="version" content="v1.0.11 (01/12/2026)">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Structural Playground</title>
-<link rel="icon" type="image/svg+xml" href="images/logo-structural-playground.svg">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect x='0' y='0' width='120' height='120' rx='26' fill='%232f5d8a'/%3E%3Cg stroke='%239bb8d3' stroke-width='7' stroke-linecap='round'%3E%3Cline x1='52' y1='27' x2='22' y2='55'/%3E%3Cline x1='52' y1='69' x2='22' y2='95'/%3E%3Cline x1='70' y1='27' x2='96' y2='55'/%3E%3C/g%3E%3Cg stroke='%23ffffff' stroke-width='9' stroke-linecap='round' stroke-linejoin='round' fill='none'%3E%3Cpolyline points='52,27 22,27 22,55 52,69 52,95 22,95'/%3E%3Cpolyline points='70,95 70,27 96,27 96,55 70,55'/%3E%3C/g%3E%3Cg fill='%232f5d8a' stroke='%23ffffff' stroke-width='2'%3E%3Ccircle cx='22' cy='27' r='3.2'/%3E%3Ccircle cx='52' cy='27' r='3.2'/%3E%3Ccircle cx='22' cy='55' r='3.2'/%3E%3Ccircle cx='52' cy='69' r='3.2'/%3E%3Ccircle cx='52' cy='95' r='3.2'/%3E%3Ccircle cx='22' cy='95' r='3.2'/%3E%3Ccircle cx='70' cy='27' r='3.2'/%3E%3Ccircle cx='96' cy='27' r='3.2'/%3E%3Ccircle cx='96' cy='55' r='3.2'/%3E%3Ccircle cx='70' cy='55' r='3.2'/%3E%3Ccircle cx='70' cy='95' r='3.2'/%3E%3C/g%3E%3Cpolygon points='70,99 60,112 80,112' fill='%23a8262e'/%3E%3C/svg%3E">
 <style>
   :root {
@@ -558,9 +557,9 @@
   .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
   .chip { border: 1px solid var(--border); border-radius: 999px; padding: 2px 10px; font-size: 12.5px; color: var(--head); background: color-mix(in srgb, var(--brick) 7%, var(--panel)); }
   .version-box { display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 10px; padding-top: 8px; padding-bottom: 8px; border: 2px solid var(--brick); }   /* label, number and date on one line */
-  .version-label { font-size: 13px; color: var(--muted); }
-  .version-number { font-size: 32px; font-weight: 700; line-height: 1.1; color: var(--brick); font-variant-numeric: tabular-nums; }
-  .version-date { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .version-label { font-size: 13px; color: var(--muted); align-self: center; line-height: 1; }
+  .version-number { font-size: 32px; font-weight: 700; line-height: 1; color: var(--brick); font-variant-numeric: tabular-nums; }
+  .version-date { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; align-self: center; line-height: 1; }
 
   .authors h3 { margin: 0 0 4px; font-size: 16px; color: var(--head); }
   .author { display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: "face . uni" "who who who"; align-items: center; gap: 8px 12px; padding: 12px 0; border-top: 1px solid var(--line); }
