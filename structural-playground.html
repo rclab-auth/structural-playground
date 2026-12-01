@@ -2,7 +2,7 @@
 <html lang="en-GB" data-theme="slate">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="v1.0.12 (01/12/2026)">
+<meta name="version" content="v1.0.13 (01/12/2026)">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Structural Playground</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect x='0' y='0' width='120' height='120' rx='26' fill='%232f5d8a'/%3E%3Cg stroke='%239bb8d3' stroke-width='7' stroke-linecap='round'%3E%3Cline x1='52' y1='27' x2='22' y2='55'/%3E%3Cline x1='52' y1='69' x2='22' y2='95'/%3E%3Cline x1='70' y1='27' x2='96' y2='55'/%3E%3C/g%3E%3Cg stroke='%23ffffff' stroke-width='9' stroke-linecap='round' stroke-linejoin='round' fill='none'%3E%3Cpolyline points='52,27 22,27 22,55 52,69 52,95 22,95'/%3E%3Cpolyline points='70,95 70,27 96,27 96,55 70,55'/%3E%3C/g%3E%3Cg fill='%232f5d8a' stroke='%23ffffff' stroke-width='2'%3E%3Ccircle cx='22' cy='27' r='3.2'/%3E%3Ccircle cx='52' cy='27' r='3.2'/%3E%3Ccircle cx='22' cy='55' r='3.2'/%3E%3Ccircle cx='52' cy='69' r='3.2'/%3E%3Ccircle cx='52' cy='95' r='3.2'/%3E%3Ccircle cx='22' cy='95' r='3.2'/%3E%3Ccircle cx='70' cy='27' r='3.2'/%3E%3Ccircle cx='96' cy='27' r='3.2'/%3E%3Ccircle cx='96' cy='55' r='3.2'/%3E%3Ccircle cx='70' cy='55' r='3.2'/%3E%3Ccircle cx='70' cy='95' r='3.2'/%3E%3C/g%3E%3Cpolygon points='70,99 60,112 80,112' fill='%23a8262e'/%3E%3C/svg%3E">
@@ -635,6 +635,7 @@
     <button type="button" data-lang="fr" title="Français" aria-label="Français"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="1" height="2" fill="#0055A4"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#EF4135"/></svg></button>
     <button type="button" data-lang="de" title="Deutsch" aria-label="Deutsch"><svg viewBox="0 0 5 3" preserveAspectRatio="none" aria-hidden="true"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#DD0000"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg></button>
     <button type="button" data-lang="es" title="Español" aria-label="Español"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="3" height="2" fill="#AA151B"/><rect y="0.5" width="3" height="1" fill="#F1BF00"/></svg></button>
+    <button type="button" data-lang="pt" title="Português" aria-label="Português"><svg viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden="true"><rect width="600" height="400" fill="#DA291C"/><rect width="240" height="400" fill="#046A38"/><circle cx="240" cy="200" r="82" fill="#FFE900"/><path d="M196 148h88v70a44 44 0 0 1-88 0z" fill="#fff"/><path d="M208 160h64v57a32 32 0 0 1-64 0z" fill="#DA291C"/></svg></button>
     <button type="button" data-lang="it" title="Italiano" aria-label="Italiano"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#CE2B37"/></svg></button>
     <button type="button" data-lang="ru" title="Русский" aria-label="Русский"><svg viewBox="0 0 9 6" preserveAspectRatio="none" aria-hidden="true"><rect width="9" height="2" fill="#fff"/><rect y="2" width="9" height="2" fill="#0039A6"/><rect y="4" width="9" height="2" fill="#D52B1E"/></svg></button>
     <button type="button" data-lang="zh" title="简体中文" aria-label="简体中文"><svg viewBox="0 0 30 20" preserveAspectRatio="none" aria-hidden="true"><defs><path id="flagCnStar" d="M0,-1 L0.588,0.809 L-0.951,-0.309 L0.951,-0.309 L-0.588,0.809 Z" fill="#FFDE00"/></defs><rect width="30" height="20" fill="#EE1C25"/><use href="#flagCnStar" transform="translate(5,5) scale(3)"/><use href="#flagCnStar" transform="translate(10,2) rotate(23.036)"/><use href="#flagCnStar" transform="translate(12,4) rotate(45.87)"/><use href="#flagCnStar" transform="translate(12,7) rotate(69.945)"/><use href="#flagCnStar" transform="translate(10,9) rotate(20.66)"/></svg></button>
@@ -647,7 +648,7 @@
     const tips = {
       en: 'Report a bug or suggest an improvement on GitHub', el: 'Αναφορά σφάλματος ή πρόταση βελτίωσης στο GitHub',
       fr: 'Signaler un bogue ou proposer une amélioration sur GitHub', de: 'Fehler melden oder Verbesserung vorschlagen auf GitHub',
-      es: 'Informar de un error o proponer una mejora en GitHub', it: 'Segnala un errore o proponi un miglioramento su GitHub',
+      es: 'Informar de un error o proponer una mejora en GitHub', pt: 'Comunicar um erro ou propor uma melhoria no GitHub', it: 'Segnala un errore o proponi un miglioramento su GitHub',
       ru: 'Сообщить об ошибке или предложить улучшение на GitHub', zh: '在 GitHub 上报告错误或提出改进建议',
       ko: 'GitHub에서 버그 신고 또는 개선 제안', ja: 'GitHub でバグ報告・改善提案'
     };
@@ -678,7 +679,7 @@
         <div class="author"><img class="face" src="images/author-papanikolaou.png" alt=""><img class="uni square" src="images/logo-tpm.png" alt=""><div class="who"><span class="name-row"><b data-i18n="vkpName"></b><a class="linkedin" href="https://www.linkedin.com/in/vpapanik" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="4" fill="currentColor"/><path d="M6.2 9.6h2.6v8.2H6.2zM7.5 5.4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM10.6 9.6h2.5v1.1c.4-.7 1.3-1.3 2.6-1.3 2.7 0 3.2 1.8 3.2 4.1v4.3h-2.6v-3.8c0-.9 0-2.1-1.3-2.1s-1.5 1-1.5 2v3.9h-2.6z" fill="var(--panel)"/></svg></a></span><span class="role" data-i18n="vkpRole"></span><span class="unit" data-i18n="vkpUnit"></span></div></div>
         <div class="author"><img class="face" src="images/author-charalampakis.png" alt=""><img class="uni" src="images/logo-uniwa.png" alt=""><div class="who"><span class="name-row"><b data-i18n="aecName"></b><a class="linkedin" href="https://www.linkedin.com/in/aristotelis-charalampakis/" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="4" fill="currentColor"/><path d="M6.2 9.6h2.6v8.2H6.2zM7.5 5.4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM10.6 9.6h2.5v1.1c.4-.7 1.3-1.3 2.6-1.3 2.7 0 3.2 1.8 3.2 4.1v4.3h-2.6v-3.8c0-.9 0-2.1-1.3-2.1s-1.5 1-1.5 2v3.9h-2.6z" fill="var(--panel)"/></svg></a></span><span class="role" data-i18n="aecRole"></span><span class="unit" data-i18n="aecUnit"></span></div></div>
       </div>
-      <div class="box version-box"><span class="version-label" data-i18n="versionLabel"></span><span class="version-number">v1.0.12</span><span class="version-date">01/12/2026</span></div>
+      <div class="box version-box"><span class="version-label" data-i18n="versionLabel"></span><span class="version-number">v1.0.13</span><span class="version-date">01/12/2026</span></div>
     </aside>
 
     <section class="catalogue" id="catalogue">
@@ -729,7 +730,7 @@ const I18N = {
     intro: 'Strength of materials, reinforced concrete and more, in motion : move a slider and the drawings and every quantity follow at once. Each app is a single file that runs in the browser, on a computer, a tablet or a phone, with the theory, the assumptions and the code.',
     chipNoInstall: 'No installation',
     chipFree: 'Free and open source · MIT',
-    chipLangs: 'Eleven languages',
+    chipLangs: 'Twelve languages',
     chipOffline: 'Works offline',
     versionLabel: 'Version',
     authorsLabel: 'Authors',
@@ -791,7 +792,7 @@ const I18N = {
     intro: 'Strength of materials, reinforced concrete and more, in motion : move a slider and the drawings and every quantity follow at once. Each app is a single file that runs in the browser, on a computer, a tablet or a phone, with the theory, the assumptions and the code.',
     chipNoInstall: 'No installation',
     chipFree: 'Free and open source · MIT',
-    chipLangs: 'Eleven languages',
+    chipLangs: 'Twelve languages',
     chipOffline: 'Works offline',
     versionLabel: 'Version',
     authorsLabel: 'Authors',
@@ -853,7 +854,7 @@ const I18N = {
     intro: 'Αντοχή των υλικών, οπλισμένο σκυρόδεμα και άλλα, σε κίνηση : μετακινείς έναν δρομέα και τα σχήματα και κάθε μέγεθος ακολουθούν αμέσως. Κάθε εφαρμογή είναι ένα αρχείο που ανοίγει στον browser, σε υπολογιστή, tablet ή κινητό, με τη θεωρία, τις παραδοχές και τον κώδικα.',
     chipNoInstall: 'Χωρίς εγκατάσταση',
     chipFree: 'Δωρεάν, ανοιχτός κώδικας · MIT',
-    chipLangs: 'Έντεκα γλώσσες',
+    chipLangs: 'Δώδεκα γλώσσες',
     chipOffline: 'Λειτουργεί και χωρίς δίκτυο',
     versionLabel: 'Έκδοση',
     authorsLabel: 'Συγγραφείς',
@@ -915,7 +916,7 @@ const I18N = {
     intro: 'Résistance des matériaux, béton armé et plus encore, en mouvement : déplacez un curseur et les dessins et chaque valeur suivent aussitôt. Chaque application est un seul fichier qui s’ouvre dans le navigateur, sur ordinateur, tablette ou téléphone, avec la théorie, les hypothèses et le code.',
     chipNoInstall: 'Sans installation',
     chipFree: 'Libre et gratuit · MIT',
-    chipLangs: 'Onze langues',
+    chipLangs: 'Douze langues',
     chipOffline: 'Fonctionne hors ligne',
     versionLabel: 'Version',
     authorsLabel: 'Auteurs',
@@ -977,7 +978,7 @@ const I18N = {
     intro: 'Festigkeitslehre, Stahlbeton und mehr, in Bewegung : ein Schieberegler bewegt sich, und Zeichnungen und alle Größen folgen sofort. Jede App ist eine einzige Datei für den Browser, auf Computer, Tablet oder Handy, mit Theorie, Annahmen und Quellcode.',
     chipNoInstall: 'Ohne Installation',
     chipFree: 'Frei und quelloffen · MIT',
-    chipLangs: 'Elf Sprachen',
+    chipLangs: 'Zwölf Sprachen',
     chipOffline: 'Läuft auch offline',
     versionLabel: 'Version',
     authorsLabel: 'Autoren',
@@ -1039,7 +1040,7 @@ const I18N = {
     intro: 'Resistencia de materiales, hormigón armado y más, en movimiento : mueve un control y los dibujos y cada magnitud siguen al instante. Cada aplicación es un solo archivo que se abre en el navegador, en ordenador, tableta o móvil, con la teoría, las hipótesis y el código.',
     chipNoInstall: 'Sin instalación',
     chipFree: 'Libre y gratuito · MIT',
-    chipLangs: 'Once idiomas',
+    chipLangs: 'Doce idiomas',
     chipOffline: 'Funciona sin conexión',
     versionLabel: 'Versión',
     authorsLabel: 'Autores',
@@ -1088,6 +1089,68 @@ const I18N = {
     t_rectangular_plates: 'Placas rectangulares',
     d_rectangular_plates: 'Placas delgadas rectangulares por elementos finitos y series de Navier'
   },
+  pt: {
+    title: 'Structural Playground',
+    disclaimer: 'Ferramenta didática. Não se destina ao dimensionamento ou à verificação de estruturas reais.',
+    themeSlate: 'Ardósia',
+    themeBrick: 'Tijolo',
+    themeDark: 'Escuro',
+    themeBlueprint: 'Planta (blueprint)',
+    viewGrid: 'Grelha',
+    viewList: 'Lista',
+    subtitle: 'Aplicações web interativas para o ensino das estruturas',
+    intro: 'Resistência dos materiais, betão armado e mais, em movimento : move um controlo e os desenhos e cada grandeza acompanham de imediato. Cada aplicação é um único ficheiro que abre no navegador, no computador, tablet ou telemóvel, com a teoria, as hipóteses e o código.',
+    chipNoInstall: 'Sem instalação',
+    chipFree: 'Livre e gratuito · MIT',
+    chipLangs: 'Doze línguas',
+    chipOffline: 'Funciona sem ligação',
+    versionLabel: 'Versão',
+    authorsLabel: 'Autores',
+    appsLabel: 'Aplicações',
+    openHint: 'Abre num novo separador',
+    grpRC: 'Betão armado',
+    grpSM: 'Resistência dos materiais',
+    vkpName: 'Vassilis K. Papanikolaou',
+    vkpRole: 'Professor associado',
+    vkpUnit: 'Laboratório de Estruturas de Betão Armado e Alvenaria<br>Escola de Engenharia Civil, Universidade Aristóteles de Tessalónica',
+    aecName: 'Aristotelis E. Charalampakis',
+    aecRole: 'Professor auxiliar',
+    aecUnit: 'Departamento de Engenharia Civil<br>Universidade da Ática Ocidental',
+    sourceLink: 'Código e documentação no GitHub',
+    licence: 'Licença MIT',
+    t_section_rect_flexure: 'Secção retangular sujeita a flexão',
+    d_section_rect_flexure: 'Dimensionamento e verificação de uma secção retangular à flexão',
+    t_section_tee_flexure: 'Secção em T sujeita a flexão',
+    d_section_tee_flexure: 'Dimensionamento e verificação de uma secção em T à flexão',
+    t_plates_czerny: 'Lajes retangulares segundo Czerny',
+    d_plates_czerny: 'Momentos, esforços transversos e flechas de lajes face às tabelas de Czerny',
+    t_simple_bending: 'Flexão simples',
+    d_simple_bending: 'Tensões normais de uma viga à flexão',
+    t_beam_deflection: 'Linha elástica',
+    d_beam_deflection: 'Elástica de vigas com quaisquer apoios e cargas',
+    t_eccentric_loading: 'Carga axial excêntrica',
+    d_eccentric_loading: 'Tensões e núcleo central sob carga excêntrica',
+    t_oblique_bending: 'Flexão desviada',
+    d_oblique_bending: 'Eixo neutro e tensões em flexão desviada',
+    t_column_buckling: 'Encurvadura',
+    d_column_buckling: 'Cargas críticas de encurvadura segundo Euler e Tetmajer',
+    t_torsion: 'Torção',
+    d_torsion: 'Veios à torção : rotação e tensões tangenciais',
+    t_shear_stress: 'Esforço transverso',
+    d_shear_stress: 'Tensões tangenciais de qualquer secção segundo Jourawski',
+    t_method_of_sections: 'Método das secções e esforços internos',
+    d_method_of_sections: 'Esforços internos de vigas e arcos pelo método das secções',
+    t_axially_loaded_bars: 'Barras com carga axial',
+    d_axially_loaded_bars: 'Tensões e deformações de barras com carga axial',
+    t_section_properties: 'Centros de gravidade e momentos de inércia de secções compostas',
+    d_section_properties: 'Centros de gravidade e momentos de inércia de secções compostas',
+    t_mohr_circle: 'Círculo de Mohr',
+    d_mohr_circle: 'Estado plano de tensão, tensões principais e círculo de Mohr',
+    t_failure_criteria: 'Critérios de rotura',
+    d_failure_criteria: 'Critérios de rotura em duas e três dimensões',
+    t_rectangular_plates: 'Placas retangulares',
+    d_rectangular_plates: 'Placas finas retangulares por elementos finitos e séries de Navier'
+  },
   it: {
     title: 'Structural Playground',
     disclaimer: 'Strumento didattico. Sconsigliato per la progettazione o la verifica di strutture reali.',
@@ -1101,7 +1164,7 @@ const I18N = {
     intro: 'Scienza delle costruzioni, cemento armato e altro, in movimento : sposti un cursore e disegni e grandezze seguono subito. Ogni app è un unico file che si apre nel browser, su computer, tablet o telefono, con la teoria, le ipotesi e il codice.',
     chipNoInstall: 'Senza installazione',
     chipFree: 'Libero e gratuito · MIT',
-    chipLangs: 'Undici lingue',
+    chipLangs: 'Dodici lingue',
     chipOffline: 'Funziona offline',
     versionLabel: 'Versione',
     authorsLabel: 'Autori',
@@ -1163,7 +1226,7 @@ const I18N = {
     intro: 'Сопротивление материалов, железобетон и не только, в движении : двигаете ползунок, и чертежи и все величины сразу меняются. Каждое приложение это один файл, который открывается в браузере на компьютере, планшете или телефоне, с теорией, допущениями и кодом.',
     chipNoInstall: 'Без установки',
     chipFree: 'Свободно и бесплатно · MIT',
-    chipLangs: 'Одиннадцать языков',
+    chipLangs: 'Двенадцать языков',
     chipOffline: 'Работает без сети',
     versionLabel: 'Версия',
     authorsLabel: 'Авторы',
@@ -1225,7 +1288,7 @@ const I18N = {
     intro: '材料力学、钢筋混凝土等，动起来：移动滑块，图形和每个量立即随之变化。每个应用都是一个文件，在电脑、平板或手机的浏览器中打开，附有理论、假定和代码。',
     chipNoInstall: '无需安装',
     chipFree: '免费开源 · MIT',
-    chipLangs: '十一种语言',
+    chipLangs: '十二种语言',
     chipOffline: '可离线使用',
     versionLabel: '版本',
     authorsLabel: '作者',
@@ -1287,7 +1350,7 @@ const I18N = {
     intro: '재료역학, 철근콘크리트 등을 움직이며 : 슬라이더를 움직이면 그림과 모든 물리량이 즉시 따라 변합니다. 각 앱은 하나의 파일로, 컴퓨터·태블릿·휴대폰의 브라우저에서 이론, 가정, 코드와 함께 열립니다.',
     chipNoInstall: '설치 불필요',
     chipFree: '무료 오픈 소스 · MIT',
-    chipLangs: '11개 언어',
+    chipLangs: '12개 언어',
     chipOffline: '오프라인에서도 작동',
     versionLabel: '버전',
     authorsLabel: '저자',
@@ -1349,7 +1412,7 @@ const I18N = {
     intro: '材料力学、鉄筋コンクリートなどを動かして学ぶ：スライダーを動かすと、図とすべての量がすぐに追従します。各アプリは一つのファイルで、パソコン、タブレット、スマートフォンのブラウザで、理論、仮定、コードとともに開きます。',
     chipNoInstall: 'インストール不要',
     chipFree: '無料・オープンソース · MIT',
-    chipLangs: '11 言語',
+    chipLangs: '12 言語',
     chipOffline: 'オフラインでも動作',
     versionLabel: 'バージョン',
     authorsLabel: '著者',
@@ -1400,10 +1463,10 @@ const I18N = {
   }
 };
 
-// The catalogue : texts in eleven languages, the colour themes, both shared with every app of the suite
+// The catalogue : texts in twelve languages, the colour themes, both shared with every app of the suite
 
-const LANGS = ['en', 'us', 'el', 'fr', 'de', 'es', 'it', 'ru', 'zh', 'ko', 'ja'];
-const HTML_LANG = { en: 'en-GB', us: 'en-US', zh: 'zh-Hans' };
+const LANGS = ['en', 'us', 'el', 'fr', 'de', 'es', 'pt', 'it', 'ru', 'zh', 'ko', 'ja'];
+const HTML_LANG = { en: 'en-GB', us: 'en-US', pt: 'pt-PT', zh: 'zh-Hans' };
 const THEMES = ['slate', 'brick', 'dark', 'blueprint'];
 const state = { lang: 'en', theme: 'slate', view: 'grid' };
 

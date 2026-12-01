@@ -2,7 +2,7 @@
 <html lang="en-GB" data-theme="slate">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="v1.0.12 (01/12/2026)">
+<meta name="version" content="v1.0.13 (01/12/2026)">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>T-beam section under flexure</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect x='0' y='0' width='120' height='120' rx='26' fill='%232f5d8a'/%3E%3Cg stroke='%239bb8d3' stroke-width='7' stroke-linecap='round'%3E%3Cline x1='52' y1='27' x2='22' y2='55'/%3E%3Cline x1='52' y1='69' x2='22' y2='95'/%3E%3Cline x1='70' y1='27' x2='96' y2='55'/%3E%3C/g%3E%3Cg stroke='%23ffffff' stroke-width='9' stroke-linecap='round' stroke-linejoin='round' fill='none'%3E%3Cpolyline points='52,27 22,27 22,55 52,69 52,95 22,95'/%3E%3Cpolyline points='70,95 70,27 96,27 96,55 70,55'/%3E%3C/g%3E%3Cg fill='%232f5d8a' stroke='%23ffffff' stroke-width='2'%3E%3Ccircle cx='22' cy='27' r='3.2'/%3E%3Ccircle cx='52' cy='27' r='3.2'/%3E%3Ccircle cx='22' cy='55' r='3.2'/%3E%3Ccircle cx='52' cy='69' r='3.2'/%3E%3Ccircle cx='52' cy='95' r='3.2'/%3E%3Ccircle cx='22' cy='95' r='3.2'/%3E%3Ccircle cx='70' cy='27' r='3.2'/%3E%3Ccircle cx='96' cy='27' r='3.2'/%3E%3Ccircle cx='96' cy='55' r='3.2'/%3E%3Ccircle cx='70' cy='55' r='3.2'/%3E%3Ccircle cx='70' cy='95' r='3.2'/%3E%3C/g%3E%3Cpolygon points='70,99 60,112 80,112' fill='%23a8262e'/%3E%3C/svg%3E">
@@ -574,6 +574,7 @@
     <button type="button" data-lang="fr" title="Français" aria-label="Français"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="1" height="2" fill="#0055A4"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#EF4135"/></svg></button>
     <button type="button" data-lang="de" title="Deutsch" aria-label="Deutsch"><svg viewBox="0 0 5 3" preserveAspectRatio="none" aria-hidden="true"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#DD0000"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg></button>
     <button type="button" data-lang="es" title="Español" aria-label="Español"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="3" height="2" fill="#AA151B"/><rect y="0.5" width="3" height="1" fill="#F1BF00"/></svg></button>
+    <button type="button" data-lang="pt" title="Português" aria-label="Português"><svg viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden="true"><rect width="600" height="400" fill="#DA291C"/><rect width="240" height="400" fill="#046A38"/><circle cx="240" cy="200" r="82" fill="#FFE900"/><path d="M196 148h88v70a44 44 0 0 1-88 0z" fill="#fff"/><path d="M208 160h64v57a32 32 0 0 1-64 0z" fill="#DA291C"/></svg></button>
     <button type="button" data-lang="it" title="Italiano" aria-label="Italiano"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#CE2B37"/></svg></button>
     <button type="button" data-lang="ru" title="Русский" aria-label="Русский"><svg viewBox="0 0 9 6" preserveAspectRatio="none" aria-hidden="true"><rect width="9" height="2" fill="#fff"/><rect y="2" width="9" height="2" fill="#0039A6"/><rect y="4" width="9" height="2" fill="#D52B1E"/></svg></button>
     <button type="button" data-lang="zh" title="简体中文" aria-label="简体中文"><svg viewBox="0 0 30 20" preserveAspectRatio="none" aria-hidden="true"><defs><path id="flagCnStar" d="M0,-1 L0.588,0.809 L-0.951,-0.309 L0.951,-0.309 L-0.588,0.809 Z" fill="#FFDE00"/></defs><rect width="30" height="20" fill="#EE1C25"/><use href="#flagCnStar" transform="translate(5,5) scale(3)"/><use href="#flagCnStar" transform="translate(10,2) rotate(23.036)"/><use href="#flagCnStar" transform="translate(12,4) rotate(45.87)"/><use href="#flagCnStar" transform="translate(12,7) rotate(69.945)"/><use href="#flagCnStar" transform="translate(10,9) rotate(20.66)"/></svg></button>
@@ -586,7 +587,7 @@
     const tips = {
       en: 'Report a bug or suggest an improvement on GitHub', el: 'Αναφορά σφάλματος ή πρόταση βελτίωσης στο GitHub',
       fr: 'Signaler un bogue ou proposer une amélioration sur GitHub', de: 'Fehler melden oder Verbesserung vorschlagen auf GitHub',
-      es: 'Informar de un error o proponer una mejora en GitHub', it: 'Segnala un errore o proponi un miglioramento su GitHub',
+      es: 'Informar de un error o proponer una mejora en GitHub', pt: 'Comunicar um erro ou propor uma melhoria no GitHub', it: 'Segnala un errore o proponi un miglioramento su GitHub',
       ru: 'Сообщить об ошибке или предложить улучшение на GitHub', zh: '在 GitHub 上报告错误或提出改进建议',
       ko: 'GitHub에서 버그 신고 또는 개선 제안', ja: 'GitHub でバグ報告・改善提案'
     };
@@ -601,7 +602,7 @@
   })();
   </script>
   </div>
-  <div class="build-version"><span class="build-stamp">v1.0.12 (01/12/2026)</span> · <span data-i18n="disclaimer"></span></div>
+  <div class="build-version"><span class="build-stamp">v1.0.13 (01/12/2026)</span> · <span data-i18n="disclaimer"></span></div>
   </div>
 </header>
 
@@ -1484,6 +1485,136 @@ const I18N = {
     caseFlangeA: '0.8x ≤ h<sub>f</sub> : solo el ala está comprimida',
     caseWebA: '0.8x > h<sub>f</sub> : el ala y parte del alma están comprimidas',
   },
+  pt: {
+    title: 'Secção em T sujeita a flexão',
+    subtitle: 'Vassilis K. Papanikolaou · Laboratório de Estruturas de Betão Armado e de Alvenaria, Departamento de Engenharia Civil, Universidade Aristóteles de Tessalónica',
+    footer: '<b>Hipóteses</b><br>EC2, diagrama retangular de tensões<br>λ = 0.8, η = 1.0<br>γ<sub>c</sub> = 1.5, γ<sub>s</sub> = 1.15<br>c<sub>tot</sub> = d<sub>2</sub> = 5 cm<br>b<sub>eff</sub> dado (não é calculado a partir da planta)<br>M > 0 : y<sub>s1</sub> a partir do centro de gravidade do T<br>M < 0 : retângulo b<sub>w</sub>·h, y<sub>s1</sub> a partir de h/2',
+    disclaimer: 'Ferramenta didática. Não se destina ao dimensionamento ou à verificação de estruturas reais.',
+    themeSlate: 'Ardósia',
+    themeBrick: 'Tijolo',
+    themeDark: 'Escuro',
+    themeBlueprint: 'Planta (blueprint)',
+    grpSection: 'Secção',
+    hLabel: 'Altura h',
+    coversLabel: 'Recobrimentos (fixos, não editáveis)',
+    ctotLabel: 'c<sub>tot</sub> = d<sub>1</sub> (armadura de tração)',
+    d2Label: 'd<sub>2</sub> (armadura de compressão)',
+    grpMaterials: 'Materiais',
+    concreteLabel: 'Betão',
+    steelLabel: 'Aço',
+    steelHint: 'f<sub>yk</sub> = 500 MPa, E<sub>s</sub> = 200 GPa (fixos)',
+    grpLoading: 'Esforços',
+    mLabel: 'Momento de cálculo M',
+    nLabel: 'Esforço normal N',
+    nHint: 'tração +, compressão -',
+    resetN: 'N = 0',
+    sagging: 'M > 0 : o banzo está comprimido',
+    hogging: 'M < 0 : tração na face superior, o banzo está fendilhado, os diagramas são invertidos',
+    badgeB: 'É necessária armadura de compressão (ξ = 0.45)',
+    capSection: 'Secção',
+    capSide: 'Vista lateral',
+    capStrain: 'Extensões ε',
+    capStress: 'Tensões σ',
+    capForces: 'Forças F',
+    steelScale: 'aço fora de escala',
+    accLabel: 'Coeficiente α<sub>cc</sub>',
+    modeDesign: 'Dimensionamento',
+    modeAssess: 'Verificação',
+    bars1Label: 'Tração A<sub>s1</sub>',
+    bars2Label: 'Compressão A<sub>s2</sub>',
+    barsNone: 'nenhuma',
+    nmMR: 'Momento resistente',
+    msgNoEquil: 'Não há equilíbrio em flexão dominante para este esforço normal.',
+    msgNothing: 'Sem esforços : não há nada a dimensionar.',
+    msgNotDominant: 'M<sub>s1</sub> ≤ 0 : a flexão não é dominante, o método não se aplica.',
+    msgNoTension: 'F<sub>s1</sub> ≤ 0 : este método não exige armadura de tração. O caso está fora do âmbito da flexão dominante.',
+    msgAsMin: 'A<sub>s1</sub> < A<sub>s,min</sub> : a armadura mínima é condicionante.',
+    msgAsMax: 'A<sub>s1</sub> + A<sub>s2</sub> > A<sub>s,max</sub> : aumente a secção.',
+    grpMat: 'Materiais',
+    grpGeom: 'Geometria',
+    grpLoad: 'Esforços',
+    grpDimless: 'Grandezas adimensionais',
+    grpAxis: 'Eixo neutro e braço do binário',
+    grpStrain: 'Extensões e tensões',
+    grpForces: 'Forças',
+    grpReinf: 'Armadura',
+    grpChecks: 'Verificações',
+    barsTitle: 'Varões indicativos',
+    montage: 'Na face comprimida colocam-se sempre varões construtivos (de montagem) 2Ø12.',
+    nmFck: 'valor característico da resistência à compressão do betão',
+    nmFcd: 'valor de cálculo da resistência à compressão',
+    nmFctm: 'valor médio da resistência à tração',
+    nmFyd: 'valor de cálculo da tensão de cedência do aço',
+    nmEyd: 'extensão de cedência',
+    nmH: 'altura',
+    nmD: 'altura útil',
+    nmCtot: 'distância da armadura à fibra extrema (ctot = d2)',
+    nmD2: 'distância da armadura de compressão à fibra extrema',
+    nmYs1: 'distância da armadura de tração ao centro de gravidade (do T para M > 0, h/2 para M < 0)',
+    nmM: 'momento de cálculo',
+    nmN: 'esforço normal (tração +, compressão -)',
+    nmMs1: 'momento em relação à armadura de tração',
+    nmMu: 'momento reduzido (com beff para M > 0, bw para M < 0)',
+    nmMuLim: 'momento reduzido limite',
+    nmXi: 'profundidade relativa da zona comprimida',
+    nmZeta: 'braço do binário relativo',
+    nmOmega: 'percentagem mecânica de armadura (com beff para M > 0, bw para M < 0)',
+    nmX: 'profundidade da zona comprimida (eixo neutro)',
+    nmX08: 'profundidade do diagrama retangular de tensões',
+    nmZ: 'braço do binário',
+    nmPhi: 'curvatura última',
+    nmEc: 'extensão da fibra mais comprimida',
+    nmEs1: 'extensão da armadura de tração',
+    nmSs1: 'tensão na armadura de tração',
+    nmEs2: 'extensão da armadura de compressão',
+    nmSs2: 'tensão na armadura de compressão',
+    nmFc: 'resultante das compressões no betão',
+    nmFs1: 'força na armadura de tração',
+    nmFs2: 'força na armadura de compressão',
+    nmMlim: 'momento limite sem armadura de compressão',
+    nmDM: 'momento resistido pela armadura de compressão',
+    nmAs1: 'armadura de tração',
+    nmAs2: 'armadura de compressão',
+    nmRho1: 'taxa de armadura de tração (com bw)',
+    nmRho2: 'taxa de armadura de compressão (com bw)',
+    nmRhoMin: 'taxa mínima (com bw)',
+    nmAsMin: 'armadura mínima',
+    nmAsMax: 'armadura total máxima (4 % da área bruta do T)',
+    chkXi45: 'ξ ≤ 0.45 (limite de ductilidade do EC2)',
+    chkXi617: 'ξ ≤ 0.617 (a armadura de tração entra em cedência)',
+    chkRhoMin: 'ρ<sub>1</sub> ≥ ρ<sub>min</sub>',
+    chkRhoMinNote: ' : A<sub>s,min</sub> é condicionante',
+    chkAsMax: 'A<sub>s1</sub> + A<sub>s2</sub> ≤ A<sub>s,max</sub>',
+    chkLayer: 'Os varões cabem numa camada em b<sub>w</sub>',
+    chkLayerNo: 'Os varões não cabem numa camada em b<sub>w</sub>',
+    chkNone: 'Não há resultados de dimensionamento.',
+    beffLabel: 'Largura efetiva b<sub>eff</sub>',
+    hfLabel: 'Espessura do banzo h<sub>f</sub>',
+    bwLabel: 'Largura da alma b<sub>w</sub>',
+    pillFlange: '0.8x ≤ h<sub>f</sub> : retângulo b<sub>eff</sub>·h',
+    pillWeb: '0.8x > h<sub>f</sub> : banzo e alma comprimidos',
+    pillHog: 'Retângulo b<sub>w</sub>·h',
+    flangeScale: 'largura do banzo fora de escala',
+    grpTee: 'Banzo e alma',
+    assessHint: 'Apenas momento positivo (banzo comprimido).',
+    nmBeff: 'largura efetiva do banzo',
+    nmHf: 'espessura do banzo',
+    nmBw: 'largura da alma',
+    nmAc: 'área bruta da secção em T',
+    nmYcg: 'altura do centro de gravidade do T acima da fibra inferior',
+    nmMf: 'momento com todo o banzo comprimido (0.8x = hf)',
+    nmMw: 'momento resistido pela alma comprimida, Mw = Fw·(d - hf - sw/2)',
+    nmMuW: 'momento reduzido da parte da alma, Mw / (bw·(d - hf)²·fcd)',
+    nmSw: 'profundidade da alma comprimida abaixo do banzo',
+    nmFf: 'força de compressão no banzo (beff·hf·fcd)',
+    nmFw: 'força de compressão na parte da alma (bw·sw·fcd)',
+    caseFlange: 'M<sub>s1</sub> ≤ M<sub>f</sub> : 0.8x ≤ h<sub>f</sub>, a secção funciona como um retângulo b<sub>eff</sub>·h',
+    caseFlangeB: 'M<sub>s1</sub> > M<sub>f</sub>, mas com armadura de compressão (x = 0.45d) 0.8x ≤ h<sub>f</sub> : retângulo b<sub>eff</sub>·h',
+    caseWeb: 'M<sub>s1</sub> > M<sub>f</sub> : 0.8x > h<sub>f</sub>, o banzo e parte da alma estão comprimidos',
+    caseHog: 'M < 0 : o banzo está tracionado e não é considerado, retângulo b<sub>w</sub>·h',
+    caseFlangeA: '0.8x ≤ h<sub>f</sub> : apenas o banzo está comprimido',
+    caseWebA: '0.8x > h<sub>f</sub> : o banzo e parte da alma estão comprimidos',
+  },
   it: {
     title: 'Sezione a T soggetta a flessione',
     subtitle: 'Vassilis K. Papanikolaou · Laboratorio di strutture in cemento armato e muratura, Dipartimento di Ingegneria Civile, Università Aristotele di Salonicco',
@@ -2136,8 +2267,8 @@ const I18N = {
   }
 };
 
-const LANGS = ['en', 'us', 'el', 'fr', 'de', 'es', 'it', 'ru', 'zh', 'ko', 'ja'];
-const HTML_LANG = { en: 'en-GB', us: 'en-US', el: 'el', fr: 'fr', de: 'de', es: 'es', it: 'it', ru: 'ru', zh: 'zh-Hans', ko: 'ko', ja: 'ja' };
+const LANGS = ['en', 'us', 'el', 'fr', 'de', 'es', 'pt', 'it', 'ru', 'zh', 'ko', 'ja'];
+const HTML_LANG = { en: 'en-GB', us: 'en-US', el: 'el', fr: 'fr', de: 'de', es: 'es', pt: 'pt-PT', it: 'it', ru: 'ru', zh: 'zh-Hans', ko: 'ko', ja: 'ja' };
 
 // Constants of the method (units : m, kN, kPa, strains in ‰)
 

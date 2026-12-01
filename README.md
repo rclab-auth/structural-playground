@@ -464,7 +464,7 @@ A single rectangular slab under a uniform load, each side simply supported or fi
 - Positive bending moment : tension at the bottom. Negative moment : the drawing is mirrored
 - Section dimensions in cm, forces in kN, moments in kNm, stresses in MPa, strains in ‰. Lengths of beams, columns and shafts in m, deflections in mm, moduli E and G in GPa
 - The scales of the strength of materials drawings start at half size and stay fixed while the loads change, so the change shows; a drawing that reaches its full size keeps it and only the numbers change. A button fits the scales again
-- Eleven languages, chosen with the flag buttons at the top right : British English (the default), American English, Greek, French, German, Spanish, Italian, Russian, Simplified Chinese, Korean and Japanese
+- Twelve languages, chosen with the flag buttons at the top right : British English (the default), American English, Greek, French, German, Spanish, Portuguese, Italian, Russian, Simplified Chinese, Korean and Japanese
 - In American English the diagrams of M* and V follow the American convention, positive upwards; in all other languages they follow the European one, positive downwards, with M* on the side of the tension
 - The shear force is V, the international symbol; the Greek texts write [V ή Q], with the Q of the Greek textbooks, and V in the formulas and on the drawings
 - The pointer is a cross over the drawings that answer to it (a read-out, a click or a drag), a hand over a solid that turns by dragging, and the plain arrow elsewhere

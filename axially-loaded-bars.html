@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="v1.0.12 (01/12/2026)">
+<meta name="version" content="v1.0.13 (01/12/2026)">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Axially loaded bars: stresses and deformations</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect x='0' y='0' width='120' height='120' rx='26' fill='%232f5d8a'/%3E%3Cg stroke='%239bb8d3' stroke-width='7' stroke-linecap='round'%3E%3Cline x1='52' y1='27' x2='22' y2='55'/%3E%3Cline x1='52' y1='69' x2='22' y2='95'/%3E%3Cline x1='70' y1='27' x2='96' y2='55'/%3E%3C/g%3E%3Cg stroke='%23ffffff' stroke-width='9' stroke-linecap='round' stroke-linejoin='round' fill='none'%3E%3Cpolyline points='52,27 22,27 22,55 52,69 52,95 22,95'/%3E%3Cpolyline points='70,95 70,27 96,27 96,55 70,55'/%3E%3C/g%3E%3Cg fill='%232f5d8a' stroke='%23ffffff' stroke-width='2'%3E%3Ccircle cx='22' cy='27' r='3.2'/%3E%3Ccircle cx='52' cy='27' r='3.2'/%3E%3Ccircle cx='22' cy='55' r='3.2'/%3E%3Ccircle cx='52' cy='69' r='3.2'/%3E%3Ccircle cx='52' cy='95' r='3.2'/%3E%3Ccircle cx='22' cy='95' r='3.2'/%3E%3Ccircle cx='70' cy='27' r='3.2'/%3E%3Ccircle cx='96' cy='27' r='3.2'/%3E%3Ccircle cx='96' cy='55' r='3.2'/%3E%3Ccircle cx='70' cy='55' r='3.2'/%3E%3Ccircle cx='70' cy='95' r='3.2'/%3E%3C/g%3E%3Cpolygon points='70,99 60,112 80,112' fill='%23a8262e'/%3E%3C/svg%3E">
@@ -498,6 +498,7 @@
       <button type="button" data-lang="fr" title="Français" aria-label="Français"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="1" height="2" fill="#0055A4"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#EF4135"/></svg></button>
       <button type="button" data-lang="de" title="Deutsch" aria-label="Deutsch"><svg viewBox="0 0 5 3" preserveAspectRatio="none" aria-hidden="true"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#DD0000"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg></button>
       <button type="button" data-lang="es" title="Español" aria-label="Español"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="3" height="2" fill="#AA151B"/><rect y="0.5" width="3" height="1" fill="#F1BF00"/></svg></button>
+      <button type="button" data-lang="pt" title="Português" aria-label="Português"><svg viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden="true"><rect width="600" height="400" fill="#DA291C"/><rect width="240" height="400" fill="#046A38"/><circle cx="240" cy="200" r="82" fill="#FFE900"/><path d="M196 148h88v70a44 44 0 0 1-88 0z" fill="#fff"/><path d="M208 160h64v57a32 32 0 0 1-64 0z" fill="#DA291C"/></svg></button>
       <button type="button" data-lang="it" title="Italiano" aria-label="Italiano"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#CE2B37"/></svg></button>
       <button type="button" data-lang="ru" title="Русский" aria-label="Русский"><svg viewBox="0 0 9 6" preserveAspectRatio="none" aria-hidden="true"><rect width="9" height="2" fill="#fff"/><rect y="2" width="9" height="2" fill="#0039A6"/><rect y="4" width="9" height="2" fill="#D52B1E"/></svg></button>
       <button type="button" data-lang="zh" title="简体中文" aria-label="简体中文"><svg viewBox="0 0 30 20" preserveAspectRatio="none" aria-hidden="true"><defs><path id="flagCnStar" d="M0,-1 L0.588,0.809 L-0.951,-0.309 L0.951,-0.309 L-0.588,0.809 Z" fill="#FFDE00"/></defs><rect width="30" height="20" fill="#EE1C25"/><use href="#flagCnStar" transform="translate(5,5) scale(3)"/><use href="#flagCnStar" transform="translate(10,2) rotate(23.036)"/><use href="#flagCnStar" transform="translate(12,4) rotate(45.87)"/><use href="#flagCnStar" transform="translate(12,7) rotate(69.945)"/><use href="#flagCnStar" transform="translate(10,9) rotate(20.66)"/></svg></button>
@@ -510,7 +511,7 @@
     const tips = {
       en: 'Report a bug or suggest an improvement on GitHub', el: 'Αναφορά σφάλματος ή πρόταση βελτίωσης στο GitHub',
       fr: 'Signaler un bogue ou proposer une amélioration sur GitHub', de: 'Fehler melden oder Verbesserung vorschlagen auf GitHub',
-      es: 'Informar de un error o proponer una mejora en GitHub', it: 'Segnala un errore o proponi un miglioramento su GitHub',
+      es: 'Informar de un error o proponer una mejora en GitHub', pt: 'Comunicar um erro ou propor uma melhoria no GitHub', it: 'Segnala un errore o proponi un miglioramento su GitHub',
       ru: 'Сообщить об ошибке или предложить улучшение на GitHub', zh: '在 GitHub 上报告错误或提出改进建议',
       ko: 'GitHub에서 버그 신고 또는 개선 제안', ja: 'GitHub でバグ報告・改善提案'
     };
@@ -525,7 +526,7 @@
   })();
   </script>
     </div>
-    <div class="build-version"><span class="build-stamp">v1.0.12 (01/12/2026)</span> · <span data-i18n="disclaimer"></span></div>
+    <div class="build-version"><span class="build-stamp">v1.0.13 (01/12/2026)</span> · <span data-i18n="disclaimer"></span></div>
   </div>
 </header>
 
@@ -560,7 +561,7 @@
 'use strict';
 
 // =====================================================================
-// (0) Every visible string, in the eleven languages of the page
+// (0) Every visible string, in the twelve languages of the page
 // =====================================================================
 
 const I18N = {
@@ -1254,6 +1255,121 @@ const I18N = {
     footer: '<b>Hipótesis</b><br>Material elástico lineal (ley de Hooke), tensión normal uniforme en cada sección<br>Tronco de cono: el radio varía linealmente; la barra colgante bajo su peso propio<br>Nudo de dos barras: pequeños desplazamientos, comparados con la geometría exacta<br>Barras compuestas: alargamiento común en paralelo, fuerza común en serie',
     disclaimer: 'Herramienta didáctica. No se recomienda para el cálculo o la comprobación de estructuras reales.'
   },
+  pt: {
+    title: 'Barras com carga axial: tensões e deformações',
+    theme_slate: 'Ardósia',
+    theme_brick: 'Tijolo',
+    theme_dark: 'Escuro',
+    theme_blueprint: 'Planta (blueprint)',
+    course: 'Aristotelis E. Charalampakis · Departamento de Engenharia Civil, Universidade da Ática Ocidental',
+    grpMode: 'Problema',
+    mode_bar: 'Barra',
+    mode_truss: 'Nó de duas barras',
+    mode_comp: 'Barra composta',
+    hint_bar: 'Uma barra de troços com secção constante ou variável, encastrada numa extremidade, com cargas nos nós e peso próprio.',
+    hint_truss: 'Duas barras iguais, simétricas em relação aos apoios, suportam uma carga P no nó K.',
+    hint_comp: 'Duas barras em paralelo ou em série e a sua barra equivalente.',
+    grpBar: 'Barra',
+    orient_h: 'Horizontal',
+    orient_v: 'Suspensa',
+    nsegLabel: 'Troços',
+    thSeg: 'Troço',
+    thL: '<i>L</i> (m)',
+    thA1: '<i>A</i><sub>ini</sub> (mm²)',
+    thA2: '<i>A</i><sub>fim</sub> (mm²)',
+    thE: '<i>E</i> (GPa)',
+    thNode: 'Nó',
+    thP: '<i>P</i> (kN)',
+    segHint: '<i>A</i><sub>ini</sub> e <i>A</i><sub>fim</sub> iguais: troço prismático. Caso contrário, um tronco de cone (o raio varia linearmente).',
+    loadsTitle: 'Cargas nos nós',
+    loadHint: 'Uma carga positiva aponta para fora, afastando-se do apoio (tração). O nó está no fim de cada troço.',
+    weightLabel: 'Peso volúmico γ (kN/m³)',
+    weightHint: 'A barra suspensa está encastrada no topo; o seu peso próprio alonga-a. Com γ = 0 não tem peso.',
+    grpTruss: 'Nó de duas barras',
+    tLLabel: 'Comprimento da barra <i>L</i>',
+    tbLabel: 'Distância entre apoios <i>b</i>',
+    tALabel: 'Área <i>A</i>',
+    tELabel: 'Módulo de elasticidade <i>E</i>',
+    tPLabel: 'Carga <i>P</i>',
+    grpComp: 'Barra composta',
+    comp_par: 'Em paralelo',
+    comp_ser: 'Em série',
+    cE1: '<i>E</i><sub>1</sub> (GPa)',
+    cE2: '<i>E</i><sub>2</sub> (GPa)',
+    cA1: '<i>A</i><sub>1</sub> (mm²)',
+    cA2: '<i>A</i><sub>2</sub> (mm²)',
+    cL1: '<i>L</i><sub>1</sub> (m)',
+    cL2: '<i>L</i><sub>2</sub> (m)',
+    cL: '<i>L</i> (m)',
+    cA: '<i>A</i> (mm²)',
+    cP: '<i>P</i> (kN)',
+    grpShow: 'Visualização',
+    tg_values: 'Valores nos desenhos',
+    tg_deformed: 'Deformada',
+    btnFit: 'Escala automática',
+    capBar: 'Barra e diagramas <i>N</i>(<i>x</i>), σ(<i>x</i>), <i>u</i>(<i>x</i>)',
+    capBarHint: 'mova o ponteiro ao longo da barra para ver os valores',
+    capTruss: 'Nó de duas barras: configuração inicial e deformada',
+    capTrussHint: 'o deslocamento ampliado',
+    capComp: 'Barra composta e barra equivalente',
+    capCompHint: 'o mesmo alongamento sob a mesma carga',
+    lblN: 'Esforço normal <i>N</i>(<i>x</i>) (kN)',
+    lblS: 'Tensão normal σ(<i>x</i>) (MPa)',
+    lblU: 'Deslocamento <i>u</i>(<i>x</i>) (mm)',
+    lblMag: 'ampliado ×{k}',
+    lblWeight: 'peso próprio γ',
+    lblRigid: 'placa rígida',
+    lblEquiv: 'barra equivalente',
+    grpTotals: 'Totais',
+    grpSegs: 'Por troço',
+    grpGeom: 'Geometria',
+    grpForces: 'Forças e alongamento',
+    grpDisp: 'Deslocamento do nó K',
+    grpIter: 'Cálculo iterativo',
+    grpEquiv: 'Barra equivalente',
+    grpParts: 'As duas barras',
+    grpFormula: 'As relações com números',
+    nmDelta: 'O alongamento total: o deslocamento da extremidade livre',
+    nmNmax: 'O maior esforço normal em valor absoluto',
+    nmSmax: 'A maior tensão normal em valor absoluto',
+    nmW: 'O peso próprio total',
+    nmAt: 'em',
+    nmDLi: 'O alongamento do troço',
+    nmH: 'A altura do nó abaixo dos apoios',
+    nmPhi: 'O ângulo de cada barra com a vertical',
+    nmNt: 'O esforço normal de cada barra a partir do equilíbrio de K',
+    nmSt: 'A tensão normal de cada barra',
+    nmDLt: 'O alongamento de cada barra',
+    nmKKs: 'Pequenos deslocamentos: o ângulo não muda, KK′ = ΔL/cosφ',
+    nmKKe: 'Geometria exata: equilíbrio na configuração deformada',
+    nmDiff: 'O erro da aproximação de pequenos deslocamentos',
+    nmEeq: 'O módulo de elasticidade da barra equivalente',
+    nmAeq: 'A área da barra equivalente',
+    nmLeq: 'O comprimento da barra equivalente',
+    nmPi: 'A força absorvida pela barra',
+    nmSi: 'A tensão normal da barra',
+    nmDi: 'O alongamento da barra',
+    thIter: 'Passo',
+    lblExact: 'exato',
+    lblSmallOk: 'O ângulo praticamente não muda: a aproximação de pequenos deslocamentos é suficiente.',
+    lblSmallNo: 'O ângulo muda de forma apreciável: é necessário iterar ou usar a geometria exata.',
+    lblSame: 'Um alongamento comum δ: as forças repartem-se em proporção a <i>E</i><sub><i>i</i></sub><i>A</i><sub><i>i</i></sub>.',
+    lblSer: 'Uma força comum <i>P</i>: os alongamentos somam-se.',
+    fmlStep: 'Barra escalonada:',
+    fmlCone: 'Tronco de cone:',
+    fmlWeight: 'Peso próprio:',
+    fmlTruss: 'Equilíbrio de K:',
+    fmlVoigt: 'Voigt:',
+    fmlReuss: 'Reuss:',
+    fmlNumeric: 'Com peso próprio ou secção variável, os integrais são calculados numericamente (regra de Simpson).',
+    msgSign: 'Tração e alongamento positivos; <i>x</i> é medido a partir do apoio.',
+    msgSignT: 'Tração e alongamento positivos.',
+    msgComp: 'Compressão em toda a barra ou em parte dela: em barras esbeltas verifica-se também a encurvadura.',
+    msgGeom: 'O comprimento <i>L</i> deve ser maior do que <i>b</i>/2.',
+    msgClamped: 'O valor foi limitado ao intervalo permitido.',
+    footer: '<b>Hipóteses</b><br>Material elástico linear (lei de Hooke), tensão normal uniforme em cada secção<br>Tronco de cone: o raio varia linearmente; a barra suspensa sob o seu peso próprio<br>Nó de duas barras: pequenos deslocamentos, comparados com a geometria exata<br>Barras compostas: alongamento comum em paralelo, força comum em série',
+    disclaimer: 'Ferramenta didática. Não se destina ao dimensionamento ou à verificação de estruturas reais.'
+  },
   it: {
     title: 'Aste caricate assialmente: tensioni e deformazioni',
     theme_slate: 'Ardesia',
@@ -1832,7 +1948,7 @@ const I18N = {
 };
 
 // Languages of the interface, in the order of their buttons, and their html lang codes
-const LANGS = ['en', 'us', 'el', 'fr', 'de', 'es', 'it', 'ru', 'zh', 'ko', 'ja'];
+const LANGS = ['en', 'us', 'el', 'fr', 'de', 'es', 'pt', 'it', 'ru', 'zh', 'ko', 'ja'];
 const HTML_LANG = { en: 'en-GB', us: 'en-US', zh: 'zh-Hans' };
 
 // =====================================================================

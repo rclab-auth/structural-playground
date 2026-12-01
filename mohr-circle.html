@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="v1.0.12 (01/12/2026)">
+<meta name="version" content="v1.0.13 (01/12/2026)">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mohr circle: principal stresses and principal strains</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect x='0' y='0' width='120' height='120' rx='26' fill='%232f5d8a'/%3E%3Cg stroke='%239bb8d3' stroke-width='7' stroke-linecap='round'%3E%3Cline x1='52' y1='27' x2='22' y2='55'/%3E%3Cline x1='52' y1='69' x2='22' y2='95'/%3E%3Cline x1='70' y1='27' x2='96' y2='55'/%3E%3C/g%3E%3Cg stroke='%23ffffff' stroke-width='9' stroke-linecap='round' stroke-linejoin='round' fill='none'%3E%3Cpolyline points='52,27 22,27 22,55 52,69 52,95 22,95'/%3E%3Cpolyline points='70,95 70,27 96,27 96,55 70,55'/%3E%3C/g%3E%3Cg fill='%232f5d8a' stroke='%23ffffff' stroke-width='2'%3E%3Ccircle cx='22' cy='27' r='3.2'/%3E%3Ccircle cx='52' cy='27' r='3.2'/%3E%3Ccircle cx='22' cy='55' r='3.2'/%3E%3Ccircle cx='52' cy='69' r='3.2'/%3E%3Ccircle cx='52' cy='95' r='3.2'/%3E%3Ccircle cx='22' cy='95' r='3.2'/%3E%3Ccircle cx='70' cy='27' r='3.2'/%3E%3Ccircle cx='96' cy='27' r='3.2'/%3E%3Ccircle cx='96' cy='55' r='3.2'/%3E%3Ccircle cx='70' cy='55' r='3.2'/%3E%3Ccircle cx='70' cy='95' r='3.2'/%3E%3C/g%3E%3Cpolygon points='70,99 60,112 80,112' fill='%23a8262e'/%3E%3C/svg%3E">
@@ -500,6 +500,7 @@
       <button type="button" data-lang="fr" title="Français" aria-label="Français"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="1" height="2" fill="#0055A4"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#EF4135"/></svg></button>
       <button type="button" data-lang="de" title="Deutsch" aria-label="Deutsch"><svg viewBox="0 0 5 3" preserveAspectRatio="none" aria-hidden="true"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#DD0000"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg></button>
       <button type="button" data-lang="es" title="Español" aria-label="Español"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="3" height="2" fill="#AA151B"/><rect y="0.5" width="3" height="1" fill="#F1BF00"/></svg></button>
+      <button type="button" data-lang="pt" title="Português" aria-label="Português"><svg viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden="true"><rect width="600" height="400" fill="#DA291C"/><rect width="240" height="400" fill="#046A38"/><circle cx="240" cy="200" r="82" fill="#FFE900"/><path d="M196 148h88v70a44 44 0 0 1-88 0z" fill="#fff"/><path d="M208 160h64v57a32 32 0 0 1-64 0z" fill="#DA291C"/></svg></button>
       <button type="button" data-lang="it" title="Italiano" aria-label="Italiano"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#CE2B37"/></svg></button>
       <button type="button" data-lang="ru" title="Русский" aria-label="Русский"><svg viewBox="0 0 9 6" preserveAspectRatio="none" aria-hidden="true"><rect width="9" height="2" fill="#fff"/><rect y="2" width="9" height="2" fill="#0039A6"/><rect y="4" width="9" height="2" fill="#D52B1E"/></svg></button>
       <button type="button" data-lang="zh" title="简体中文" aria-label="简体中文"><svg viewBox="0 0 30 20" preserveAspectRatio="none" aria-hidden="true"><defs><path id="flagCnStar" d="M0,-1 L0.588,0.809 L-0.951,-0.309 L0.951,-0.309 L-0.588,0.809 Z" fill="#FFDE00"/></defs><rect width="30" height="20" fill="#EE1C25"/><use href="#flagCnStar" transform="translate(5,5) scale(3)"/><use href="#flagCnStar" transform="translate(10,2) rotate(23.036)"/><use href="#flagCnStar" transform="translate(12,4) rotate(45.87)"/><use href="#flagCnStar" transform="translate(12,7) rotate(69.945)"/><use href="#flagCnStar" transform="translate(10,9) rotate(20.66)"/></svg></button>
@@ -512,7 +513,7 @@
     const tips = {
       en: 'Report a bug or suggest an improvement on GitHub', el: 'Αναφορά σφάλματος ή πρόταση βελτίωσης στο GitHub',
       fr: 'Signaler un bogue ou proposer une amélioration sur GitHub', de: 'Fehler melden oder Verbesserung vorschlagen auf GitHub',
-      es: 'Informar de un error o proponer una mejora en GitHub', it: 'Segnala un errore o proponi un miglioramento su GitHub',
+      es: 'Informar de un error o proponer una mejora en GitHub', pt: 'Comunicar um erro ou propor uma melhoria no GitHub', it: 'Segnala un errore o proponi un miglioramento su GitHub',
       ru: 'Сообщить об ошибке или предложить улучшение на GitHub', zh: '在 GitHub 上报告错误或提出改进建议',
       ko: 'GitHub에서 버그 신고 또는 개선 제안', ja: 'GitHub でバグ報告・改善提案'
     };
@@ -527,7 +528,7 @@
   })();
   </script>
     </div>
-    <div class="build-version"><span class="build-stamp">v1.0.12 (01/12/2026)</span> · <span data-i18n="disclaimer"></span></div>
+    <div class="build-version"><span class="build-stamp">v1.0.13 (01/12/2026)</span> · <span data-i18n="disclaimer"></span></div>
   </div>
 </header>
 
@@ -589,7 +590,7 @@
 'use strict';
 
 // =====================================================================
-// (0) Every visible string, in the eleven languages of the page
+// (0) Every visible string, in the twelve languages of the page
 // =====================================================================
 
 const I18N = {
@@ -1319,6 +1320,127 @@ const I18N = {
     footer: '<b>Hipótesis</b><br>Estado plano de tensiones: σ<sub>z</sub> = τ<sub>xz</sub> = τ<sub>yz</sub> = 0<br>Deformaciones: material isótropo elástico lineal, ley de Hooke en el plano<br>Pequeñas deformaciones; roseta de tres galgas en ángulos cualesquiera<br>En el círculo +τ<sub>xy</sub> se dibuja hacia abajo; θ positivo en sentido antihorario',
     disclaimer: 'Herramienta didáctica. No se recomienda para el cálculo o la comprobación de estructuras reales.'
   },
+  pt: {
+    title: 'Círculo de Mohr: tensões principais e extensões principais',
+    theme_slate: 'Ardósia',
+    theme_brick: 'Tijolo',
+    theme_dark: 'Escuro',
+    theme_blueprint: 'Planta (blueprint)',
+    course: 'Aristotelis E. Charalampakis · Departamento de Engenharia Civil, Universidade da Ática Ocidental',
+    grpMode: 'Dados',
+    mode_stress: 'Tensões',
+    mode_strain: 'Extensões',
+    mode_rosette: 'Roseta',
+    hint_stress: 'Estado plano de tensão: as tensões σ<sub>x</sub>, σ<sub>y</sub>, τ<sub>xy</sub> num ponto.',
+    hint_strain: 'As extensões ε<sub>x</sub>, ε<sub>y</sub>, ε<sub>xy</sub> = γ<sub>xy</sub>/2 num ponto, e as respetivas tensões pela lei de Hooke no plano.',
+    hint_rosette: 'Três extensómetros com ângulos conhecidos dão ε<sub>x</sub>, ε<sub>y</sub>, ε<sub>xy</sub> e, a partir destas, as tensões.',
+    grpStress: 'Tensões no sistema <i>Oxy</i>',
+    grpStrain: 'Extensões no sistema <i>Oxy</i>',
+    grpRosette: 'Leituras da roseta',
+    grpMaterial: 'Material',
+    sxLabel: 'Tensão normal σ<sub>x</sub>',
+    syLabel: 'Tensão normal σ<sub>y</sub>',
+    txyLabel: 'Tensão tangencial τ<sub>xy</sub>',
+    exLabel: 'Extensão normal ε<sub>x</sub>',
+    eyLabel: 'Extensão normal ε<sub>y</sub>',
+    exyLabel: 'Extensão de corte ε<sub>xy</sub> = γ<sub>xy</sub>/2',
+    eaLabel: 'Extensómetro <i>a</i>: ε<sub>a</sub>',
+    ebLabel: 'Extensómetro <i>b</i>: ε<sub>b</sub>',
+    ecLabel: 'Extensómetro <i>c</i>: ε<sub>c</sub>',
+    angLabel: 'Ângulos dos extensómetros a partir de <i>x</i> (sentido anti-horário)',
+    angA: 'θ<sub>a</sub> (°)',
+    angB: 'θ<sub>b</sub> (°)',
+    angC: 'θ<sub>c</sub> (°)',
+    btnDelta: 'Delta: −60°, 0°, 60°',
+    btnRect: 'Retangular: 0°, 45°, 90°',
+    ELabel: 'Módulo de elasticidade <i>E</i>',
+    nuLabel: 'Coeficiente de Poisson ν',
+    strainUnitHint: 'As extensões são dadas em ×10⁻⁶: 230 significa 0,00023.',
+    stressUnitHint: 'As tensões normais de tração são positivas. τ<sub>xy</sub> é positiva quando, na face positiva <i>x</i>, atua segundo o eixo positivo <i>y</i>.',
+    btnToStress: 'Estas tensões para «Tensões»',
+    grpRotation: 'Rotação do sistema',
+    thetaLabel: 'Ângulo θ (anti-horário a partir de <i>x</i>)',
+    btnTheta0: 'θ = 0',
+    btnTheta1: 'Eixo principal 1',
+    btnThetaS: 'τ máxima',
+    thetaHint: 'Arraste sobre o círculo, o elemento ou o diagrama abaixo para alterar θ. No círculo, o ponto <i>T</i> roda 2θ.',
+    grpShow: 'Visualização',
+    tg_pole: 'Polo <i>A</i><sub>2</sub>',
+    tg_principal: 'Elemento principal',
+    tg_shear: 'Planos de τ<sub>max</sub>',
+    tg_values: 'Valores nos desenhos',
+    btnFit: 'Escala automática',
+    capMohrStress: 'Círculo de Mohr das tensões',
+    capMohrStrain: 'Círculo de Mohr das extensões',
+    capMohrHint: '+τ<sub>xy</sub> para baixo, +τ<sub>yx</sub> para cima',
+    capMohrHintE: '+ε<sub>xy</sub> para baixo, +ε<sub>yx</sub> para cima',
+    capElemStress: 'Elemento no sistema rodado',
+    capElemStrain: 'Deformação do elemento no sistema rodado',
+    capElemHint: 'θ positivo no sentido anti-horário',
+    capCurveStress: 'As tensões do sistema rodado em função de θ',
+    capCurveStrain: 'As extensões do sistema rodado em função de θ',
+    capCurveHint: 'clique ou arraste para θ',
+    lblMag: 'Deformação ampliada ×{k}',
+    grpInput: 'Dados',
+    grpCircle: 'Círculo de Mohr',
+    grpPrincipal: 'Tensões e eixos principais',
+    grpPrincipalE: 'Extensões e eixos principais',
+    grpShearMax: 'Tensões tangenciais extremas',
+    grpRotated: 'Sistema rodado <i>Ox′y′</i>',
+    grpHooke: 'Tensões pela lei de Hooke no plano',
+    grpMat: 'Material',
+    grpRos: 'A partir da roseta',
+    grpFormula: 'As relações com números',
+    nmSx: 'Tensão normal na direção x',
+    nmSy: 'Tensão normal na direção y',
+    nmTxy: 'Tensão tangencial τ<sub>xy</sub> = τ<sub>yx</sub>',
+    nmC: 'Centro K do círculo: a tensão normal média',
+    nmR: 'Raio do círculo',
+    nmS1: 'Tensão principal máxima',
+    nmS2: 'Tensão principal mínima',
+    nmTh0: 'O ângulo de tan2θ₀, entre −45° e 45°',
+    nmTh1: 'Ângulo do eixo principal 1 a partir de x (sentido anti-horário)',
+    nmTh2: 'Ângulo do eixo principal 2 a partir de x (anti-horário)',
+    nmTmax: 'Tensão tangencial máxima: o raio do círculo',
+    nmThS: 'A rotação em que atua τ<sub>max</sub>: o eixo 1 menos 45°',
+    nmSbar: 'A tensão normal nos planos de τ<sub>max</sub>',
+    nmTheta: 'A rotação do sistema',
+    nmSxp: 'Tensão normal na direção x′',
+    nmSyp: 'Tensão normal na direção y′',
+    nmTxyp: 'Tensão tangencial no sistema rodado',
+    nmInv: 'Invariante: σ<sub>x′</sub> + σ<sub>y′</sub> = σ<sub>x</sub> + σ<sub>y</sub>',
+    nmEx: 'Extensão normal na direção x',
+    nmEy: 'Extensão normal na direção y',
+    nmExy: 'Extensão de corte (tensorial): ε<sub>xy</sub> = γ<sub>xy</sub>/2',
+    nmGxy: 'Distorção',
+    nmE1: 'Extensão principal máxima',
+    nmE2: 'Extensão principal mínima',
+    nmRe: 'Raio do círculo das extensões (= γ<sub>max</sub>/2)',
+    nmExp: 'Extensão normal na direção x′',
+    nmEyp: 'Extensão normal na direção y′',
+    nmExyp: 'Extensão de corte no sistema rodado',
+    nmE: 'Módulo de elasticidade',
+    nmNu: 'Coeficiente de Poisson',
+    nmG: 'Módulo de distorção G = E/(2(1 + ν))',
+    nmEp: 'Módulo equivalente E′ = E/(1 − ν²)',
+    nmGauge: 'Leitura do extensómetro',
+    lblAxis1Near: 'O eixo principal 1 é o mais próximo do «mais forte» de x, y: aqui <b>{a}</b>.',
+    fmlPrincipal: 'Valores principais:',
+    fmlAngle: 'Eixos principais:',
+    fmlRotation: 'Rotação θ:',
+    fmlHooke: 'Hooke no plano:',
+    fmlRosette: 'Roseta:',
+    msgSign: 'Tração positiva; θ positivo no sentido anti-horário; no círculo, +τ<sub>xy</sub> é desenhada para baixo.',
+    msgSignE: 'Alongamento positivo; ε<sub>xy</sub> = γ<sub>xy</sub>/2; θ positivo no sentido anti-horário; no círculo, +ε<sub>xy</sub> é desenhada para baixo.',
+    msgPoint: 'O círculo reduz-se a um ponto: σ<sub>x</sub> = σ<sub>y</sub> e τ<sub>xy</sub> = 0, pelo que qualquer direção é principal.',
+    msgPointE: 'O círculo reduz-se a um ponto: qualquer direção é principal.',
+    msgUni: 'Estado uniaxial de tensão: σ<sub>θ</sub> = σ<sub>x</sub>cos²θ e τ<sub>θ</sub> = −(σ<sub>x</sub>/2)sin2θ. A maior tensão tangencial em valor absoluto, σ<sub>x</sub>/2, atua a ±45°.',
+    msgPure: 'Corte puro: o círculo tem centro em O, σ<sub>1</sub> = −σ<sub>2</sub> = |τ<sub>xy</sub>|, e os eixos principais estão a ±45°.',
+    msgSingular: 'Os ângulos dos extensómetros não dão solução: são necessárias três direções diferentes (nenhum par igual ou oposto).',
+    msgClamped: 'O valor foi limitado ao intervalo permitido.',
+    footer: '<b>Hipóteses</b><br>Estado plano de tensão: σ<sub>z</sub> = τ<sub>xz</sub> = τ<sub>yz</sub> = 0<br>Extensões: material isótropo elástico linear, lei de Hooke no plano<br>Pequenas extensões; roseta de três extensómetros com ângulos quaisquer<br>No círculo, +τ<sub>xy</sub> é desenhada para baixo; θ positivo no sentido anti-horário',
+    disclaimer: 'Ferramenta didática. Não se destina ao dimensionamento ou à verificação de estruturas reais.'
+  },
   it: {
     title: 'Cerchio di Mohr: tensioni principali e deformazioni principali',
     theme_slate: 'Ardesia',
@@ -1927,7 +2049,7 @@ const I18N = {
 };
 
 // Languages of the interface, in the order of their buttons, and their html lang codes
-const LANGS = ['en', 'us', 'el', 'fr', 'de', 'es', 'it', 'ru', 'zh', 'ko', 'ja'];
+const LANGS = ['en', 'us', 'el', 'fr', 'de', 'es', 'pt', 'it', 'ru', 'zh', 'ko', 'ja'];
 const HTML_LANG = { en: 'en-GB', us: 'en-US', zh: 'zh-Hans' };
 
 // =====================================================================

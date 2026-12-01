@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="v1.0.12 (01/12/2026)">
+<meta name="version" content="v1.0.13 (01/12/2026)">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Method of sections and internal forces</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect x='0' y='0' width='120' height='120' rx='26' fill='%232f5d8a'/%3E%3Cg stroke='%239bb8d3' stroke-width='7' stroke-linecap='round'%3E%3Cline x1='52' y1='27' x2='22' y2='55'/%3E%3Cline x1='52' y1='69' x2='22' y2='95'/%3E%3Cline x1='70' y1='27' x2='96' y2='55'/%3E%3C/g%3E%3Cg stroke='%23ffffff' stroke-width='9' stroke-linecap='round' stroke-linejoin='round' fill='none'%3E%3Cpolyline points='52,27 22,27 22,55 52,69 52,95 22,95'/%3E%3Cpolyline points='70,95 70,27 96,27 96,55 70,55'/%3E%3C/g%3E%3Cg fill='%232f5d8a' stroke='%23ffffff' stroke-width='2'%3E%3Ccircle cx='22' cy='27' r='3.2'/%3E%3Ccircle cx='52' cy='27' r='3.2'/%3E%3Ccircle cx='22' cy='55' r='3.2'/%3E%3Ccircle cx='52' cy='69' r='3.2'/%3E%3Ccircle cx='52' cy='95' r='3.2'/%3E%3Ccircle cx='22' cy='95' r='3.2'/%3E%3Ccircle cx='70' cy='27' r='3.2'/%3E%3Ccircle cx='96' cy='27' r='3.2'/%3E%3Ccircle cx='96' cy='55' r='3.2'/%3E%3Ccircle cx='70' cy='55' r='3.2'/%3E%3Ccircle cx='70' cy='95' r='3.2'/%3E%3C/g%3E%3Cpolygon points='70,99 60,112 80,112' fill='%23a8262e'/%3E%3C/svg%3E">
@@ -498,6 +498,7 @@
       <button type="button" data-lang="fr" title="Français" aria-label="Français"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="1" height="2" fill="#0055A4"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#EF4135"/></svg></button>
       <button type="button" data-lang="de" title="Deutsch" aria-label="Deutsch"><svg viewBox="0 0 5 3" preserveAspectRatio="none" aria-hidden="true"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#DD0000"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg></button>
       <button type="button" data-lang="es" title="Español" aria-label="Español"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="3" height="2" fill="#AA151B"/><rect y="0.5" width="3" height="1" fill="#F1BF00"/></svg></button>
+      <button type="button" data-lang="pt" title="Português" aria-label="Português"><svg viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden="true"><rect width="600" height="400" fill="#DA291C"/><rect width="240" height="400" fill="#046A38"/><circle cx="240" cy="200" r="82" fill="#FFE900"/><path d="M196 148h88v70a44 44 0 0 1-88 0z" fill="#fff"/><path d="M208 160h64v57a32 32 0 0 1-64 0z" fill="#DA291C"/></svg></button>
       <button type="button" data-lang="it" title="Italiano" aria-label="Italiano"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#CE2B37"/></svg></button>
       <button type="button" data-lang="ru" title="Русский" aria-label="Русский"><svg viewBox="0 0 9 6" preserveAspectRatio="none" aria-hidden="true"><rect width="9" height="2" fill="#fff"/><rect y="2" width="9" height="2" fill="#0039A6"/><rect y="4" width="9" height="2" fill="#D52B1E"/></svg></button>
       <button type="button" data-lang="zh" title="简体中文" aria-label="简体中文"><svg viewBox="0 0 30 20" preserveAspectRatio="none" aria-hidden="true"><defs><path id="flagCnStar" d="M0,-1 L0.588,0.809 L-0.951,-0.309 L0.951,-0.309 L-0.588,0.809 Z" fill="#FFDE00"/></defs><rect width="30" height="20" fill="#EE1C25"/><use href="#flagCnStar" transform="translate(5,5) scale(3)"/><use href="#flagCnStar" transform="translate(10,2) rotate(23.036)"/><use href="#flagCnStar" transform="translate(12,4) rotate(45.87)"/><use href="#flagCnStar" transform="translate(12,7) rotate(69.945)"/><use href="#flagCnStar" transform="translate(10,9) rotate(20.66)"/></svg></button>
@@ -510,7 +511,7 @@
     const tips = {
       en: 'Report a bug or suggest an improvement on GitHub', el: 'Αναφορά σφάλματος ή πρόταση βελτίωσης στο GitHub',
       fr: 'Signaler un bogue ou proposer une amélioration sur GitHub', de: 'Fehler melden oder Verbesserung vorschlagen auf GitHub',
-      es: 'Informar de un error o proponer una mejora en GitHub', it: 'Segnala un errore o proponi un miglioramento su GitHub',
+      es: 'Informar de un error o proponer una mejora en GitHub', pt: 'Comunicar um erro ou propor uma melhoria no GitHub', it: 'Segnala un errore o proponi un miglioramento su GitHub',
       ru: 'Сообщить об ошибке или предложить улучшение на GitHub', zh: '在 GitHub 上报告错误或提出改进建议',
       ko: 'GitHub에서 버그 신고 또는 개선 제안', ja: 'GitHub でバグ報告・改善提案'
     };
@@ -525,7 +526,7 @@
   })();
   </script>
     </div>
-    <div class="build-version"><span class="build-stamp">v1.0.12 (01/12/2026)</span> · <span data-i18n="disclaimer"></span></div>
+    <div class="build-version"><span class="build-stamp">v1.0.13 (01/12/2026)</span> · <span data-i18n="disclaimer"></span></div>
   </div>
 </header>
 
@@ -575,7 +576,7 @@
 'use strict';
 
 // =====================================================================
-// (0) Every visible string, in the eleven languages of the page
+// (0) Every visible string, in the twelve languages of the page
 // =====================================================================
 
 const I18N = {
@@ -1017,6 +1018,79 @@ const I18N = {
     footer: '<b>Hipótesis</b><br>Barra plana isostática: recta, o arco circular con flecha hasta la mitad de la luz<br>Reacciones por el equilibrio de toda la barra<br>Esfuerzos internos por el equilibrio de la parte derecha<br>Carga uniforme por metro de proyección horizontal',
     disclaimer: 'Herramienta didáctica. No se recomienda para el cálculo o la comprobación de estructuras reales.'
   },
+  pt: {
+    title: 'Método das secções e esforços internos',
+    theme_slate: 'Ardósia',
+    theme_brick: 'Tijolo',
+    theme_dark: 'Escuro',
+    theme_blueprint: 'Planta (blueprint)',
+    course: 'Aristotelis E. Charalampakis · Departamento de Engenharia Civil, Universidade da Ática Ocidental',
+    grpBar: 'Estrutura',
+    kind_beam: 'Viga reta',
+    kind_arch: 'Arco circular',
+    lblL: 'Vão <i>L</i>',
+    lblF: 'Flecha do arco <i>f</i>',
+    grpSupport: 'Apoios',
+    sup_ss: 'Simplesmente apoiada',
+    sup_cant: 'Consola',
+    hint_ss: 'Apoio fixo (rótula) em A, apoio móvel em B.',
+    hint_cant: 'Encastramento em A, B livre.',
+    lblBeta: 'Ângulo de <i>R</i><sub>B</sub> com a vertical β',
+    grpForces: 'Forças concentradas',
+    thX: '<i>x</i> (m)',
+    thP: '<i>F</i> (kN)',
+    thAng: 'ângulo (°)',
+    forcesHint: 'O ângulo é medido a partir do eixo <i>x</i>, no sentido anti-horário: −90° significa verticalmente para baixo.',
+    btnAddF: '+ Força',
+    grpMoments: 'Momentos concentrados',
+    thM: '<i>M</i> (kN·m)',
+    momentsHint: 'Um momento anti-horário é positivo.',
+    btnAddM: '+ Momento',
+    grpUdl: 'Carga vertical uniforme',
+    udlHint: '<i>q</i> > 0 para baixo, por metro de projeção horizontal, de <i>x</i><sub>1</sub> a <i>x</i><sub>2</sub>.',
+    btnDel: 'Eliminar',
+    grpCut: 'Secção t–t',
+    lblCut: 'Posição da secção <i>x</i>',
+    grpShow: 'Visualização',
+    tg_values: 'Valores nos desenhos',
+    tg_resultant: 'ΣF, ΣM da parte direita',
+    tg_parts: 'As duas partes separadas',
+    capMain: 'Estrutura, reações e secção t–t',
+    capMainHint: 'arraste para mover a secção',
+    capDiag: 'Diagramas de esforços internos',
+    capDiagHint: '<i>M</i> do lado das fibras tracionadas, <i>V</i> positivo para baixo',
+    capDiagHintUS: '<i>M</i> e <i>V</i> positivos para cima (convenção norte-americana)',
+    lblWhole: 'A estrutura com as suas cargas e reações',
+    lblParts: 'As duas partes: os esforços internos são iguais e opostos; na direita, as suas forças são reduzidas a C (ΣF, ΣM)',
+    lblN: 'Esforço normal <i>N</i> (kN)',
+    lblQ: 'Esforço transverso <i>V</i> (kN)',
+    lblM: 'Momento fletor <i>M</i> (kN·m)',
+    grpReactions: 'Reações de apoio',
+    lblCheck: 'Verificação do equilíbrio (resíduo)',
+    grpResultant: 'A parte direita reduzida a C',
+    grpInternal: 'Esforços internos em C',
+    lblJump: 'Numa carga: o valor imediatamente antes | imediatamente depois.',
+    grpExtremes: 'Valores máximos',
+    grpFormula: 'As relações com números',
+    nmHA: 'A reação horizontal em A (positiva no sentido +x)',
+    nmVA: 'A reação vertical em A (positiva para cima)',
+    nmRB: 'A reação do apoio móvel B, normal ao plano de rolamento',
+    nmMA: 'O momento de encastramento (positivo anti-horário)',
+    nmSF: 'A resultante das forças da parte direita',
+    nmSM: 'O seu momento em relação a C (positivo anti-horário)',
+    nmX: 'A posição da secção',
+    nmTh: 'A inclinação do eixo em C',
+    nmN: 'Tração positiva',
+    nmQ: 'Positivo quando roda o elemento no sentido horário',
+    nmM: 'Positivo quando traciona as fibras inferiores (interiores)',
+    fmlN: 'Normal:',
+    fmlQ: 'Transverso:',
+    fmlM: 'Momento:',
+    msgSign: 'Os esforços internos a partir da parte direita: <i>N</i> > 0 tração, <i>V</i> > 0 horário, <i>M</i> > 0 traciona as fibras inferiores.',
+    msgClamped: 'O valor foi limitado ao intervalo permitido.',
+    footer: '<b>Hipóteses</b><br>Barra plana isostática: reta, ou arco circular com flecha até metade do vão<br>Reações a partir do equilíbrio de toda a barra<br>Esforços internos a partir do equilíbrio da parte direita<br>Carga uniforme por metro de projeção horizontal',
+    disclaimer: 'Ferramenta didática. Não se destina ao dimensionamento ou à verificação de estruturas reais.'
+  },
   it: {
     title: 'Metodo delle sezioni e sollecitazioni interne',
     theme_slate: 'Ardesia',
@@ -1385,7 +1459,7 @@ const I18N = {
 };
 
 // Languages of the interface, in the order of their buttons, and their html lang codes
-const LANGS = ['en', 'us', 'el', 'fr', 'de', 'es', 'it', 'ru', 'zh', 'ko', 'ja'];
+const LANGS = ['en', 'us', 'el', 'fr', 'de', 'es', 'pt', 'it', 'ru', 'zh', 'ko', 'ja'];
 const HTML_LANG = { en: 'en-GB', us: 'en-US', zh: 'zh-Hans' };
 
 // =====================================================================

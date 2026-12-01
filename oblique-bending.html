@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="v1.0.12 (01/12/2026)">
+<meta name="version" content="v1.0.13 (01/12/2026)">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Λοξή κάμψη</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect x='0' y='0' width='120' height='120' rx='26' fill='%232f5d8a'/%3E%3Cg stroke='%239bb8d3' stroke-width='7' stroke-linecap='round'%3E%3Cline x1='52' y1='27' x2='22' y2='55'/%3E%3Cline x1='52' y1='69' x2='22' y2='95'/%3E%3Cline x1='70' y1='27' x2='96' y2='55'/%3E%3C/g%3E%3Cg stroke='%23ffffff' stroke-width='9' stroke-linecap='round' stroke-linejoin='round' fill='none'%3E%3Cpolyline points='52,27 22,27 22,55 52,69 52,95 22,95'/%3E%3Cpolyline points='70,95 70,27 96,27 96,55 70,55'/%3E%3C/g%3E%3Cg fill='%232f5d8a' stroke='%23ffffff' stroke-width='2'%3E%3Ccircle cx='22' cy='27' r='3.2'/%3E%3Ccircle cx='52' cy='27' r='3.2'/%3E%3Ccircle cx='22' cy='55' r='3.2'/%3E%3Ccircle cx='52' cy='69' r='3.2'/%3E%3Ccircle cx='52' cy='95' r='3.2'/%3E%3Ccircle cx='22' cy='95' r='3.2'/%3E%3Ccircle cx='70' cy='27' r='3.2'/%3E%3Ccircle cx='96' cy='27' r='3.2'/%3E%3Ccircle cx='96' cy='55' r='3.2'/%3E%3Ccircle cx='70' cy='55' r='3.2'/%3E%3Ccircle cx='70' cy='95' r='3.2'/%3E%3C/g%3E%3Cpolygon points='70,99 60,112 80,112' fill='%23a8262e'/%3E%3C/svg%3E">
@@ -482,6 +482,7 @@
       <button type="button" data-lang="fr" title="Français" aria-label="Français"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="1" height="2" fill="#0055A4"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#EF4135"/></svg></button>
       <button type="button" data-lang="de" title="Deutsch" aria-label="Deutsch"><svg viewBox="0 0 5 3" preserveAspectRatio="none" aria-hidden="true"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#DD0000"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg></button>
       <button type="button" data-lang="es" title="Español" aria-label="Español"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="3" height="2" fill="#AA151B"/><rect y="0.5" width="3" height="1" fill="#F1BF00"/></svg></button>
+      <button type="button" data-lang="pt" title="Português" aria-label="Português"><svg viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden="true"><rect width="600" height="400" fill="#DA291C"/><rect width="240" height="400" fill="#046A38"/><circle cx="240" cy="200" r="82" fill="#FFE900"/><path d="M196 148h88v70a44 44 0 0 1-88 0z" fill="#fff"/><path d="M208 160h64v57a32 32 0 0 1-64 0z" fill="#DA291C"/></svg></button>
       <button type="button" data-lang="it" title="Italiano" aria-label="Italiano"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#CE2B37"/></svg></button>
       <button type="button" data-lang="ru" title="Русский" aria-label="Русский"><svg viewBox="0 0 9 6" preserveAspectRatio="none" aria-hidden="true"><rect width="9" height="2" fill="#fff"/><rect y="2" width="9" height="2" fill="#0039A6"/><rect y="4" width="9" height="2" fill="#D52B1E"/></svg></button>
       <button type="button" data-lang="zh" title="简体中文" aria-label="简体中文"><svg viewBox="0 0 30 20" preserveAspectRatio="none" aria-hidden="true"><defs><path id="flagCnStar" d="M0,-1 L0.588,0.809 L-0.951,-0.309 L0.951,-0.309 L-0.588,0.809 Z" fill="#FFDE00"/></defs><rect width="30" height="20" fill="#EE1C25"/><use href="#flagCnStar" transform="translate(5,5) scale(3)"/><use href="#flagCnStar" transform="translate(10,2) rotate(23.036)"/><use href="#flagCnStar" transform="translate(12,4) rotate(45.87)"/><use href="#flagCnStar" transform="translate(12,7) rotate(69.945)"/><use href="#flagCnStar" transform="translate(10,9) rotate(20.66)"/></svg></button>
@@ -494,7 +495,7 @@
     const tips = {
       en: 'Report a bug or suggest an improvement on GitHub', el: 'Αναφορά σφάλματος ή πρόταση βελτίωσης στο GitHub',
       fr: 'Signaler un bogue ou proposer une amélioration sur GitHub', de: 'Fehler melden oder Verbesserung vorschlagen auf GitHub',
-      es: 'Informar de un error o proponer una mejora en GitHub', it: 'Segnala un errore o proponi un miglioramento su GitHub',
+      es: 'Informar de un error o proponer una mejora en GitHub', pt: 'Comunicar um erro ou propor uma melhoria no GitHub', it: 'Segnala un errore o proponi un miglioramento su GitHub',
       ru: 'Сообщить об ошибке или предложить улучшение на GitHub', zh: '在 GitHub 上报告错误或提出改进建议',
       ko: 'GitHub에서 버그 신고 또는 개선 제안', ja: 'GitHub でバグ報告・改善提案'
     };
@@ -509,7 +510,7 @@
   })();
   </script>
     </div>
-    <div class="build-version"><span class="build-stamp">v1.0.12 (01/12/2026)</span> · <span data-i18n="disclaimer"></span></div>
+    <div class="build-version"><span class="build-stamp">v1.0.13 (01/12/2026)</span> · <span data-i18n="disclaimer"></span></div>
   </div>
 </header>
 
@@ -598,7 +599,7 @@ const LITE = false;
 
 
 // =====================================================================
-// (0) Every visible string, in the eleven languages of the interface
+// (0) Every visible string, in the twelve languages of the interface
 // =====================================================================
 
 const I18N = {
@@ -1220,6 +1221,109 @@ const I18N = {
     footer: '<b>Hipótesis</b><br>Material elástico lineal<br>Secciones planas (Euler–Bernoulli)<br>Pequeñas deformaciones<br>Sin esfuerzo axil<br>Ejes: x según el eje de la viga, hacia el observador<br>y hacia abajo, z hacia la derecha<br>Origen en el centro de gravedad C<br>El momento se representa por su vector (doble flecha)<br>M<sub>z</sub> positivo según +z, M<sub>z</sub>* = −M<sub>z</sub><br>Ejes principales: tan 2θ<sub>p</sub> = −2I<sub>yz</sub>/(I<sub>y</sub> − I<sub>z</sub>)<br>|θ<sub>p</sub>| ≤ 45°, en sentido antihorario<br>Tracción positiva<br>Momentos de inercia calculados exactamente, incluidos los círculos<br>Unidades: cm, kNm, MPa',
     disclaimer: 'Herramienta didáctica. No se recomienda para el cálculo o la comprobación de estructuras reales.'
   },
+  pt: {
+    title: 'Flexão desviada: eixo neutro, eixos principais e tensões',
+    theme_slate: 'Ardósia',
+    theme_brick: 'Tijolo',
+    theme_dark: 'Escuro',
+    theme_blueprint: 'Planta (blueprint)',
+    course: 'Aristotelis E. Charalampakis · Departamento de Engenharia Civil, Universidade da Ática Ocidental',
+    grpSection: 'Secção',
+    grpLoad: 'Carga',
+    grpShow: 'Visualização',
+    shape_rect: 'Retângulo',
+    shape_I: 'Perfil em I',
+    shape_T: 'Perfil em T',
+    shape_U: 'Perfil em U',
+    shape_L: 'Cantoneira (L)',
+    shape_box: 'Caixão',
+    shape_circle: 'Círculo',
+    shape_ring: 'Anel',
+    shape_Z: 'Perfil em Z',
+    par_bf: 'Saliência do banzo <i>b</i>',
+    par_b: 'Largura <i>b</i>',
+    par_h: 'Altura <i>h</i>',
+    par_tf: 'Espessura do banzo <i>t</i><sub>f</sub>',
+    par_tw: 'Espessura da alma <i>t</i><sub>w</sub>',
+    par_t: 'Espessura <i>t</i>',
+    par_D: 'Diâmetro <i>D</i>',
+    mLabel: 'Momento fletor <i>M</i>',
+    mHint: 'O módulo do vetor momento. A escala dos desenhos mantém-se fixa quando só muda <i>M</i>: as tensões crescem proporcionalmente, enquanto o eixo neutro não se move, pois depende apenas do ângulo <i>θ</i>.',
+    thLabel: 'Ângulo <i>θ</i>',
+    thHint: 'Ângulo do vetor <i>M</i> com o eixo <i>z</i>, positivo no sentido de <i>y</i>; é também o ângulo do traço do plano de carga com <i>y</i>: <i>M</i><sub>z</sub> = <i>M</i> cos<i>θ</i>, <i>M</i><sub>y</sub> = <i>M</i> sin<i>θ</i>. Clique ou arraste sobre a secção para rodar <i>M</i>.',
+    btnPrincipalM: '<i>M</i> sobre um eixo principal',
+    btnTour: '▶ Rodar θ',
+    btnTourStop: '❚❚ Parar',
+    btnFit: 'Ajustar escala',
+    scaleNote: 'Escala de tensões fixa, referência |M| = ',
+    tg_map: 'Cores de tensão',
+    tg_iso: 'Isolinhas de tensão',
+    tg_na: 'Eixo neutro',
+    tg_trace: 'Plano de carga',
+    tg_comp: 'Componentes de M',
+    tg_principal: 'Eixos principais',
+    capSection: 'Secção, momento e eixo neutro',
+    capSolid: 'Sólido de tensões',
+    solidHint: '(arraste para rodar)',
+    viewIso: 'Axonometria',
+    viewTop: 'Planta',
+    viewSide: 'Alçado',
+    capDiagram: 'Distribuição de tensões perpendicular ao eixo neutro',
+    lblNA: 'E.N.',
+    lblTrace: 'traço do plano de carga',
+    lblPlane: 'plano de carga',
+    lblWeak: 'min I',
+    lblComp: 'compressão',
+    lblTens: 'tração',
+    lblDist: 'distância ao E.N.',
+    lblUniform: 'tensão uniforme',
+    lblNoStress: 'M = 0: não há tensões',
+    lblOutside: 'fora da secção',
+    msgNone: '<i>M</i> = 0: não há tensões.',
+    msgIsotropic: '<i>I</i><sub>y′</sub> = <i>I</i><sub>z′</sub>: todo o eixo que passa pelo centro de gravidade é principal, pelo que o eixo neutro coincide sempre com o vetor <i>M</i> e é perpendicular ao traço do plano de carga.',
+    msgPrincipalDir: 'O vetor <i>M</i> está sobre um eixo principal: flexão em torno de um eixo principal. O eixo neutro coincide com o vetor <i>M</i> e é perpendicular ao traço do plano de carga.',
+    msgOblique: 'Flexão desviada: o eixo neutro passa por <i>C</i> mas não coincide com o vetor <i>M</i>. Situa-se entre <i>M</i> e o eixo principal de menor momento de inércia ({axis}).',
+    msgObliqueAngle: ' Forma um ângulo de {d}° com <i>M</i>.',
+    msgNonPrincipal: 'Os eixos <i>y</i>, <i>z</i> não são principais (<i>I</i><sub>yz</sub> ≠ 0): aplica-se a fórmula geral (Swain) ou, de forma equivalente, a fórmula simples nos eixos principais <i>y′</i>, <i>z′</i>.',
+    msgClamped: 'O valor foi limitado ao intervalo permitido.',
+    grpProps: 'Propriedades da secção',
+    grpLoadC: 'Momento e componentes',
+    grpStress: 'Tensões extremas',
+    grpNA: 'Eixo neutro',
+    grpFormula: 'Fórmula das tensões normais',
+    nmA: 'área',
+    nmYc: 'centro de gravidade a partir da fibra superior',
+    nmZc: 'centro de gravidade a partir da fibra esquerda',
+    nmIz: 'momento de inércia em relação ao eixo z',
+    nmIy: 'momento de inércia em relação ao eixo y',
+    nmIyz: 'produto de inércia',
+    nmTheta: 'ângulo dos eixos principais, no sentido anti-horário (tan 2θ<sub>p</sub> = −2I<sub>yz</sub>/(I<sub>y</sub> − I<sub>z</sub>))',
+    nmI1: 'momento de inércia principal em relação ao eixo y′',
+    nmI2: 'momento de inércia principal em relação ao eixo z′',
+    nmM: 'módulo do momento',
+    nmTh: 'ângulo de M com z (e do traço do plano de carga com y)',
+    nmMy: 'componente segundo y',
+    nmMz: 'componente segundo z (positiva segundo +z)',
+    nmMzS: 'M<sub>z</sub>* = −M<sub>z</sub> (positivo quando a fibra inferior está tracionada)',
+    nmMy1: 'componente segundo o eixo principal y′',
+    nmMz1: 'M<sub>z′</sub>* = −M<sub>z′</sub>, segundo o eixo principal z′',
+    nmSmax: 'tensão máxima',
+    nmSmin: 'tensão mínima',
+    nmAt: 'ponto (y, z)',
+    nmBeta: 'ângulo do E.N. com o eixo z (tan β = y/z)',
+    nmDelta: 'ângulo do E.N. com o vetor M',
+    nmBetaP: 'ângulo do E.N. com o eixo principal z′',
+    nmWeak: 'eixo principal de menor momento de inércia',
+    lblWeakAxis: 'Eixo principal de menor <i>I</i>:',
+    fmlPrincipal: 'Eixos principais:',
+    fmlGeneral: 'Fórmula geral (Swain):',
+    fmlRotated: 'Nos eixos principais:',
+    fmlNumeric: 'Com números:',
+    fmlNA: 'Eixo neutro:',
+    fmlUnits: '(σ em MPa, y e z em cm)',
+    footer: '<b>Hipóteses</b><br>Material elástico linear<br>Secções planas (Euler–Bernoulli)<br>Pequenas deformações<br>Sem esforço normal<br>Eixos: x segundo o eixo da viga, em direção ao observador<br>y para baixo, z para a direita<br>Origem no centro de gravidade C<br>O momento é representado pelo seu vetor (seta dupla)<br>M<sub>z</sub> positivo segundo +z, M<sub>z</sub>* = −M<sub>z</sub><br>Eixos principais: tan 2θ<sub>p</sub> = −2I<sub>yz</sub>/(I<sub>y</sub> − I<sub>z</sub>)<br>|θ<sub>p</sub>| ≤ 45°, no sentido anti-horário<br>Tração positiva<br>Momentos de inércia calculados exatamente, incluindo os círculos<br>Unidades: cm, kNm, MPa',
+    disclaimer: 'Ferramenta didática. Não se destina ao dimensionamento ou à verificação de estruturas reais.'
+  },
   it: {
     title: 'Flessione deviata: asse neutro, assi principali e tensioni',
     theme_slate: 'Ardesia',
@@ -1738,7 +1842,7 @@ const I18N = {
 };
 
 // Languages of the interface, in the order of their buttons
-const LANGS = ['en', 'us', 'el', 'fr', 'de', 'es', 'it', 'ru', 'zh', 'ko', 'ja'];
+const LANGS = ['en', 'us', 'el', 'fr', 'de', 'es', 'pt', 'it', 'ru', 'zh', 'ko', 'ja'];
 
 // =====================================================================
 // (1) Catalogue of sections (dimensions in cm, local axes: y down from

@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="v1.0.12 (01/12/2026)">
+<meta name="version" content="v1.0.13 (01/12/2026)">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Έκκεντρη αξονική φόρτιση</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect x='0' y='0' width='120' height='120' rx='26' fill='%232f5d8a'/%3E%3Cg stroke='%239bb8d3' stroke-width='7' stroke-linecap='round'%3E%3Cline x1='52' y1='27' x2='22' y2='55'/%3E%3Cline x1='52' y1='69' x2='22' y2='95'/%3E%3Cline x1='70' y1='27' x2='96' y2='55'/%3E%3C/g%3E%3Cg stroke='%23ffffff' stroke-width='9' stroke-linecap='round' stroke-linejoin='round' fill='none'%3E%3Cpolyline points='52,27 22,27 22,55 52,69 52,95 22,95'/%3E%3Cpolyline points='70,95 70,27 96,27 96,55 70,55'/%3E%3C/g%3E%3Cg fill='%232f5d8a' stroke='%23ffffff' stroke-width='2'%3E%3Ccircle cx='22' cy='27' r='3.2'/%3E%3Ccircle cx='52' cy='27' r='3.2'/%3E%3Ccircle cx='22' cy='55' r='3.2'/%3E%3Ccircle cx='52' cy='69' r='3.2'/%3E%3Ccircle cx='52' cy='95' r='3.2'/%3E%3Ccircle cx='22' cy='95' r='3.2'/%3E%3Ccircle cx='70' cy='27' r='3.2'/%3E%3Ccircle cx='96' cy='27' r='3.2'/%3E%3Ccircle cx='96' cy='55' r='3.2'/%3E%3Ccircle cx='70' cy='55' r='3.2'/%3E%3Ccircle cx='70' cy='95' r='3.2'/%3E%3C/g%3E%3Cpolygon points='70,99 60,112 80,112' fill='%23a8262e'/%3E%3C/svg%3E">
@@ -476,6 +476,7 @@
       <button type="button" data-lang="fr" title="Français" aria-label="Français"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="1" height="2" fill="#0055A4"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#EF4135"/></svg></button>
       <button type="button" data-lang="de" title="Deutsch" aria-label="Deutsch"><svg viewBox="0 0 5 3" preserveAspectRatio="none" aria-hidden="true"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#DD0000"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg></button>
       <button type="button" data-lang="es" title="Español" aria-label="Español"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="3" height="2" fill="#AA151B"/><rect y="0.5" width="3" height="1" fill="#F1BF00"/></svg></button>
+      <button type="button" data-lang="pt" title="Português" aria-label="Português"><svg viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden="true"><rect width="600" height="400" fill="#DA291C"/><rect width="240" height="400" fill="#046A38"/><circle cx="240" cy="200" r="82" fill="#FFE900"/><path d="M196 148h88v70a44 44 0 0 1-88 0z" fill="#fff"/><path d="M208 160h64v57a32 32 0 0 1-64 0z" fill="#DA291C"/></svg></button>
       <button type="button" data-lang="it" title="Italiano" aria-label="Italiano"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#CE2B37"/></svg></button>
       <button type="button" data-lang="ru" title="Русский" aria-label="Русский"><svg viewBox="0 0 9 6" preserveAspectRatio="none" aria-hidden="true"><rect width="9" height="2" fill="#fff"/><rect y="2" width="9" height="2" fill="#0039A6"/><rect y="4" width="9" height="2" fill="#D52B1E"/></svg></button>
       <button type="button" data-lang="zh" title="简体中文" aria-label="简体中文"><svg viewBox="0 0 30 20" preserveAspectRatio="none" aria-hidden="true"><defs><path id="flagCnStar" d="M0,-1 L0.588,0.809 L-0.951,-0.309 L0.951,-0.309 L-0.588,0.809 Z" fill="#FFDE00"/></defs><rect width="30" height="20" fill="#EE1C25"/><use href="#flagCnStar" transform="translate(5,5) scale(3)"/><use href="#flagCnStar" transform="translate(10,2) rotate(23.036)"/><use href="#flagCnStar" transform="translate(12,4) rotate(45.87)"/><use href="#flagCnStar" transform="translate(12,7) rotate(69.945)"/><use href="#flagCnStar" transform="translate(10,9) rotate(20.66)"/></svg></button>
@@ -488,7 +489,7 @@
     const tips = {
       en: 'Report a bug or suggest an improvement on GitHub', el: 'Αναφορά σφάλματος ή πρόταση βελτίωσης στο GitHub',
       fr: 'Signaler un bogue ou proposer une amélioration sur GitHub', de: 'Fehler melden oder Verbesserung vorschlagen auf GitHub',
-      es: 'Informar de un error o proponer una mejora en GitHub', it: 'Segnala un errore o proponi un miglioramento su GitHub',
+      es: 'Informar de un error o proponer una mejora en GitHub', pt: 'Comunicar um erro ou propor uma melhoria no GitHub', it: 'Segnala un errore o proponi un miglioramento su GitHub',
       ru: 'Сообщить об ошибке или предложить улучшение на GitHub', zh: '在 GitHub 上报告错误或提出改进建议',
       ko: 'GitHub에서 버그 신고 또는 개선 제안', ja: 'GitHub でバグ報告・改善提案'
     };
@@ -503,7 +504,7 @@
   })();
   </script>
     </div>
-    <div class="build-version"><span class="build-stamp">v1.0.12 (01/12/2026)</span> · <span data-i18n="disclaimer"></span></div>
+    <div class="build-version"><span class="build-stamp">v1.0.13 (01/12/2026)</span> · <span data-i18n="disclaimer"></span></div>
   </div>
 </header>
 
@@ -605,7 +606,7 @@
 const LITE = false;
 
 // =====================================================================
-// (0) Every visible string, in the eleven languages of the page
+// (0) Every visible string, in the twelve languages of the page
 // =====================================================================
 
 const I18N = {
@@ -1533,6 +1534,160 @@ const I18N = {
     footer: '<b>Hipótesis</b><br>Material elástico lineal<br>Secciones planas (Euler–Bernoulli)<br>Pequeñas deformaciones<br>Ejes: x según el eje de la viga hacia el observador, y hacia abajo, z hacia la derecha, origen en el centro de gravedad C<br>Tracción positiva<br>Las áreas y los momentos de inercia se calculan exactamente, incluidos los círculos<br>Para el material sin tracción, los círculos se aproximan en la solución mediante polígonos de 720 lados<br>Unidades: cm, kN, MPa (1 kN/cm² = 10 MPa)',
     disclaimer: 'Herramienta didáctica. No se recomienda para el cálculo o la comprobación de estructuras reales.'
   },
+  pt: {
+    title: 'Carga axial excêntrica: eixo neutro e núcleo central',
+    theme_slate: 'Ardósia',
+    theme_brick: 'Tijolo',
+    theme_dark: 'Escuro',
+    theme_blueprint: 'Planta (blueprint)',
+    course: 'Aristotelis E. Charalampakis · Departamento de Engenharia Civil, Universidade da Ática Ocidental',
+    grpSection: 'Secção',
+    grpLoad: 'Carga',
+    grpShow: 'Visualização',
+    shape_rect: 'Retângulo',
+    shape_I: 'Perfil em I',
+    shape_T: 'Perfil em T',
+    shape_U: 'Perfil em U',
+    shape_L: 'Cantoneira (L)',
+    shape_box: 'Caixão',
+    shape_circle: 'Círculo',
+    shape_ring: 'Anel',
+    shape_Z: 'Perfil em Z',
+    par_bf: 'Saliência do banzo <i>b</i>',
+    grpMaterial: 'Material',
+    matElastic: 'Elástico',
+    matNoTension: 'Sem tração',
+    matHint: 'Sem resistência à tração (betão simples, alvenaria, solo): as tensões de tração são desprezadas e fica uma zona inativa.',
+    lblNAElastic: 'E.N. (elástico)',
+    lblInactive: 'zona inativa',
+    grpInactive: 'Zona inativa (sem tração)',
+    grpNAElastic: 'Eixo neutro (solução elástica)',
+    nmAc: 'área da zona comprimida',
+    nmAi: 'área da zona inativa',
+    nmDdY: 'interseção de δδ com o eixo y',
+    nmDdZ: 'interseção de δδ com o eixo z',
+    nmDdR: 'distância de δδ a C',
+    nmDepth: 'profundidade da zona comprimida, perpendicular a δδ',
+    nmSminEl: 'tensão mínima da solução elástica, para comparação',
+    nmE14: 'distância de N à fibra extrema mais próxima',
+    nm3e: 'profundidade da zona comprimida (retângulo, N sobre um eixo de simetria)',
+    nmS14: 'compressão máxima (retângulo, N sobre um eixo de simetria)',
+    msgNoTensionIn: 'Material sem tração: <i>N</i> está dentro do núcleo central, toda a secção está comprimida e não há zona inativa.',
+    msgNoTensionOut: 'Material sem tração: <i>N</i> está fora do núcleo central. Só a zona comprimida resiste à carga; a zona inativa corresponde a {p} da secção.',
+    msgNoTensionOutLite: 'Material sem tração: <i>N</i> está fora do núcleo central. Só a zona comprimida resiste à carga; o resto fica inativo.',
+    msgNoTensionTension: 'Material sem tração: não pode resistir a uma força de tração <i>N</i>.',
+    msgNoTensionHull: 'Material sem tração: <i>N</i> está fora da envolvente da secção, pelo que não pode ser equilibrada apenas por tensões de compressão.',
+    msgNoTensionFail: 'Material sem tração: a solução não converge, porque <i>N</i> está demasiado perto do contorno da secção.',
+    fmlNoTension: 'Sem tração:',
+    fmlNoTensionText: '<i>σ</i> = <i>c</i><sub>0</sub> + <i>c</i><sub>1</sub>·<i>y</i> + <i>c</i><sub>2</sub>·<i>z</i> na zona comprimida e <i>σ</i> = 0 na zona inativa. Os <i>c</i> obtêm-se (de forma iterativa) a partir do equilíbrio apenas da zona comprimida: ∫<i>σ</i> d<i>A</i> = <i>N</i>, ∫<i>σ</i>·<i>y</i> d<i>A</i> = <i>N</i>·<i>y</i><sub>N</sub>, ∫<i>σ</i>·<i>z</i> d<i>A</i> = <i>N</i>·<i>z</i><sub>N</sub>.',
+    fmlDD: 'Reta δδ:',
+    fmlCompressed: '(na zona comprimida)',
+    fmlEx14: 'Retângulo, N sobre um eixo de simetria:',
+    par_b: 'Largura <i>b</i>',
+    par_h: 'Altura <i>h</i>',
+    par_tf: 'Espessura do banzo <i>t</i><sub>f</sub>',
+    par_tw: 'Espessura da alma <i>t</i><sub>w</sub>',
+    par_t: 'Espessura <i>t</i>',
+    par_D: 'Diâmetro <i>D</i>',
+    nLabel: 'Esforço axial <i>N</i>',
+    nHint: 'Tração +, compressão −. A escala dos desenhos mantém-se fixa quando só <i>N</i> varia: as tensões crescem proporcionalmente, enquanto o eixo neutro não se desloca.',
+    btnFit: 'Ajustar escala',
+    scaleNote: 'Escala de tensões fixa, referência |N| = ',
+    yNLabel: 'Excentricidade <i>y</i><sub>N</sub> (<i>e</i><sub>y</sub>)',
+    zNLabel: 'Excentricidade <i>z</i><sub>N</sub> (<i>e</i><sub>z</sub>)',
+    eHint: 'Clique ou arraste o ponto <i>N</i> sobre a secção. Clique num vértice do núcleo: o eixo neutro passa a ser a sua reta antipolar.',
+    btnCentre: '<i>N</i> em <i>C</i>',
+    btnTour: '▶ Percurso do núcleo',
+    btnTourStop: '❚❚ Parar',
+    tg_map: 'Cores de tensão',
+    tg_iso: 'Isolinhas de tensão',
+    tg_na: 'Eixo neutro',
+    tg_kernel: 'Núcleo central',
+    tg_envelope: 'Envolvente',
+    tg_principal: 'Eixos principais',
+    capSection: 'Secção, eixo neutro e núcleo central',
+    capSolid: 'Sólido de tensões',
+    solidHint: '(arraste para rodar)',
+    viewIso: 'Axonometria',
+    viewTop: 'Planta',
+    viewSide: 'Alçado',
+    capDiagram: 'Distribuição de tensões perpendicular ao eixo neutro',
+    lblNA: 'E.N.',
+    lblEnvelope: 'envolvente',
+    lblComp: 'compressão',
+    lblTens: 'tração',
+    lblDist: 'distância ao E.N.',
+    lblUniform: 'tensão uniforme, o E.N. está no infinito',
+    lblNoStress: 'N = 0: não há tensões',
+    lblOutside: 'fora da secção',
+    msgNone: '<i>N</i> = 0: não há tensões, uma vez que os momentos <i>M</i> = <i>N</i>·<i>e</i> também se anulam.',
+    msgCentre: 'Carga centrada: tensão uniforme <i>σ</i> = <i>N</i>/<i>A</i> e eixo neutro no infinito.',
+    msgInsideC: '<i>N</i> está dentro do núcleo central: o eixo neutro está fora da secção e toda a secção está comprimida.',
+    msgInsideT: '<i>N</i> está dentro do núcleo central: o eixo neutro está fora da secção e toda a secção está tracionada.',
+    msgBoundary: '<i>N</i> está sobre o contorno do núcleo central: o eixo neutro toca a secção.',
+    msgOutside: '<i>N</i> está fora do núcleo central: o eixo neutro corta a secção e as tensões mudam de sinal.',
+    msgNonPrincipal: 'Os eixos <i>y</i>, <i>z</i> não são principais (<i>I</i><sub>yz</sub> ≠ 0): aplica-se a fórmula geral das tensões.',
+    msgClamped: 'O valor foi limitado ao intervalo permitido.',
+    grpProps: 'Propriedades da secção',
+    grpLoadC: 'Carregamento e momentos',
+    grpStress: 'Tensões extremas',
+    grpNA: 'Eixo neutro',
+    grpKernel: 'Núcleo central',
+    grpFormula: 'Fórmula das tensões normais',
+    grpKernelV: 'Vértices do núcleo e retas antipolares',
+    nmA: 'área',
+    nmYc: 'centro de gravidade a partir da fibra superior',
+    nmZc: 'centro de gravidade a partir da fibra esquerda',
+    nmIz: 'momento de inércia em relação ao eixo z',
+    nmIy: 'momento de inércia em relação ao eixo y',
+    nmIyz: 'produto de inércia',
+    nmIz2: 'raio de giração em relação a z',
+    nmIy2: 'raio de giração em relação a y',
+    nmTheta: 'ângulo dos eixos principais (tan 2θ<sub>p</sub> = −2I<sub>yz</sub>/(I<sub>y</sub> − I<sub>z</sub>))',
+    nmI1: 'momento de inércia principal em relação ao eixo y′',
+    nmI2: 'momento de inércia principal em relação ao eixo z′',
+    nmN: 'esforço axial (tração +)',
+    nmYN: 'excentricidade segundo y',
+    nmZN: 'excentricidade segundo z',
+    nmE: 'distância de N a C',
+    nmMz: 'momento fletor M<sub>z</sub>* = N·y<sub>N</sub>',
+    nmMy: 'momento fletor M<sub>y</sub> = N·z<sub>N</sub>',
+    nmS0: 'tensão devida ao esforço axial',
+    nmSmax: 'tensão máxima',
+    nmSmin: 'tensão mínima',
+    nmAt: 'ponto (y, z)',
+    nmY0: 'interseção do E.N. com o eixo y, ponto Ψ(y<sub>0</sub>, 0)',
+    nmZ0: 'interseção do E.N. com o eixo z, ponto Z(0, z<sub>0</sub>)',
+    nmR: 'distância do E.N. a C',
+    nmBeta: 'ângulo do E.N. com o eixo z',
+    nmKy: 'limite do núcleo sobre o eixo y',
+    nmKz: 'limite do núcleo sobre o eixo z',
+    nmKappa: 'razão entre a excentricidade e a distância ao contorno do núcleo na mesma direção (κ < 1: dentro do núcleo)',
+    nmKArea: 'área do núcleo',
+    posIn: 'dentro do núcleo',
+    posEdge: 'sobre o contorno do núcleo',
+    posOut: 'fora do núcleo',
+    posCentre: 'no centro de gravidade',
+    posNone: 'N = 0',
+    lblPosition: 'Posição de <i>N</i>:',
+    lblCuts: 'Corta a secção:',
+    yes: 'sim',
+    no: 'não',
+    touches: 'não, toca-a',
+    infinity: 'no infinito',
+    fmlPrincipal: 'Eixos principais:',
+    fmlGeneral: 'Fórmula geral:',
+    fmlNumeric: 'Com números:',
+    fmlNA: 'Eixo neutro:',
+    fmlUnits: '(σ em MPa, y e z em cm)',
+    kernelCircle: 'O núcleo é um círculo. É desenhado como um polígono de 256 lados; os seus limites sobre os eixos são calculados de forma exata.',
+    kernelEdge: 'antipolar: ε',
+    subCore: 'núcleo',
+    subComp: 'c',
+    subInact: 'in',
+    footer: '<b>Hipóteses</b><br>Material elástico linear<br>Secções planas (Euler–Bernoulli)<br>Pequenas deformações<br>Eixos: x segundo o eixo da viga, dirigido para o observador, y para baixo, z para a direita, origem no centro de gravidade C<br>Tração positiva<br>As áreas e os momentos de inércia são calculados de forma exata, incluindo os círculos<br>Para o material sem tração, os círculos são aproximados na solução por polígonos de 720 lados<br>Unidades: cm, kN, MPa (1 kN/cm² = 10 MPa)',
+    disclaimer: 'Ferramenta didática. Não se destina ao dimensionamento ou à verificação de estruturas reais.'
+  },
   it: {
     title: 'Carico eccentrico: asse neutro e nocciolo',
     theme_slate: 'Ardesia',
@@ -2306,7 +2461,7 @@ const I18N = {
 };
 
 // Languages of the interface, in the order of their buttons, and their html lang codes
-const LANGS = ['en', 'us', 'el', 'fr', 'de', 'es', 'it', 'ru', 'zh', 'ko', 'ja'];
+const LANGS = ['en', 'us', 'el', 'fr', 'de', 'es', 'pt', 'it', 'ru', 'zh', 'ko', 'ja'];
 const HTML_LANG = { en: 'en-GB', us: 'en-US', zh: 'zh-Hans' };
 
 // =====================================================================

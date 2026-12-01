@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="v1.0.12 (01/12/2026)">
+<meta name="version" content="v1.0.13 (01/12/2026)">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Centroids and moments of inertia of composite sections</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect x='0' y='0' width='120' height='120' rx='26' fill='%232f5d8a'/%3E%3Cg stroke='%239bb8d3' stroke-width='7' stroke-linecap='round'%3E%3Cline x1='52' y1='27' x2='22' y2='55'/%3E%3Cline x1='52' y1='69' x2='22' y2='95'/%3E%3Cline x1='70' y1='27' x2='96' y2='55'/%3E%3C/g%3E%3Cg stroke='%23ffffff' stroke-width='9' stroke-linecap='round' stroke-linejoin='round' fill='none'%3E%3Cpolyline points='52,27 22,27 22,55 52,69 52,95 22,95'/%3E%3Cpolyline points='70,95 70,27 96,27 96,55 70,55'/%3E%3C/g%3E%3Cg fill='%232f5d8a' stroke='%23ffffff' stroke-width='2'%3E%3Ccircle cx='22' cy='27' r='3.2'/%3E%3Ccircle cx='52' cy='27' r='3.2'/%3E%3Ccircle cx='22' cy='55' r='3.2'/%3E%3Ccircle cx='52' cy='69' r='3.2'/%3E%3Ccircle cx='52' cy='95' r='3.2'/%3E%3Ccircle cx='22' cy='95' r='3.2'/%3E%3Ccircle cx='70' cy='27' r='3.2'/%3E%3Ccircle cx='96' cy='27' r='3.2'/%3E%3Ccircle cx='96' cy='55' r='3.2'/%3E%3Ccircle cx='70' cy='55' r='3.2'/%3E%3Ccircle cx='70' cy='95' r='3.2'/%3E%3C/g%3E%3Cpolygon points='70,99 60,112 80,112' fill='%23a8262e'/%3E%3C/svg%3E">
@@ -507,6 +507,7 @@
       <button type="button" data-lang="fr" title="Français" aria-label="Français"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="1" height="2" fill="#0055A4"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#EF4135"/></svg></button>
       <button type="button" data-lang="de" title="Deutsch" aria-label="Deutsch"><svg viewBox="0 0 5 3" preserveAspectRatio="none" aria-hidden="true"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#DD0000"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg></button>
       <button type="button" data-lang="es" title="Español" aria-label="Español"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="3" height="2" fill="#AA151B"/><rect y="0.5" width="3" height="1" fill="#F1BF00"/></svg></button>
+      <button type="button" data-lang="pt" title="Português" aria-label="Português"><svg viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden="true"><rect width="600" height="400" fill="#DA291C"/><rect width="240" height="400" fill="#046A38"/><circle cx="240" cy="200" r="82" fill="#FFE900"/><path d="M196 148h88v70a44 44 0 0 1-88 0z" fill="#fff"/><path d="M208 160h64v57a32 32 0 0 1-64 0z" fill="#DA291C"/></svg></button>
       <button type="button" data-lang="it" title="Italiano" aria-label="Italiano"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#CE2B37"/></svg></button>
       <button type="button" data-lang="ru" title="Русский" aria-label="Русский"><svg viewBox="0 0 9 6" preserveAspectRatio="none" aria-hidden="true"><rect width="9" height="2" fill="#fff"/><rect y="2" width="9" height="2" fill="#0039A6"/><rect y="4" width="9" height="2" fill="#D52B1E"/></svg></button>
       <button type="button" data-lang="zh" title="简体中文" aria-label="简体中文"><svg viewBox="0 0 30 20" preserveAspectRatio="none" aria-hidden="true"><defs><path id="flagCnStar" d="M0,-1 L0.588,0.809 L-0.951,-0.309 L0.951,-0.309 L-0.588,0.809 Z" fill="#FFDE00"/></defs><rect width="30" height="20" fill="#EE1C25"/><use href="#flagCnStar" transform="translate(5,5) scale(3)"/><use href="#flagCnStar" transform="translate(10,2) rotate(23.036)"/><use href="#flagCnStar" transform="translate(12,4) rotate(45.87)"/><use href="#flagCnStar" transform="translate(12,7) rotate(69.945)"/><use href="#flagCnStar" transform="translate(10,9) rotate(20.66)"/></svg></button>
@@ -519,7 +520,7 @@
     const tips = {
       en: 'Report a bug or suggest an improvement on GitHub', el: 'Αναφορά σφάλματος ή πρόταση βελτίωσης στο GitHub',
       fr: 'Signaler un bogue ou proposer une amélioration sur GitHub', de: 'Fehler melden oder Verbesserung vorschlagen auf GitHub',
-      es: 'Informar de un error o proponer una mejora en GitHub', it: 'Segnala un errore o proponi un miglioramento su GitHub',
+      es: 'Informar de un error o proponer una mejora en GitHub', pt: 'Comunicar um erro ou propor uma melhoria no GitHub', it: 'Segnala un errore o proponi un miglioramento su GitHub',
       ru: 'Сообщить об ошибке или предложить улучшение на GitHub', zh: '在 GitHub 上报告错误或提出改进建议',
       ko: 'GitHub에서 버그 신고 또는 개선 제안', ja: 'GitHub でバグ報告・改善提案'
     };
@@ -534,7 +535,7 @@
   })();
   </script>
     </div>
-    <div class="build-version"><span class="build-stamp">v1.0.12 (01/12/2026)</span> · <span data-i18n="disclaimer"></span></div>
+    <div class="build-version"><span class="build-stamp">v1.0.13 (01/12/2026)</span> · <span data-i18n="disclaimer"></span></div>
   </div>
 </header>
 
@@ -585,7 +586,7 @@
 'use strict';
 
 // =====================================================================
-// (0) Every visible string, in the eleven languages of the page
+// (0) Every visible string, in the twelve languages of the page
 // =====================================================================
 
 const I18N = {
@@ -1177,6 +1178,104 @@ const I18N = {
     footer: '<b>Hipótesis</b><br>Áreas planas homogéneas; los huecos cuentan con área negativa<br>Huecos dentro de las partes macizas; partes macizas sin solapes<br>Momentos respecto a ejes por el centro de gravedad K y por el origen O<br>Ejes girados en sentido antihorario; ejes principales por tan 2φ<sub>0</sub> = −2<i>I</i><sub>yz</sub>/(<i>I</i><sub>y</sub> − <i>I</i><sub>z</sub>)',
     disclaimer: 'Herramienta didáctica. No se recomienda para el cálculo o la comprobación de estructuras reales.'
   },
+  pt: {
+    title: 'Centros de gravidade e momentos de inércia de secções compostas',
+    theme_slate: 'Ardósia',
+    theme_brick: 'Tijolo',
+    theme_dark: 'Escuro',
+    theme_blueprint: 'Planta (blueprint)',
+    course: 'Aristotelis E. Charalampakis · Departamento de Engenharia Civil, Universidade da Ática Ocidental',
+    grpAxes: 'Eixos e unidade de comprimento',
+    axes_yz: '<i>y</i>–<i>z</i> (momentos de inércia)',
+    axes_xy: '<i>x</i>–<i>y</i> (centros de gravidade)',
+    axesHint: 'O primeiro eixo é horizontal e o segundo vertical. A unidade só aparece nas etiquetas.',
+    grpParts: 'Partes da secção',
+    partsHint: 'Cada parte é maciça ou um furo (área negativa). As partes também se movem arrastando-as no desenho.',
+    type_rect: 'Retângulo',
+    type_tri: 'Triângulo',
+    type_trap: 'Trapézio',
+    type_circle: 'Círculo',
+    type_semi: 'Semicírculo',
+    type_quarter: 'Quarto de círculo',
+    type_spandrel: 'Complemento parabólico',
+    opt_solid: 'maciça',
+    opt_hole: 'furo',
+    hint_rect: '{h}, {v}: o canto inferior esquerdo.',
+    hint_tri: 'Os três vértices.',
+    hint_trap: '{h}, {v}: o início da base inferior <i>B</i>; a base superior <i>b</i> está deslocada de <i>e</i>.',
+    hint_circle: '{h}, {v}: o centro.',
+    hint_semi: '{h}, {v}: o centro do diâmetro.',
+    hint_quarter: '{h}, {v}: o centro do círculo.',
+    hint_spandrel: '{h}, {v}: o canto; a parábola tem o vértice no fim do lado <i>a</i>.',
+    lblDir: 'Para',
+    dir_up: 'cima',
+    dir_down: 'baixo',
+    dir_left: 'a esquerda',
+    dir_right: 'a direita',
+    dir_ne: 'cima, à direita',
+    dir_nw: 'cima, à esquerda',
+    dir_sw: 'baixo, à esquerda',
+    dir_se: 'baixo, à direita',
+    btnAdd: '+ Parte',
+    btnDel: 'Eliminar a parte',
+    grpTemplates: 'Perfis correntes (esquemáticos, sem concordâncias)',
+    tpl_I: 'Perfil em I',
+    tpl_T: 'Perfil em T',
+    tpl_U: '«C» ou «U»',
+    tpl_box: 'Perfil oco',
+    tpl_Leq: 'Cantoneira de abas iguais',
+    tpl_Lun: 'Cantoneira de abas desiguais',
+    tpl_tube: 'Tubo',
+    grpTurn: 'Eixos rodados',
+    phiLabel: 'Ângulo φ (positivo no sentido anti-horário)',
+    grpShow: 'Visualização',
+    tg_values: 'Valores nos desenhos',
+    tg_principal: 'Eixos principais',
+    tg_turned: 'Eixos rodados',
+    tg_ellipse: 'Elipse de inércia',
+    tg_grid: 'Grelha',
+    capMain: 'Secção, centro de gravidade e eixos',
+    capHint: 'arraste as partes; a pega redonda ou o gráfico <i>I</i>(φ) rodam os eixos',
+    capTurn: 'Rotação dos eixos: <i>I</i>(φ)',
+    capSteiner: 'Eixos paralelos (Steiner): <i>I</i> = <i>I</i><sub>K</sub> + <i>Ad</i>²',
+    lblGrid: 'grelha {s} {u}',
+    grpCentroid: 'Centro de gravidade',
+    grpSteiner: 'Momentos de inércia em relação a K (Steiner)',
+    lblHoleSign: 'os furos com sinal negativo',
+    grpAtK: 'Em relação ao centro de gravidade K',
+    grpAtO: 'Em relação aos eixos que passam por O',
+    grpPrincipal: 'Eixos principais centrais',
+    grpTurned: 'Eixos rodados',
+    grpFormula: 'As relações com números',
+    lblCm4: 'Em cm⁴',
+    lblUmax: '<i>I</i><sub>u</sub> é o maior e <i>I</i><sub>v</sub> o menor momento de inércia.',
+    lblVmax: '<i>I</i><sub>v</sub> é o maior e <i>I</i><sub>u</sub> o menor momento de inércia.',
+    lblAllPrincipal: 'Momentos de inércia iguais e produto de inércia nulo: todo o eixo central é principal.',
+    nmA: 'A área: as partes maciças menos os furos',
+    nmK: 'A coordenada do centro de gravidade',
+    nmIK: 'O momento de inércia em relação ao eixo central',
+    nmIyz: 'O produto de inércia no sistema central; nulo se um eixo for eixo de simetria',
+    nmIp: 'O momento de inércia polar',
+    nmRad: 'O raio de giração',
+    nmIO: 'Teorema de Steiner, de K para os eixos que passam por O',
+    nmPhi0: 'O ângulo do eixo principal u a partir do eixo horizontal (anti-horário)',
+    nmIuv: 'O momento de inércia principal',
+    nmPhi: 'O ângulo do sistema rodado',
+    nmTurn: 'As fórmulas de rotação dos eixos',
+    nmInv: 'A soma não muda com a rotação',
+    fmlCentroid: 'Centro de gravidade:',
+    fmlSteiner: 'Steiner:',
+    fmlPrincipal: 'Eixos principais:',
+    fmlUV: 'Momentos principais:',
+    msgSign: 'O eixo {h} é horizontal e {v} vertical; o ângulo φ é positivo no sentido anti-horário. Os furos contam com área negativa.',
+    msgArea: 'A área total deve ser positiva: os furos não podem exceder as partes maciças.',
+    msgDegenerate: 'Uma parte tem área nula (p. ex. um triângulo com os vértices alinhados) e não conta.',
+    msgOverlap: 'Há partes maciças sobrepostas: a zona comum conta duas vezes.',
+    msgOutside: 'Um furo sai das partes maciças: aí retira uma área que não existe.',
+    msgClamped: 'O valor foi limitado ao intervalo permitido.',
+    footer: '<b>Hipóteses</b><br>Áreas planas homogéneas; os furos contam com área negativa<br>Furos dentro das partes maciças; partes maciças sem sobreposições<br>Momentos em relação a eixos que passam pelo centro de gravidade K e pela origem O<br>Eixos rodados no sentido anti-horário; eixos principais a partir de tan 2φ<sub>0</sub> = −2<i>I</i><sub>yz</sub>/(<i>I</i><sub>y</sub> − <i>I</i><sub>z</sub>)',
+    disclaimer: 'Ferramenta didática. Não se destina ao dimensionamento ou à verificação de estruturas reais.'
+  },
   it: {
     title: 'Baricentri e momenti d’inerzia delle sezioni composte',
     theme_slate: 'Ardesia',
@@ -1670,7 +1769,7 @@ const I18N = {
 };
 
 // Languages of the interface, in the order of their buttons, and their html lang codes
-const LANGS = ['en', 'us', 'el', 'fr', 'de', 'es', 'it', 'ru', 'zh', 'ko', 'ja'];
+const LANGS = ['en', 'us', 'el', 'fr', 'de', 'es', 'pt', 'it', 'ru', 'zh', 'ko', 'ja'];
 const HTML_LANG = { en: 'en-GB', us: 'en-US', zh: 'zh-Hans' };
 
 // =====================================================================
