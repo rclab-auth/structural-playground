@@ -473,7 +473,7 @@ A single rectangular slab under a uniform load, each side simply supported or fi
 - The assumptions of each app are listed at the bottom of the left pane
 - The members (beams, columns) are drawn first, under everything else, in one dark colour of the theme, the same in every app
 - The print preview opens in landscape
-- Every app shows its version and date in bold under the flags at the top right, e.g. v1.0.11 (01/12/2026); all the apps share one version number, so that a copy can be told from the latest one, followed by a note that it is a teaching aid, in the language of the page
+- Every app shows its version and date in bold under the flags at the top right, e.g. v1.0.12 (01/12/2026); all the apps share one version number, so that a copy can be told from the latest one, followed by a note that it is a teaching aid, in the language of the page
 
 ## Disclaimer
 
