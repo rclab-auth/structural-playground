@@ -557,9 +557,9 @@
   .intro { margin: 0; font-size: 15px; line-height: 1.6; color: var(--ink); }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
   .chip { border: 1px solid var(--border); border-radius: 999px; padding: 2px 10px; font-size: 12.5px; color: var(--head); background: color-mix(in srgb, var(--brick) 7%, var(--panel)); }
-  .version-box { display: flex; flex-direction: column; align-items: center; border: 2px solid var(--brick); }
+  .version-box { display: flex; flex-direction: row; align-items: baseline; justify-content: space-between; gap: 10px; padding-top: 8px; padding-bottom: 8px; border: 2px solid var(--brick); }   /* label, number and date on one line */
   .version-label { font-size: 13px; color: var(--muted); }
-  .version-number { font-size: 36px; font-weight: 700; line-height: 1.15; color: var(--brick); font-variant-numeric: tabular-nums; }
+  .version-number { font-size: 32px; font-weight: 700; line-height: 1.1; color: var(--brick); font-variant-numeric: tabular-nums; }
   .version-date { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
 
   .authors h3 { margin: 0 0 4px; font-size: 16px; color: var(--head); }
@@ -850,7 +850,7 @@ const I18N = {
     themeBlueprint: 'Μπλε σχεδίου (blueprint)',
     viewGrid: 'Πλέγμα',
     viewList: 'Λίστα',
-    subtitle: 'Διαδραστικές εφαρμογές για τη διδασκαλία των κατασκευών',
+    subtitle: 'Διαδραστικές εφαρμογές για την εκπαίδευση στις κατασκευές',
     intro: 'Αντοχή των υλικών, οπλισμένο σκυρόδεμα και άλλα, σε κίνηση : μετακινείς έναν δρομέα και τα σχήματα και κάθε μέγεθος ακολουθούν αμέσως. Κάθε εφαρμογή είναι ένα αρχείο που ανοίγει στον browser, σε υπολογιστή, tablet ή κινητό, με τη θεωρία, τις παραδοχές και τον κώδικα.',
     chipNoInstall: 'Χωρίς εγκατάσταση',
     chipFree: 'Δωρεάν, ανοιχτός κώδικας · MIT',

@@ -1,6 +1,6 @@
 # Structural Playground
 
-![Structural Playground : interactive web apps for teaching structural engineering](images/social-preview.png)
+![Structural Playground : interactive web apps for teaching structural engineering](images/readme-banner.png)
 
 Interactive single-page web apps for teaching structural engineering : strength of materials, reinforced concrete and other courses of the civil engineering curriculum. Move a slider and the drawing and every number follow at once.
 
