@@ -4,7 +4,7 @@
 
 Interactive single-page web apps for teaching structural engineering : strength of materials, reinforced concrete and other courses of the civil engineering curriculum. Move a slider and the drawing and every number follow at once.
 
-**Start here : [the catalogue of all the apps](https://rclab-auth.github.io/structural-playground/structural-playground.html)** ([structural-playground.html](structural-playground.html)), with the authors, the version and a card for every app, each opening in a new tab.
+### Start here : [the catalogue of all the apps](https://rclab-auth.github.io/structural-playground/structural-playground.html), with the authors, the version and a card for every app, each opening in a new tab
 
 Each app is one self-contained HTML file : no installation, no server. Run it in the browser from GitHub Pages (the **Run in the browser** links below), or download the file and open it offline in Chrome or any modern browser.
 
