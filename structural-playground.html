@@ -1,0 +1,1508 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="slate">
+<head>
+<meta charset="utf-8">
+<meta name="version" content="v1.0.11 (01/12/2026)">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Structural Playground</title>
+<link rel="icon" type="image/svg+xml" href="images/logo-structural-playground.svg">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect x='0' y='0' width='120' height='120' rx='26' fill='%232f5d8a'/%3E%3Cg stroke='%239bb8d3' stroke-width='7' stroke-linecap='round'%3E%3Cline x1='52' y1='27' x2='22' y2='55'/%3E%3Cline x1='52' y1='69' x2='22' y2='95'/%3E%3Cline x1='70' y1='27' x2='96' y2='55'/%3E%3C/g%3E%3Cg stroke='%23ffffff' stroke-width='9' stroke-linecap='round' stroke-linejoin='round' fill='none'%3E%3Cpolyline points='52,27 22,27 22,55 52,69 52,95 22,95'/%3E%3Cpolyline points='70,95 70,27 96,27 96,55 70,55'/%3E%3C/g%3E%3Cg fill='%232f5d8a' stroke='%23ffffff' stroke-width='2'%3E%3Ccircle cx='22' cy='27' r='3.2'/%3E%3Ccircle cx='52' cy='27' r='3.2'/%3E%3Ccircle cx='22' cy='55' r='3.2'/%3E%3Ccircle cx='52' cy='69' r='3.2'/%3E%3Ccircle cx='52' cy='95' r='3.2'/%3E%3Ccircle cx='22' cy='95' r='3.2'/%3E%3Ccircle cx='70' cy='27' r='3.2'/%3E%3Ccircle cx='96' cy='27' r='3.2'/%3E%3Ccircle cx='96' cy='55' r='3.2'/%3E%3Ccircle cx='70' cy='55' r='3.2'/%3E%3Ccircle cx='70' cy='95' r='3.2'/%3E%3C/g%3E%3Cpolygon points='70,99 60,112 80,112' fill='%23a8262e'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --page: #fbf8f3;
+    --panel: #ffffff;
+    --ink: #2b2421;
+    --muted: #7a6c64;
+    --head: #6e2a1c;
+    --brick: #9c3b26;
+    --concrete: #f0e2d6;
+    --comp: #e3c2ab;
+    --steel: #d40000;
+    --line: #e4d6ca;
+    --ok: #2e7d32;
+    --amber: #b26a00;
+    --fail: #c62828;
+    --border: #cdb9aa;
+    --guide: #b8a497;
+    --dim: #5b4d45;
+    --steel-ink: #b00000;
+    --on-accent: #ffffff;
+    --info-bg: #f3ede6;
+    --warn-bg: #fff4e0;
+    --warn-ink: #6b4000;
+    --fail-bg: #fdeaea;
+    --fail-ink: #8e1b1b;
+    --ok-ink: #1f5a23;
+    --logo-bg: transparent;
+  }
+
+  :root[data-theme="slate"] {
+    --page: #f4f6f9;
+    --panel: #ffffff;
+    --ink: #1f2933;
+    --muted: #66727f;
+    --head: #1f3f5f;
+    --brick: #2f5d8a;
+    --concrete: #e3e8ee;
+    --comp: #c3cedb;
+    --steel: #d40000;
+    --line: #d5dde6;
+    --border: #b9c4d0;
+    --guide: #9aa7b5;
+    --dim: #4a5562;
+    --info-bg: #eaeff4;
+  }
+
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --page: #16181c;
+    --panel: #1f2227;
+    --ink: #e6e9ee;
+    --muted: #9aa3ad;
+    --head: #9cc4ee;
+    --brick: #7fb2e5;
+    --concrete: #3a4048;
+    --comp: #56606c;
+    --steel: #ff5a4f;
+    --line: #343941;
+    --ok: #6cc070;
+    --amber: #e0a445;
+    --fail: #ff6b6b;
+    --border: #4a515b;
+    --guide: #5b636e;
+    --dim: #b3bcc6;
+    --steel-ink: #ff7a70;
+    --on-accent: #10151b;
+    --info-bg: #2a2f36;
+    --warn-bg: #3a3020;
+    --warn-ink: #f0c680;
+    --fail-bg: #3d2424;
+    --fail-ink: #ff9c9c;
+    --ok-ink: #9fd8a2;
+    --logo-bg: #ffffff;
+  }
+
+  :root[data-theme="blueprint"] {
+    color-scheme: dark;
+    --page: #0c2238;
+    --panel: #0f2a44;
+    --ink: #eaf4ff;
+    --muted: #9bb8d3;
+    --head: #bfe0ff;
+    --brick: #9fd0ff;
+    --concrete: #1d4468;
+    --comp: #2f6394;
+    --steel: #ff7b6b;
+    --line: #1f4567;
+    --ok: #7fd68a;
+    --amber: #ffc66b;
+    --fail: #ff8a8a;
+    --border: #3a638a;
+    --guide: #3f6a92;
+    --dim: #b9d3ea;
+    --steel-ink: #ff9a8c;
+    --on-accent: #0c2238;
+    --info-bg: #163656;
+    --warn-bg: #3b3a2a;
+    --warn-ink: #ffd899;
+    --fail-bg: #4a2a34;
+    --fail-ink: #ffb3b3;
+    --ok-ink: #a8e6b0;
+    --logo-bg: #ffffff;
+  }
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font-family: system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 15px;
+  }
+
+  header {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    column-gap: 16px;
+    align-items: center;
+    padding: 10px 18px 8px 14px;
+    border-bottom: 2px solid var(--head);
+  }
+
+  header .logo { grid-column: 1; grid-row: 1 / 3; width: 72px; height: 72px; flex-shrink: 0; background: var(--logo-bg); border-radius: 8px; }
+
+  header .titles { display: contents; }
+
+  header h1 {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: end;
+    min-width: 0;
+    white-space: nowrap;
+    margin: 0;
+    font-size: 24px;
+    color: var(--head);
+    font-weight: 700;
+  }
+
+  header .subtitle {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: baseline;
+    min-width: 0;
+    margin-top: 2px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .mode-switch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border: 1px solid var(--brick);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 10px;
+  }
+
+  .mode-switch button {
+    border: 0;
+    background: var(--panel);
+    color: var(--brick);
+    padding: 8px 0;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .mode-switch button.active {
+    background: var(--brick);
+    color: var(--on-accent);
+  }
+
+  .hidden { display: none; }
+
+  #assessGroup { grid-column: 1 / -1; }
+
+  .top-right { display: contents; }
+
+  .top-controls { grid-column: 3; grid-row: 1; justify-self: end; display: flex; align-items: center; gap: 12px; }
+
+  .build-version { grid-column: 3; grid-row: 2; justify-self: end; align-self: baseline; text-align: right; font-size: 12px; line-height: 1.35; color: var(--muted); white-space: nowrap; }
+  .build-stamp { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  .theme-switch { display: flex; gap: 8px; }
+
+  .theme-switch button {
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    border-radius: 50%;
+    border: 2px solid #000000;
+    cursor: pointer;
+  }
+
+  .theme-switch button.active { border-color: #ffffff; outline: 2px solid #000000; outline-offset: 0; }
+
+  .lang-switch {
+    display: flex;
+    gap: 2px;
+    padding: 1px;
+    border: 1px solid var(--brick);
+    border-radius: 6px;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  .lang-switch button {
+    border: 0;
+    background: transparent;
+    padding: 3px;
+    border-radius: 4px;
+    line-height: 0;
+    cursor: pointer;
+  }
+
+  .lang-switch button.active { background: var(--brick); }
+
+  .lang-switch button svg { display: block; width: 24px; height: 16px; border-radius: 2px; }
+  .lang-switch button:not(.active) svg { opacity: 0.5; filter: saturate(0.55); }
+  .lang-switch button:hover svg { opacity: 1; filter: none; }
+
+  .app {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: 14px;
+    padding: 12px 18px;
+  }
+
+  .controls {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 12px 14px 14px 14px;
+    align-self: start;
+  }
+
+  .controls h2 {
+    font-size: 15px;
+    color: var(--head);
+    margin: 18px 0 8px 0;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .controls h2:first-child { margin-top: 2px; }
+
+  .ctl { margin: 10px 0 16px 0; }
+
+  .ctl-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .ctl-head output, .fixed-value {
+    font-weight: 700;
+    color: var(--head);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ctl-hint {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .ctl-range {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  input[type=range] {
+    width: 100%;
+    margin: 4px 0 0 0;
+    accent-color: var(--brick);
+  }
+
+  input[type=number] {
+    width: 92px;
+    font-size: 15px;
+    padding: 2px 4px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    background: var(--panel);
+    color: var(--ink);
+  }
+
+  input[type=number]::-webkit-inner-spin-button { margin: 0 3px 0 6px; }
+
+  .num-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .unit { color: var(--muted); font-size: 13px; }
+
+  .segmented {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+  }
+
+  .ctl-head + .segmented { margin-top: 5px; }   /* a little air between a label and its buttons */
+
+  .segmented button {
+    border: 1px solid var(--border);
+    background: var(--panel);
+    color: var(--ink);
+    padding: 4px 0;
+    border-radius: 4px;
+    font-size: 13px;
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .segmented button.active {
+    background: var(--brick);
+    border-color: var(--brick);
+    color: var(--on-accent);
+    font-weight: 600;
+  }
+
+  .small-btn {
+    border: 1px solid var(--brick);
+    background: color-mix(in srgb, var(--brick) 8%, var(--panel));
+    color: var(--brick);
+    border-radius: 5px;
+    padding: 3px 9px;
+    font-size: 13px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .small-btn:hover { background: color-mix(in srgb, var(--brick) 18%, var(--panel)); }
+
+  .fixed-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    margin: 3px 0;
+  }
+
+  .main { min-width: 0; }
+
+  .status-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    align-items: center;
+    min-height: 30px;
+    margin-bottom: 4px;
+  }
+
+  .badge {
+    background: var(--brick);
+    color: var(--on-accent);
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .sense {
+    color: var(--head);
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .msg {
+    padding: 3px 10px;
+    border-radius: 5px;
+    font-size: 14px;
+    border-left: 4px solid;
+  }
+
+  .msg.info { background: var(--info-bg); border-color: var(--muted); }
+  .msg.warn { background: var(--warn-bg); border-color: var(--amber); color: var(--warn-ink); }
+  .msg.fail { background: var(--fail-bg); border-color: var(--fail); color: var(--fail-ink); }
+
+  .drawing {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 4px;
+  }
+
+  .drawing svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 74vh;
+  }
+
+  .lower {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    margin-top: 12px;
+  }
+
+  .numbers {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(205px, 1fr));
+    gap: 12px;
+  }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 10px 12px 12px 12px;
+  }
+
+  .card h3 {
+    margin: 0 0 8px 0;
+    font-size: 14px;
+    color: var(--head);
+  }
+
+  .card table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .card td {
+    padding: 3px 0;
+    font-size: 14px;
+    vertical-align: baseline;
+  }
+
+  .card td.sym { white-space: nowrap; padding-right: 6px; }
+  .card td.val { text-align: right; font-weight: 600; white-space: nowrap; }
+  .card td.unit { padding-left: 5px; white-space: nowrap; width: 1%; }
+
+  .card tr.hl td {
+    background: color-mix(in srgb, var(--brick) 16%, transparent);
+    color: var(--head);
+    font-weight: 700;
+  }
+
+  .card tr.hl td.sym { padding-left: 5px; border-radius: 4px 0 0 4px; }
+  .card tr.hl td.unit { padding-right: 5px; border-radius: 0 4px 4px 0; }
+
+  .card.wide { grid-column: span 2; }
+
+  .bars-line { font-size: 14px; margin-top: 6px; }
+
+  .check {
+    font-size: 14px;
+    padding: 4px 0 4px 8px;
+    border-left: 4px solid;
+    margin: 3px 0;
+  }
+
+  .ctl.disabled { opacity: 0.4; }
+
+  .check.ok { border-color: var(--ok); color: var(--ok-ink); }
+  .check.warn { border-color: var(--amber); color: var(--warn-ink); }
+  .check.fail { border-color: var(--fail); color: var(--fail-ink); }
+  .check.na { border-color: var(--border); color: var(--muted); }
+
+  .side { align-self: start; min-width: 0; }
+
+  .assumptions {
+    padding: 8px 4px 0 4px;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+
+  svg text { font-family: system-ui, "Segoe UI", Roboto, Arial, sans-serif; }
+
+  svg .lbl {
+    fill: var(--ink);
+    paint-order: stroke;
+    stroke: var(--panel);
+    stroke-width: 4px;
+    stroke-linejoin: round;
+  }
+
+  svg .lbl.red { fill: var(--steel-ink); }
+  svg .lbl.brick { fill: var(--brick); }
+  svg .lbl.head { fill: var(--head); font-weight: 700; }
+  svg .lbl.muted { fill: var(--muted); }
+
+  @media (max-width: 1100px) {
+    .app { grid-template-columns: minmax(0, 1fr); }
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      column-gap: 18px;
+    }
+    .controls h2 { grid-column: 1 / -1; }
+    .card.wide { grid-column: auto; }
+    header { grid-template-columns: auto minmax(0, 1fr); row-gap: 6px; }
+    .top-controls { grid-column: 1 / -1; grid-row: 3; flex-wrap: wrap; justify-content: flex-end; }
+    .build-version { grid-column: 1 / -1; grid-row: 4; white-space: normal; }
+    header h1 { white-space: normal; }
+  }
+  /* Structural Playground suite : header, flags and hints identical in every app (keep in sync across files) */
+  header { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto auto; column-gap: 16px; row-gap: 0; align-items: center; padding: 10px 18px 8px 14px; background: transparent; border-bottom: 2px solid var(--head); box-shadow: none; margin-bottom: 0; }
+  header .logo { grid-column: 1; grid-row: 1 / 3; width: 72px; height: 72px; }
+  header .titles { display: contents; }
+  header h1 { grid-column: 2; grid-row: 1; align-self: end; min-width: 0; white-space: normal; text-wrap: balance; margin: 0; font-size: 24px; font-weight: 700; letter-spacing: normal; color: var(--head); }   /* wraps only when the line does not fit beside the flags */
+  header .subtitle, header .course { grid-column: 2; grid-row: 2; align-self: baseline; min-width: 0; margin: 2px 0 0 0; font-size: 13px; font-weight: 400; color: var(--muted); }
+  header .top-right { display: contents; }
+  header .top-controls { grid-column: 3; grid-row: 1; justify-self: end; align-self: center; display: flex; align-items: center; gap: 12px; margin: 0; }
+  header .build-version { grid-column: 3; grid-row: 2; justify-self: end; align-self: baseline; text-align: right; font-size: 12px; line-height: 1.35; color: var(--muted); white-space: nowrap; margin: 0; }
+  .build-stamp { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .lang-switch { display: flex; gap: 2px; padding: 1px; border: 0; border-radius: 6px; overflow: hidden; flex-shrink: 0; margin: 0; }
+  .lang-switch button { border: 0; background: transparent; padding: 3px; border-radius: 4px; line-height: 0; cursor: pointer; }
+  .lang-switch button svg { display: block; width: 24px; height: 16px; border-radius: 2px; }
+  .lang-switch button:not(.active) svg { opacity: 0.5; filter: saturate(0.55); }
+  .lang-switch button:hover svg { opacity: 1; filter: none; }
+  .lang-switch button.active { background: transparent; box-shadow: inset 0 0 0 1.5px var(--ink); }   /* the chosen flag: an outline only, black in the light themes */
+  .lang-switch button[data-lang="ko"] svg, .lang-switch button[data-lang="ja"] svg { box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15); }   /* white flags: a faint outline */
+  @media (max-width: 1100px) {
+    header h1 { white-space: normal; }
+    header .top-controls { grid-column: 1 / -1; grid-row: 3; justify-self: end; flex-wrap: wrap; justify-content: flex-end; margin-top: 8px; }
+    header .build-version { grid-column: 1 / -1; grid-row: 4; white-space: normal; margin-top: 4px; }
+  }
+  @media (max-width: 760px) { .card { overflow-x: auto; } header h1 { hyphens: auto; overflow-wrap: break-word; } }   /* on a phone a wide table scrolls inside its card and a long word of the title is hyphenated : the page keeps the width of the screen */
+  @page { size: landscape; }   /* print preview in landscape */
+  .bug-link { display: inline-flex; align-items: center; margin-left: -4px; color: var(--muted); line-height: 0; }   /* the bug report link, right of the flags with the same gap as between the colours and the flags */
+  .bug-link:hover { color: var(--ink); }
+  .bug-link svg { display: block; width: 22px; height: 22px; }
+  /* A frame round the whole page */
+  .page-frame { margin: 14px; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+
+  /* The catalogue of the apps : a side column with the preamble, the version and the authors, the apps beside it */
+  main.launcher { max-width: 1680px; margin: 0 auto; padding: 18px 20px 36px; display: block; }
+  header .logo { width: 84px; height: 84px; background: transparent; border-radius: 0; margin-right: 12px; }   /* the logo of the suite, with its own rounded square */
+  header { padding-top: 22px; padding-bottom: 20px; padding-left: 26px; }   /* the catalogue : a bigger title with more air around it */
+  header h1 { font-size: 34px; }
+  header .subtitle { font-size: 15px; margin-top: 4px; }
+  header .build-version { font-size: 14px; }
+  .layout { display: grid; grid-template-columns: 350px minmax(0, 1fr); gap: 22px; align-items: start; }
+  .side-info { position: sticky; top: 14px; display: flex; flex-direction: column; gap: 14px; }
+  .box { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
+  .intro { margin: 0; font-size: 15px; line-height: 1.6; color: var(--ink); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .chip { border: 1px solid var(--border); border-radius: 999px; padding: 2px 10px; font-size: 12.5px; color: var(--head); background: color-mix(in srgb, var(--brick) 7%, var(--panel)); }
+  .version-box { display: flex; flex-direction: column; align-items: center; border: 2px solid var(--brick); }
+  .version-label { font-size: 13px; color: var(--muted); }
+  .version-number { font-size: 36px; font-weight: 700; line-height: 1.15; color: var(--brick); font-variant-numeric: tabular-nums; }
+  .version-date { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+  .authors h3 { margin: 0 0 4px; font-size: 16px; color: var(--head); }
+  .author { display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: "face . uni" "who who who"; align-items: center; gap: 8px 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+  .author:first-of-type { border-top: 0; }
+  .face { grid-area: face; width: 100px; height: 100px; border-radius: 50%; object-fit: cover; border: 3px solid var(--line); }
+  .uni { grid-area: uni; width: 72px; height: 72px; object-fit: contain; background: #ffffff; border-radius: 50%; padding: 5px; }   /* the seal and the square logo : diameter equal to the side */
+  .uni.square { border-radius: 8px; padding: 5px; }
+  .who { grid-area: who; display: flex; flex-direction: column; gap: 2px; font-size: 14px; color: var(--muted); line-height: 1.4; }
+  .who b { font-size: 17.5px; color: var(--head); }
+  .who .role { color: var(--ink); }
+  .name-row { display: flex; align-items: center; gap: 8px; }
+  .linkedin { display: inline-flex; color: #0a66c2; line-height: 0; }
+  .linkedin svg { width: 20px; height: 20px; display: block; }
+  .linkedin:hover { filter: brightness(1.2); }
+
+  h2.group { margin: 22px 0 12px; font-size: 19px; color: var(--head); border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+  .catalogue > h2.group:first-child, .catalogue > .view-switch + h2.group { margin-top: 0; }
+  .apps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }   /* five apps a line, fewer on narrower screens */
+  @media (max-width: 1200px) { .apps { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (max-width: 1000px) { .apps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .apps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .app-card { display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; text-decoration: none; color: inherit; transition: transform 0.12s, box-shadow 0.12s, border-color 0.12s; }
+  .app-card:hover, .app-card:focus-visible { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14); border-color: var(--brick); outline: none; }
+  .app-card img { display: block; width: 100%; aspect-ratio: 1.6; object-fit: cover; object-position: top left; border-bottom: 1px solid var(--line); background: #ffffff; }
+  .app-name { padding: 10px 12px 2px; font-weight: 700; font-size: 15px; color: var(--head); }
+  .app-text { padding: 0 12px 12px; font-size: 13px; color: var(--muted); line-height: 1.4; }
+
+  .launcher-foot { margin-top: 30px; font-size: 13px; color: var(--muted); text-align: center; line-height: 1.6; }
+  .launcher-foot a { color: var(--brick); }
+
+  .catalogue { position: relative; }
+  .view-switch { position: absolute; top: 0; right: 0; display: flex; gap: 0; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+  .view-switch button { border: 0; background: var(--panel); color: var(--ink); padding: 4px 14px; font-size: 13px; cursor: pointer; font-family: inherit; }
+  .view-switch button + button { border-left: 1px solid var(--border); }
+  .view-switch button.active { background: var(--brick); color: var(--on-accent); font-weight: 600; }
+
+  /* List : a row per app, the picture on the left */
+  .catalogue.list .apps { grid-template-columns: minmax(0, 1fr); gap: 8px; }   /* one app per line */
+  .catalogue.list .app-card { display: grid; grid-template-columns: 190px minmax(0, 1fr); grid-template-rows: 1fr auto auto 1fr; }   /* name and line centred in the height of the row */
+  .catalogue.list .app-card img { grid-row: 1 / 5; height: 100%; aspect-ratio: auto; border-bottom: 0; border-right: 1px solid var(--line); }
+  .catalogue.list .app-name { grid-column: 2; grid-row: 2; padding: 0 16px 2px; }
+  .catalogue.list .app-text { grid-column: 2; grid-row: 3; padding: 0 16px; }
+
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: minmax(0, 1fr); }
+    .side-info { position: static; }
+    .catalogue.list .apps { grid-template-columns: minmax(0, 1fr); }
+    .catalogue.list .app-card { grid-template-columns: 120px minmax(0, 1fr); }
+  }
+</style>
+</head>
+<body>
+<div class="page-frame">
+
+<header>
+  <img class="logo" src="images/logo-structural-playground.svg" alt="Structural Playground">
+  <div class="titles">
+    <h1 data-i18n="title"></h1>
+    <div class="subtitle" data-i18n="subtitle"></div>
+  </div>
+  <div class="top-right">
+  <div class="top-controls">
+  <div class="theme-switch" id="themeButtons">
+    <button type="button" data-theme="slate" title="Slate" aria-label="Slate" style="background: #2f5d8a"></button>
+    <button type="button" data-theme="brick" title="Brick" aria-label="Brick" style="background: #9c3b26"></button>
+    <button type="button" data-theme="dark" title="Dark" aria-label="Dark" style="background: #1f2227"></button>
+    <button type="button" data-theme="blueprint" title="Blueprint" aria-label="Blueprint" style="background: #0f2a44"></button>
+  </div>
+  <div class="lang-switch">
+    <button type="button" data-lang="en" title="English (UK)" aria-label="English (UK)"><svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><clipPath id="flagUkClip"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#flagUkClip)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg></button>
+    <button type="button" data-lang="us" title="English (US)" aria-label="English (US)"><svg viewBox="0 0 7410 3900" preserveAspectRatio="none" aria-hidden="true"><rect width="7410" height="3900" fill="#B22234"/><path d="M0,450H7410M0,1050H7410M0,1650H7410M0,2250H7410M0,2850H7410M0,3450H7410" stroke="#fff" stroke-width="300"/><rect width="2964" height="2100" fill="#3C3B6E"/></svg></button>
+    <button type="button" data-lang="el" title="Ελληνικά" aria-label="Ελληνικά"><svg viewBox="0 0 27 18" preserveAspectRatio="none" aria-hidden="true"><rect width="27" height="18" fill="#0D5EAF"/><path d="M0 3h27M0 7h27M0 11h27M0 15h27" stroke="#fff" stroke-width="2"/><rect width="10" height="10" fill="#0D5EAF"/><path d="M0 5h10M5 0v10" stroke="#fff" stroke-width="2"/></svg></button>
+    <button type="button" data-lang="fr" title="Français" aria-label="Français"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="1" height="2" fill="#0055A4"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#EF4135"/></svg></button>
+    <button type="button" data-lang="de" title="Deutsch" aria-label="Deutsch"><svg viewBox="0 0 5 3" preserveAspectRatio="none" aria-hidden="true"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#DD0000"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg></button>
+    <button type="button" data-lang="es" title="Español" aria-label="Español"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="3" height="2" fill="#AA151B"/><rect y="0.5" width="3" height="1" fill="#F1BF00"/></svg></button>
+    <button type="button" data-lang="it" title="Italiano" aria-label="Italiano"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#CE2B37"/></svg></button>
+    <button type="button" data-lang="ru" title="Русский" aria-label="Русский"><svg viewBox="0 0 9 6" preserveAspectRatio="none" aria-hidden="true"><rect width="9" height="2" fill="#fff"/><rect y="2" width="9" height="2" fill="#0039A6"/><rect y="4" width="9" height="2" fill="#D52B1E"/></svg></button>
+    <button type="button" data-lang="zh" title="简体中文" aria-label="简体中文"><svg viewBox="0 0 30 20" preserveAspectRatio="none" aria-hidden="true"><defs><path id="flagCnStar" d="M0,-1 L0.588,0.809 L-0.951,-0.309 L0.951,-0.309 L-0.588,0.809 Z" fill="#FFDE00"/></defs><rect width="30" height="20" fill="#EE1C25"/><use href="#flagCnStar" transform="translate(5,5) scale(3)"/><use href="#flagCnStar" transform="translate(10,2) rotate(23.036)"/><use href="#flagCnStar" transform="translate(12,4) rotate(45.87)"/><use href="#flagCnStar" transform="translate(12,7) rotate(69.945)"/><use href="#flagCnStar" transform="translate(10,9) rotate(20.66)"/></svg></button>
+    <button type="button" data-lang="ko" title="한국어" aria-label="한국어"><svg viewBox="0 0 36 24" preserveAspectRatio="none" aria-hidden="true"><rect width="36" height="24" fill="#fff"/><g transform="translate(18 12) rotate(33.69)"><circle r="6" fill="#0047A0"/><path d="M-6,0A6,6 0 0 1 6,0A3,3 0 0 1 0,0A3,3 0 0 0 -6,0Z" fill="#CD2E3A"/><g fill="#000"><rect x="-12" y="-3" width="1" height="6"/><rect x="-10.5" y="-3" width="1" height="6"/><rect x="-9" y="-3" width="1" height="6"/><rect x="8" y="-3" width="1" height="6"/><rect x="9.5" y="-3" width="1" height="6"/><rect x="11" y="-3" width="1" height="6"/></g></g><g transform="translate(18 12) rotate(-33.69)" fill="#000"><rect x="-12" y="-3" width="1" height="6"/><rect x="-10.5" y="-3" width="1" height="6"/><rect x="-9" y="-3" width="1" height="6"/><rect x="8" y="-3" width="1" height="6"/><rect x="9.5" y="-3" width="1" height="6"/><rect x="11" y="-3" width="1" height="6"/></g></svg></button>
+    <button type="button" data-lang="ja" title="日本語" aria-label="日本語"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="3" height="2" fill="#fff"/><circle cx="1.5" cy="1" r="0.6" fill="#BC002D"/></svg></button>
+  </div>
+  <a class="bug-link" id="bugLink" href="https://github.com/rclab-auth/structural-playground/issues" target="_blank" rel="noopener" title="Report a bug or suggest an improvement on GitHub" aria-label="Report a bug or suggest an improvement on GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 4.5 8 3M14.5 4.5 16 3"/><path d="M8.6 7.6a3.4 3.4 0 0 1 6.8 0"/><rect x="7" y="7.6" width="10" height="12.4" rx="5"/><path d="M12 11v9M7 12H3.5M17 12h3.5M7 16.3l-3 1.4M17 16.3l3 1.4M7.6 9.2 4.5 7.6M16.4 9.2l3.1-1.6"/></svg></a>
+  <script>
+  (() => {   // the tooltip of the bug report link follows the language of the page
+    const tips = {
+      en: 'Report a bug or suggest an improvement on GitHub', el: 'Αναφορά σφάλματος ή πρόταση βελτίωσης στο GitHub',
+      fr: 'Signaler un bogue ou proposer une amélioration sur GitHub', de: 'Fehler melden oder Verbesserung vorschlagen auf GitHub',
+      es: 'Informar de un error o proponer una mejora en GitHub', it: 'Segnala un errore o proponi un miglioramento su GitHub',
+      ru: 'Сообщить об ошибке или предложить улучшение на GitHub', zh: '在 GitHub 上报告错误或提出改进建议',
+      ko: 'GitHub에서 버그 신고 또는 개선 제안', ja: 'GitHub でバグ報告・改善提案'
+    };
+    const link = document.getElementById('bugLink');
+    const apply = () => {
+      const tip = tips[(document.documentElement.lang || 'en').slice(0, 2).toLowerCase()] || tips.en;
+      link.title = tip;
+      link.setAttribute('aria-label', tip);
+    };
+    apply();
+    new MutationObserver(apply).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  })();
+  </script>
+  </div>
+  <div class="build-version"><span data-i18n="disclaimer"></span></div>
+  </div>
+</header>
+
+<main class="launcher">
+  <div class="layout">
+    <aside class="side-info">
+      <div class="box">
+        <p class="intro" data-i18n="intro"></p>
+        <div class="chips"><span class="chip" data-i18n="chipNoInstall"></span><span class="chip" data-i18n="chipFree"></span><span class="chip" data-i18n="chipLangs"></span><span class="chip" data-i18n="chipOffline"></span></div>
+      </div>
+      <div class="box authors">
+        <h3 data-i18n="authorsLabel"></h3>
+        <div class="author"><img class="face" src="images/author-papanikolaou.png" alt=""><img class="uni square" src="images/logo-tpm.png" alt=""><div class="who"><span class="name-row"><b data-i18n="vkpName"></b><a class="linkedin" href="https://www.linkedin.com/in/vpapanik" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="4" fill="currentColor"/><path d="M6.2 9.6h2.6v8.2H6.2zM7.5 5.4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM10.6 9.6h2.5v1.1c.4-.7 1.3-1.3 2.6-1.3 2.7 0 3.2 1.8 3.2 4.1v4.3h-2.6v-3.8c0-.9 0-2.1-1.3-2.1s-1.5 1-1.5 2v3.9h-2.6z" fill="var(--panel)"/></svg></a></span><span class="role" data-i18n="vkpRole"></span><span class="unit" data-i18n="vkpUnit"></span></div></div>
+        <div class="author"><img class="face" src="images/author-charalampakis.png" alt=""><img class="uni" src="images/logo-uniwa.png" alt=""><div class="who"><span class="name-row"><b data-i18n="aecName"></b><a class="linkedin" href="https://www.linkedin.com/in/aristotelis-charalampakis/" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="4" fill="currentColor"/><path d="M6.2 9.6h2.6v8.2H6.2zM7.5 5.4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM10.6 9.6h2.5v1.1c.4-.7 1.3-1.3 2.6-1.3 2.7 0 3.2 1.8 3.2 4.1v4.3h-2.6v-3.8c0-.9 0-2.1-1.3-2.1s-1.5 1-1.5 2v3.9h-2.6z" fill="var(--panel)"/></svg></a></span><span class="role" data-i18n="aecRole"></span><span class="unit" data-i18n="aecUnit"></span></div></div>
+      </div>
+      <div class="box version-box"><span class="version-label" data-i18n="versionLabel"></span><span class="version-number">v1.0.11</span><span class="version-date">01/12/2026</span></div>
+    </aside>
+
+    <section class="catalogue" id="catalogue">
+      <div class="view-switch" id="viewSwitch"><button type="button" data-view="grid" data-i18n="viewGrid"></button><button type="button" data-view="list" data-i18n="viewList"></button></div>
+    <h2 class="group" data-i18n="grpRC"></h2>
+    <div class="apps">
+      <a class="app-card" href="section-rect-flexure.html" target="_blank" rel="noopener" data-hint="openHint"><img src="images/card-section-rect-flexure.png" alt="" loading="lazy"><span class="app-name" data-i18n="t_section_rect_flexure"></span><span class="app-text" data-i18n="d_section_rect_flexure"></span></a>
+      <a class="app-card" href="section-tee-flexure.html" target="_blank" rel="noopener" data-hint="openHint"><img src="images/card-section-tee-flexure.png" alt="" loading="lazy"><span class="app-name" data-i18n="t_section_tee_flexure"></span><span class="app-text" data-i18n="d_section_tee_flexure"></span></a>
+      <a class="app-card" href="plates-czerny.html" target="_blank" rel="noopener" data-hint="openHint"><img src="images/card-plates-czerny.png" alt="" loading="lazy"><span class="app-name" data-i18n="t_plates_czerny"></span><span class="app-text" data-i18n="d_plates_czerny"></span></a>
+    </div>
+    <h2 class="group" data-i18n="grpSM"></h2>
+    <div class="apps">
+      <a class="app-card" href="simple-bending.html" target="_blank" rel="noopener" data-hint="openHint"><img src="images/card-simple-bending.png" alt="" loading="lazy"><span class="app-name" data-i18n="t_simple_bending"></span><span class="app-text" data-i18n="d_simple_bending"></span></a>
+      <a class="app-card" href="beam-deflection.html" target="_blank" rel="noopener" data-hint="openHint"><img src="images/card-beam-deflection.png" alt="" loading="lazy"><span class="app-name" data-i18n="t_beam_deflection"></span><span class="app-text" data-i18n="d_beam_deflection"></span></a>
+      <a class="app-card" href="eccentric-loading.html" target="_blank" rel="noopener" data-hint="openHint"><img src="images/card-eccentric-loading.png" alt="" loading="lazy"><span class="app-name" data-i18n="t_eccentric_loading"></span><span class="app-text" data-i18n="d_eccentric_loading"></span></a>
+      <a class="app-card" href="oblique-bending.html" target="_blank" rel="noopener" data-hint="openHint"><img src="images/card-oblique-bending.png" alt="" loading="lazy"><span class="app-name" data-i18n="t_oblique_bending"></span><span class="app-text" data-i18n="d_oblique_bending"></span></a>
+      <a class="app-card" href="column-buckling.html" target="_blank" rel="noopener" data-hint="openHint"><img src="images/card-column-buckling.png" alt="" loading="lazy"><span class="app-name" data-i18n="t_column_buckling"></span><span class="app-text" data-i18n="d_column_buckling"></span></a>
+      <a class="app-card" href="torsion.html" target="_blank" rel="noopener" data-hint="openHint"><img src="images/card-torsion.png" alt="" loading="lazy"><span class="app-name" data-i18n="t_torsion"></span><span class="app-text" data-i18n="d_torsion"></span></a>
+      <a class="app-card" href="shear-stress.html" target="_blank" rel="noopener" data-hint="openHint"><img src="images/card-shear-stress.png" alt="" loading="lazy"><span class="app-name" data-i18n="t_shear_stress"></span><span class="app-text" data-i18n="d_shear_stress"></span></a>
+      <a class="app-card" href="method-of-sections.html" target="_blank" rel="noopener" data-hint="openHint"><img src="images/card-method-of-sections.png" alt="" loading="lazy"><span class="app-name" data-i18n="t_method_of_sections"></span><span class="app-text" data-i18n="d_method_of_sections"></span></a>
+      <a class="app-card" href="axially-loaded-bars.html" target="_blank" rel="noopener" data-hint="openHint"><img src="images/card-axially-loaded-bars.png" alt="" loading="lazy"><span class="app-name" data-i18n="t_axially_loaded_bars"></span><span class="app-text" data-i18n="d_axially_loaded_bars"></span></a>
+      <a class="app-card" href="section-properties.html" target="_blank" rel="noopener" data-hint="openHint"><img src="images/card-section-properties.png" alt="" loading="lazy"><span class="app-name" data-i18n="t_section_properties"></span><span class="app-text" data-i18n="d_section_properties"></span></a>
+      <a class="app-card" href="mohr-circle.html" target="_blank" rel="noopener" data-hint="openHint"><img src="images/card-mohr-circle.png" alt="" loading="lazy"><span class="app-name" data-i18n="t_mohr_circle"></span><span class="app-text" data-i18n="d_mohr_circle"></span></a>
+      <a class="app-card" href="failure-criteria.html" target="_blank" rel="noopener" data-hint="openHint"><img src="images/card-failure-criteria.png" alt="" loading="lazy"><span class="app-name" data-i18n="t_failure_criteria"></span><span class="app-text" data-i18n="d_failure_criteria"></span></a>
+      <a class="app-card" href="rectangular-plates.html" target="_blank" rel="noopener" data-hint="openHint"><img src="images/card-rectangular-plates.png" alt="" loading="lazy"><span class="app-name" data-i18n="t_rectangular_plates"></span><span class="app-text" data-i18n="d_rectangular_plates"></span></a>
+    </div>
+    </section>
+  </div>
+
+  <footer class="launcher-foot"><a href="https://github.com/rclab-auth/structural-playground" target="_blank" rel="noopener" data-i18n="sourceLink"></a> · <span data-i18n="licence"></span></footer>
+</main>
+
+</div>
+<script>
+'use strict';
+
+const I18N = {
+  en: {
+    title: 'Structural Playground',
+    disclaimer: 'Teaching aid. Not intended for the design or assessment of real structures.',
+    themeSlate: 'Slate',
+    themeBrick: 'Brick',
+    themeDark: 'Dark',
+    themeBlueprint: 'Blueprint',
+    viewGrid: 'Grid',
+    viewList: 'List',
+    subtitle: 'Interactive web apps for teaching structural engineering',
+    intro: 'Strength of materials, reinforced concrete and more, in motion : move a slider and the drawings and every quantity follow at once. Each app is a single file that runs in the browser, on a computer, a tablet or a phone, with the theory, the assumptions and the code.',
+    chipNoInstall: 'No installation',
+    chipFree: 'Free and open source · MIT',
+    chipLangs: 'Eleven languages',
+    chipOffline: 'Works offline',
+    versionLabel: 'Version',
+    authorsLabel: 'Authors',
+    appsLabel: 'Apps',
+    openHint: 'Opens in a new tab',
+    grpRC: 'Reinforced concrete',
+    grpSM: 'Strength of materials',
+    vkpName: 'Vassilis K. Papanikolaou',
+    vkpRole: 'Associate Professor',
+    vkpUnit: 'Laboratory of Reinforced Concrete and Masonry Structures<br>School of Civil Engineering, Aristotle University of Thessaloniki',
+    aecName: 'Aristotelis E. Charalampakis',
+    aecRole: 'Assistant Professor',
+    aecUnit: 'Department of Civil Engineering<br>University of West Attica',
+    sourceLink: 'Source code and documentation on GitHub',
+    licence: 'MIT licence',
+    t_section_rect_flexure: 'Rectangular section under flexure',
+    d_section_rect_flexure: 'Design and assessment of a rectangular section in bending',
+    t_section_tee_flexure: 'T-beam section under flexure',
+    d_section_tee_flexure: 'Design and assessment of a T-beam section in bending',
+    t_plates_czerny: 'Rectangular slabs after Czerny',
+    d_plates_czerny: 'Moments, shear forces and deflections of slabs against the Czerny tables',
+    t_simple_bending: 'Simple bending',
+    d_simple_bending: 'Normal stresses of a beam in bending',
+    t_beam_deflection: 'Elastic curve',
+    d_beam_deflection: 'Elastic curve of beams with any supports and loads',
+    t_eccentric_loading: 'Eccentric axial loading',
+    d_eccentric_loading: 'Stresses and core of a section under an eccentric force',
+    t_oblique_bending: 'Oblique bending',
+    d_oblique_bending: 'Neutral axis and stresses under oblique bending',
+    t_column_buckling: 'Buckling',
+    d_column_buckling: 'Critical loads of columns after Euler and Tetmajer',
+    t_torsion: 'Torsion',
+    d_torsion: 'Shafts in torsion : twist and shear stresses',
+    t_shear_stress: 'Shear',
+    d_shear_stress: 'Shear stresses of any section after Jourawski',
+    t_method_of_sections: 'Method of sections and internal forces',
+    d_method_of_sections: 'Internal forces of beams and arches by the method of sections',
+    t_axially_loaded_bars: 'Axially loaded bars',
+    d_axially_loaded_bars: 'Stresses and deformations of axially loaded bars',
+    t_section_properties: 'Centroids and moments of inertia of composite sections',
+    d_section_properties: 'Centroids and moments of inertia of composite sections',
+    t_mohr_circle: 'Mohr circle',
+    d_mohr_circle: 'Plane stress, principal stresses and Mohr’s circle',
+    t_failure_criteria: 'Failure criteria',
+    d_failure_criteria: 'Failure criteria in two and three dimensions',
+    t_rectangular_plates: 'Rectangular plates',
+    d_rectangular_plates: 'Thin rectangular plates by finite elements and Navier’s series'
+  },
+  us: {
+    title: 'Structural Playground',
+    disclaimer: 'Teaching aid. Not intended for the design or assessment of real structures.',
+    themeSlate: 'Slate',
+    themeBrick: 'Brick',
+    themeDark: 'Dark',
+    themeBlueprint: 'Blueprint',
+    viewGrid: 'Grid',
+    viewList: 'List',
+    subtitle: 'Interactive web apps for teaching structural engineering',
+    intro: 'Strength of materials, reinforced concrete and more, in motion : move a slider and the drawings and every quantity follow at once. Each app is a single file that runs in the browser, on a computer, a tablet or a phone, with the theory, the assumptions and the code.',
+    chipNoInstall: 'No installation',
+    chipFree: 'Free and open source · MIT',
+    chipLangs: 'Eleven languages',
+    chipOffline: 'Works offline',
+    versionLabel: 'Version',
+    authorsLabel: 'Authors',
+    appsLabel: 'Apps',
+    openHint: 'Opens in a new tab',
+    grpRC: 'Reinforced concrete',
+    grpSM: 'Strength of materials',
+    vkpName: 'Vassilis K. Papanikolaou',
+    vkpRole: 'Associate Professor',
+    vkpUnit: 'Laboratory of Reinforced Concrete and Masonry Structures<br>School of Civil Engineering, Aristotle University of Thessaloniki',
+    aecName: 'Aristotelis E. Charalampakis',
+    aecRole: 'Assistant Professor',
+    aecUnit: 'Department of Civil Engineering<br>University of West Attica',
+    sourceLink: 'Source code and documentation on GitHub',
+    licence: 'MIT license',
+    t_section_rect_flexure: 'Rectangular section under flexure',
+    d_section_rect_flexure: 'Design and assessment of a rectangular section in bending',
+    t_section_tee_flexure: 'T-beam section under flexure',
+    d_section_tee_flexure: 'Design and assessment of a T-beam section in bending',
+    t_plates_czerny: 'Rectangular slabs after Czerny',
+    d_plates_czerny: 'Moments, shear forces and deflections of slabs against the Czerny tables',
+    t_simple_bending: 'Simple bending',
+    d_simple_bending: 'Normal stresses of a beam in bending',
+    t_beam_deflection: 'Elastic curve',
+    d_beam_deflection: 'Elastic curve of beams with any supports and loads',
+    t_eccentric_loading: 'Eccentric axial loading',
+    d_eccentric_loading: 'Stresses and core of a section under an eccentric force',
+    t_oblique_bending: 'Oblique bending',
+    d_oblique_bending: 'Neutral axis and stresses under oblique bending',
+    t_column_buckling: 'Buckling',
+    d_column_buckling: 'Critical loads of columns after Euler and Tetmajer',
+    t_torsion: 'Torsion',
+    d_torsion: 'Shafts in torsion : twist and shear stresses',
+    t_shear_stress: 'Shear',
+    d_shear_stress: 'Shear stresses of any section after Jourawski',
+    t_method_of_sections: 'Method of sections and internal forces',
+    d_method_of_sections: 'Internal forces of beams and arches by the method of sections',
+    t_axially_loaded_bars: 'Axially loaded bars',
+    d_axially_loaded_bars: 'Stresses and deformations of axially loaded bars',
+    t_section_properties: 'Centroids and moments of inertia of composite sections',
+    d_section_properties: 'Centroids and moments of inertia of composite sections',
+    t_mohr_circle: 'Mohr circle',
+    d_mohr_circle: 'Plane stress, principal stresses and Mohr’s circle',
+    t_failure_criteria: 'Failure criteria',
+    d_failure_criteria: 'Failure criteria in two and three dimensions',
+    t_rectangular_plates: 'Rectangular plates',
+    d_rectangular_plates: 'Thin rectangular plates by finite elements and Navier’s series'
+  },
+  el: {
+    title: 'Structural Playground',
+    disclaimer: 'Εκπαιδευτικό εργαλείο. Δεν συνιστάται για εκπόνηση μελετών ή έλεγχο πραγματικών κατασκευών.',
+    themeSlate: 'Γκρι μπλε',
+    themeBrick: 'Κεραμιδί',
+    themeDark: 'Σκούρο',
+    themeBlueprint: 'Μπλε σχεδίου (blueprint)',
+    viewGrid: 'Πλέγμα',
+    viewList: 'Λίστα',
+    subtitle: 'Διαδραστικές εφαρμογές για τη διδασκαλία των κατασκευών',
+    intro: 'Αντοχή των υλικών, οπλισμένο σκυρόδεμα και άλλα, σε κίνηση : μετακινείς έναν δρομέα και τα σχήματα και κάθε μέγεθος ακολουθούν αμέσως. Κάθε εφαρμογή είναι ένα αρχείο που ανοίγει στον browser, σε υπολογιστή, tablet ή κινητό, με τη θεωρία, τις παραδοχές και τον κώδικα.',
+    chipNoInstall: 'Χωρίς εγκατάσταση',
+    chipFree: 'Δωρεάν, ανοιχτός κώδικας · MIT',
+    chipLangs: 'Έντεκα γλώσσες',
+    chipOffline: 'Λειτουργεί και χωρίς δίκτυο',
+    versionLabel: 'Έκδοση',
+    authorsLabel: 'Συγγραφείς',
+    appsLabel: 'Εφαρμογές',
+    openHint: 'Ανοίγει σε νέα καρτέλα',
+    grpRC: 'Οπλισμένο σκυρόδεμα',
+    grpSM: 'Αντοχή των υλικών',
+    vkpName: 'Βασίλης Κ. Παπανικολάου',
+    vkpRole: 'Αναπληρωτής Καθηγητής',
+    vkpUnit: 'Εργαστήριο Κατασκευών Οπλισμένου Σκυροδέματος και Φέρουσας Τοιχοποιίας<br>Τμήμα Πολιτικών Μηχανικών, Αριστοτέλειο Πανεπιστήμιο Θεσσαλονίκης',
+    aecName: 'Αριστοτέλης Ε. Χαραλαμπάκης',
+    aecRole: 'Επίκουρος Καθηγητής',
+    aecUnit: 'Τμήμα Πολιτικών Μηχανικών<br>Πανεπιστήμιο Δυτικής Αττικής',
+    sourceLink: 'Κώδικας και τεκμηρίωση στο GitHub',
+    licence: 'Άδεια MIT',
+    t_section_rect_flexure: 'Ορθογωνική διατομή σε κάμψη',
+    d_section_rect_flexure: 'Διαστασιολόγηση και έλεγχος ορθογωνικής διατομής σε κάμψη',
+    t_section_tee_flexure: 'Πλακοδοκός σε κάμψη',
+    d_section_tee_flexure: 'Διαστασιολόγηση και έλεγχος πλακοδοκού σε κάμψη',
+    t_plates_czerny: 'Ορθογωνικές πλάκες κατά Czerny',
+    d_plates_czerny: 'Ροπές, τέμνουσες και βυθίσεις πλακών σε σύγκριση με τους πίνακες Czerny',
+    t_simple_bending: 'Απλή κάμψη',
+    d_simple_bending: 'Ορθές τάσεις δοκού σε κάμψη',
+    t_beam_deflection: 'Ελαστική γραμμή',
+    d_beam_deflection: 'Ελαστική γραμμή δοκών με κάθε στήριξη και φόρτιση',
+    t_eccentric_loading: 'Έκκεντρη φόρτιση',
+    d_eccentric_loading: 'Τάσεις και πυρήνας διατομής υπό έκκεντρη αξονική δύναμη',
+    t_oblique_bending: 'Λοξή κάμψη',
+    d_oblique_bending: 'Ουδέτερη γραμμή και τάσεις σε λοξή κάμψη',
+    t_column_buckling: 'Λυγισμός',
+    d_column_buckling: 'Κρίσιμα φορτία λυγισμού κατά Euler και Tetmajer',
+    t_torsion: 'Στρέψη',
+    d_torsion: 'Άξονες σε στρέψη : στροφή και διατμητικές τάσεις',
+    t_shear_stress: 'Διάτμηση',
+    d_shear_stress: 'Διατμητικές τάσεις κάθε διατομής κατά Jourawski',
+    t_method_of_sections: 'Μέθοδος των τομών και εσωτερικές δυνάμεις',
+    d_method_of_sections: 'Εσωτερικές δυνάμεις δοκών και τόξων με τη μέθοδο των τομών',
+    t_axially_loaded_bars: 'Αξονικά φορτισμένες ράβδοι',
+    d_axially_loaded_bars: 'Τάσεις και παραμορφώσεις αξονικά φορτισμένων ράβδων',
+    t_section_properties: 'Κέντρα βάρους και ροπές αδρανείας σύνθετων διατομών',
+    d_section_properties: 'Κέντρα βάρους και ροπές αδρανείας σύνθετων διατομών',
+    t_mohr_circle: 'Κύκλος του Mohr',
+    d_mohr_circle: 'Επίπεδη εντατική κατάσταση, κύριες τάσεις και κύκλος του Mohr',
+    t_failure_criteria: 'Κριτήρια αστοχίας',
+    d_failure_criteria: 'Κριτήρια αστοχίας σε δύο και τρεις διαστάσεις',
+    t_rectangular_plates: 'Ορθογωνικές πλάκες',
+    d_rectangular_plates: 'Λεπτές ορθογωνικές πλάκες με πεπερασμένα στοιχεία και σειρές Navier'
+  },
+  fr: {
+    title: 'Structural Playground',
+    disclaimer: 'Outil pédagogique. Déconseillé pour le dimensionnement ou la vérification d’ouvrages réels.',
+    themeSlate: 'Ardoise',
+    themeBrick: 'Brique',
+    themeDark: 'Sombre',
+    themeBlueprint: 'Plan (blueprint)',
+    viewGrid: 'Grille',
+    viewList: 'Liste',
+    subtitle: 'Applications web interactives pour l’enseignement du calcul des structures',
+    intro: 'Résistance des matériaux, béton armé et plus encore, en mouvement : déplacez un curseur et les dessins et chaque valeur suivent aussitôt. Chaque application est un seul fichier qui s’ouvre dans le navigateur, sur ordinateur, tablette ou téléphone, avec la théorie, les hypothèses et le code.',
+    chipNoInstall: 'Sans installation',
+    chipFree: 'Libre et gratuit · MIT',
+    chipLangs: 'Onze langues',
+    chipOffline: 'Fonctionne hors ligne',
+    versionLabel: 'Version',
+    authorsLabel: 'Auteurs',
+    appsLabel: 'Applications',
+    openHint: 'S’ouvre dans un nouvel onglet',
+    grpRC: 'Béton armé',
+    grpSM: 'Résistance des matériaux',
+    vkpName: 'Vassilis K. Papanikolaou',
+    vkpRole: 'Professeur associé',
+    vkpUnit: 'Laboratoire des structures en béton armé et en maçonnerie<br>École de génie civil, Université Aristote de Thessalonique',
+    aecName: 'Aristotelis E. Charalampakis',
+    aecRole: 'Professeur adjoint',
+    aecUnit: 'Département de génie civil<br>Université de l’Attique de l’Ouest',
+    sourceLink: 'Code source et documentation sur GitHub',
+    licence: 'Licence MIT',
+    t_section_rect_flexure: 'Section rectangulaire en flexion',
+    d_section_rect_flexure: 'Dimensionnement et vérification d’une section rectangulaire fléchie',
+    t_section_tee_flexure: 'Poutre en Té en flexion',
+    d_section_tee_flexure: 'Dimensionnement et vérification d’une section en T fléchie',
+    t_plates_czerny: 'Dalles rectangulaires selon Czerny',
+    d_plates_czerny: 'Moments, efforts tranchants et flèches des dalles face aux tables de Czerny',
+    t_simple_bending: 'Flexion simple',
+    d_simple_bending: 'Contraintes normales d’une poutre fléchie',
+    t_beam_deflection: 'Déformée',
+    d_beam_deflection: 'Déformée des poutres pour tout appui et toute charge',
+    t_eccentric_loading: 'Effort normal excentré',
+    d_eccentric_loading: 'Contraintes et noyau central sous un effort excentré',
+    t_oblique_bending: 'Flexion déviée',
+    d_oblique_bending: 'Axe neutre et contraintes en flexion déviée',
+    t_column_buckling: 'Flambement',
+    d_column_buckling: 'Charges critiques de flambement selon Euler et Tetmajer',
+    t_torsion: 'Torsion',
+    d_torsion: 'Arbres en torsion : rotation et contraintes de cisaillement',
+    t_shear_stress: 'Cisaillement',
+    d_shear_stress: 'Contraintes de cisaillement de toute section selon Jourawski',
+    t_method_of_sections: 'Méthode des sections et efforts internes',
+    d_method_of_sections: 'Efforts internes des poutres et arcs par la méthode des coupes',
+    t_axially_loaded_bars: 'Barres sous charge axiale',
+    d_axially_loaded_bars: 'Contraintes et déformations des barres en traction et compression',
+    t_section_properties: 'Centres de gravité et moments d’inertie des sections composées',
+    d_section_properties: 'Centres de gravité et moments d’inertie des sections composées',
+    t_mohr_circle: 'Cercle de Mohr',
+    d_mohr_circle: 'État plan de contrainte, contraintes principales et cercle de Mohr',
+    t_failure_criteria: 'Critères de rupture',
+    d_failure_criteria: 'Critères de rupture en deux et trois dimensions',
+    t_rectangular_plates: 'Plaques rectangulaires',
+    d_rectangular_plates: 'Plaques minces rectangulaires par éléments finis et séries de Navier'
+  },
+  de: {
+    title: 'Structural Playground',
+    disclaimer: 'Lehrmittel. Nicht empfohlen für die Bemessung oder Überprüfung realer Tragwerke.',
+    themeSlate: 'Schiefergrau',
+    themeBrick: 'Ziegelrot',
+    themeDark: 'Dunkel',
+    themeBlueprint: 'Blaupause',
+    viewGrid: 'Raster',
+    viewList: 'Liste',
+    subtitle: 'Interaktive Web-Apps für die Lehre im Konstruktiven Ingenieurbau',
+    intro: 'Festigkeitslehre, Stahlbeton und mehr, in Bewegung : ein Schieberegler bewegt sich, und Zeichnungen und alle Größen folgen sofort. Jede App ist eine einzige Datei für den Browser, auf Computer, Tablet oder Handy, mit Theorie, Annahmen und Quellcode.',
+    chipNoInstall: 'Ohne Installation',
+    chipFree: 'Frei und quelloffen · MIT',
+    chipLangs: 'Elf Sprachen',
+    chipOffline: 'Läuft auch offline',
+    versionLabel: 'Version',
+    authorsLabel: 'Autoren',
+    appsLabel: 'Apps',
+    openHint: 'Öffnet in einem neuen Tab',
+    grpRC: 'Stahlbeton',
+    grpSM: 'Festigkeitslehre',
+    vkpName: 'Vassilis K. Papanikolaou',
+    vkpRole: 'Associate Professor',
+    vkpUnit: 'Labor für Stahlbeton- und Mauerwerksbau<br>Fakultät für Bauingenieurwesen, Aristoteles-Universität Thessaloniki',
+    aecName: 'Aristotelis E. Charalampakis',
+    aecRole: 'Assistant Professor',
+    aecUnit: 'Fachbereich Bauingenieurwesen<br>Universität Westattika',
+    sourceLink: 'Quellcode und Dokumentation auf GitHub',
+    licence: 'MIT-Lizenz',
+    t_section_rect_flexure: 'Rechteckquerschnitt unter Biegung',
+    d_section_rect_flexure: 'Bemessung und Nachweis eines Rechteckquerschnitts unter Biegung',
+    t_section_tee_flexure: 'Plattenbalken unter Biegung',
+    d_section_tee_flexure: 'Bemessung und Nachweis eines Plattenbalkens unter Biegung',
+    t_plates_czerny: 'Rechteckplatten nach Czerny',
+    d_plates_czerny: 'Momente, Querkräfte und Durchbiegungen von Platten mit den Czerny-Tafeln',
+    t_simple_bending: 'Einfache Biegung',
+    d_simple_bending: 'Normalspannungen eines Biegebalkens',
+    t_beam_deflection: 'Biegelinie',
+    d_beam_deflection: 'Biegelinie von Balken bei beliebiger Lagerung und Last',
+    t_eccentric_loading: 'Außermittige Normalkraft',
+    d_eccentric_loading: 'Spannungen und Kern unter exzentrischer Längskraft',
+    t_oblique_bending: 'Schiefe Biegung',
+    d_oblique_bending: 'Nulllinie und Spannungen bei schiefer Biegung',
+    t_column_buckling: 'Knicken',
+    d_column_buckling: 'Knicklasten nach Euler und Tetmajer',
+    t_torsion: 'Torsion',
+    d_torsion: 'Wellen unter Torsion : Verdrehung und Schubspannungen',
+    t_shear_stress: 'Schub',
+    d_shear_stress: 'Schubspannungen beliebiger Querschnitte nach Jourawski',
+    t_method_of_sections: 'Schnittprinzip und Schnittgrößen',
+    d_method_of_sections: 'Schnittgrößen von Balken und Bögen mit dem Schnittverfahren',
+    t_axially_loaded_bars: 'Axial belastete Stäbe',
+    d_axially_loaded_bars: 'Spannungen und Verformungen axial belasteter Stäbe',
+    t_section_properties: 'Schwerpunkte und Flächenträgheitsmomente zusammengesetzter Querschnitte',
+    d_section_properties: 'Schwerpunkte und Trägheitsmomente zusammengesetzter Querschnitte',
+    t_mohr_circle: 'Mohrscher Kreis',
+    d_mohr_circle: 'Ebener Spannungszustand, Hauptspannungen und Mohrscher Kreis',
+    t_failure_criteria: 'Versagenskriterien',
+    d_failure_criteria: 'Versagenskriterien in zwei und drei Dimensionen',
+    t_rectangular_plates: 'Rechteckplatten',
+    d_rectangular_plates: 'Dünne Rechteckplatten mit finiten Elementen und Navier-Reihen'
+  },
+  es: {
+    title: 'Structural Playground',
+    disclaimer: 'Herramienta didáctica. No se recomienda para el cálculo o la comprobación de estructuras reales.',
+    themeSlate: 'Pizarra',
+    themeBrick: 'Ladrillo',
+    themeDark: 'Oscuro',
+    themeBlueprint: 'Plano (blueprint)',
+    viewGrid: 'Cuadrícula',
+    viewList: 'Lista',
+    subtitle: 'Aplicaciones web interactivas para la enseñanza de estructuras',
+    intro: 'Resistencia de materiales, hormigón armado y más, en movimiento : mueve un control y los dibujos y cada magnitud siguen al instante. Cada aplicación es un solo archivo que se abre en el navegador, en ordenador, tableta o móvil, con la teoría, las hipótesis y el código.',
+    chipNoInstall: 'Sin instalación',
+    chipFree: 'Libre y gratuito · MIT',
+    chipLangs: 'Once idiomas',
+    chipOffline: 'Funciona sin conexión',
+    versionLabel: 'Versión',
+    authorsLabel: 'Autores',
+    appsLabel: 'Aplicaciones',
+    openHint: 'Se abre en una pestaña nueva',
+    grpRC: 'Hormigón armado',
+    grpSM: 'Resistencia de materiales',
+    vkpName: 'Vassilis K. Papanikolaou',
+    vkpRole: 'Profesor asociado',
+    vkpUnit: 'Laboratorio de Estructuras de Hormigón Armado y Fábrica<br>Escuela de Ingeniería Civil, Universidad Aristóteles de Salónica',
+    aecName: 'Aristotelis E. Charalampakis',
+    aecRole: 'Profesor ayudante',
+    aecUnit: 'Departamento de Ingeniería Civil<br>Universidad de Ática Occidental',
+    sourceLink: 'Código y documentación en GitHub',
+    licence: 'Licencia MIT',
+    t_section_rect_flexure: 'Sección rectangular sometida a flexión',
+    d_section_rect_flexure: 'Dimensionado y comprobación de una sección rectangular a flexión',
+    t_section_tee_flexure: 'Sección en T sometida a flexión',
+    d_section_tee_flexure: 'Dimensionado y comprobación de una sección en T a flexión',
+    t_plates_czerny: 'Losas rectangulares según Czerny',
+    d_plates_czerny: 'Momentos, cortantes y flechas de losas frente a las tablas de Czerny',
+    t_simple_bending: 'Flexión simple',
+    d_simple_bending: 'Tensiones normales de una viga a flexión',
+    t_beam_deflection: 'Elástica',
+    d_beam_deflection: 'Elástica de vigas con cualquier apoyo y carga',
+    t_eccentric_loading: 'Carga excéntrica',
+    d_eccentric_loading: 'Tensiones y núcleo central bajo carga excéntrica',
+    t_oblique_bending: 'Flexión esviada',
+    d_oblique_bending: 'Eje neutro y tensiones en flexión esviada',
+    t_column_buckling: 'Pandeo',
+    d_column_buckling: 'Cargas críticas de pandeo según Euler y Tetmajer',
+    t_torsion: 'Torsión',
+    d_torsion: 'Ejes a torsión : giro y tensiones tangenciales',
+    t_shear_stress: 'Cortante',
+    d_shear_stress: 'Tensiones tangenciales de cualquier sección según Jourawski',
+    t_method_of_sections: 'Método de las secciones y esfuerzos internos',
+    d_method_of_sections: 'Esfuerzos internos de vigas y arcos por el método de las secciones',
+    t_axially_loaded_bars: 'Barras con carga axial',
+    d_axially_loaded_bars: 'Tensiones y deformaciones de barras con carga axial',
+    t_section_properties: 'Centros de gravedad y momentos de inercia de secciones compuestas',
+    d_section_properties: 'Centros de gravedad y momentos de inercia de secciones compuestas',
+    t_mohr_circle: 'Círculo de Mohr',
+    d_mohr_circle: 'Estado plano de tensiones, tensiones principales y círculo de Mohr',
+    t_failure_criteria: 'Criterios de fallo',
+    d_failure_criteria: 'Criterios de rotura en dos y tres dimensiones',
+    t_rectangular_plates: 'Placas rectangulares',
+    d_rectangular_plates: 'Placas delgadas rectangulares por elementos finitos y series de Navier'
+  },
+  it: {
+    title: 'Structural Playground',
+    disclaimer: 'Strumento didattico. Sconsigliato per la progettazione o la verifica di strutture reali.',
+    themeSlate: 'Ardesia',
+    themeBrick: 'Mattone',
+    themeDark: 'Scuro',
+    themeBlueprint: 'Cianografia (blueprint)',
+    viewGrid: 'Griglia',
+    viewList: 'Elenco',
+    subtitle: 'App web interattive per l’insegnamento delle strutture',
+    intro: 'Scienza delle costruzioni, cemento armato e altro, in movimento : sposti un cursore e disegni e grandezze seguono subito. Ogni app è un unico file che si apre nel browser, su computer, tablet o telefono, con la teoria, le ipotesi e il codice.',
+    chipNoInstall: 'Senza installazione',
+    chipFree: 'Libero e gratuito · MIT',
+    chipLangs: 'Undici lingue',
+    chipOffline: 'Funziona offline',
+    versionLabel: 'Versione',
+    authorsLabel: 'Autori',
+    appsLabel: 'App',
+    openHint: 'Si apre in una nuova scheda',
+    grpRC: 'Cemento armato',
+    grpSM: 'Scienza delle costruzioni',
+    vkpName: 'Vassilis K. Papanikolaou',
+    vkpRole: 'Professore associato',
+    vkpUnit: 'Laboratorio di strutture in cemento armato e muratura<br>Scuola di ingegneria civile, Università Aristotele di Salonicco',
+    aecName: 'Aristotelis E. Charalampakis',
+    aecRole: 'Ricercatore, professore assistente',
+    aecUnit: 'Dipartimento di ingegneria civile<br>Università dell’Attica Occidentale',
+    sourceLink: 'Codice e documentazione su GitHub',
+    licence: 'Licenza MIT',
+    t_section_rect_flexure: 'Sezione rettangolare soggetta a flessione',
+    d_section_rect_flexure: 'Progetto e verifica di una sezione rettangolare inflessa',
+    t_section_tee_flexure: 'Sezione a T soggetta a flessione',
+    d_section_tee_flexure: 'Progetto e verifica di una sezione a T inflessa',
+    t_plates_czerny: 'Piastre rettangolari secondo Czerny',
+    d_plates_czerny: 'Momenti, tagli e frecce delle piastre a confronto con le tabelle di Czerny',
+    t_simple_bending: 'Flessione semplice',
+    d_simple_bending: 'Tensioni normali di una trave inflessa',
+    t_beam_deflection: 'Linea elastica',
+    d_beam_deflection: 'Linea elastica di travi con vincoli e carichi qualsiasi',
+    t_eccentric_loading: 'Carico eccentrico',
+    d_eccentric_loading: 'Tensioni e nocciolo d’inerzia sotto carico eccentrico',
+    t_oblique_bending: 'Flessione deviata',
+    d_oblique_bending: 'Asse neutro e tensioni nella flessione deviata',
+    t_column_buckling: 'Carico di punta',
+    d_column_buckling: 'Carichi critici di instabilità secondo Euler e Tetmajer',
+    t_torsion: 'Torsione',
+    d_torsion: 'Alberi in torsione : rotazione e tensioni tangenziali',
+    t_shear_stress: 'Taglio',
+    d_shear_stress: 'Tensioni tangenziali di ogni sezione secondo Jourawski',
+    t_method_of_sections: 'Metodo delle sezioni e sollecitazioni interne',
+    d_method_of_sections: 'Sollecitazioni di travi e archi con il metodo delle sezioni',
+    t_axially_loaded_bars: 'Aste caricate assialmente',
+    d_axially_loaded_bars: 'Tensioni e deformazioni di aste caricate assialmente',
+    t_section_properties: 'Baricentri e momenti d’inerzia delle sezioni composte',
+    d_section_properties: 'Baricentri e momenti d’inerzia di sezioni composte',
+    t_mohr_circle: 'Cerchio di Mohr',
+    d_mohr_circle: 'Stato piano di tensione, tensioni principali e cerchio di Mohr',
+    t_failure_criteria: 'Criteri di resistenza',
+    d_failure_criteria: 'Criteri di resistenza in due e tre dimensioni',
+    t_rectangular_plates: 'Piastre rettangolari',
+    d_rectangular_plates: 'Piastre sottili rettangolari con elementi finiti e serie di Navier'
+  },
+  ru: {
+    title: 'Structural Playground',
+    disclaimer: 'Учебное пособие. Не рекомендуется для проектирования или проверки реальных конструкций.',
+    themeSlate: 'Сланцевая',
+    themeBrick: 'Кирпичная',
+    themeDark: 'Тёмная',
+    themeBlueprint: 'Синька (blueprint)',
+    viewGrid: 'Сетка',
+    viewList: 'Список',
+    subtitle: 'Интерактивные веб-приложения для обучения строительной механике',
+    intro: 'Сопротивление материалов, железобетон и не только, в движении : двигаете ползунок, и чертежи и все величины сразу меняются. Каждое приложение это один файл, который открывается в браузере на компьютере, планшете или телефоне, с теорией, допущениями и кодом.',
+    chipNoInstall: 'Без установки',
+    chipFree: 'Свободно и бесплатно · MIT',
+    chipLangs: 'Одиннадцать языков',
+    chipOffline: 'Работает без сети',
+    versionLabel: 'Версия',
+    authorsLabel: 'Авторы',
+    appsLabel: 'Приложения',
+    openHint: 'Открывается в новой вкладке',
+    grpRC: 'Железобетон',
+    grpSM: 'Сопротивление материалов',
+    vkpName: 'Vassilis K. Papanikolaou',
+    vkpRole: 'Доцент',
+    vkpUnit: 'Лаборатория железобетонных и каменных конструкций<br>Строительный факультет, Университет имени Аристотеля в Салониках',
+    aecName: 'Aristotelis E. Charalampakis',
+    aecRole: 'Ассистент-профессор',
+    aecUnit: 'Кафедра гражданского строительства<br>Университет Западной Аттики',
+    sourceLink: 'Исходный код и документация на GitHub',
+    licence: 'Лицензия MIT',
+    t_section_rect_flexure: 'Изгиб прямоугольного сечения',
+    d_section_rect_flexure: 'Расчёт и проверка прямоугольного сечения при изгибе',
+    t_section_tee_flexure: 'Изгиб таврового сечения',
+    d_section_tee_flexure: 'Расчёт и проверка таврового сечения при изгибе',
+    t_plates_czerny: 'Прямоугольные плиты по таблицам Czerny',
+    d_plates_czerny: 'Моменты, поперечные силы и прогибы плит в сравнении с таблицами Czerny',
+    t_simple_bending: 'Плоский изгиб',
+    d_simple_bending: 'Нормальные напряжения в балке при изгибе',
+    t_beam_deflection: 'Упругая линия',
+    d_beam_deflection: 'Упругая линия балок при любых опорах и нагрузках',
+    t_eccentric_loading: 'Внецентренное нагружение',
+    d_eccentric_loading: 'Напряжения и ядро сечения при внецентренной силе',
+    t_oblique_bending: 'Косой изгиб',
+    d_oblique_bending: 'Нейтральная линия и напряжения при косом изгибе',
+    t_column_buckling: 'Продольный изгиб',
+    d_column_buckling: 'Критические силы потери устойчивости по Эйлеру и Тетмайеру',
+    t_torsion: 'Кручение',
+    d_torsion: 'Валы при кручении : угол закручивания и касательные напряжения',
+    t_shear_stress: 'Сдвиг',
+    d_shear_stress: 'Касательные напряжения любого сечения по Журавскому',
+    t_method_of_sections: 'Метод сечений и внутренние усилия',
+    d_method_of_sections: 'Внутренние усилия балок и арок методом сечений',
+    t_axially_loaded_bars: 'Стержни при осевом нагружении',
+    d_axially_loaded_bars: 'Напряжения и деформации стержней при осевой нагрузке',
+    t_section_properties: 'Центры тяжести и моменты инерции составных сечений',
+    d_section_properties: 'Центры тяжести и моменты инерции составных сечений',
+    t_mohr_circle: 'Круг Мора',
+    d_mohr_circle: 'Плоское напряжённое состояние, главные напряжения и круг Мора',
+    t_failure_criteria: 'Критерии прочности',
+    d_failure_criteria: 'Критерии прочности в двух и трёх измерениях',
+    t_rectangular_plates: 'Прямоугольные пластины',
+    d_rectangular_plates: 'Тонкие прямоугольные пластины методом конечных элементов и рядами Навье'
+  },
+  zh: {
+    title: 'Structural Playground',
+    disclaimer: '教学工具。不建议用于实际结构的设计或验算。',
+    themeSlate: '石板蓝',
+    themeBrick: '砖红',
+    themeDark: '深色',
+    themeBlueprint: '蓝图',
+    viewGrid: '网格',
+    viewList: '列表',
+    subtitle: '结构工程教学交互式网页应用',
+    intro: '材料力学、钢筋混凝土等，动起来：移动滑块，图形和每个量立即随之变化。每个应用都是一个文件，在电脑、平板或手机的浏览器中打开，附有理论、假定和代码。',
+    chipNoInstall: '无需安装',
+    chipFree: '免费开源 · MIT',
+    chipLangs: '十一种语言',
+    chipOffline: '可离线使用',
+    versionLabel: '版本',
+    authorsLabel: '作者',
+    appsLabel: '应用',
+    openHint: '在新标签页中打开',
+    grpRC: '钢筋混凝土',
+    grpSM: '材料力学',
+    vkpName: 'Vassilis K. Papanikolaou',
+    vkpRole: '副教授',
+    vkpUnit: '钢筋混凝土与砌体结构实验室<br>土木工程学院，塞萨洛尼基亚里士多德大学',
+    aecName: 'Aristotelis E. Charalampakis',
+    aecRole: '助理教授',
+    aecUnit: '土木工程系<br>西阿提卡大学',
+    sourceLink: 'GitHub 上的源代码与文档',
+    licence: 'MIT 许可证',
+    t_section_rect_flexure: '矩形截面受弯',
+    d_section_rect_flexure: '矩形截面受弯设计与验算',
+    t_section_tee_flexure: 'T形截面受弯',
+    d_section_tee_flexure: 'T 形截面受弯设计与验算',
+    t_plates_czerny: '矩形板（Czerny 表）',
+    d_plates_czerny: '板的弯矩、剪力和挠度，并与 Czerny 表对比',
+    t_simple_bending: '平面弯曲',
+    d_simple_bending: '梁受弯时的正应力',
+    t_beam_deflection: '挠曲线',
+    d_beam_deflection: '任意支承与荷载下梁的挠曲线',
+    t_eccentric_loading: '偏心轴向受力',
+    d_eccentric_loading: '偏心轴力作用下的应力与截面核心',
+    t_oblique_bending: '斜弯曲',
+    d_oblique_bending: '斜弯曲下的中性轴与应力',
+    t_column_buckling: '压杆稳定',
+    d_column_buckling: '按 Euler 与 Tetmajer 计算的柱临界荷载',
+    t_torsion: '扭转',
+    d_torsion: '受扭轴：扭转角与剪应力',
+    t_shear_stress: '剪切',
+    d_shear_stress: '按 Jourawski 计算任意截面的剪应力',
+    t_method_of_sections: '截面法与内力',
+    d_method_of_sections: '用截面法求梁和拱的内力',
+    t_axially_loaded_bars: '轴向受力杆',
+    d_axially_loaded_bars: '轴向受力杆的应力与变形',
+    t_section_properties: '组合截面的形心与惯性矩',
+    d_section_properties: '组合截面的形心与惯性矩',
+    t_mohr_circle: '莫尔圆',
+    d_mohr_circle: '平面应力、主应力与莫尔圆',
+    t_failure_criteria: '强度准则',
+    d_failure_criteria: '二维与三维的破坏准则',
+    t_rectangular_plates: '矩形板',
+    d_rectangular_plates: '用有限元与 Navier 级数分析矩形薄板'
+  },
+  ko: {
+    title: 'Structural Playground',
+    disclaimer: '교육용 도구입니다. 실제 구조물의 설계나 검토에는 권장되지 않습니다.',
+    themeSlate: '슬레이트',
+    themeBrick: '벽돌색',
+    themeDark: '다크',
+    themeBlueprint: '청사진',
+    viewGrid: '격자',
+    viewList: '목록',
+    subtitle: '구조공학 교육을 위한 대화형 웹 앱',
+    intro: '재료역학, 철근콘크리트 등을 움직이며 : 슬라이더를 움직이면 그림과 모든 물리량이 즉시 따라 변합니다. 각 앱은 하나의 파일로, 컴퓨터·태블릿·휴대폰의 브라우저에서 이론, 가정, 코드와 함께 열립니다.',
+    chipNoInstall: '설치 불필요',
+    chipFree: '무료 오픈 소스 · MIT',
+    chipLangs: '11개 언어',
+    chipOffline: '오프라인에서도 작동',
+    versionLabel: '버전',
+    authorsLabel: '저자',
+    appsLabel: '앱',
+    openHint: '새 탭에서 열림',
+    grpRC: '철근콘크리트',
+    grpSM: '재료역학',
+    vkpName: 'Vassilis K. Papanikolaou',
+    vkpRole: '부교수',
+    vkpUnit: '철근콘크리트 및 조적 구조 연구실<br>토목공학부, 테살로니키 아리스토텔레스 대학교',
+    aecName: 'Aristotelis E. Charalampakis',
+    aecRole: '조교수',
+    aecUnit: '토목공학과<br>서아티카 대학교',
+    sourceLink: 'GitHub의 소스 코드와 문서',
+    licence: 'MIT 라이선스',
+    t_section_rect_flexure: '직사각형 단면의 휨',
+    d_section_rect_flexure: '직사각형 단면의 휨 설계와 검토',
+    t_section_tee_flexure: 'T형 단면의 휨',
+    d_section_tee_flexure: 'T형 단면의 휨 설계와 검토',
+    t_plates_czerny: '직사각형 슬래브 (Czerny 표)',
+    d_plates_czerny: '슬래브의 모멘트, 전단력, 처짐을 Czerny 표와 비교',
+    t_simple_bending: '단순 휨',
+    d_simple_bending: '휨을 받는 보의 수직응력',
+    t_beam_deflection: '탄성곡선',
+    d_beam_deflection: '임의의 지점과 하중에서 보의 탄성곡선',
+    t_eccentric_loading: '편심 축하중',
+    d_eccentric_loading: '편심 축력에 의한 응력과 핵',
+    t_oblique_bending: '경사 휨(2축 휨)',
+    d_oblique_bending: '경사 휨의 중립축과 응력',
+    t_column_buckling: '좌굴',
+    d_column_buckling: 'Euler와 Tetmajer에 의한 기둥의 임계하중',
+    t_torsion: '비틀림',
+    d_torsion: '비틀림을 받는 축 : 비틀림각과 전단응력',
+    t_shear_stress: '전단',
+    d_shear_stress: 'Jourawski에 의한 임의 단면의 전단응력',
+    t_method_of_sections: '단면법과 단면력',
+    d_method_of_sections: '단면법에 의한 보와 아치의 내력',
+    t_axially_loaded_bars: '축하중을 받는 봉',
+    d_axially_loaded_bars: '축하중을 받는 봉의 응력과 변형',
+    t_section_properties: '조합 단면의 도심과 단면 2차 모멘트',
+    d_section_properties: '합성 단면의 도심과 단면2차모멘트',
+    t_mohr_circle: '모어 원',
+    d_mohr_circle: '평면응력, 주응력과 모어 원',
+    t_failure_criteria: '파손 기준',
+    d_failure_criteria: '2차원과 3차원의 파괴 기준',
+    t_rectangular_plates: '직사각형 판',
+    d_rectangular_plates: '유한요소와 Navier 급수에 의한 얇은 직사각형 판'
+  },
+  ja: {
+    title: 'Structural Playground',
+    disclaimer: '教育用ツールです。実際の構造物の設計や照査には推奨されません。',
+    themeSlate: 'スレート',
+    themeBrick: 'レンガ',
+    themeDark: 'ダーク',
+    themeBlueprint: 'ブループリント',
+    viewGrid: 'グリッド',
+    viewList: 'リスト',
+    subtitle: '構造工学教育のためのインタラクティブなウェブアプリ',
+    intro: '材料力学、鉄筋コンクリートなどを動かして学ぶ：スライダーを動かすと、図とすべての量がすぐに追従します。各アプリは一つのファイルで、パソコン、タブレット、スマートフォンのブラウザで、理論、仮定、コードとともに開きます。',
+    chipNoInstall: 'インストール不要',
+    chipFree: '無料・オープンソース · MIT',
+    chipLangs: '11 言語',
+    chipOffline: 'オフラインでも動作',
+    versionLabel: 'バージョン',
+    authorsLabel: '著者',
+    appsLabel: 'アプリ',
+    openHint: '新しいタブで開きます',
+    grpRC: '鉄筋コンクリート',
+    grpSM: '材料力学',
+    vkpName: 'Vassilis K. Papanikolaou',
+    vkpRole: '准教授',
+    vkpUnit: '鉄筋コンクリート・組積造構造研究室<br>土木工学部、テッサロニキ・アリストテレス大学',
+    aecName: 'Aristotelis E. Charalampakis',
+    aecRole: '助教',
+    aecUnit: '土木工学科<br>西アッティカ大学',
+    sourceLink: 'GitHub のソースコードと説明',
+    licence: 'MIT ライセンス',
+    t_section_rect_flexure: '矩形断面の曲げ',
+    d_section_rect_flexure: '長方形断面の曲げ設計と照査',
+    t_section_tee_flexure: 'T形断面の曲げ',
+    d_section_tee_flexure: 'T 形断面の曲げ設計と照査',
+    t_plates_czerny: '長方形スラブ（Czerny表）',
+    d_plates_czerny: 'スラブのモーメント、せん断力、たわみを Czerny 表と比較',
+    t_simple_bending: '単純曲げ',
+    d_simple_bending: '曲げを受けるはりの垂直応力',
+    t_beam_deflection: '弾性曲線',
+    d_beam_deflection: '任意の支持と荷重によるはりのたわみ曲線',
+    t_eccentric_loading: '偏心軸力',
+    d_eccentric_loading: '偏心軸力による応力と断面の核',
+    t_oblique_bending: '斜め曲げ',
+    d_oblique_bending: '斜め曲げの中立軸と応力',
+    t_column_buckling: '座屈',
+    d_column_buckling: 'Euler と Tetmajer による柱の座屈荷重',
+    t_torsion: 'ねじり',
+    d_torsion: 'ねじりを受ける軸：ねじれ角とせん断応力',
+    t_shear_stress: 'せん断',
+    d_shear_stress: 'Jourawski による任意断面のせん断応力',
+    t_method_of_sections: '断面法と断面力',
+    d_method_of_sections: '切断法によるはりとアーチの断面力',
+    t_axially_loaded_bars: '軸力を受ける棒',
+    d_axially_loaded_bars: '軸力を受ける棒の応力と変形',
+    t_section_properties: '組合せ断面の図心と断面二次モーメント',
+    d_section_properties: '組合せ断面の図心と断面二次モーメント',
+    t_mohr_circle: 'モールの円',
+    d_mohr_circle: '平面応力、主応力とモールの応力円',
+    t_failure_criteria: '破損基準',
+    d_failure_criteria: '二次元と三次元の破壊基準',
+    t_rectangular_plates: '長方形板',
+    d_rectangular_plates: '有限要素と Navier 級数による薄い長方形板'
+  }
+};
+
+// The catalogue : texts in eleven languages, the colour themes, both shared with every app of the suite
+
+const LANGS = ['en', 'us', 'el', 'fr', 'de', 'es', 'it', 'ru', 'zh', 'ko', 'ja'];
+const HTML_LANG = { en: 'en-GB', us: 'en-US', zh: 'zh-Hans' };
+const THEMES = ['slate', 'brick', 'dark', 'blueprint'];
+const state = { lang: 'en', theme: 'slate', view: 'grid' };
+
+const t = key => {
+
+  const own = I18N[state.lang] && I18N[state.lang][key];
+  return own !== undefined ? own : (I18N.en[key] || '');
+};
+
+const langButtons = Array.from(document.querySelectorAll('.lang-switch button'));
+const themeButtons = document.getElementById('themeButtons');
+
+const applyLanguage = () => {
+
+  document.documentElement.lang = HTML_LANG[state.lang] || state.lang;
+  document.querySelectorAll('[data-i18n]').forEach(node => { node.innerHTML = t(node.dataset.i18n); });
+  document.querySelectorAll('[data-hint]').forEach(node => { node.title = t(node.dataset.hint); });
+  document.title = 'Structural Playground';
+  langButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.lang === state.lang));
+  Array.from(themeButtons.children).forEach(btn => {
+
+    const name = t('theme' + btn.dataset.theme.charAt(0).toUpperCase() + btn.dataset.theme.slice(1));
+    btn.title = name;
+    btn.setAttribute('aria-label', name);
+  });
+};
+
+const applyTheme = () => {
+
+  document.documentElement.dataset.theme = state.theme;
+  Array.from(themeButtons.children).forEach(btn => btn.classList.toggle('active', btn.dataset.theme === state.theme));
+};
+
+langButtons.forEach(btn => btn.addEventListener('click', () => {
+
+  state.lang = btn.dataset.lang;
+
+  try { localStorage.setItem('structuralPlayground.lang', state.lang); } catch (e) { /* storage unavailable */ }
+
+  applyLanguage();
+}));
+
+Array.from(themeButtons.children).forEach(btn => btn.addEventListener('click', () => {
+
+  state.theme = btn.dataset.theme;
+
+  try { localStorage.setItem('structuralPlayground.theme', state.theme); } catch (e) { /* storage unavailable */ }
+
+  applyTheme();
+}));
+
+try {
+  const savedTheme = localStorage.getItem('structuralPlayground.theme');
+  const savedLang = localStorage.getItem('structuralPlayground.lang');
+
+  if (THEMES.includes(savedTheme)) state.theme = savedTheme;
+  if (LANGS.includes(savedLang)) state.lang = savedLang;
+} catch (e) { /* storage unavailable */ }
+
+applyTheme();
+applyLanguage();
+
+// Grid or list of the apps, remembered on this computer
+
+const viewSwitch = document.getElementById('viewSwitch');
+const catalogue = document.getElementById('catalogue');
+
+const applyView = () => {
+
+  catalogue.classList.toggle('list', state.view === 'list');
+  Array.from(viewSwitch.children).forEach(btn => btn.classList.toggle('active', btn.dataset.view === state.view));
+};
+
+try {
+  const savedView = localStorage.getItem('structuralPlayground.launcherView');
+
+  if (savedView === 'grid' || savedView === 'list') state.view = savedView;
+} catch (e) { /* storage unavailable */ }
+
+Array.from(viewSwitch.children).forEach(btn => btn.addEventListener('click', () => {
+
+  state.view = btn.dataset.view;
+
+  try { localStorage.setItem('structuralPlayground.launcherView', state.view); } catch (e) { /* storage unavailable */ }
+
+  applyView();
+}));
+
+applyView();
+
+// Suite-wide : a language or theme chosen in an open app is applied here too, and the other way round
+window.addEventListener('storage', event => {
+  if (!event.newValue) return;
+  const selector = event.key === 'structuralPlayground.lang' ? '.lang-switch [data-lang="' + event.newValue + '"]'
+    : event.key === 'structuralPlayground.theme' ? '#themeButtons [data-theme="' + event.newValue + '"]' : null;
+  const button = selector && document.querySelector(selector);
+  if (button && !button.classList.contains('active')) button.click();
+});
+</script>
+</body>
+</html>

@@ -4,6 +4,8 @@
 
 Interactive single-page web apps for teaching structural engineering : strength of materials, reinforced concrete and other courses of the civil engineering curriculum. Move a slider and the drawing and every number follow at once.
 
+**Start here : [the catalogue of all the apps](https://rclab-auth.github.io/structural-playground/structural-playground.html)** ([structural-playground.html](structural-playground.html)), with the authors, the version and a card for every app, each opening in a new tab.
+
 Each app is one self-contained HTML file : no installation, no server. Run it in the browser from GitHub Pages (the **Run in the browser** links below), or download the file and open it offline in Chrome or any modern browser.
 
 ## Apps
@@ -15,8 +17,9 @@ Each app has its own chapter below, complete on its own : subject, inputs, outpu
 <tr><th>Subject</th><th>App</th><th>Open in browser</th><th>File</th><th>What it shows</th></tr>
 </thead>
 <tbody>
-<tr><td rowspan="2" valign="middle" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="images/subject-reinforced-concrete-dark.svg"><img src="images/subject-reinforced-concrete-light.svg" alt="Reinforced concrete"></picture></td><td><a href="#rectangular-section-under-flexure-">Rectangular section under flexure</a></td><td align="center"><a href="https://rclab-auth.github.io/structural-playground/section-rect-flexure.html"><img src="images/open-in-browser.svg" width="40" alt="Open section-rect-flexure.html in the browser"></a></td><td><a href="section-rect-flexure.html">section-rect-flexure.html</a></td><td>Design and assessment of a rectangular section in bending with or without a small axial force, at the ultimate limit state. Cross-section, side view, strain profile, stress profile and internal forces on common levels, with compression reinforcement when ξ would exceed 0.45</td></tr>
+<tr><td rowspan="3" valign="middle" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="images/subject-reinforced-concrete-dark.svg"><img src="images/subject-reinforced-concrete-light.svg" alt="Reinforced concrete"></picture></td><td><a href="#rectangular-section-under-flexure-">Rectangular section under flexure</a></td><td align="center"><a href="https://rclab-auth.github.io/structural-playground/section-rect-flexure.html"><img src="images/open-in-browser.svg" width="40" alt="Open section-rect-flexure.html in the browser"></a></td><td><a href="section-rect-flexure.html">section-rect-flexure.html</a></td><td>Design and assessment of a rectangular section in bending with or without a small axial force, at the ultimate limit state. Cross-section, side view, strain profile, stress profile and internal forces on common levels, with compression reinforcement when ξ would exceed 0.45</td></tr>
 <tr><td><a href="#t-beam-section-under-flexure-">T-beam section under flexure</a></td><td align="center"><a href="https://rclab-auth.github.io/structural-playground/section-tee-flexure.html"><img src="images/open-in-browser.svg" width="40" alt="Open section-tee-flexure.html in the browser"></a></td><td><a href="section-tee-flexure.html">section-tee-flexure.html</a></td><td>Design and assessment of a T-beam section in bending with or without axial force, at the ultimate limit state. Compressed zone in the flange only or also in the web, flange and web forces, the flange in tension under negative moment, with compression reinforcement when ξ would exceed 0.45</td></tr>
+<tr><td><a href="#rectangular-slabs-after-czerny-">Rectangular slabs after Czerny</a></td><td align="center"><a href="https://rclab-auth.github.io/structural-playground/plates-czerny.html"><img src="images/open-in-browser.svg" width="40" alt="Open plates-czerny.html in the browser"></a></td><td><a href="plates-czerny.html">plates-czerny.html</a></td><td>Bending moments, shear forces and deflections of a rectangular slab under a uniform load, with any of its four sides fixed, against the Czerny tables. Four upright slabs with the diagrams along two sections that move, the support forces and the reinforcement with bent-up and extra top bars</td></tr>
 <tr><td rowspan="13" valign="middle" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="images/subject-strength-of-materials-dark.svg"><img src="images/subject-strength-of-materials-light.svg" alt="Strength of materials"></picture></td><td><a href="#simple-bending-">Simple bending</a></td><td align="center"><a href="https://rclab-auth.github.io/structural-playground/simple-bending.html"><img src="images/open-in-browser.svg" width="40" alt="Open simple-bending.html in the browser"></a></td><td><a href="simple-bending.html">simple-bending.html</a></td><td>Normal stresses of a beam in bending. Beam with an overhang or cantilever, bending moment and shear diagrams, the section at any position with its stress profile, allowable tensile and compressive stresses, allowable moments and radius of curvature</td></tr>
 <tr><td><a href="#beam-deflection-">Beam deflection</a></td><td align="center"><a href="https://rclab-auth.github.io/structural-playground/beam-deflection.html"><img src="images/open-in-browser.svg" width="40" alt="Open beam-deflection.html in the browser"></a></td><td><a href="beam-deflection.html">beam-deflection.html</a></td><td>Elastic curve of a beam with segments of different stiffness, under point loads, couples and linearly varying loads, for six kinds of supports (also statically indeterminate). Exact solution, diagrams of M*, θ and y, and the formulas with generalized functions</td></tr>
 <tr><td><a href="#eccentric-axial-loading-">Eccentric axial loading</a></td><td align="center"><a href="https://rclab-auth.github.io/structural-playground/eccentric-loading.html"><img src="images/open-in-browser.svg" width="40" alt="Open eccentric-loading.html in the browser"></a></td><td><a href="eccentric-loading.html">eccentric-loading.html</a></td><td>Normal stresses of any section under an eccentric axial force. Neutral axis, core (kern) with its vertices and antipolar lines, rotatable 3D stress solid and stress diagram. Also a material without tensile strength, with its inactive zone</td></tr>
@@ -105,6 +108,46 @@ Two modes, chosen with the buttons above the controls : **Design** (M and N give
 - Assessment : x from the equilibrium F<sub>c</sub> + F<sub>s2</sub> = F<sub>s1</sub> - N with the block 0.8·x on the T (b<sub>eff</sub> down to h<sub>f</sub>, then b<sub>w</sub>) and σ<sub>s</sub> = E<sub>s</sub>·ε<sub>s</sub> ≤ f<sub>yd</sub>, then M<sub>R</sub> = F<sub>c</sub>·z + F<sub>s2</sub>·(d - d<sub>2</sub>) + N·y<sub>s1</sub>
 - Checked against the TK5200 handout 03, the slides 11 (examples 2.1 to 2.6), the general applications 2 to 5 and the T-beam examples of the whiteboards
 - γ<sub>c</sub> = 1.5, γ<sub>s</sub> = 1.15, E<sub>s</sub> = 200 GPa, steel without hardening, c<sub>tot</sub> = d<sub>2</sub> = 5 cm
+
+## Rectangular slabs after Czerny <a href="https://rclab-auth.github.io/structural-playground/plates-czerny.html"><img src="images/thumb-plates-czerny.png" width="380" align="right" alt=""></a>
+
+**Subject :** reinforced concrete · **File :** [plates-czerny.html](plates-czerny.html) · **Run :** [in the browser](https://rclab-auth.github.io/structural-playground/plates-czerny.html) · **Code :** Eurocode 2 (EN 1992-1-1)
+
+A single rectangular slab under a uniform load, each side simply supported or fixed. The fixed sides give one of the nine Czerny types; the long side l<sub>y</sub> is always upright.
+
+**Inputs**
+
+- Short side l<sub>x</sub> (2.0 to 8.0 m) and long side l<sub>y</sub> (l<sub>x</sub> to 2·l<sub>x</sub>, the range of the tables), in steps of 0.1 m, and thickness h (10 to 30 cm, steps of 1 cm)
+- Each side (left, right, bottom, top) simply supported, fixed, unilateral (a support that only pushes, so that the slab may lift off it) or free; the Czerny type follows from the fixed sides. With a free or unilateral side the table columns stay blank and there is no reinforcement design
+- Concrete class C12/15 to C50/60, with α<sub>cc</sub> = 0.85 or 1.00, steel B500C
+- Self weight g<sub>0</sub> = 25·h, additional dead load g (0 to 10 kN/m²) and imposed load q (0 to 20 kN/m²), p = 1.35·(g<sub>0</sub> + g) + 1.5·q
+- Two sections, one along x and one along y, moved by a click or a drag on a slab
+
+**Outputs**
+
+- Four upright slabs side by side : bending moments, shear forces, deflections and reinforcement
+- Moments m<sub>x</sub> and m<sub>y</sub> along the two sections, and the support moments along the fixed sides, drawn outside the slab
+- Shear forces v<sub>x</sub> and v<sub>y</sub> along the two sections, the shear forces v along every side, and the corner forces R where two simply supported sides meet. v is the shear force per metre, q in the Czerny tables
+- Deflections w along the two sections and along every free side (outwards) and unilateral side (an uplift outwards, as in the paper), meeting at the deflection of the corner itself; a spinner shows while the finite elements run
+- Reinforcement drawn as in a slab drawing : one bar of each kind through the middle, straight and bent up, and the extra top bars over the fixed sides
+- The values at the crossing of the two sections : m<sub>x</sub>, m<sub>y</sub>, m<sub>xy</sub>, v<sub>x</sub>, v<sub>y</sub>, w
+- The Czerny type, with the table values next to the exact solution and their difference : the moments of the light tables for every type, and for type 1 also the twisting moment, the corner force, the shear forces and the deflection of the full table
+- Reinforcement per metre for both spans and every fixed side : m<sub>Ed</sub>, d, μ, ω, A<sub>s,min</sub>, A<sub>s,req</sub>, A<sub>s,prov</sub> and the bars, with the length of the extra top bars, and the checks μ ≤ μ<sub>lim</sub>, bars found and span to depth ratio
+
+**Method**
+
+- Kirchhoff plate with ν = 0, as in the Czerny tables : D·∇⁴w = p, D = E<sub>cm</sub>·h³/12, m<sub>x</sub> = -D·w<sub>,xx</sub>, m<sub>y</sub> = -D·w<sub>,yy</sub>, m<sub>xy</sub> = -D·w<sub>,xy</sub>, v<sub>x</sub> = ∂m<sub>x</sub>/∂x + ∂m<sub>xy</sub>/∂y, corner force R = 2·|m<sub>xy</sub>|
+- Finite differences on two grids, 20 and 40 intervals along l<sub>x</sub>, combined by Richardson extrapolation. The mirrored points outside the slab are odd at a simple support and even at a fixed side
+- With a free or unilateral side : finite elements of Bogner, Fox and Schmit (16 degrees of freedom, as in Rectangular plates), 20 along l<sub>x</sub>. A unilateral side holds only where it pushes : an active set lets go of the nodes that pull and holds again those that would sink, until nothing changes, as in Papanikolaou and Doudoumis, Computers and Structures 79 (2001) 2559-2578. The response is linear in p, so the contact depends only on l<sub>y</sub>/l<sub>x</sub> and the sides. Shear forces are zero where the slab lifts off; a unilateral side is drawn as a support where the slab rests on it and dotted where it lifts off, a free side with a thin grey line. A slab that is not held enough (a mechanism) is reported
+- The finite elements agree with the finite differences within 0.5 % on simply supported and fixed slabs, and with the tables of the paper above within about 1 % (for example type 1, all four sides unilateral, at 1.5 : m<sub>xm</sub> = p·l<sub>x</sub>²/12.07 against 12.10, f<sub>m</sub> 0.1057 against 0.1060)
+- Table values by linear interpolation in l<sub>y</sub>/l<sub>x</sub>. m<sub>xm</sub> and m<sub>ym</sub> are taken at the middle of the slab, m<sub>ymax</sub> is the largest m<sub>y</sub> on the line x = l<sub>x</sub>/2 (extra rows, not in the tables, with the table columns blank : m<sub>xmax</sub>, the largest m<sub>x</sub> over the whole slab, where it exceeds m<sub>xm</sub>; in y the value the table leaves out, m<sub>ym</sub> at the middle next to m<sub>ymax</sub>, or the largest m<sub>y</sub> over the slab next to m<sub>ym</sub>), m<sub>xerm</sub> and m<sub>yerm</sub> are the support moments at the middle of the side, m<sub>xermin</sub> and m<sub>yermin</sub> the largest along it
+- Checked against the nine light tables (moments mostly within 1 %), the full table of type 1 (within 0.7 %), the figure of type 2β at l<sub>y</sub>/l<sub>x</sub> = 1.5 (Beton-Kalender) and the Czerny exercise of TK6200 (6.0 × 4.0 m, h = 15 cm). The light tables differ more in a few places : m<sub>ymax</sub> of types 4 and 6 and m<sub>ym</sub> of type 5β by 2 to 4 %, and m<sub>ymax</sub> of type 5α at large ratios (p·l<sub>x</sub>²/97 against p·l<sub>x</sub>²/77.6 at 2.0, where the exact value tends to that of type 3α)
+- Design per metre : the span moment is the largest over the slab, not the table value at the middle. The larger span moment goes in the bottom layer with d = h - 3 cm, the other one bar diameter higher; supports with d = h - 3 cm and 0.9 of the support moment, the moment at the face
+- Rectangular stress block, λ = 0.8, η = 1.0, μ<sub>lim</sub> = 0.295 (ξ = 0.45), A<sub>s,min</sub> = max(0.26·f<sub>ctm</sub>/f<sub>yk</sub>, 0.0013)·d in both directions, spacing up to min(2h, 250 mm)
+- Bars Ø8, Ø10 or Ø12 at 100 to 400 mm. Half of the span bars are bent up at 0.2·l to the supports; over a fixed side the bent bars count as top reinforcement and extra top bars cover the rest, so that the top bars together keep A<sub>s,min</sub> and the spacing s<sub>max</sub>
+- The extra top bars run past the point where the bent bars alone carry the moment by d (the shift of the moment curve) and the anchorage length l<sub>bd</sub> = Ø/4·f<sub>yd</sub>/f<sub>bd</sub>, f<sub>bd</sub> = 2.25·η<sub>1</sub>·f<sub>ctd</sub> (η<sub>1</sub> = 0.7 for h > 25 cm), at least 0.25·l, in steps of 5 cm
+- Span to depth ratio of the short span after EC2 7.4.2, as in the course : l<sub>x</sub>/d ≤ K·c, c = 11 + 1.5·√f<sub>ck</sub>·ρ<sub>0</sub>/ρ + 3.2·√f<sub>ck</sub>·(ρ<sub>0</sub>/ρ - 1)<sup>1.5</sup> for ρ ≤ ρ<sub>0</sub> = √f<sub>ck</sub>·10<sup>-3</sup>, ρ from the steel the span moment needs, K = 1.0, 1.3 or 1.5 for none, one or both long sides fixed, times 7/l<sub>x</sub> beyond 7 m
+- γ<sub>c</sub> = 1.5, γ<sub>s</sub> = 1.15, E<sub>cm</sub> = 22·(f<sub>cm</sub>/10)<sup>0.3</sup> GPa
 
 ## Simple bending <a href="https://rclab-auth.github.io/structural-playground/simple-bending.html"><img src="images/thumb-simple-bending.png" width="380" align="right" alt=""></a>
 
@@ -397,7 +440,7 @@ Two modes, chosen with the buttons above the controls : **Design** (M and N give
 
 - Material : steel, aluminium, reinforced concrete or an orthotropic material (E<sub>x</sub>, E<sub>y</sub>, ν<sub>xy</sub>, G)
 - Stiffeners of steel or aluminium : none, along x symmetric about the middle surface, along x and y, or along x on one side (T-section), each with its spacing t, width b and total height H<sub>1</sub>. Reinforced concrete : two layers of bars in each direction (diameter, spacing, distance of the layers), or ribs on one side
-- Dimensions a and b (0.5 to 30 m) and the thickness h; each edge simply supported, clamped or free, and columns at the four corners
+- Dimensions a and b (0.5 to 30 m) and the thickness h; each edge simply supported, fixed or free, and columns at the four corners
 - Load : uniform, on a rectangle, a point force or hydrostatic (growing along x); the method (finite elements, or Navier when all four edges are simply supported) and the mesh; σ<sub>Y</sub> and the deflection limit
 
 **Outputs**
@@ -430,7 +473,7 @@ Two modes, chosen with the buttons above the controls : **Design** (M and N give
 - The assumptions of each app are listed at the bottom of the left pane
 - The members (beams, columns) are drawn first, under everything else, in one dark colour of the theme, the same in every app
 - The print preview opens in landscape
-- Every app shows its version and date in bold under the flags at the top right, e.g. v1.0.10 (01/12/2026); all the apps share one version number, so that a copy can be told from the latest one, followed by a note that it is a teaching aid, in the language of the page
+- Every app shows its version and date in bold under the flags at the top right, e.g. v1.0.11 (01/12/2026); all the apps share one version number, so that a copy can be told from the latest one, followed by a note that it is a teaching aid, in the language of the page
 
 ## Disclaimer
 

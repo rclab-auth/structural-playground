@@ -2,9 +2,10 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="v1.0.10 (01/12/2026)">
+<meta name="version" content="v1.0.11 (01/12/2026)">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rectangular plates: isotropic, orthotropic and stiffened</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect x='0' y='0' width='120' height='120' rx='26' fill='%232f5d8a'/%3E%3Cg stroke='%239bb8d3' stroke-width='7' stroke-linecap='round'%3E%3Cline x1='52' y1='27' x2='22' y2='55'/%3E%3Cline x1='52' y1='69' x2='22' y2='95'/%3E%3Cline x1='70' y1='27' x2='96' y2='55'/%3E%3C/g%3E%3Cg stroke='%23ffffff' stroke-width='9' stroke-linecap='round' stroke-linejoin='round' fill='none'%3E%3Cpolyline points='52,27 22,27 22,55 52,69 52,95 22,95'/%3E%3Cpolyline points='70,95 70,27 96,27 96,55 70,55'/%3E%3C/g%3E%3Cg fill='%232f5d8a' stroke='%23ffffff' stroke-width='2'%3E%3Ccircle cx='22' cy='27' r='3.2'/%3E%3Ccircle cx='52' cy='27' r='3.2'/%3E%3Ccircle cx='22' cy='55' r='3.2'/%3E%3Ccircle cx='52' cy='69' r='3.2'/%3E%3Ccircle cx='52' cy='95' r='3.2'/%3E%3Ccircle cx='22' cy='95' r='3.2'/%3E%3Ccircle cx='70' cy='27' r='3.2'/%3E%3Ccircle cx='96' cy='27' r='3.2'/%3E%3Ccircle cx='96' cy='55' r='3.2'/%3E%3Ccircle cx='70' cy='55' r='3.2'/%3E%3Ccircle cx='70' cy='95' r='3.2'/%3E%3C/g%3E%3Cpolygon points='70,99 60,112 80,112' fill='%23a8262e'/%3E%3C/svg%3E">
 <style>
   :root {
     --page: #f4f6f9;
@@ -270,7 +271,7 @@
   .status-bar {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px 10px;
+    gap: 6px 16px;
     align-items: center;
     min-height: 32px;
     margin-bottom: 6px;
@@ -508,6 +509,9 @@
   @media (max-width: 760px) { .card { overflow-x: auto; } header h1 { hyphens: auto; overflow-wrap: break-word; } }   /* on a phone a wide table scrolls inside its card and a long word of the title is hyphenated : the page keeps the width of the screen */
   .ctl-hint { margin-top: 6px; }
   @page { size: landscape; }   /* print preview in landscape */
+  .bug-link { display: inline-flex; align-items: center; margin-left: -4px; color: var(--muted); line-height: 0; }   /* the bug report link, right of the flags with the same gap as between the colours and the flags */
+  .bug-link:hover { color: var(--ink); }
+  .bug-link svg { display: block; width: 22px; height: 22px; }
 </style>
 </head>
 <body>
@@ -539,8 +543,28 @@
       <button type="button" data-lang="ko" title="한국어" aria-label="한국어"><svg viewBox="0 0 36 24" preserveAspectRatio="none" aria-hidden="true"><rect width="36" height="24" fill="#fff"/><g transform="translate(18 12) rotate(33.69)"><circle r="6" fill="#0047A0"/><path d="M-6,0A6,6 0 0 1 6,0A3,3 0 0 1 0,0A3,3 0 0 0 -6,0Z" fill="#CD2E3A"/><g fill="#000"><rect x="-12" y="-3" width="1" height="6"/><rect x="-10.5" y="-3" width="1" height="6"/><rect x="-9" y="-3" width="1" height="6"/><rect x="8" y="-3" width="1" height="6"/><rect x="9.5" y="-3" width="1" height="6"/><rect x="11" y="-3" width="1" height="6"/></g></g><g transform="translate(18 12) rotate(-33.69)" fill="#000"><rect x="-12" y="-3" width="1" height="6"/><rect x="-10.5" y="-3" width="1" height="6"/><rect x="-9" y="-3" width="1" height="6"/><rect x="8" y="-3" width="1" height="6"/><rect x="9.5" y="-3" width="1" height="6"/><rect x="11" y="-3" width="1" height="6"/></g></svg></button>
       <button type="button" data-lang="ja" title="日本語" aria-label="日本語"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="3" height="2" fill="#fff"/><circle cx="1.5" cy="1" r="0.6" fill="#BC002D"/></svg></button>
     </div>
+  <a class="bug-link" id="bugLink" href="https://github.com/rclab-auth/structural-playground/issues" target="_blank" rel="noopener" title="Report a bug or suggest an improvement on GitHub" aria-label="Report a bug or suggest an improvement on GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 4.5 8 3M14.5 4.5 16 3"/><path d="M8.6 7.6a3.4 3.4 0 0 1 6.8 0"/><rect x="7" y="7.6" width="10" height="12.4" rx="5"/><path d="M12 11v9M7 12H3.5M17 12h3.5M7 16.3l-3 1.4M17 16.3l3 1.4M7.6 9.2 4.5 7.6M16.4 9.2l3.1-1.6"/></svg></a>
+  <script>
+  (() => {   // the tooltip of the bug report link follows the language of the page
+    const tips = {
+      en: 'Report a bug or suggest an improvement on GitHub', el: 'Αναφορά σφάλματος ή πρόταση βελτίωσης στο GitHub',
+      fr: 'Signaler un bogue ou proposer une amélioration sur GitHub', de: 'Fehler melden oder Verbesserung vorschlagen auf GitHub',
+      es: 'Informar de un error o proponer una mejora en GitHub', it: 'Segnala un errore o proponi un miglioramento su GitHub',
+      ru: 'Сообщить об ошибке или предложить улучшение на GitHub', zh: '在 GitHub 上报告错误或提出改进建议',
+      ko: 'GitHub에서 버그 신고 또는 개선 제안', ja: 'GitHub でバグ報告・改善提案'
+    };
+    const link = document.getElementById('bugLink');
+    const apply = () => {
+      const tip = tips[(document.documentElement.lang || 'en').slice(0, 2).toLowerCase()] || tips.en;
+      link.title = tip;
+      link.setAttribute('aria-label', tip);
+    };
+    apply();
+    new MutationObserver(apply).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  })();
+  </script>
     </div>
-    <div class="build-version"><span class="build-stamp">v1.0.10 (01/12/2026)</span> · <span data-i18n="disclaimer"></span></div>
+    <div class="build-version"><span class="build-stamp">v1.0.11 (01/12/2026)</span> · <span data-i18n="disclaimer"></span></div>
   </div>
 </header>
 
@@ -654,13 +678,13 @@ const I18N = {
     edge_y0: 'Edge <i>y</i> = 0',
     edge_yb: 'Edge <i>y</i> = <i>b</i>',
     bc_S: 'Simple',
-    bc_C: 'Clamped',
+    bc_C: 'Fixed',
     bc_F: 'Free',
     tg_columns: 'Columns at the four corners',
-    hintBc: 'Simply supported: <i>w</i> = 0, <i>M</i><sub>n</sub> = 0. Clamped: <i>w</i> = 0, ∂<i>w</i>/∂<i>n</i> = 0. Free: <i>M</i><sub>n</sub> = 0, <i>V</i><sub>n</sub> = 0.',
+    hintBc: 'Simply supported: <i>w</i> = 0, <i>M</i><sub>n</sub> = 0. Fixed: <i>w</i> = 0, ∂<i>w</i>/∂<i>n</i> = 0. Free: <i>M</i><sub>n</sub> = 0, <i>V</i><sub>n</sub> = 0.',
     pre_SSSS: 'All simple',
-    pre_CCCC: 'All clamped',
-    pre_SCSC: 'Simple and clamped',
+    pre_CCCC: 'All fixed',
+    pre_SCSC: 'Simple and fixed',
     pre_cols: 'Columns only',
     grpLoad: 'Load',
     ld_uniform: 'Uniform',
@@ -861,13 +885,13 @@ const I18N = {
     edge_y0: 'Edge <i>y</i> = 0',
     edge_yb: 'Edge <i>y</i> = <i>b</i>',
     bc_S: 'Simple',
-    bc_C: 'Clamped',
+    bc_C: 'Fixed',
     bc_F: 'Free',
     tg_columns: 'Columns at the four corners',
-    hintBc: 'Simply supported: <i>w</i> = 0, <i>M</i><sub>n</sub> = 0. Clamped: <i>w</i> = 0, ∂<i>w</i>/∂<i>n</i> = 0. Free: <i>M</i><sub>n</sub> = 0, <i>V</i><sub>n</sub> = 0.',
+    hintBc: 'Simply supported: <i>w</i> = 0, <i>M</i><sub>n</sub> = 0. Fixed: <i>w</i> = 0, ∂<i>w</i>/∂<i>n</i> = 0. Free: <i>M</i><sub>n</sub> = 0, <i>V</i><sub>n</sub> = 0.',
     pre_SSSS: 'All simple',
-    pre_CCCC: 'All clamped',
-    pre_SCSC: 'Simple and clamped',
+    pre_CCCC: 'All fixed',
+    pre_SCSC: 'Simple and fixed',
     pre_cols: 'Columns only',
     grpLoad: 'Load',
     ld_uniform: 'Uniform',
@@ -3273,7 +3297,7 @@ const elementDofs = (mesh, ex, ey) => {
   return d;
 };
 
-// The restrained degrees of freedom: simply supported edge, w and the slope along it; clamped edge,
+// The restrained degrees of freedom: simply supported edge, w and the slope along it; fixed edge,
 // all four; free edge, none; a column at a corner, w
 function restraintsOf(mesh, bc, columns) {
 
@@ -4072,7 +4096,7 @@ const state = {
     or: { h: 40, Ex: 12, Ey: 0.8, nuxy: 0.4, G: 0.7 }
   },
   a: 10, b: 14,                                   // m
-  bc: { x0: 'S', xa: 'S', y0: 'S', yb: 'S' },     // S simply supported, C clamped, F free
+  bc: { x0: 'S', xa: 'S', y0: 'S', yb: 'S' },     // S simply supported, C fixed, F free
   columns: false,                                 // a column under each corner
   load: { kind: 'uniform', q: 2, P: 100, x0: 0.5, y0: 0.5, u: 2, v: 2 },   // x0, y0 as fractions of a, b
   method: 'fem', mesh: 16, terms: 25,
@@ -4307,7 +4331,7 @@ function render3d(canvas, sol, st) {
     }
   }
 
-  // the supports: a knife edge under a simply supported edge, a hatched wall at a clamped one,
+  // the supports: a knife edge under a simply supported edge, a hatched wall at a fixed one,
   // a column under a corner
   const paper = rgbOf(COLOR.paper), ink = rgbOf(COLOR.ink);
   const sh = 0.05 * L, wd = 0.022 * L;
@@ -4688,7 +4712,7 @@ function renderPlan(canvas, sol, st) {
     }
   }
 
-  // the edges: simply supported a full line with a thin one outside, clamped hatched, free dashed
+  // the edges: simply supported a full line with a thin one outside, fixed hatched, free dashed
   const ink = COLOR.ink;
   const edges = { x0: [[0, 0], [0, b], [-1, 0]], xa: [[a, 0], [a, b], [1, 0]], y0: [[0, 0], [a, 0], [0, -1]], yb: [[0, b], [a, b], [0, 1]] };
 

@@ -2,9 +2,10 @@
 <html lang="en-GB" data-theme="slate">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="v1.0.10 (01/12/2026)">
+<meta name="version" content="v1.0.11 (01/12/2026)">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>T-beam section under flexure</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect x='0' y='0' width='120' height='120' rx='26' fill='%232f5d8a'/%3E%3Cg stroke='%239bb8d3' stroke-width='7' stroke-linecap='round'%3E%3Cline x1='52' y1='27' x2='22' y2='55'/%3E%3Cline x1='52' y1='69' x2='22' y2='95'/%3E%3Cline x1='70' y1='27' x2='96' y2='55'/%3E%3C/g%3E%3Cg stroke='%23ffffff' stroke-width='9' stroke-linecap='round' stroke-linejoin='round' fill='none'%3E%3Cpolyline points='52,27 22,27 22,55 52,69 52,95 22,95'/%3E%3Cpolyline points='70,95 70,27 96,27 96,55 70,55'/%3E%3C/g%3E%3Cg fill='%232f5d8a' stroke='%23ffffff' stroke-width='2'%3E%3Ccircle cx='22' cy='27' r='3.2'/%3E%3Ccircle cx='52' cy='27' r='3.2'/%3E%3Ccircle cx='22' cy='55' r='3.2'/%3E%3Ccircle cx='52' cy='69' r='3.2'/%3E%3Ccircle cx='52' cy='95' r='3.2'/%3E%3Ccircle cx='22' cy='95' r='3.2'/%3E%3Ccircle cx='70' cy='27' r='3.2'/%3E%3Ccircle cx='96' cy='27' r='3.2'/%3E%3Ccircle cx='96' cy='55' r='3.2'/%3E%3Ccircle cx='70' cy='55' r='3.2'/%3E%3Ccircle cx='70' cy='95' r='3.2'/%3E%3C/g%3E%3Cpolygon points='70,99 60,112 80,112' fill='%23a8262e'/%3E%3C/svg%3E">
 <style>
   :root {
     --page: #fbf8f3;
@@ -306,6 +307,8 @@
     gap: 4px;
   }
 
+  .ctl-head + .segmented { margin-top: 5px; }   /* a little air between a label and its buttons */
+
   .segmented button {
     border: 1px solid var(--border);
     background: var(--panel);
@@ -326,13 +329,16 @@
 
   .small-btn {
     border: 1px solid var(--brick);
-    background: var(--panel);
+    background: color-mix(in srgb, var(--brick) 8%, var(--panel));
     color: var(--brick);
-    border-radius: 4px;
-    padding: 1px 8px;
-    font-size: 12px;
+    border-radius: 5px;
+    padding: 3px 9px;
+    font-size: 13px;
     cursor: pointer;
+    font-family: inherit;
   }
+
+  .small-btn:hover { background: color-mix(in srgb, var(--brick) 18%, var(--panel)); }
 
   .fixed-row {
     display: flex;
@@ -346,7 +352,7 @@
   .status-bar {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px 10px;
+    gap: 6px 16px;
     align-items: center;
     min-height: 30px;
     margin-bottom: 4px;
@@ -540,6 +546,9 @@
   }
   @media (max-width: 760px) { .card { overflow-x: auto; } header h1 { hyphens: auto; overflow-wrap: break-word; } }   /* on a phone a wide table scrolls inside its card and a long word of the title is hyphenated : the page keeps the width of the screen */
   @page { size: landscape; }   /* print preview in landscape */
+  .bug-link { display: inline-flex; align-items: center; margin-left: -4px; color: var(--muted); line-height: 0; }   /* the bug report link, right of the flags with the same gap as between the colours and the flags */
+  .bug-link:hover { color: var(--ink); }
+  .bug-link svg { display: block; width: 22px; height: 22px; }
 </style>
 </head>
 <body>
@@ -571,8 +580,28 @@
     <button type="button" data-lang="ko" title="한국어" aria-label="한국어"><svg viewBox="0 0 36 24" preserveAspectRatio="none" aria-hidden="true"><rect width="36" height="24" fill="#fff"/><g transform="translate(18 12) rotate(33.69)"><circle r="6" fill="#0047A0"/><path d="M-6,0A6,6 0 0 1 6,0A3,3 0 0 1 0,0A3,3 0 0 0 -6,0Z" fill="#CD2E3A"/><g fill="#000"><rect x="-12" y="-3" width="1" height="6"/><rect x="-10.5" y="-3" width="1" height="6"/><rect x="-9" y="-3" width="1" height="6"/><rect x="8" y="-3" width="1" height="6"/><rect x="9.5" y="-3" width="1" height="6"/><rect x="11" y="-3" width="1" height="6"/></g></g><g transform="translate(18 12) rotate(-33.69)" fill="#000"><rect x="-12" y="-3" width="1" height="6"/><rect x="-10.5" y="-3" width="1" height="6"/><rect x="-9" y="-3" width="1" height="6"/><rect x="8" y="-3" width="1" height="6"/><rect x="9.5" y="-3" width="1" height="6"/><rect x="11" y="-3" width="1" height="6"/></g></svg></button>
     <button type="button" data-lang="ja" title="日本語" aria-label="日本語"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="3" height="2" fill="#fff"/><circle cx="1.5" cy="1" r="0.6" fill="#BC002D"/></svg></button>
   </div>
+  <a class="bug-link" id="bugLink" href="https://github.com/rclab-auth/structural-playground/issues" target="_blank" rel="noopener" title="Report a bug or suggest an improvement on GitHub" aria-label="Report a bug or suggest an improvement on GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 4.5 8 3M14.5 4.5 16 3"/><path d="M8.6 7.6a3.4 3.4 0 0 1 6.8 0"/><rect x="7" y="7.6" width="10" height="12.4" rx="5"/><path d="M12 11v9M7 12H3.5M17 12h3.5M7 16.3l-3 1.4M17 16.3l3 1.4M7.6 9.2 4.5 7.6M16.4 9.2l3.1-1.6"/></svg></a>
+  <script>
+  (() => {   // the tooltip of the bug report link follows the language of the page
+    const tips = {
+      en: 'Report a bug or suggest an improvement on GitHub', el: 'Αναφορά σφάλματος ή πρόταση βελτίωσης στο GitHub',
+      fr: 'Signaler un bogue ou proposer une amélioration sur GitHub', de: 'Fehler melden oder Verbesserung vorschlagen auf GitHub',
+      es: 'Informar de un error o proponer una mejora en GitHub', it: 'Segnala un errore o proponi un miglioramento su GitHub',
+      ru: 'Сообщить об ошибке или предложить улучшение на GitHub', zh: '在 GitHub 上报告错误或提出改进建议',
+      ko: 'GitHub에서 버그 신고 또는 개선 제안', ja: 'GitHub でバグ報告・改善提案'
+    };
+    const link = document.getElementById('bugLink');
+    const apply = () => {
+      const tip = tips[(document.documentElement.lang || 'en').slice(0, 2).toLowerCase()] || tips.en;
+      link.title = tip;
+      link.setAttribute('aria-label', tip);
+    };
+    apply();
+    new MutationObserver(apply).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  })();
+  </script>
   </div>
-  <div class="build-version"><span class="build-stamp">v1.0.10 (01/12/2026)</span> · <span data-i18n="disclaimer"></span></div>
+  <div class="build-version"><span class="build-stamp">v1.0.11 (01/12/2026)</span> · <span data-i18n="disclaimer"></span></div>
   </div>
 </header>
 

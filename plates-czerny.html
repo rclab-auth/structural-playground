@@ -1,0 +1,3658 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="slate">
+<head>
+<meta charset="utf-8">
+<meta name="version" content="v1.0.11 (01/12/2026)">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rectangular slabs after Czerny</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect x='0' y='0' width='120' height='120' rx='26' fill='%232f5d8a'/%3E%3Cg stroke='%239bb8d3' stroke-width='7' stroke-linecap='round'%3E%3Cline x1='52' y1='27' x2='22' y2='55'/%3E%3Cline x1='52' y1='69' x2='22' y2='95'/%3E%3Cline x1='70' y1='27' x2='96' y2='55'/%3E%3C/g%3E%3Cg stroke='%23ffffff' stroke-width='9' stroke-linecap='round' stroke-linejoin='round' fill='none'%3E%3Cpolyline points='52,27 22,27 22,55 52,69 52,95 22,95'/%3E%3Cpolyline points='70,95 70,27 96,27 96,55 70,55'/%3E%3C/g%3E%3Cg fill='%232f5d8a' stroke='%23ffffff' stroke-width='2'%3E%3Ccircle cx='22' cy='27' r='3.2'/%3E%3Ccircle cx='52' cy='27' r='3.2'/%3E%3Ccircle cx='22' cy='55' r='3.2'/%3E%3Ccircle cx='52' cy='69' r='3.2'/%3E%3Ccircle cx='52' cy='95' r='3.2'/%3E%3Ccircle cx='22' cy='95' r='3.2'/%3E%3Ccircle cx='70' cy='27' r='3.2'/%3E%3Ccircle cx='96' cy='27' r='3.2'/%3E%3Ccircle cx='96' cy='55' r='3.2'/%3E%3Ccircle cx='70' cy='55' r='3.2'/%3E%3Ccircle cx='70' cy='95' r='3.2'/%3E%3C/g%3E%3Cpolygon points='70,99 60,112 80,112' fill='%23a8262e'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --page: #fbf8f3;
+    --panel: #ffffff;
+    --ink: #2b2421;
+    --muted: #7a6c64;
+    --head: #6e2a1c;
+    --brick: #9c3b26;
+    --concrete: #f0e2d6;
+    --comp: #e3c2ab;
+    --steel: #d40000;
+    --line: #e4d6ca;
+    --ok: #2e7d32;
+    --amber: #b26a00;
+    --fail: #c62828;
+    --border: #cdb9aa;
+    --guide: #b8a497;
+    --dim: #5b4d45;
+    --steel-ink: #b00000;
+    --on-accent: #ffffff;
+    --info-bg: #f3ede6;
+    --warn-bg: #fff4e0;
+    --warn-ink: #6b4000;
+    --fail-bg: #fdeaea;
+    --fail-ink: #8e1b1b;
+    --ok-ink: #1f5a23;
+    --logo-bg: transparent;
+  }
+
+  :root[data-theme="slate"] {
+    --page: #f4f6f9;
+    --panel: #ffffff;
+    --ink: #1f2933;
+    --muted: #66727f;
+    --head: #1f3f5f;
+    --brick: #2f5d8a;
+    --concrete: #e3e8ee;
+    --comp: #c3cedb;
+    --steel: #d40000;
+    --line: #d5dde6;
+    --border: #b9c4d0;
+    --guide: #9aa7b5;
+    --dim: #4a5562;
+    --info-bg: #eaeff4;
+  }
+
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --page: #16181c;
+    --panel: #1f2227;
+    --ink: #e6e9ee;
+    --muted: #9aa3ad;
+    --head: #9cc4ee;
+    --brick: #7fb2e5;
+    --concrete: #3a4048;
+    --comp: #56606c;
+    --steel: #ff5a4f;
+    --line: #343941;
+    --ok: #6cc070;
+    --amber: #e0a445;
+    --fail: #ff6b6b;
+    --border: #4a515b;
+    --guide: #5b636e;
+    --dim: #b3bcc6;
+    --steel-ink: #ff7a70;
+    --on-accent: #10151b;
+    --info-bg: #2a2f36;
+    --warn-bg: #3a3020;
+    --warn-ink: #f0c680;
+    --fail-bg: #3d2424;
+    --fail-ink: #ff9c9c;
+    --ok-ink: #9fd8a2;
+    --logo-bg: #ffffff;
+  }
+
+  :root[data-theme="blueprint"] {
+    color-scheme: dark;
+    --page: #0c2238;
+    --panel: #0f2a44;
+    --ink: #eaf4ff;
+    --muted: #9bb8d3;
+    --head: #bfe0ff;
+    --brick: #9fd0ff;
+    --concrete: #1d4468;
+    --comp: #2f6394;
+    --steel: #ff7b6b;
+    --line: #1f4567;
+    --ok: #7fd68a;
+    --amber: #ffc66b;
+    --fail: #ff8a8a;
+    --border: #3a638a;
+    --guide: #3f6a92;
+    --dim: #b9d3ea;
+    --steel-ink: #ff9a8c;
+    --on-accent: #0c2238;
+    --info-bg: #163656;
+    --warn-bg: #3b3a2a;
+    --warn-ink: #ffd899;
+    --fail-bg: #4a2a34;
+    --fail-ink: #ffb3b3;
+    --ok-ink: #a8e6b0;
+    --logo-bg: #ffffff;
+  }
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font-family: system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 15px;
+  }
+
+  header {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    column-gap: 16px;
+    align-items: center;
+    padding: 10px 18px 8px 14px;
+    border-bottom: 2px solid var(--head);
+  }
+
+  header .logo { grid-column: 1; grid-row: 1 / 3; width: 72px; height: 72px; flex-shrink: 0; background: var(--logo-bg); border-radius: 8px; }
+
+  header .titles { display: contents; }
+
+  header h1 {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: end;
+    min-width: 0;
+    white-space: nowrap;
+    margin: 0;
+    font-size: 24px;
+    color: var(--head);
+    font-weight: 700;
+  }
+
+  header .subtitle {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: baseline;
+    min-width: 0;
+    margin-top: 2px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .mode-switch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border: 1px solid var(--brick);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 10px;
+  }
+
+  .mode-switch button {
+    border: 0;
+    background: var(--panel);
+    color: var(--brick);
+    padding: 8px 0;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .mode-switch button.active {
+    background: var(--brick);
+    color: var(--on-accent);
+  }
+
+  .hidden { display: none; }
+
+  #assessGroup { grid-column: 1 / -1; }
+
+  .top-right { display: contents; }
+
+  .top-controls { grid-column: 3; grid-row: 1; justify-self: end; display: flex; align-items: center; gap: 12px; }
+
+  .build-version { grid-column: 3; grid-row: 2; justify-self: end; align-self: baseline; text-align: right; font-size: 12px; line-height: 1.35; color: var(--muted); white-space: nowrap; }
+  .build-stamp { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  .theme-switch { display: flex; gap: 8px; }
+
+  .theme-switch button {
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    border-radius: 50%;
+    border: 2px solid #000000;
+    cursor: pointer;
+  }
+
+  .theme-switch button.active { border-color: #ffffff; outline: 2px solid #000000; outline-offset: 0; }
+
+  .lang-switch {
+    display: flex;
+    gap: 2px;
+    padding: 1px;
+    border: 1px solid var(--brick);
+    border-radius: 6px;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  .lang-switch button {
+    border: 0;
+    background: transparent;
+    padding: 3px;
+    border-radius: 4px;
+    line-height: 0;
+    cursor: pointer;
+  }
+
+  .lang-switch button.active { background: var(--brick); }
+
+  .lang-switch button svg { display: block; width: 24px; height: 16px; border-radius: 2px; }
+  .lang-switch button:not(.active) svg { opacity: 0.5; filter: saturate(0.55); }
+  .lang-switch button:hover svg { opacity: 1; filter: none; }
+
+  .app {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: 14px;
+    padding: 12px 18px;
+  }
+
+  .controls {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 12px 14px 14px 14px;
+    align-self: start;
+  }
+
+  .controls h2 {
+    font-size: 15px;
+    color: var(--head);
+    margin: 18px 0 8px 0;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .controls h2:first-child { margin-top: 2px; }
+
+  .ctl { margin: 10px 0 16px 0; }
+
+  .ctl-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .ctl-head output, .fixed-value {
+    font-weight: 700;
+    color: var(--head);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ctl-hint {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .ctl-range {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  input[type=range] {
+    width: 100%;
+    margin: 4px 0 0 0;
+    accent-color: var(--brick);
+  }
+
+  input[type=number] {
+    width: 92px;
+    font-size: 15px;
+    padding: 2px 4px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    background: var(--panel);
+    color: var(--ink);
+  }
+
+  input[type=number]::-webkit-inner-spin-button { margin: 0 3px 0 6px; }
+
+  .num-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .unit { color: var(--muted); font-size: 13px; }
+
+  .segmented {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+  }
+
+  .ctl-head + .segmented { margin-top: 5px; }   /* a little air between a label and its buttons */
+
+  .segmented button {
+    border: 1px solid var(--border);
+    background: var(--panel);
+    color: var(--ink);
+    padding: 4px 0;
+    border-radius: 4px;
+    font-size: 13px;
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .segmented button.active {
+    background: var(--brick);
+    border-color: var(--brick);
+    color: var(--on-accent);
+    font-weight: 600;
+  }
+
+  .small-btn {
+    border: 1px solid var(--brick);
+    background: color-mix(in srgb, var(--brick) 8%, var(--panel));
+    color: var(--brick);
+    border-radius: 5px;
+    padding: 3px 9px;
+    font-size: 13px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .small-btn:hover { background: color-mix(in srgb, var(--brick) 18%, var(--panel)); }
+
+  .fixed-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    margin: 3px 0;
+  }
+
+  .main { min-width: 0; }
+
+  .status-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    align-items: center;
+    min-height: 30px;
+    margin-bottom: 4px;
+  }
+
+  .badge {
+    background: var(--brick);
+    color: var(--on-accent);
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .sense {
+    color: var(--head);
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .msg {
+    padding: 3px 10px;
+    border-radius: 5px;
+    font-size: 14px;
+    border-left: 4px solid;
+  }
+
+  .msg.info { background: var(--info-bg); border-color: var(--muted); }
+  .msg.warn { background: var(--warn-bg); border-color: var(--amber); color: var(--warn-ink); }
+  .msg.fail { background: var(--fail-bg); border-color: var(--fail); color: var(--fail-ink); }
+
+  .drawing {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 4px;
+  }
+
+  .drawing svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 74vh;
+  }
+
+  .lower {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    margin-top: 12px;
+  }
+
+  .numbers {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(205px, 1fr));
+    gap: 12px;
+  }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 10px 12px 12px 12px;
+  }
+
+  .card h3 {
+    margin: 0 0 8px 0;
+    font-size: 14px;
+    color: var(--head);
+  }
+
+  .card table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .card td {
+    padding: 3px 0;
+    font-size: 14px;
+    vertical-align: baseline;
+  }
+
+  .card td.sym { white-space: nowrap; padding-right: 6px; }
+  .card td.val { text-align: right; font-weight: 600; white-space: nowrap; }
+  .card td.unit { padding-left: 5px; white-space: nowrap; width: 1%; }
+
+  .card tr.hl td {
+    background: color-mix(in srgb, var(--brick) 16%, transparent);
+    color: var(--head);
+    font-weight: 700;
+  }
+
+  .card tr.hl td.sym { padding-left: 5px; border-radius: 4px 0 0 4px; }
+  .card tr.hl td.unit { padding-right: 5px; border-radius: 0 4px 4px 0; }
+
+  .card.wide { grid-column: span 2; }
+
+  .bars-line { font-size: 14px; margin-top: 6px; }
+
+  .check {
+    font-size: 14px;
+    padding: 4px 0 4px 8px;
+    border-left: 4px solid;
+    margin: 3px 0;
+  }
+
+  .ctl.disabled { opacity: 0.4; }
+
+  .check.ok { border-color: var(--ok); color: var(--ok-ink); }
+  .check.warn { border-color: var(--amber); color: var(--warn-ink); }
+  .check.fail { border-color: var(--fail); color: var(--fail-ink); }
+  .check.na { border-color: var(--border); color: var(--muted); }
+
+  .side { align-self: start; min-width: 0; }
+
+  .assumptions {
+    padding: 8px 4px 0 4px;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+
+  svg text { font-family: system-ui, "Segoe UI", Roboto, Arial, sans-serif; }
+
+  svg .lbl {
+    fill: var(--ink);
+    paint-order: stroke;
+    stroke: var(--panel);
+    stroke-width: 4px;
+    stroke-linejoin: round;
+  }
+
+  svg .lbl.red { fill: var(--steel-ink); }
+  svg .lbl.brick { fill: var(--brick); }
+  svg .lbl.head { fill: var(--head); font-weight: 700; }
+  svg .lbl.muted { fill: var(--muted); }
+
+  @media (max-width: 1100px) {
+    .app { grid-template-columns: minmax(0, 1fr); }
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      column-gap: 18px;
+    }
+    .controls h2 { grid-column: 1 / -1; }
+    .card.wide { grid-column: auto; }
+    header { grid-template-columns: auto minmax(0, 1fr); row-gap: 6px; }
+    .top-controls { grid-column: 1 / -1; grid-row: 3; flex-wrap: wrap; justify-content: flex-end; }
+    .build-version { grid-column: 1 / -1; grid-row: 4; white-space: normal; }
+    header h1 { white-space: normal; }
+  }
+  /* Structural Playground suite : header, flags and hints identical in every app (keep in sync across files) */
+  header { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto auto; column-gap: 16px; row-gap: 0; align-items: center; padding: 10px 18px 8px 14px; background: transparent; border-bottom: 2px solid var(--head); box-shadow: none; margin-bottom: 0; }
+  header .logo { grid-column: 1; grid-row: 1 / 3; width: 72px; height: 72px; }
+  header .titles { display: contents; }
+  header h1 { grid-column: 2; grid-row: 1; align-self: end; min-width: 0; white-space: normal; text-wrap: balance; margin: 0; font-size: 24px; font-weight: 700; letter-spacing: normal; color: var(--head); }   /* wraps only when the line does not fit beside the flags */
+  header .subtitle, header .course { grid-column: 2; grid-row: 2; align-self: baseline; min-width: 0; margin: 2px 0 0 0; font-size: 13px; font-weight: 400; color: var(--muted); }
+  header .top-right { display: contents; }
+  header .top-controls { grid-column: 3; grid-row: 1; justify-self: end; align-self: center; display: flex; align-items: center; gap: 12px; margin: 0; }
+  header .build-version { grid-column: 3; grid-row: 2; justify-self: end; align-self: baseline; text-align: right; font-size: 12px; line-height: 1.35; color: var(--muted); white-space: nowrap; margin: 0; }
+  .build-stamp { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .lang-switch { display: flex; gap: 2px; padding: 1px; border: 0; border-radius: 6px; overflow: hidden; flex-shrink: 0; margin: 0; }
+  .lang-switch button { border: 0; background: transparent; padding: 3px; border-radius: 4px; line-height: 0; cursor: pointer; }
+  .lang-switch button svg { display: block; width: 24px; height: 16px; border-radius: 2px; }
+  .lang-switch button:not(.active) svg { opacity: 0.5; filter: saturate(0.55); }
+  .lang-switch button:hover svg { opacity: 1; filter: none; }
+  .lang-switch button.active { background: transparent; box-shadow: inset 0 0 0 1.5px var(--ink); }   /* the chosen flag: an outline only, black in the light themes */
+  .lang-switch button[data-lang="ko"] svg, .lang-switch button[data-lang="ja"] svg { box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15); }   /* white flags: a faint outline */
+  @media (max-width: 1100px) {
+    header h1 { white-space: normal; }
+    header .top-controls { grid-column: 1 / -1; grid-row: 3; justify-self: end; flex-wrap: wrap; justify-content: flex-end; margin-top: 8px; }
+    header .build-version { grid-column: 1 / -1; grid-row: 4; white-space: normal; margin-top: 4px; }
+  }
+  @media (max-width: 760px) { .card { overflow-x: auto; } header h1 { hyphens: auto; overflow-wrap: break-word; } }   /* on a phone a wide table scrolls inside its card and a long word of the title is hyphenated : the page keeps the width of the screen */
+  @page { size: landscape; }   /* print preview in landscape */
+  .bug-link { display: inline-flex; align-items: center; margin-left: -4px; color: var(--muted); line-height: 0; }   /* the bug report link, right of the flags with the same gap as between the colours and the flags */
+  .bug-link:hover { color: var(--ink); }
+  .bug-link svg { display: block; width: 22px; height: 22px; }
+  :root { --member: #5c3b22; }
+  :root[data-theme="slate"] { --member: #3d4a57; }
+  :root[data-theme="dark"] { --member: #9aa3ad; }
+  :root[data-theme="blueprint"] { --member: #9bb8d3; }
+
+  #edgeRows { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 6px 8px; font-size: 14px; }   /* one grid for the four sides : the buttons start on the same vertical */
+  .edge-row { display: contents; }
+  .edge-row > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .edge-row .bcs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px; }
+  .edge-row .bcs button { border: 1px solid var(--border); background: var(--panel); color: var(--ink); padding: 2px 1px; border-radius: 4px; font-size: 11.5px; letter-spacing: -0.1px; cursor: pointer; font-family: inherit; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .edge-row .bcs button.active { background: var(--brick); border-color: var(--brick); color: var(--on-accent); font-weight: 600; }
+  .btn-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+  .ctl-hint.below { margin-top: 6px; }
+  .ctl-hint.above { margin: 0 0 6px 0; }
+
+  #numbers.numbers { display: flex; flex-wrap: wrap; align-items: stretch; }
+  #numbers .card { flex: 1 1 185px; min-width: 0; }
+  #numbers .card.side { flex: 3 1 380px; overflow-x: auto; }
+  #numbers .card.full { flex: 1 1 100%; }
+  .card table.grid-table { width: auto; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .card table.grid-table th { font-size: 13px; font-weight: 600; color: var(--muted); text-align: right; padding: 3px 12px 5px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  .card table.grid-table th:first-child, .card table.grid-table td:first-child { text-align: left; padding-left: 0; }
+  .card table.grid-table td { font-size: 14px; text-align: right; padding: 3px 12px; white-space: nowrap; border-bottom: 1px solid color-mix(in srgb, var(--line) 60%, transparent); }
+  .card table.grid-table td.strong { font-weight: 700; color: var(--head); }
+  .card table.grid-table td.dev { color: var(--warn-ink); font-weight: 600; }
+  .card table.grid-table td.fail { color: var(--fail-ink); font-weight: 600; }
+  .card.side table.grid-table th, .card.side table.grid-table td { padding-left: 8px; padding-right: 8px; }
+  .table-note { font-size: 12px; color: var(--muted); margin-top: 6px; }
+
+  #drawing svg .hit { cursor: crosshair; }
+  #drawing { position: relative; }
+  #drawing.busy { cursor: progress; }
+  #drawing.busy svg { opacity: 0.45; }
+  #drawing.busy::after { content: ''; position: absolute; top: 50%; left: 50%; width: 44px; height: 44px; margin: -22px 0 0 -22px; border: 4px solid color-mix(in srgb, var(--brick) 22%, transparent); border-top-color: var(--brick); border-radius: 50%; animation: spBusy 0.8s linear infinite; }
+  @keyframes spBusy { to { transform: rotate(360deg); } }
+  #drawing svg { touch-action: none; }
+</style>
+</head>
+<body>
+
+<header>
+  <img class="logo" alt="" src="data:image/png;base64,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">
+  <div class="titles">
+    <h1 data-i18n="title"></h1>
+    <div class="subtitle" data-i18n="subtitle"></div>
+  </div>
+  <div class="top-right">
+  <div class="top-controls">
+  <div class="theme-switch" id="themeButtons">
+    <button type="button" data-theme="slate" title="Slate" aria-label="Slate" style="background: #2f5d8a"></button>
+    <button type="button" data-theme="brick" title="Brick" aria-label="Brick" style="background: #9c3b26"></button>
+    <button type="button" data-theme="dark" title="Dark" aria-label="Dark" style="background: #1f2227"></button>
+    <button type="button" data-theme="blueprint" title="Blueprint" aria-label="Blueprint" style="background: #0f2a44"></button>
+  </div>
+  <div class="lang-switch">
+    <button type="button" data-lang="en" title="English (UK)" aria-label="English (UK)"><svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><clipPath id="flagUkClip"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#flagUkClip)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg></button>
+    <button type="button" data-lang="us" title="English (US)" aria-label="English (US)"><svg viewBox="0 0 7410 3900" preserveAspectRatio="none" aria-hidden="true"><rect width="7410" height="3900" fill="#B22234"/><path d="M0,450H7410M0,1050H7410M0,1650H7410M0,2250H7410M0,2850H7410M0,3450H7410" stroke="#fff" stroke-width="300"/><rect width="2964" height="2100" fill="#3C3B6E"/></svg></button>
+    <button type="button" data-lang="el" title="Ελληνικά" aria-label="Ελληνικά"><svg viewBox="0 0 27 18" preserveAspectRatio="none" aria-hidden="true"><rect width="27" height="18" fill="#0D5EAF"/><path d="M0 3h27M0 7h27M0 11h27M0 15h27" stroke="#fff" stroke-width="2"/><rect width="10" height="10" fill="#0D5EAF"/><path d="M0 5h10M5 0v10" stroke="#fff" stroke-width="2"/></svg></button>
+    <button type="button" data-lang="fr" title="Français" aria-label="Français"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="1" height="2" fill="#0055A4"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#EF4135"/></svg></button>
+    <button type="button" data-lang="de" title="Deutsch" aria-label="Deutsch"><svg viewBox="0 0 5 3" preserveAspectRatio="none" aria-hidden="true"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#DD0000"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg></button>
+    <button type="button" data-lang="es" title="Español" aria-label="Español"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="3" height="2" fill="#AA151B"/><rect y="0.5" width="3" height="1" fill="#F1BF00"/></svg></button>
+    <button type="button" data-lang="it" title="Italiano" aria-label="Italiano"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#CE2B37"/></svg></button>
+    <button type="button" data-lang="ru" title="Русский" aria-label="Русский"><svg viewBox="0 0 9 6" preserveAspectRatio="none" aria-hidden="true"><rect width="9" height="2" fill="#fff"/><rect y="2" width="9" height="2" fill="#0039A6"/><rect y="4" width="9" height="2" fill="#D52B1E"/></svg></button>
+    <button type="button" data-lang="zh" title="简体中文" aria-label="简体中文"><svg viewBox="0 0 30 20" preserveAspectRatio="none" aria-hidden="true"><defs><path id="flagCnStar" d="M0,-1 L0.588,0.809 L-0.951,-0.309 L0.951,-0.309 L-0.588,0.809 Z" fill="#FFDE00"/></defs><rect width="30" height="20" fill="#EE1C25"/><use href="#flagCnStar" transform="translate(5,5) scale(3)"/><use href="#flagCnStar" transform="translate(10,2) rotate(23.036)"/><use href="#flagCnStar" transform="translate(12,4) rotate(45.87)"/><use href="#flagCnStar" transform="translate(12,7) rotate(69.945)"/><use href="#flagCnStar" transform="translate(10,9) rotate(20.66)"/></svg></button>
+    <button type="button" data-lang="ko" title="한국어" aria-label="한국어"><svg viewBox="0 0 36 24" preserveAspectRatio="none" aria-hidden="true"><rect width="36" height="24" fill="#fff"/><g transform="translate(18 12) rotate(33.69)"><circle r="6" fill="#0047A0"/><path d="M-6,0A6,6 0 0 1 6,0A3,3 0 0 1 0,0A3,3 0 0 0 -6,0Z" fill="#CD2E3A"/><g fill="#000"><rect x="-12" y="-3" width="1" height="6"/><rect x="-10.5" y="-3" width="1" height="6"/><rect x="-9" y="-3" width="1" height="6"/><rect x="8" y="-3" width="1" height="6"/><rect x="9.5" y="-3" width="1" height="6"/><rect x="11" y="-3" width="1" height="6"/></g></g><g transform="translate(18 12) rotate(-33.69)" fill="#000"><rect x="-12" y="-3" width="1" height="6"/><rect x="-10.5" y="-3" width="1" height="6"/><rect x="-9" y="-3" width="1" height="6"/><rect x="8" y="-3" width="1" height="6"/><rect x="9.5" y="-3" width="1" height="6"/><rect x="11" y="-3" width="1" height="6"/></g></svg></button>
+    <button type="button" data-lang="ja" title="日本語" aria-label="日本語"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="3" height="2" fill="#fff"/><circle cx="1.5" cy="1" r="0.6" fill="#BC002D"/></svg></button>
+  </div>
+  <a class="bug-link" id="bugLink" href="https://github.com/rclab-auth/structural-playground/issues" target="_blank" rel="noopener" title="Report a bug or suggest an improvement on GitHub" aria-label="Report a bug or suggest an improvement on GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 4.5 8 3M14.5 4.5 16 3"/><path d="M8.6 7.6a3.4 3.4 0 0 1 6.8 0"/><rect x="7" y="7.6" width="10" height="12.4" rx="5"/><path d="M12 11v9M7 12H3.5M17 12h3.5M7 16.3l-3 1.4M17 16.3l3 1.4M7.6 9.2 4.5 7.6M16.4 9.2l3.1-1.6"/></svg></a>
+  <script>
+  (() => {   // the tooltip of the bug report link follows the language of the page
+    const tips = {
+      en: 'Report a bug or suggest an improvement on GitHub', el: 'Αναφορά σφάλματος ή πρόταση βελτίωσης στο GitHub',
+      fr: 'Signaler un bogue ou proposer une amélioration sur GitHub', de: 'Fehler melden oder Verbesserung vorschlagen auf GitHub',
+      es: 'Informar de un error o proponer una mejora en GitHub', it: 'Segnala un errore o proponi un miglioramento su GitHub',
+      ru: 'Сообщить об ошибке или предложить улучшение на GitHub', zh: '在 GitHub 上报告错误或提出改进建议',
+      ko: 'GitHub에서 버그 신고 또는 개선 제안', ja: 'GitHub でバグ報告・改善提案'
+    };
+    const link = document.getElementById('bugLink');
+    const apply = () => {
+      const tip = tips[(document.documentElement.lang || 'en').slice(0, 2).toLowerCase()] || tips.en;
+      link.title = tip;
+      link.setAttribute('aria-label', tip);
+    };
+    apply();
+    new MutationObserver(apply).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  })();
+  </script>
+  </div>
+  <div class="build-version"><span class="build-stamp">v1.0.11 (01/12/2026)</span> · <span data-i18n="disclaimer"></span></div>
+  </div>
+</header>
+
+<div class="app">
+  <div class="side">
+  <aside class="controls">
+    <h2 data-i18n="grpSlab"></h2>
+    <div class="ctl">
+      <div class="ctl-head"><span data-i18n="lxLabel"></span><output id="lxOut"></output></div>
+      <input type="range" id="lxRange" min="2" max="8" step="0.1">
+    </div>
+    <div class="ctl">
+      <div class="ctl-head"><span data-i18n="lyLabel"></span><output id="lyOut"></output></div>
+      <input type="range" id="lyRange" step="0.1">
+      <div class="ctl-range"><span id="lyMinOut"></span><span id="lyMaxOut"></span></div>
+    </div>
+    <div class="ctl">
+      <div class="ctl-head"><span data-i18n="hLabel"></span><output id="hOut"></output></div>
+      <input type="range" id="hRange" min="10" max="30" step="1">
+    </div>
+
+    <h2 data-i18n="grpSupports"></h2>
+    <div class="ctl">
+      <div id="edgeRows">
+        <div class="edge-row" data-edge="L"><span data-i18n="edgeLeft"></span><div class="bcs"><button type="button" data-k="S" data-i18n="bcS"></button><button type="button" data-k="C" data-i18n="bcC"></button><button type="button" data-k="U" data-i18n="bcU"></button><button type="button" data-k="F" data-i18n="bcF"></button></div></div>
+        <div class="edge-row" data-edge="R"><span data-i18n="edgeRight"></span><div class="bcs"><button type="button" data-k="S" data-i18n="bcS"></button><button type="button" data-k="C" data-i18n="bcC"></button><button type="button" data-k="U" data-i18n="bcU"></button><button type="button" data-k="F" data-i18n="bcF"></button></div></div>
+        <div class="edge-row" data-edge="B"><span data-i18n="edgeBottom"></span><div class="bcs"><button type="button" data-k="S" data-i18n="bcS"></button><button type="button" data-k="C" data-i18n="bcC"></button><button type="button" data-k="U" data-i18n="bcU"></button><button type="button" data-k="F" data-i18n="bcF"></button></div></div>
+        <div class="edge-row" data-edge="T"><span data-i18n="edgeTop"></span><div class="bcs"><button type="button" data-k="S" data-i18n="bcS"></button><button type="button" data-k="C" data-i18n="bcC"></button><button type="button" data-k="U" data-i18n="bcU"></button><button type="button" data-k="F" data-i18n="bcF"></button></div></div>
+      </div>
+      <div class="ctl-hint below" data-i18n="supHint"></div>
+    </div>
+
+    <h2 data-i18n="grpMaterials"></h2>
+    <div class="ctl">
+      <div class="ctl-head"><span data-i18n="concreteLabel"></span></div>
+      <div class="segmented" id="clsButtons"></div>
+    </div>
+    <div class="ctl">
+      <div class="ctl-head"><span data-i18n="accLabel"></span></div>
+      <div class="segmented" id="accButtons" style="grid-template-columns: repeat(2, minmax(0, 1fr))"><button type="button" data-acc="0.85">0.85</button><button type="button" data-acc="1">1.00</button></div>
+    </div>
+    <div class="ctl">
+      <div class="fixed-row"><span data-i18n="steelLabel"></span><span class="fixed-value">B500C</span></div>
+      <div class="ctl-hint" data-i18n="steelHint"></div>
+    </div>
+
+    <h2 data-i18n="grpLoading"></h2>
+    <div class="ctl">
+      <div class="fixed-row"><span data-i18n="g0Label"></span><span class="fixed-value" id="g0Out"></span></div>
+    </div>
+    <div class="ctl">
+      <div class="ctl-head">
+        <span data-i18n="gLabel"></span>
+        <span class="num-row"><input type="number" id="gBox" min="0" max="10" step="0.1"><span class="unit">kN/m²</span></span>
+      </div>
+      <input type="range" id="gRange" min="0" max="10" step="0.1">
+    </div>
+    <div class="ctl">
+      <div class="ctl-head">
+        <span data-i18n="qLabel"></span>
+        <span class="num-row"><input type="number" id="qBox" min="0" max="20" step="0.5"><span class="unit">kN/m²</span></span>
+      </div>
+      <input type="range" id="qRange" min="0" max="20" step="0.5">
+      <div class="ctl-hint below" data-i18n="pHint"></div>
+    </div>
+
+    <h2 data-i18n="grpReinf"></h2>
+    <div class="ctl">
+      <div class="fixed-row"><span data-i18n="dLabel"></span></div>
+      <div class="fixed-row"><span data-i18n="barsLabel"></span></div>
+    </div>
+
+    <h2 data-i18n="grpDrawing"></h2>
+    <div class="ctl">
+      <div class="ctl-hint above" data-i18n="cutHint"></div>
+      <div class="btn-row"><button type="button" class="small-btn" id="scaleFit" data-i18n="btnFit"></button><button type="button" class="small-btn" id="cutCentre" data-i18n="btnCentre"></button></div>
+      <div class="ctl-hint below" data-i18n="fitHint"></div>
+    </div>
+  </aside>
+  <div class="assumptions" data-i18n="footer"></div>
+  </div>
+
+  <main class="main">
+    <div class="status-bar" id="statusBar"></div>
+    <div class="drawing" id="drawing"></div>
+    <div class="lower">
+      <div class="numbers" id="numbers"></div>
+    </div>
+  </main>
+</div>
+
+<script>
+'use strict';
+
+// Dictionary of every visible string (eleven languages)
+
+const I18N = {
+  en: {
+    title: 'Rectangular slabs after Czerny',
+    subtitle: 'Vassilis K. Papanikolaou · Laboratory of Reinforced Concrete and Masonry Structures, School of Civil Engineering, AUTh',
+    disclaimer: 'Teaching aid. Not intended for the design or assessment of real structures.',
+    themeSlate: 'Slate',
+    themeBrick: 'Brick',
+    themeDark: 'Dark',
+    themeBlueprint: 'Blueprint',
+    grpMaterials: 'Materials',
+    concreteLabel: 'Concrete',
+    steelLabel: 'Steel',
+    accLabel: 'Coefficient α<sub>cc</sub>',
+    btnFit: 'Automatic scale',
+    fitHint: 'The scales of the drawings stay fixed while the loads change, so you see them grow or shrink; once a drawing reaches its full size it stays there and only the values change. The button fits the scales again.',
+    footer: '<b>Assumptions</b><br>Kirchhoff plate, ν = 0, as in Czerny<br>Uniform load, corners held down<br>Elastic deflection, uncracked, E<sub>cm</sub><br>EC2, rectangular block, γ<sub>c</sub> = 1.5, γ<sub>s</sub> = 1.15',
+    grpSlab: 'Slab',
+    lxLabel: 'Short side l<sub>x</sub>',
+    lyLabel: 'Long side l<sub>y</sub>',
+    hLabel: 'Thickness h',
+    grpSupports: 'Sides',
+    bcS: 'Simple',
+    bcC: 'Fixed',
+    extraNote: 'Green rows : values the tables do not give (m<sub>xmax</sub>, m<sub>ymax</sub> the largest over the whole slab, m<sub>ym</sub> at the middle)',
+    bcU: 'Unilateral',
+    bcF: 'Free',
+    cardExact: 'Exact solution (no Czerny table with a free or unilateral side)',
+    noDesign: 'No reinforcement design with a free or unilateral side',
+    noDesignShort: 'No design',
+    msgUnstable: 'The slab is not held : it would move as a mechanism',
+    liftNote: 'A unilateral side is drawn dash-dot where the slab rests on it and thin where it lifts off',
+    edgeLeft: 'Left',
+    edgeRight: 'Right',
+    edgeBottom: 'Bottom',
+    edgeTop: 'Top',
+    supHint: 'The Czerny type follows from the fixed sides. With a free or unilateral side there is neither a table nor a design',
+    steelHint: 'f<sub>yk</sub> = 500 MPa (fixed)',
+    grpLoading: 'Loading',
+    g0Label: 'Self weight g<sub>0</sub> = 25·h',
+    gLabel: 'Add. dead load g',
+    qLabel: 'Imposed load q',
+    pHint: 'p = 1.35·(g<sub>0</sub> + g) + 1.5·q',
+    grpReinf: 'Reinforcement',
+    dLabel: 'd = h - 3 cm in the bottom layer, one bar higher in the second',
+    barsLabel: 'Bars Ø8, Ø10, Ø12, spacing 100 to 400 mm',
+    grpDrawing: 'Drawing',
+    btnCentre: 'Sections at the centre',
+    cutHint: 'A click or a drag on a slab moves the two sections',
+    capM: 'Moments m (kNm/m)',
+    capV: 'Shear forces v (kN/m)',
+    capW: 'Deflections w (mm)',
+    capR: 'Reinforcement',
+    cardLoad: 'Loading',
+    cardSlab: 'Slab and materials',
+    cardCut: 'At the sections',
+    cardCzerny: 'Czerny tables and exact solution, type',
+    colQty: 'Quantity',
+    colCoef: 'Table',
+    colTable: 'Czerny',
+    colExact: 'Exact',
+    colDiff: 'Difference',
+    czernyNote: 'Table values by linear interpolation in l<sub>y</sub>/l<sub>x</sub>. Exact : the plate solved by finite differences, ν = 0. v is the shear force (q in the tables)',
+    cardReinf: 'Reinforcement per metre',
+    colPos: 'Position',
+    colBars: 'Bars',
+    posSpanX: 'Span, x',
+    posSpanY: 'Span, y',
+    posLeft: 'Left support',
+    posRight: 'Right support',
+    posBottom: 'Bottom support',
+    posTop: 'Top support',
+    bent: 'bent up',
+    extra: 'extra',
+    reinfNote: 'Half of the span bars are bent up at 0.2 l to the supports. At a fixed side the top bars keep A<sub>s,min</sub> and the spacing; extra top bars run past the point where the bent bars suffice by d plus the anchorage length l<sub>bd</sub>, at least 0.25 l. Spacing up to min(2h, 250 mm). Supports are designed for 0.9·m, the moment at the face',
+    cardChecks: 'Checks',
+    chkMu: 'μ ≤ μ<sub>lim</sub> = 0.295 everywhere',
+    chkMuFail: 'μ > μ<sub>lim</sub> = 0.295 : the slab is too thin',
+    chkBars: 'Bars found for every position',
+    chkBarsFail: 'No bars up to Ø12/100 for some position',
+    chkDefl: 'Deflection : l<sub>x</sub>/d = {ld} ≤ K·c = {lim} (K = {K}, EC2 7.4.2)',
+    chkDeflFail: 'Deflection : l<sub>x</sub>/d = {ld} > K·c = {lim} (K = {K}), a thicker slab is needed',
+    typeBadge: 'Czerny type',
+    fixedList: 'Fixed : ',
+    fixedNone: 'Simply supported on all four sides'
+  },
+  us: {
+    title: 'Rectangular slabs after Czerny',
+    subtitle: 'Vassilis K. Papanikolaou · Laboratory of Reinforced Concrete and Masonry Structures, School of Civil Engineering, AUTh',
+    disclaimer: 'Teaching aid. Not intended for the design or assessment of real structures.',
+    themeSlate: 'Slate',
+    themeBrick: 'Brick',
+    themeDark: 'Dark',
+    themeBlueprint: 'Blueprint',
+    grpMaterials: 'Materials',
+    concreteLabel: 'Concrete',
+    steelLabel: 'Steel',
+    accLabel: 'Coefficient α<sub>cc</sub>',
+    btnFit: 'Automatic scale',
+    fitHint: 'The scales of the drawings stay fixed while the loads change, so you see them grow or shrink; once a drawing reaches its full size it stays there and only the values change. The button fits the scales again.',
+    footer: '<b>Assumptions</b><br>Kirchhoff plate, ν = 0, as in Czerny<br>Uniform load, corners held down<br>Elastic deflection, uncracked, E<sub>cm</sub><br>EC2, rectangular block, γ<sub>c</sub> = 1.5, γ<sub>s</sub> = 1.15',
+    grpSlab: 'Slab',
+    lxLabel: 'Short side l<sub>x</sub>',
+    lyLabel: 'Long side l<sub>y</sub>',
+    hLabel: 'Thickness h',
+    grpSupports: 'Sides',
+    bcS: 'Simple',
+    bcC: 'Fixed',
+    extraNote: 'Green rows : values the tables do not give (m<sub>xmax</sub>, m<sub>ymax</sub> the largest over the whole slab, m<sub>ym</sub> at the middle)',
+    bcU: 'Unilateral',
+    bcF: 'Free',
+    cardExact: 'Exact solution (no Czerny table with a free or unilateral side)',
+    noDesign: 'No reinforcement design with a free or unilateral side',
+    noDesignShort: 'No design',
+    msgUnstable: 'The slab is not held : it would move as a mechanism',
+    liftNote: 'A unilateral side is drawn dash-dot where the slab rests on it and thin where it lifts off',
+    edgeLeft: 'Left',
+    edgeRight: 'Right',
+    edgeBottom: 'Bottom',
+    edgeTop: 'Top',
+    supHint: 'The Czerny type follows from the fixed sides. With a free or unilateral side there is neither a table nor a design',
+    steelHint: 'f<sub>yk</sub> = 500 MPa (fixed)',
+    grpLoading: 'Loading',
+    g0Label: 'Self weight g<sub>0</sub> = 25·h',
+    gLabel: 'Add. dead load g',
+    qLabel: 'Imposed load q',
+    pHint: 'p = 1.35·(g<sub>0</sub> + g) + 1.5·q',
+    grpReinf: 'Reinforcement',
+    dLabel: 'd = h - 3 cm in the bottom layer, one bar higher in the second',
+    barsLabel: 'Bars Ø8, Ø10, Ø12, spacing 100 to 400 mm',
+    grpDrawing: 'Drawing',
+    btnCentre: 'Sections at the center',
+    cutHint: 'A click or a drag on a slab moves the two sections',
+    capM: 'Moments m (kNm/m)',
+    capV: 'Shear forces v (kN/m)',
+    capW: 'Deflections w (mm)',
+    capR: 'Reinforcement',
+    cardLoad: 'Loading',
+    cardSlab: 'Slab and materials',
+    cardCut: 'At the sections',
+    cardCzerny: 'Czerny tables and exact solution, type',
+    colQty: 'Quantity',
+    colCoef: 'Table',
+    colTable: 'Czerny',
+    colExact: 'Exact',
+    colDiff: 'Difference',
+    czernyNote: 'Table values by linear interpolation in l<sub>y</sub>/l<sub>x</sub>. Exact : the plate solved by finite differences, ν = 0. v is the shear force (q in the tables)',
+    cardReinf: 'Reinforcement per meter',
+    colPos: 'Position',
+    colBars: 'Bars',
+    posSpanX: 'Span, x',
+    posSpanY: 'Span, y',
+    posLeft: 'Left support',
+    posRight: 'Right support',
+    posBottom: 'Bottom support',
+    posTop: 'Top support',
+    bent: 'bent up',
+    extra: 'extra',
+    reinfNote: 'Half of the span bars are bent up at 0.2 l to the supports. At a fixed side the top bars keep A<sub>s,min</sub> and the spacing; extra top bars run past the point where the bent bars suffice by d plus the anchorage length l<sub>bd</sub>, at least 0.25 l. Spacing up to min(2h, 250 mm). Supports are designed for 0.9·m, the moment at the face',
+    cardChecks: 'Checks',
+    chkMu: 'μ ≤ μ<sub>lim</sub> = 0.295 everywhere',
+    chkMuFail: 'μ > μ<sub>lim</sub> = 0.295 : the slab is too thin',
+    chkBars: 'Bars found for every position',
+    chkBarsFail: 'No bars up to Ø12/100 for some position',
+    chkDefl: 'Deflection : l<sub>x</sub>/d = {ld} ≤ K·c = {lim} (K = {K}, EC2 7.4.2)',
+    chkDeflFail: 'Deflection : l<sub>x</sub>/d = {ld} > K·c = {lim} (K = {K}), a thicker slab is needed',
+    typeBadge: 'Czerny type',
+    fixedList: 'Fixed : ',
+    fixedNone: 'Simply supported on all four sides'
+  },
+  el: {
+    title: 'Ορθογωνικές πλάκες κατά Czerny',
+    subtitle: 'Βασίλης Κ. Παπανικολάου · Εργαστήριο Κατασκευών Οπλισμένου Σκυροδέματος και Φέρουσας Τοιχοποιίας, Τμήμα Πολιτικών Μηχανικών ΑΠΘ',
+    disclaimer: 'Εκπαιδευτικό εργαλείο. Δεν συνιστάται για εκπόνηση μελετών ή έλεγχο πραγματικών κατασκευών.',
+    themeSlate: 'Γκρι μπλε',
+    themeBrick: 'Κεραμιδί',
+    themeDark: 'Σκούρο',
+    themeBlueprint: 'Μπλε σχεδίου (blueprint)',
+    grpMaterials: 'Υλικά',
+    concreteLabel: 'Σκυρόδεμα',
+    steelLabel: 'Χάλυβας',
+    accLabel: 'Συντελεστής α<sub>cc</sub>',
+    btnFit: 'Αυτόματη κλίμακα',
+    fitHint: 'Οι κλίμακες των σχεδίων μένουν σταθερές όταν αλλάζουν τα φορτία, ώστε να φαίνεται πώς μεγαλώνουν ή μικραίνουν· όταν ένα σχέδιο φτάσει το πλήρες μέγεθος, μένει σε αυτό και αλλάζουν μόνο οι τιμές. Το κουμπί ξαναπροσαρμόζει τις κλίμακες.',
+    footer: '<b>Παραδοχές</b><br>Πλάκα Kirchhoff, ν = 0, όπως ο Czerny<br>Ομοιόμορφο φορτίο, αγκυρωμένες γωνίες<br>Ελαστική βύθιση χωρίς ρωγμές, E<sub>cm</sub><br>EC2, ορθογωνικό μπλοκ, γ<sub>c</sub> = 1.5, γ<sub>s</sub> = 1.15',
+    grpSlab: 'Πλάκα',
+    lxLabel: 'Μικρή πλευρά l<sub>x</sub>',
+    lyLabel: 'Μεγάλη πλευρά l<sub>y</sub>',
+    hLabel: 'Πάχος h',
+    grpSupports: 'Πλευρές',
+    bcS: 'Στήριξη',
+    bcC: 'Πάκτωση',
+    extraNote: 'Πράσινες γραμμές : τιμές που δεν δίνουν οι πίνακες (m<sub>xmax</sub>, m<sub>ymax</sub> η μέγιστη σε όλη την πλάκα, m<sub>ym</sub> στο μέσο)',
+    bcU: 'Μονόπλευρη',
+    bcF: 'Ελεύθερη',
+    cardExact: 'Ακριβής λύση (χωρίς πίνακα Czerny με ελεύθερη ή μονόπλευρη πλευρά)',
+    noDesign: 'Χωρίς όπλιση όταν υπάρχει ελεύθερη ή μονόπλευρη πλευρά',
+    noDesignShort: 'Χωρίς όπλιση',
+    msgUnstable: 'Η πλάκα δεν στηρίζεται : είναι μηχανισμός',
+    liftNote: 'Η μονόπλευρη πλευρά σχεδιάζεται με αξονική γραμμή όπου η πλάκα ακουμπά και λεπτή όπου ανασηκώνεται',
+    edgeLeft: 'Αριστερά',
+    edgeRight: 'Δεξιά',
+    edgeBottom: 'Κάτω',
+    edgeTop: 'Πάνω',
+    supHint: 'Ο τύπος Czerny προκύπτει από τις πακτωμένες πλευρές. Με ελεύθερη ή μονόπλευρη πλευρά δεν υπάρχει ούτε πίνακας ούτε όπλιση',
+    steelHint: 'f<sub>yk</sub> = 500 MPa (σταθερό)',
+    grpLoading: 'Φόρτιση',
+    g0Label: 'Ίδιο βάρος g<sub>0</sub> = 25·h',
+    gLabel: 'Προσθ. μόνιμο g',
+    qLabel: 'Κινητό φορτίο q',
+    pHint: 'p = 1.35·(g<sub>0</sub> + g) + 1.5·q',
+    grpReinf: 'Οπλισμός',
+    dLabel: 'd = h - 3 cm στην κάτω στρώση, μία ράβδο ψηλότερα στη δεύτερη',
+    barsLabel: 'Ράβδοι Ø8, Ø10, Ø12, απόσταση 100 έως 400 mm',
+    grpDrawing: 'Σχέδιο',
+    btnCentre: 'Τομές στο κέντρο',
+    cutHint: 'Κλικ ή σύρσιμο πάνω σε πλάκα μετακινεί τις δύο τομές',
+    capM: 'Ροπές m (kNm/m)',
+    capV: 'Τέμνουσες v (kN/m)',
+    capW: 'Βυθίσεις w (mm)',
+    capR: 'Οπλισμοί',
+    cardLoad: 'Φόρτιση',
+    cardSlab: 'Πλάκα και υλικά',
+    cardCut: 'Στη θέση των τομών',
+    cardCzerny: 'Πίνακες Czerny και ακριβής λύση, τύπος',
+    colQty: 'Μέγεθος',
+    colCoef: 'Πίνακας',
+    colTable: 'Czerny',
+    colExact: 'Ακριβής',
+    colDiff: 'Διαφορά',
+    czernyNote: 'Τιμές πίνακα με γραμμική παρεμβολή στο l<sub>y</sub>/l<sub>x</sub>. Ακριβής : η πλάκα λυμένη με πεπερασμένες διαφορές, ν = 0. v η τέμνουσα ανά μέτρο (q στους πίνακες)',
+    cardReinf: 'Οπλισμός ανά μέτρο',
+    colPos: 'Θέση',
+    colBars: 'Ράβδοι',
+    posSpanX: 'Άνοιγμα, x',
+    posSpanY: 'Άνοιγμα, y',
+    posLeft: 'Στήριξη αριστερά',
+    posRight: 'Στήριξη δεξιά',
+    posBottom: 'Στήριξη κάτω',
+    posTop: 'Στήριξη πάνω',
+    bent: 'κεκαμμένες',
+    extra: 'πρόσθετες',
+    reinfNote: 'Ο μισός οπλισμός του ανοίγματος κάμπτεται προς τις στηρίξεις στο 0.2 l. Σε πακτωμένη πλευρά ο άνω οπλισμός τηρεί το A<sub>s,min</sub> και την απόσταση. Οι πρόσθετες ράβδοι περνούν το σημείο όπου αρκούν τα κεκαμμένα κατά d και το μήκος αγκύρωσης l<sub>bd</sub>, τουλάχιστον 0.25 l. Απόσταση έως min(2h, 250 mm). Οι στηρίξεις οπλίζονται για 0.9·m, τη ροπή στην παρειά',
+    cardChecks: 'Έλεγχοι',
+    chkMu: 'μ ≤ μ<sub>lim</sub> = 0.295 παντού',
+    chkMuFail: 'μ > μ<sub>lim</sub> = 0.295 : η πλάκα είναι πολύ λεπτή',
+    chkBars: 'Βρέθηκαν ράβδοι για κάθε θέση',
+    chkBarsFail: 'Δεν αρκούν ράβδοι έως Ø12/100 σε κάποια θέση',
+    chkDefl: 'Βέλος : l<sub>x</sub>/d = {ld} ≤ K·c = {lim} (K = {K}, EC2 7.4.2)',
+    chkDeflFail: 'Βέλος : l<sub>x</sub>/d = {ld} > K·c = {lim} (K = {K}), χρειάζεται παχύτερη πλάκα',
+    typeBadge: 'Τύπος Czerny',
+    fixedList: 'Πάκτωση : ',
+    fixedNone: 'Απλή στήριξη και στις τέσσερις πλευρές'
+  },
+  fr: {
+    title: 'Dalles rectangulaires selon Czerny',
+    subtitle: 'Vassilis K. Papanikolaou · Laboratoire de structures en béton armé et en maçonnerie, Département de génie civil, Université Aristote de Thessalonique',
+    disclaimer: 'Outil pédagogique. Déconseillé pour le dimensionnement ou la vérification d’ouvrages réels.',
+    themeSlate: 'Ardoise',
+    themeBrick: 'Brique',
+    themeDark: 'Sombre',
+    themeBlueprint: 'Plan (blueprint)',
+    grpMaterials: 'Matériaux',
+    concreteLabel: 'Béton',
+    steelLabel: 'Acier',
+    accLabel: 'Coefficient α<sub>cc</sub>',
+    btnFit: 'Échelle automatique',
+    fitHint: 'Les échelles des dessins restent fixes quand les charges changent, pour qu’on les voie grandir ou diminuer\u00a0; quand un dessin atteint sa taille maximale, il y reste et seules les valeurs changent. Le bouton réajuste les échelles.',
+    footer: '<b>Hypothèses</b><br>Plaque de Kirchhoff, ν = 0, comme Czerny<br>Charge uniforme, coins ancrés<br>Flèche élastique non fissurée, E<sub>cm</sub><br>EC2, bloc rectangulaire, γ<sub>c</sub> = 1.5, γ<sub>s</sub> = 1.15',
+    grpSlab: 'Dalle',
+    lxLabel: 'Petit côté l<sub>x</sub>',
+    lyLabel: 'Grand côté l<sub>y</sub>',
+    hLabel: 'Épaisseur h',
+    grpSupports: 'Bords',
+    bcS: 'Simple',
+    bcC: 'Encastré',
+    extraNote: 'Lignes vertes : valeurs absentes des tables (m<sub>xmax</sub>, m<sub>ymax</sub> le maximum sur toute la dalle, m<sub>ym</sub> au milieu)',
+    bcU: 'Unilatéral',
+    bcF: 'Libre',
+    cardExact: 'Solution exacte (pas de table de Czerny avec un bord libre ou unilatéral)',
+    noDesign: 'Pas de ferraillage avec un bord libre ou unilatéral',
+    noDesignShort: 'Pas de ferraillage',
+    msgUnstable: 'La dalle n’est pas tenue : elle forme un mécanisme',
+    liftNote: 'Un bord unilatéral est en trait mixte où la dalle repose et en trait fin où elle se soulève',
+    edgeLeft: 'Gauche',
+    edgeRight: 'Droite',
+    edgeBottom: 'Bas',
+    edgeTop: 'Haut',
+    supHint: 'Le type de Czerny découle des bords encastrés. Avec un bord libre ou unilatéral, ni table ni ferraillage',
+    steelHint: 'f<sub>yk</sub> = 500 MPa (fixe)',
+    grpLoading: 'Chargement',
+    g0Label: 'Poids propre g<sub>0</sub> = 25·h',
+    gLabel: 'Perm. suppl. g',
+    qLabel: 'Exploitation q',
+    pHint: 'p = 1.35·(g<sub>0</sub> + g) + 1.5·q',
+    grpReinf: 'Armatures',
+    dLabel: 'd = h - 3 cm au lit inférieur, une barre plus haut au second',
+    barsLabel: 'Barres Ø8, Ø10, Ø12, espacement 100 à 400 mm',
+    grpDrawing: 'Dessin',
+    btnCentre: 'Coupes au centre',
+    cutHint: 'Un clic ou un glissement sur une dalle déplace les deux coupes',
+    capM: 'Moments m (kNm/m)',
+    capV: 'Efforts tranchants v (kN/m)',
+    capW: 'Flèches w (mm)',
+    capR: 'Armatures',
+    cardLoad: 'Chargement',
+    cardSlab: 'Dalle et matériaux',
+    cardCut: 'Aux coupes',
+    cardCzerny: 'Tables de Czerny et solution exacte, type',
+    colQty: 'Grandeur',
+    colCoef: 'Table',
+    colTable: 'Czerny',
+    colExact: 'Exacte',
+    colDiff: 'Écart',
+    czernyNote: 'Valeurs des tables par interpolation linéaire en l<sub>y</sub>/l<sub>x</sub>. Exacte : la plaque résolue par différences finies, ν = 0. v est l’effort tranchant (q dans les tables)',
+    cardReinf: 'Armatures par mètre',
+    colPos: 'Position',
+    colBars: 'Barres',
+    posSpanX: 'Travée, x',
+    posSpanY: 'Travée, y',
+    posLeft: 'Appui gauche',
+    posRight: 'Appui droit',
+    posBottom: 'Appui bas',
+    posTop: 'Appui haut',
+    bent: 'relevées',
+    extra: 'en chapeau',
+    reinfNote: 'La moitié des barres de travée est relevée vers les appuis à 0.2 l. Sur un côté encastré, les barres supérieures respectent A<sub>s,min</sub> et l’espacement ; les chapeaux supplémentaires dépassent de d plus la longueur d’ancrage l<sub>bd</sub> le point où les barres relevées suffisent, au moins 0.25 l. Espacement jusqu’à min(2h, 250 mm). Les appuis sont dimensionnés pour 0.9·m, le moment au nu',
+    cardChecks: 'Vérifications',
+    chkMu: 'μ ≤ μ<sub>lim</sub> = 0.295 partout',
+    chkMuFail: 'μ > μ<sub>lim</sub> = 0.295 : la dalle est trop mince',
+    chkBars: 'Barres trouvées pour chaque position',
+    chkBarsFail: 'Aucune barre jusqu’à Ø12/100 pour une position',
+    chkDefl: 'Flèche : l<sub>x</sub>/d = {ld} ≤ K·c = {lim} (K = {K}, EC2 7.4.2)',
+    chkDeflFail: 'Flèche : l<sub>x</sub>/d = {ld} > K·c = {lim} (K = {K}), une dalle plus épaisse est nécessaire',
+    typeBadge: 'Type de Czerny',
+    fixedList: 'Encastré : ',
+    fixedNone: 'Simplement appuyée sur les quatre côtés'
+  },
+  de: {
+    title: 'Rechteckplatten nach Czerny',
+    subtitle: 'Vassilis K. Papanikolaou · Labor für Stahlbeton- und Mauerwerksbau, Fachbereich Bauingenieurwesen, Aristoteles-Universität Thessaloniki',
+    disclaimer: 'Lehrmittel. Nicht empfohlen für die Bemessung oder Überprüfung realer Tragwerke.',
+    themeSlate: 'Schiefergrau',
+    themeBrick: 'Ziegelrot',
+    themeDark: 'Dunkel',
+    themeBlueprint: 'Blaupause',
+    grpMaterials: 'Baustoffe',
+    concreteLabel: 'Beton',
+    steelLabel: 'Betonstahl',
+    accLabel: 'Beiwert α<sub>cc</sub>',
+    btnFit: 'Automatischer Maßstab',
+    fitHint: 'Die Maßstäbe der Zeichnungen bleiben fest, wenn sich die Lasten ändern, damit man sie wachsen oder schrumpfen sieht; erreicht eine Zeichnung ihre volle Größe, bleibt sie dort und nur die Werte ändern sich. Die Schaltfläche passt die Maßstäbe neu an.',
+    footer: '<b>Annahmen</b><br>Kirchhoff-Platte, ν = 0, wie bei Czerny<br>Gleichlast, Ecken verankert<br>Elastische Durchbiegung, ungerissen, E<sub>cm</sub><br>EC2, Spannungsblock, γ<sub>c</sub> = 1.5, γ<sub>s</sub> = 1.15',
+    grpSlab: 'Platte',
+    lxLabel: 'Kurze Seite l<sub>x</sub>',
+    lyLabel: 'Lange Seite l<sub>y</sub>',
+    hLabel: 'Dicke h',
+    grpSupports: 'Ränder',
+    bcS: 'Gelenkig',
+    bcC: 'Eingespannt',
+    extraNote: 'Grüne Zeilen : Werte, die die Tafeln nicht angeben (m<sub>xmax</sub>, m<sub>ymax</sub> das Größte der ganzen Platte, m<sub>ym</sub> in der Mitte)',
+    bcU: 'Einseitig',
+    bcF: 'Frei',
+    cardExact: 'Exakte Lösung (keine Czerny-Tafel bei freiem oder einseitigem Rand)',
+    noDesign: 'Keine Bewehrungsbemessung bei freiem oder einseitigem Rand',
+    noDesignShort: 'Keine Bemessung',
+    msgUnstable: 'Die Platte ist nicht gehalten : sie ist kinematisch',
+    liftNote: 'Ein einseitiger Rand ist strichpunktiert, wo die Platte aufliegt, und dünn, wo sie abhebt',
+    edgeLeft: 'Links',
+    edgeRight: 'Rechts',
+    edgeBottom: 'Unten',
+    edgeTop: 'Oben',
+    supHint: 'Der Czerny-Typ folgt aus den eingespannten Rändern. Bei freiem oder einseitigem Rand weder Tafel noch Bemessung',
+    steelHint: 'f<sub>yk</sub> = 500 MPa (fest)',
+    grpLoading: 'Belastung',
+    g0Label: 'Eigengewicht g<sub>0</sub> = 25·h',
+    gLabel: 'Ausbaulast g',
+    qLabel: 'Nutzlast q',
+    pHint: 'p = 1.35·(g<sub>0</sub> + g) + 1.5·q',
+    grpReinf: 'Bewehrung',
+    dLabel: 'd = h - 3 cm in der unteren Lage, einen Stab höher in der zweiten',
+    barsLabel: 'Stäbe Ø8, Ø10, Ø12, Abstand 100 bis 400 mm',
+    grpDrawing: 'Zeichnung',
+    btnCentre: 'Schnitte in die Mitte',
+    cutHint: 'Ein Klick oder Ziehen auf einer Platte verschiebt die beiden Schnitte',
+    capM: 'Momente m (kNm/m)',
+    capV: 'Querkräfte v (kN/m)',
+    capW: 'Durchbiegungen w (mm)',
+    capR: 'Bewehrung',
+    cardLoad: 'Belastung',
+    cardSlab: 'Platte und Baustoffe',
+    cardCut: 'An den Schnitten',
+    cardCzerny: 'Czerny-Tafeln und genaue Lösung, Fall',
+    colQty: 'Größe',
+    colCoef: 'Tafel',
+    colTable: 'Czerny',
+    colExact: 'Genau',
+    colDiff: 'Abweichung',
+    czernyNote: 'Tafelwerte linear interpoliert in l<sub>y</sub>/l<sub>x</sub>. Genau : die Platte mit finiten Differenzen gelöst, ν = 0. v ist die Querkraft (q in den Tafeln)',
+    cardReinf: 'Bewehrung je Meter',
+    colPos: 'Stelle',
+    colBars: 'Stäbe',
+    posSpanX: 'Feld, x',
+    posSpanY: 'Feld, y',
+    posLeft: 'Stütze links',
+    posRight: 'Stütze rechts',
+    posBottom: 'Stütze unten',
+    posTop: 'Stütze oben',
+    bent: 'aufgebogen',
+    extra: 'Zulage',
+    reinfNote: 'Die Hälfte der Feldbewehrung wird bei 0.2 l zu den Auflagern aufgebogen. An einem eingespannten Rand hält die obere Bewehrung A<sub>s,min</sub> und den Stababstand ein; Zulagen reichen um d plus die Verankerungslänge l<sub>bd</sub> über die Stelle hinaus, an der die aufgebogenen Stäbe genügen, mindestens 0.25 l. Abstand bis min(2h, 250 mm). Stützen werden für 0.9·m bemessen, das Anschnittmoment',
+    cardChecks: 'Nachweise',
+    chkMu: 'μ ≤ μ<sub>lim</sub> = 0.295 überall',
+    chkMuFail: 'μ > μ<sub>lim</sub> = 0.295 : die Platte ist zu dünn',
+    chkBars: 'Stäbe für jede Stelle gefunden',
+    chkBarsFail: 'Keine Stäbe bis Ø12/100 an einer Stelle',
+    chkDefl: 'Durchbiegung : l<sub>x</sub>/d = {ld} ≤ K·c = {lim} (K = {K}, EC2 7.4.2)',
+    chkDeflFail: 'Durchbiegung : l<sub>x</sub>/d = {ld} > K·c = {lim} (K = {K}), eine dickere Platte ist nötig',
+    typeBadge: 'Czerny-Fall',
+    fixedList: 'Eingespannt : ',
+    fixedNone: 'Allseitig frei drehbar gelagert'
+  },
+  es: {
+    title: 'Losas rectangulares según Czerny',
+    subtitle: 'Vassilis K. Papanikolaou · Laboratorio de Estructuras de Hormigón Armado y de Fábrica, Departamento de Ingeniería Civil, Universidad Aristóteles de Tesalónica',
+    disclaimer: 'Herramienta didáctica. No se recomienda para el cálculo o la comprobación de estructuras reales.',
+    themeSlate: 'Pizarra',
+    themeBrick: 'Ladrillo',
+    themeDark: 'Oscuro',
+    themeBlueprint: 'Plano (blueprint)',
+    grpMaterials: 'Materiales',
+    concreteLabel: 'Hormigón',
+    steelLabel: 'Acero',
+    accLabel: 'Coeficiente α<sub>cc</sub>',
+    btnFit: 'Escala automática',
+    fitHint: 'Las escalas de los dibujos quedan fijas cuando cambian las cargas, para ver cómo crecen o disminuyen; cuando un dibujo alcanza su tamaño máximo, se queda así y solo cambian los valores. El botón vuelve a ajustar las escalas.',
+    footer: '<b>Hipótesis</b><br>Placa de Kirchhoff, ν = 0, como Czerny<br>Carga uniforme, esquinas ancladas<br>Flecha elástica sin fisurar, E<sub>cm</sub><br>EC2, bloque rectangular, γ<sub>c</sub> = 1.5, γ<sub>s</sub> = 1.15',
+    grpSlab: 'Losa',
+    lxLabel: 'Lado corto l<sub>x</sub>',
+    lyLabel: 'Lado largo l<sub>y</sub>',
+    hLabel: 'Canto h',
+    grpSupports: 'Bordes',
+    bcS: 'Simple',
+    bcC: 'Empotrado',
+    extraNote: 'Filas verdes : valores que las tablas no dan (m<sub>xmax</sub>, m<sub>ymax</sub> el mayor en toda la losa, m<sub>ym</sub> en el centro)',
+    bcU: 'Unilateral',
+    bcF: 'Libre',
+    cardExact: 'Solución exacta (sin tabla de Czerny con un borde libre o unilateral)',
+    noDesign: 'Sin cálculo de armado con un borde libre o unilateral',
+    noDesignShort: 'Sin armado',
+    msgUnstable: 'La losa no está sujeta : es un mecanismo',
+    liftNote: 'Un borde unilateral se dibuja en trazo y punto donde la losa apoya y fino donde se levanta',
+    edgeLeft: 'Izquierda',
+    edgeRight: 'Derecha',
+    edgeBottom: 'Abajo',
+    edgeTop: 'Arriba',
+    supHint: 'El tipo de Czerny resulta de los bordes empotrados. Con un borde libre o unilateral no hay tabla ni armado',
+    steelHint: 'f<sub>yk</sub> = 500 MPa (fijo)',
+    grpLoading: 'Cargas',
+    g0Label: 'Peso propio g<sub>0</sub> = 25·h',
+    gLabel: 'Perm. adicional g',
+    qLabel: 'Sobrecarga q',
+    pHint: 'p = 1.35·(g<sub>0</sub> + g) + 1.5·q',
+    grpReinf: 'Armadura',
+    dLabel: 'd = h - 3 cm en la capa inferior, una barra más arriba en la segunda',
+    barsLabel: 'Barras Ø8, Ø10, Ø12, separación 100 a 400 mm',
+    grpDrawing: 'Dibujo',
+    btnCentre: 'Secciones al centro',
+    cutHint: 'Un clic o un arrastre sobre una losa mueve las dos secciones',
+    capM: 'Momentos m (kNm/m)',
+    capV: 'Cortantes v (kN/m)',
+    capW: 'Flechas w (mm)',
+    capR: 'Armadura',
+    cardLoad: 'Cargas',
+    cardSlab: 'Losa y materiales',
+    cardCut: 'En las secciones',
+    cardCzerny: 'Tablas de Czerny y solución exacta, tipo',
+    colQty: 'Magnitud',
+    colCoef: 'Tabla',
+    colTable: 'Czerny',
+    colExact: 'Exacta',
+    colDiff: 'Diferencia',
+    czernyNote: 'Valores de tabla por interpolación lineal en l<sub>y</sub>/l<sub>x</sub>. Exacta : la placa resuelta por diferencias finitas, ν = 0. v es el cortante (q en las tablas)',
+    cardReinf: 'Armadura por metro',
+    colPos: 'Posición',
+    colBars: 'Barras',
+    posSpanX: 'Vano, x',
+    posSpanY: 'Vano, y',
+    posLeft: 'Apoyo izquierdo',
+    posRight: 'Apoyo derecho',
+    posBottom: 'Apoyo inferior',
+    posTop: 'Apoyo superior',
+    bent: 'levantadas',
+    extra: 'adicionales',
+    reinfNote: 'La mitad de las barras del vano se levanta hacia los apoyos a 0.2 l. En un lado empotrado, la armadura superior cumple A<sub>s,min</sub> y la separación; las barras adicionales pasan el punto donde bastan las levantadas en d más la longitud de anclaje l<sub>bd</sub>, al menos 0.25 l. Separación hasta min(2h, 250 mm). Los apoyos se dimensionan para 0.9·m, el momento en la cara',
+    cardChecks: 'Comprobaciones',
+    chkMu: 'μ ≤ μ<sub>lim</sub> = 0.295 en todas partes',
+    chkMuFail: 'μ > μ<sub>lim</sub> = 0.295 : la losa es demasiado delgada',
+    chkBars: 'Barras encontradas para cada posición',
+    chkBarsFail: 'Ninguna barra hasta Ø12/100 en alguna posición',
+    chkDefl: 'Flecha : l<sub>x</sub>/d = {ld} ≤ K·c = {lim} (K = {K}, EC2 7.4.2)',
+    chkDeflFail: 'Flecha : l<sub>x</sub>/d = {ld} > K·c = {lim} (K = {K}), se necesita una losa más gruesa',
+    typeBadge: 'Tipo de Czerny',
+    fixedList: 'Empotrado : ',
+    fixedNone: 'Simplemente apoyada en los cuatro lados'
+  },
+  it: {
+    title: 'Piastre rettangolari secondo Czerny',
+    subtitle: 'Vassilis K. Papanikolaou · Laboratorio di strutture in cemento armato e muratura, Dipartimento di Ingegneria Civile, Università Aristotele di Salonicco',
+    disclaimer: 'Strumento didattico. Sconsigliato per la progettazione o la verifica di strutture reali.',
+    themeSlate: 'Ardesia',
+    themeBrick: 'Mattone',
+    themeDark: 'Scuro',
+    themeBlueprint: 'Cianografia (blueprint)',
+    grpMaterials: 'Materiali',
+    concreteLabel: 'Calcestruzzo',
+    steelLabel: 'Acciaio',
+    accLabel: 'Coefficiente α<sub>cc</sub>',
+    btnFit: 'Scala automatica',
+    fitHint: 'Le scale dei disegni restano fisse mentre i carichi cambiano, così si vede come crescono o diminuiscono; quando un disegno raggiunge la dimensione piena vi rimane e cambiano solo i valori. Il pulsante riadatta le scale.',
+    footer: '<b>Ipotesi</b><br>Piastra di Kirchhoff, ν = 0, come Czerny<br>Carico uniforme, angoli ancorati<br>Freccia elastica non fessurata, E<sub>cm</sub><br>EC2, stress block, γ<sub>c</sub> = 1.5, γ<sub>s</sub> = 1.15',
+    grpSlab: 'Piastra',
+    lxLabel: 'Lato corto l<sub>x</sub>',
+    lyLabel: 'Lato lungo l<sub>y</sub>',
+    hLabel: 'Spessore h',
+    grpSupports: 'Lati',
+    bcS: 'Appoggio',
+    bcC: 'Incastro',
+    extraNote: 'Righe verdi : valori che le tabelle non danno (m<sub>xmax</sub>, m<sub>ymax</sub> il massimo su tutta la piastra, m<sub>ym</sub> al centro)',
+    bcU: 'Unilaterale',
+    bcF: 'Libero',
+    cardExact: 'Soluzione esatta (nessuna tabella di Czerny con un lato libero o unilaterale)',
+    noDesign: 'Nessun progetto delle armature con un lato libero o unilaterale',
+    noDesignShort: 'Nessuna armatura',
+    msgUnstable: 'La piastra non è vincolata : è un meccanismo',
+    liftNote: 'Un lato unilaterale è a tratto e punto dove la piastra appoggia e sottile dove si solleva',
+    edgeLeft: 'Sinistra',
+    edgeRight: 'Destra',
+    edgeBottom: 'Basso',
+    edgeTop: 'Alto',
+    supHint: 'Il tipo di Czerny segue dai lati incastrati. Con un lato libero o unilaterale niente tabella né armatura',
+    steelHint: 'f<sub>yk</sub> = 500 MPa (fisso)',
+    grpLoading: 'Carichi',
+    g0Label: 'Peso proprio g<sub>0</sub> = 25·h',
+    gLabel: 'Perm. portati g',
+    qLabel: 'Carico utile q',
+    pHint: 'p = 1.35·(g<sub>0</sub> + g) + 1.5·q',
+    grpReinf: 'Armatura',
+    dLabel: 'd = h - 3 cm nello strato inferiore, una barra più in alto nel secondo',
+    barsLabel: 'Barre Ø8, Ø10, Ø12, passo da 100 a 400 mm',
+    grpDrawing: 'Disegno',
+    btnCentre: 'Sezioni al centro',
+    cutHint: 'Un clic o un trascinamento su una piastra sposta le due sezioni',
+    capM: 'Momenti m (kNm/m)',
+    capV: 'Tagli v (kN/m)',
+    capW: 'Frecce w (mm)',
+    capR: 'Armatura',
+    cardLoad: 'Carichi',
+    cardSlab: 'Piastra e materiali',
+    cardCut: 'Alle sezioni',
+    cardCzerny: 'Tabelle di Czerny e soluzione esatta, tipo',
+    colQty: 'Grandezza',
+    colCoef: 'Tabella',
+    colTable: 'Czerny',
+    colExact: 'Esatta',
+    colDiff: 'Differenza',
+    czernyNote: 'Valori di tabella per interpolazione lineare in l<sub>y</sub>/l<sub>x</sub>. Esatta : la piastra risolta alle differenze finite, ν = 0. v è il taglio (q nelle tabelle)',
+    cardReinf: 'Armatura per metro',
+    colPos: 'Posizione',
+    colBars: 'Barre',
+    posSpanX: 'Campata, x',
+    posSpanY: 'Campata, y',
+    posLeft: 'Appoggio sinistro',
+    posRight: 'Appoggio destro',
+    posBottom: 'Appoggio inferiore',
+    posTop: 'Appoggio superiore',
+    bent: 'piegate',
+    extra: 'aggiuntive',
+    reinfNote: 'Metà delle barre di campata è piegata verso gli appoggi a 0.2 l. Su un lato incastrato, le barre superiori rispettano A<sub>s,min</sub> e il passo; le barre aggiuntive superano di d più la lunghezza di ancoraggio l<sub>bd</sub> il punto in cui bastano le piegate, almeno 0.25 l. Passo fino a min(2h, 250 mm). Gli appoggi sono progettati per 0.9·m, il momento al filo',
+    cardChecks: 'Verifiche',
+    chkMu: 'μ ≤ μ<sub>lim</sub> = 0.295 ovunque',
+    chkMuFail: 'μ > μ<sub>lim</sub> = 0.295 : la piastra è troppo sottile',
+    chkBars: 'Barre trovate per ogni posizione',
+    chkBarsFail: 'Nessuna barra fino a Ø12/100 in qualche posizione',
+    chkDefl: 'Freccia : l<sub>x</sub>/d = {ld} ≤ K·c = {lim} (K = {K}, EC2 7.4.2)',
+    chkDeflFail: 'Freccia : l<sub>x</sub>/d = {ld} > K·c = {lim} (K = {K}), serve una piastra più spessa',
+    typeBadge: 'Tipo di Czerny',
+    fixedList: 'Incastrato : ',
+    fixedNone: 'Semplicemente appoggiata sui quattro lati'
+  },
+  ru: {
+    title: 'Прямоугольные плиты по таблицам Czerny',
+    subtitle: 'Vassilis K. Papanikolaou · Лаборатория железобетонных и каменных конструкций, факультет гражданского строительства, Университет имени Аристотеля в Салониках',
+    disclaimer: 'Учебное пособие. Не рекомендуется для проектирования или проверки реальных конструкций.',
+    themeSlate: 'Сланцевая',
+    themeBrick: 'Кирпичная',
+    themeDark: 'Тёмная',
+    themeBlueprint: 'Синька (blueprint)',
+    grpMaterials: 'Материалы',
+    concreteLabel: 'Бетон',
+    steelLabel: 'Арматура',
+    accLabel: 'Коэффициент α<sub>cc</sub>',
+    btnFit: 'Автомасштаб',
+    fitHint: 'Масштабы чертежей не меняются при изменении нагрузок, чтобы было видно, как они растут или уменьшаются; когда чертёж достигает полного размера, он остаётся таким и меняются только значения. Кнопка заново подбирает масштабы.',
+    footer: '<b>Допущения</b><br>Плита Кирхгофа, ν = 0, как у Czerny<br>Равномерная нагрузка, углы заанкерены<br>Упругий прогиб без трещин, E<sub>cm</sub><br>EC2, прямоугольная эпюра, γ<sub>c</sub> = 1.5, γ<sub>s</sub> = 1.15',
+    grpSlab: 'Плита',
+    lxLabel: 'Короткая сторона l<sub>x</sub>',
+    lyLabel: 'Длинная сторона l<sub>y</sub>',
+    hLabel: 'Толщина h',
+    grpSupports: 'Стороны',
+    bcS: 'Шарнир',
+    bcC: 'Заделка',
+    extraNote: 'Зелёные строки : значения, которых нет в таблицах (m<sub>xmax</sub>, m<sub>ymax</sub> наибольшие по всей плите, m<sub>ym</sub> в середине)',
+    bcU: 'Односторонняя',
+    bcF: 'Свободный',
+    cardExact: 'Точное решение (нет таблицы Czerny при свободной или односторонней стороне)',
+    noDesign: 'Без расчёта армирования при свободной или односторонней стороне',
+    noDesignShort: 'Без армирования',
+    msgUnstable: 'Плита не закреплена : это механизм',
+    liftNote: 'Односторонняя сторона : штрихпунктир там, где плита опирается, тонкая линия там, где она отрывается',
+    edgeLeft: 'Слева',
+    edgeRight: 'Справа',
+    edgeBottom: 'Снизу',
+    edgeTop: 'Сверху',
+    supHint: 'Тип по Czerny следует из защемлённых сторон. При свободной или односторонней стороне нет ни таблицы, ни армирования',
+    steelHint: 'f<sub>yk</sub> = 500 MPa (фиксировано)',
+    grpLoading: 'Нагрузка',
+    g0Label: 'Собственный вес g<sub>0</sub> = 25·h',
+    gLabel: 'Доп. пост. g',
+    qLabel: 'Полезная q',
+    pHint: 'p = 1.35·(g<sub>0</sub> + g) + 1.5·q',
+    grpReinf: 'Армирование',
+    dLabel: 'd = h - 3 cm в нижнем ряду, на один стержень выше во втором',
+    barsLabel: 'Стержни Ø8, Ø10, Ø12, шаг от 100 до 400 mm',
+    grpDrawing: 'Чертёж',
+    btnCentre: 'Сечения в центр',
+    cutHint: 'Щелчок или перетаскивание по плите перемещает оба сечения',
+    capM: 'Моменты m (kNm/m)',
+    capV: 'Поперечные силы v (kN/m)',
+    capW: 'Прогибы w (mm)',
+    capR: 'Армирование',
+    cardLoad: 'Нагрузка',
+    cardSlab: 'Плита и материалы',
+    cardCut: 'В сечениях',
+    cardCzerny: 'Таблицы Czerny и точное решение, тип',
+    colQty: 'Величина',
+    colCoef: 'Таблица',
+    colTable: 'Czerny',
+    colExact: 'Точное',
+    colDiff: 'Разница',
+    czernyNote: 'Табличные значения линейной интерполяцией по l<sub>y</sub>/l<sub>x</sub>. Точное : плита, решённая методом конечных разностей, ν = 0. v поперечная сила (q в таблицах)',
+    cardReinf: 'Армирование на метр',
+    colPos: 'Место',
+    colBars: 'Стержни',
+    posSpanX: 'Пролёт, x',
+    posSpanY: 'Пролёт, y',
+    posLeft: 'Опора слева',
+    posRight: 'Опора справа',
+    posBottom: 'Опора снизу',
+    posTop: 'Опора сверху',
+    bent: 'отогнутые',
+    extra: 'дополнительные',
+    reinfNote: 'Половина пролётных стержней отгибается к опорам на 0.2 l. У защемлённой стороны верхняя арматура соблюдает A<sub>s,min</sub> и шаг; дополнительные стержни заходят за точку, где хватает отогнутых, на d плюс длину анкеровки l<sub>bd</sub>, не менее 0.25 l. Шаг до min(2h, 250 mm). Опоры рассчитаны на 0.9·m, момент по грани',
+    cardChecks: 'Проверки',
+    chkMu: 'μ ≤ μ<sub>lim</sub> = 0.295 везде',
+    chkMuFail: 'μ > μ<sub>lim</sub> = 0.295 : плита слишком тонкая',
+    chkBars: 'Стержни подобраны для всех мест',
+    chkBarsFail: 'Нет стержней до Ø12/100 для некоторого места',
+    chkDefl: 'Прогиб : l<sub>x</sub>/d = {ld} ≤ K·c = {lim} (K = {K}, EC2 7.4.2)',
+    chkDeflFail: 'Прогиб : l<sub>x</sub>/d = {ld} > K·c = {lim} (K = {K}), нужна более толстая плита',
+    typeBadge: 'Тип Czerny',
+    fixedList: 'Защемление : ',
+    fixedNone: 'Свободное опирание по четырём сторонам'
+  },
+  zh: {
+    title: '矩形板（Czerny 表）',
+    subtitle: 'Vassilis K. Papanikolaou · 塞萨洛尼基亚里士多德大学土木工程系钢筋混凝土与砌体结构实验室',
+    disclaimer: '教学工具。不建议用于实际结构的设计或验算。',
+    themeSlate: '石板蓝',
+    themeBrick: '砖红',
+    themeDark: '深色',
+    themeBlueprint: '蓝图',
+    grpMaterials: '材料',
+    concreteLabel: '混凝土',
+    steelLabel: '钢筋',
+    accLabel: '系数 α<sub>cc</sub>',
+    btnFit: '自动比例',
+    fitHint: '荷载变化时图形比例保持不变，以便看出其增大或减小；图形达到满幅后保持该大小，仅数值变化。此按钮重新调整比例。',
+    footer: '<b>假定</b><br>Kirchhoff 板，ν = 0，同 Czerny<br>均布荷载，角部锚固<br>未开裂弹性挠度，E<sub>cm</sub><br>EC2，矩形应力块，γ<sub>c</sub> = 1.5，γ<sub>s</sub> = 1.15',
+    grpSlab: '板',
+    lxLabel: '短边 l<sub>x</sub>',
+    lyLabel: '长边 l<sub>y</sub>',
+    hLabel: '板厚 h',
+    grpSupports: '边界',
+    bcS: '简支',
+    bcC: '固支',
+    extraNote: '绿色行：表中未给出的值（m<sub>xmax</sub>, m<sub>ymax</sub> 为全板最大值，m<sub>ym</sub> 为板中点值）',
+    bcU: '单侧',
+    bcF: '自由',
+    cardExact: '精确解（有自由边或单侧支承时无 Czerny 表）',
+    noDesign: '有自由边或单侧支承时不进行配筋设计',
+    noDesignShort: '不配筋',
+    msgUnstable: '板未被约束 : 形成机构',
+    liftNote: '单侧支承边：板支承处画点划线，板翘起处画细线',
+    edgeLeft: '左',
+    edgeRight: '右',
+    edgeBottom: '下',
+    edgeTop: '上',
+    supHint: 'Czerny 类型由固支边确定。有自由边或单侧支承时既无表也不配筋',
+    steelHint: 'f<sub>yk</sub> = 500 MPa（固定）',
+    grpLoading: '荷载',
+    g0Label: '自重 g<sub>0</sub> = 25·h',
+    gLabel: '附加恒载 g',
+    qLabel: '活荷载 q',
+    pHint: 'p = 1.35·(g<sub>0</sub> + g) + 1.5·q',
+    grpReinf: '配筋',
+    dLabel: '底层 d = h - 3 cm，第二层高一个钢筋直径',
+    barsLabel: '钢筋 Ø8、Ø10、Ø12，间距 100 至 400 mm',
+    grpDrawing: '图形',
+    btnCentre: '截面移至中心',
+    cutHint: '在板上单击或拖动可移动两个截面',
+    capM: '弯矩 m (kNm/m)',
+    capV: '剪力 v (kN/m)',
+    capW: '挠度 w (mm)',
+    capR: '配筋',
+    cardLoad: '荷载',
+    cardSlab: '板与材料',
+    cardCut: '截面处',
+    cardCzerny: 'Czerny 表与精确解，类型',
+    colQty: '量',
+    colCoef: '表',
+    colTable: 'Czerny',
+    colExact: '精确',
+    colDiff: '差值',
+    czernyNote: '表值按 l<sub>y</sub>/l<sub>x</sub> 线性插值。精确：用有限差分法求解的板，ν = 0。v 为剪力（表中为 q）',
+    cardReinf: '每米配筋',
+    colPos: '位置',
+    colBars: '钢筋',
+    posSpanX: '跨中，x',
+    posSpanY: '跨中，y',
+    posLeft: '左支座',
+    posRight: '右支座',
+    posBottom: '下支座',
+    posTop: '上支座',
+    bent: '弯起',
+    extra: '附加',
+    reinfNote: '跨中钢筋的一半在 0.2 l 处弯起至支座。固定边处上部钢筋满足 A<sub>s,min</sub> 与间距；附加钢筋越过弯起筋已足够之点 d 加锚固长度 l<sub>bd</sub>，至少 0.25 l。间距不超过 min(2h, 250 mm)。支座按 0.9·m（支座边缘弯矩）配筋',
+    cardChecks: '验算',
+    chkMu: '各处 μ ≤ μ<sub>lim</sub> = 0.295',
+    chkMuFail: 'μ > μ<sub>lim</sub> = 0.295：板太薄',
+    chkBars: '各位置均已选出钢筋',
+    chkBarsFail: '某位置用到 Ø12/100 仍不足',
+    chkDefl: '挠度 : l<sub>x</sub>/d = {ld} ≤ K·c = {lim} (K = {K}, EC2 7.4.2)',
+    chkDeflFail: '挠度 : l<sub>x</sub>/d = {ld} > K·c = {lim} (K = {K}), 需要更厚的板',
+    typeBadge: 'Czerny 类型',
+    fixedList: '固定：',
+    fixedNone: '四边简支'
+  },
+  ko: {
+    title: '직사각형 슬래브 (Czerny 표)',
+    subtitle: 'Vassilis K. Papanikolaou · 테살로니키 아리스토텔레스 대학교 토목공학과 철근콘크리트 및 조적조 구조 연구실',
+    disclaimer: '교육용 도구입니다. 실제 구조물의 설계나 검토에는 권장되지 않습니다.',
+    themeSlate: '슬레이트',
+    themeBrick: '벽돌색',
+    themeDark: '다크',
+    themeBlueprint: '청사진',
+    grpMaterials: '재료',
+    concreteLabel: '콘크리트',
+    steelLabel: '철근',
+    accLabel: '계수 α<sub>cc</sub>',
+    btnFit: '자동 축척',
+    fitHint: '하중이 바뀌어도 그림의 축척은 고정되어 그림이 커지거나 작아지는 것을 볼 수 있습니다. 그림이 최대 크기에 이르면 그 크기를 유지하고 값만 바뀝니다. 이 버튼으로 축척을 다시 맞춥니다.',
+    footer: '<b>가정</b><br>Kirchhoff 판, ν = 0, Czerny와 같음<br>등분포 하중, 모서리 고정<br>균열 없는 탄성 처짐, E<sub>cm</sub><br>EC2, 직사각형 응력 블록, γ<sub>c</sub> = 1.5, γ<sub>s</sub> = 1.15',
+    grpSlab: '슬래브',
+    lxLabel: '짧은 변 l<sub>x</sub>',
+    lyLabel: '긴 변 l<sub>y</sub>',
+    hLabel: '두께 h',
+    grpSupports: '변',
+    bcS: '단순',
+    bcC: '고정',
+    extraNote: '초록색 행 : 표에 없는 값 (m<sub>xmax</sub>, m<sub>ymax</sub> 슬래브 전체의 최대값, m<sub>ym</sub> 중앙값)',
+    bcU: '단방향',
+    bcF: '자유',
+    cardExact: '정확해 (자유 변이나 단방향 지지가 있으면 Czerny 표 없음)',
+    noDesign: '자유 변이나 단방향 지지가 있으면 배근 설계 없음',
+    noDesignShort: '배근 없음',
+    msgUnstable: '슬래브가 지지되지 않음 : 기구가 됩니다',
+    liftNote: '단방향 지지 변 : 슬래브가 닿는 곳은 일점쇄선, 들리는 곳은 가는 선',
+    edgeLeft: '왼쪽',
+    edgeRight: '오른쪽',
+    edgeBottom: '아래',
+    edgeTop: '위',
+    supHint: 'Czerny 유형은 고정 변에서 정해집니다. 자유 변이나 단방향 지지가 있으면 표도 배근도 없습니다',
+    steelHint: 'f<sub>yk</sub> = 500 MPa (고정)',
+    grpLoading: '하중',
+    g0Label: '자중 g<sub>0</sub> = 25·h',
+    gLabel: '추가 고정하중 g',
+    qLabel: '활하중 q',
+    pHint: 'p = 1.35·(g<sub>0</sub> + g) + 1.5·q',
+    grpReinf: '철근',
+    dLabel: '아래층 d = h - 3 cm, 둘째 층은 철근 지름만큼 위',
+    barsLabel: '철근 Ø8, Ø10, Ø12, 간격 100에서 400 mm',
+    grpDrawing: '그림',
+    btnCentre: '단면을 중앙으로',
+    cutHint: '슬래브를 클릭하거나 끌면 두 단면이 이동합니다',
+    capM: '모멘트 m (kNm/m)',
+    capV: '전단력 v (kN/m)',
+    capW: '처짐 w (mm)',
+    capR: '철근',
+    cardLoad: '하중',
+    cardSlab: '슬래브와 재료',
+    cardCut: '단면 위치',
+    cardCzerny: 'Czerny 표와 정해, 유형',
+    colQty: '양',
+    colCoef: '표',
+    colTable: 'Czerny',
+    colExact: '정해',
+    colDiff: '차이',
+    czernyNote: '표 값은 l<sub>y</sub>/l<sub>x</sub>에 대한 선형 보간. 정해 : 유한차분법으로 푼 판, ν = 0. v는 전단력 (표에서는 q)',
+    cardReinf: '미터당 철근',
+    colPos: '위치',
+    colBars: '철근',
+    posSpanX: '경간, x',
+    posSpanY: '경간, y',
+    posLeft: '왼쪽 지점',
+    posRight: '오른쪽 지점',
+    posBottom: '아래 지점',
+    posTop: '위 지점',
+    bent: '굽힘',
+    extra: '추가',
+    reinfNote: '경간 철근의 절반은 0.2 l에서 지점 쪽으로 굽혀 올립니다. 고정 변에서 상부 철근은 A<sub>s,min</sub>과 간격을 지키며, 추가 철근은 굽힘 철근만으로 충분한 점을 d와 정착 길이 l<sub>bd</sub>만큼 지나고 최소 0.25 l입니다. 간격은 min(2h, 250 mm) 이하. 지점은 0.9·m(지점 면의 모멘트)으로 설계합니다',
+    cardChecks: '검토',
+    chkMu: '모든 위치에서 μ ≤ μ<sub>lim</sub> = 0.295',
+    chkMuFail: 'μ > μ<sub>lim</sub> = 0.295 : 슬래브가 너무 얇음',
+    chkBars: '모든 위치에 철근 선정',
+    chkBarsFail: '일부 위치에서 Ø12/100으로도 부족',
+    chkDefl: '처짐 : l<sub>x</sub>/d = {ld} ≤ K·c = {lim} (K = {K}, EC2 7.4.2)',
+    chkDeflFail: '처짐 : l<sub>x</sub>/d = {ld} > K·c = {lim} (K = {K}), 더 두꺼운 슬래브가 필요합니다',
+    typeBadge: 'Czerny 유형',
+    fixedList: '고정 : ',
+    fixedNone: '네 변 모두 단순 지지'
+  },
+  ja: {
+    title: '長方形スラブ（Czerny表）',
+    subtitle: 'Vassilis K. Papanikolaou · テッサロニキ・アリストテレス大学 土木工学科 鉄筋コンクリート・組積造構造研究室',
+    disclaimer: '教育用ツールです。実際の構造物の設計や照査には推奨されません。',
+    themeSlate: 'スレート',
+    themeBrick: 'レンガ',
+    themeDark: 'ダーク',
+    themeBlueprint: 'ブループリント',
+    grpMaterials: '材料',
+    concreteLabel: 'コンクリート',
+    steelLabel: '鉄筋',
+    accLabel: '係数 α<sub>cc</sub>',
+    btnFit: '自動スケール',
+    fitHint: '荷重を変えても図の縮尺は固定され、図の増減が見えます。図が最大の大きさに達するとその大きさを保ち、数値だけが変わります。このボタンで縮尺を合わせ直します。',
+    footer: '<b>仮定</b><br>Kirchhoff板、ν = 0（Czernyと同じ）<br>等分布荷重、隅角部は押さえる<br>ひび割れなしの弾性たわみ、E<sub>cm</sub><br>EC2、矩形応力ブロック、γ<sub>c</sub> = 1.5、γ<sub>s</sub> = 1.15',
+    grpSlab: 'スラブ',
+    lxLabel: '短辺 l<sub>x</sub>',
+    lyLabel: '長辺 l<sub>y</sub>',
+    hLabel: '厚さ h',
+    grpSupports: '辺',
+    bcS: '単純',
+    bcC: '固定',
+    extraNote: '緑の行：表にない値（m<sub>xmax</sub>, m<sub>ymax</sub> はスラブ全体の最大値、m<sub>ym</sub> は中央の値）',
+    bcU: '片側',
+    bcF: '自由',
+    cardExact: '厳密解（自由辺または片側支持のときは Czerny 表なし）',
+    noDesign: '自由辺または片側支持があるときは配筋設計なし',
+    noDesignShort: '配筋なし',
+    msgUnstable: 'スラブが支持されていません : 機構になります',
+    liftNote: '片側支持辺：スラブが接する所は一点鎖線、浮き上がる所は細線',
+    edgeLeft: '左',
+    edgeRight: '右',
+    edgeBottom: '下',
+    edgeTop: '上',
+    supHint: 'Czerny の型は固定辺から決まります。自由辺または片側支持があると表も配筋もありません',
+    steelHint: 'f<sub>yk</sub> = 500 MPa（固定）',
+    grpLoading: '荷重',
+    g0Label: '自重 g<sub>0</sub> = 25·h',
+    gLabel: '付加固定荷重 g',
+    qLabel: '積載荷重 q',
+    pHint: 'p = 1.35·(g<sub>0</sub> + g) + 1.5·q',
+    grpReinf: '配筋',
+    dLabel: '下段 d = h - 3 cm、2段目は鉄筋径だけ上',
+    barsLabel: '鉄筋 Ø8、Ø10、Ø12、間隔 100〜400 mm',
+    grpDrawing: '図',
+    btnCentre: '断面を中央へ',
+    cutHint: 'スラブをクリックまたはドラッグすると2つの断面が移動します',
+    capM: 'モーメント m (kNm/m)',
+    capV: 'せん断力 v (kN/m)',
+    capW: 'たわみ w (mm)',
+    capR: '配筋',
+    cardLoad: '荷重',
+    cardSlab: 'スラブと材料',
+    cardCut: '断面位置',
+    cardCzerny: 'Czerny表と厳密解、タイプ',
+    colQty: '量',
+    colCoef: '表',
+    colTable: 'Czerny',
+    colExact: '厳密解',
+    colDiff: '差',
+    czernyNote: '表の値は l<sub>y</sub>/l<sub>x</sub> による線形補間。厳密解：差分法で解いた板、ν = 0。v はせん断力（表では q）',
+    cardReinf: '1 mあたりの配筋',
+    colPos: '位置',
+    colBars: '鉄筋',
+    posSpanX: 'スパン、x',
+    posSpanY: 'スパン、y',
+    posLeft: '左支点',
+    posRight: '右支点',
+    posBottom: '下支点',
+    posTop: '上支点',
+    bent: '折曲げ',
+    extra: '追加',
+    reinfNote: 'スパン筋の半分を 0.2 l で支点側へ折り曲げます。固定辺では上端筋が A<sub>s,min</sub> と間隔を満たし、追加筋は折曲げ筋で足りる点を d と定着長 l<sub>bd</sub> だけ越え、0.25 l 以上とします。間隔は min(2h, 250 mm) 以下。支点は 0.9·m（支点面のモーメント）で設計します',
+    cardChecks: '照査',
+    chkMu: '全位置で μ ≤ μ<sub>lim</sub> = 0.295',
+    chkMuFail: 'μ > μ<sub>lim</sub> = 0.295：スラブが薄すぎます',
+    chkBars: '全位置で鉄筋を選定',
+    chkBarsFail: 'Ø12/100 でも不足する位置があります',
+    chkDefl: 'たわみ : l<sub>x</sub>/d = {ld} ≤ K·c = {lim} (K = {K}, EC2 7.4.2)',
+    chkDeflFail: 'たわみ : l<sub>x</sub>/d = {ld} > K·c = {lim} (K = {K}), より厚いスラブが必要です',
+    typeBadge: 'Czernyタイプ',
+    fixedList: '固定：',
+    fixedNone: '四辺単純支持'
+  }
+};
+
+const LANGS = ['en', 'us', 'el', 'fr', 'de', 'es', 'it', 'ru', 'zh', 'ko', 'ja'];
+const HTML_LANG = { en: 'en-GB', us: 'en-US', zh: 'zh-Hans' };
+
+// Constants of the method (units : m, kN, kPa)
+
+const ALPHA_CC = 0.85;
+const GAMMA_C = 1.5;
+const FYK = 500;
+const GAMMA_S = 1.15;
+const XI_LIM = 0.45;
+const MU_LIM = 0.8 * XI_LIM * (1 - 0.4 * XI_LIM);
+const GAMMA_CONCRETE = 25;
+const COVER_AXIS = 0.03;
+const BAR_DIAMETERS = [8, 10, 12];
+const SPACINGS = [100, 150, 200, 250, 300, 400];
+const EXTRA_SPACINGS = [100, 150, 200, 250, 300, 400, 500, 600];
+const GRID_N = 20;
+const SUPPORT_FACE = 0.9;   // a support is designed for 0.9 of its moment, the moment at the face as in the course
+
+const CONCRETE_CLASSES = [
+  { name: 'C12/15', fck: 12, fctm: 1.6 },
+  { name: 'C16/20', fck: 16, fctm: 1.9 },
+  { name: 'C20/25', fck: 20, fctm: 2.2 },
+  { name: 'C25/30', fck: 25, fctm: 2.6 },
+  { name: 'C30/37', fck: 30, fctm: 2.9 },
+  { name: 'C35/45', fck: 35, fctm: 3.2 },
+  { name: 'C40/50', fck: 40, fctm: 3.5 },
+  { name: 'C45/55', fck: 45, fctm: 3.8 },
+  { name: 'C50/60', fck: 50, fctm: 4.1 }
+];
+
+// Czerny tables : the light tables of every type and the full table of type 1, at l_y/l_x = 1.00, 1.05, ... 2.00.
+// kind m and R : p·lx²/k, kind v : p·lx/k, kind w : c·p·lx⁴/(E·h³). sign -1 for support moments, 0 for a value given as ±
+
+const RATIOS = Array.from({ length: 21 }, (_, i) => 1 + 0.05 * i);
+
+const CZERNY = {
+  '1': [
+    { key: 'mxm', base: 'm', sub: 'xm', kind: 'm', sign: 1, k: [27.2, 24.5, 22.4, 20.7, 19.1, 17.8, 16.8, 15.8, 15.0, 14.3, 13.7, 13.2, 12.7, 12.3, 11.9, 11.5, 11.3, 11.0, 10.8, 10.6, 10.4] },
+    { key: 'mymax', base: 'm', sub: 'ymax', kind: 'm', sign: 1, k: [27.2, 27.5, 27.9, 28.4, 29.1, 29.9, 30.9, 31.8, 32.8, 33.8, 34.7, 35.4, 36.1, 36.7, 37.3, 37.9, 38.5, 38.9, 39.4, 39.8, 40.3] },
+    { key: 'mxye', base: 'm', sub: 'xye', kind: 'm', sign: 0, k: [21.6, 20.6, 19.7, 19.0, 18.4, 17.9, 17.5, 17.1, 16.8, 16.5, 16.3, 16.1, 15.9, 15.7, 15.6, 15.5, 15.4, 15.3, 15.3, 15.2, 15.1] },
+    { key: 'Re', base: 'R', sub: 'e', kind: 'R', sign: 1, k: [10.8, 10.3, 9.85, 9.5, 9.2, 8.95, 8.75, 8.55, 8.4, 8.25, 8.15, 8.05, 7.95, 7.85, 7.8, 7.75, 7.7, 7.65, 7.65, 7.6, 7.55] },
+    { key: 'vxrm', base: 'v', sub: 'xrm', kind: 'v', sign: 0, k: [2.96, 2.87, 2.78, 2.71, 2.64, 2.58, 2.52, 2.47, 2.43, 2.39, 2.36, 2.33, 2.30, 2.27, 2.25, 2.23, 2.21, 2.19, 2.18, 2.16, 2.15] },
+    { key: 'vyrm', base: 'v', sub: 'yrm', kind: 'v', sign: 0, k: [2.96, 2.92, 2.89, 2.86, 2.84, 2.82, 2.80, 2.78, 2.76, 2.75, 2.75, 2.74, 2.73, 2.73, 2.73, 2.72, 2.72, 2.71, 2.71, 2.70, 2.70] },
+    { key: 'wm', base: 'w', sub: 'm', kind: 'w', sign: 1, k: [0.0487, 0.0536, 0.0584, 0.0631, 0.0678, 0.0723, 0.0767, 0.0809, 0.0850, 0.0890, 0.0927, 0.0963, 0.0997, 0.1029, 0.1060, 0.1093, 0.1118, 0.1145, 0.1169, 0.1195, 0.1215] }
+  ],
+  '2a': [
+    { key: 'mxerm', base: 'm', sub: 'xerm', kind: 'm', sign: -1, k: [11.9, 11.3, 10.9, 10.5, 10.2, 9.9, 9.7, 9.4, 9.3, 9.1, 9.0, 8.9, 8.8, 8.7, 8.6, 8.5, 8.4, 8.3, 8.3, 8.3, 8.3] },
+    { key: 'mxm', base: 'm', sub: 'xm', kind: 'm', sign: 1, k: [31.4, 29.2, 27.3, 25.8, 24.5, 23.4, 22.4, 21.6, 21.0, 20.3, 19.8, 19.4, 19.0, 18.6, 18.3, 18.0, 17.8, 17.5, 17.4, 17.2, 17.1] },
+    { key: 'mymax', base: 'm', sub: 'ymax', kind: 'm', sign: 1, k: [41.2, 43.2, 45.1, 47.1, 48.8, 50.3, 51.8, 53.2, 54.3, 55.0, 55.6, 56.2, 56.8, 57.3, 57.8, 58.2, 58.6, 58.8, 59.0, 59.1, 59.2] }
+  ],
+  '2b': [
+    { key: 'mxm', base: 'm', sub: 'xm', kind: 'm', sign: 1, k: [41.2, 36.5, 31.9, 28.3, 25.9, 23.4, 21.7, 20.1, 18.8, 17.5, 16.6, 15.7, 15.0, 14.3, 13.8, 13.2, 12.8, 12.3, 12.0, 11.6, 11.4] },
+    { key: 'myerm', base: 'm', sub: 'yerm', kind: 'm', sign: -1, k: [11.9, 11.3, 10.9, 10.4, 10.1, 9.8, 9.6, 9.3, 9.2, 9.0, 8.9, 8.8, 8.7, 8.6, 8.5, 8.45, 8.4, 8.35, 8.3, 8.25, 8.2] },
+    { key: 'mymax', base: 'm', sub: 'ymax', kind: 'm', sign: 1, k: [29.4, 29.0, 28.8, 28.8, 28.9, 29.2, 29.7, 30.2, 30.8, 31.6, 32.3, 33.0, 33.6, 34.3, 35.0, 35.6, 36.2, 36.9, 37.5, 38.2, 38.8] }
+  ],
+  '3a': [
+    { key: 'mxerm', base: 'm', sub: 'xerm', kind: 'm', sign: -1, k: [14.3, 13.8, 13.5, 13.2, 13.0, 12.7, 12.6, 12.4, 12.3, 12.2, 12.2, 12.1, 12.0, 12.0, 12.0, 12.0, 12.0, 12.0, 12.0, 12.0, 12.0] },
+    { key: 'mxm', base: 'm', sub: 'xm', kind: 'm', sign: 1, k: [35.1, 33.0, 31.7, 30.4, 29.4, 28.5, 27.8, 27.1, 26.6, 26.1, 25.8, 25.4, 25.2, 24.9, 24.7, 24.5, 24.4, 24.3, 24.3, 24.2, 24.1] },
+    { key: 'mymax', base: 'm', sub: 'ymax', kind: 'm', sign: 1, k: [61.7, 64.5, 67.2, 69.6, 71.5, 72.8, 73.5, 74.1, 74.6, 75.3, 75.8, 76.5, 77.0, 77.0, 77.0, 77.0, 77.0, 77.0, 77.0, 77.0, 77.0] }
+  ],
+  '3b': [
+    { key: 'mxm', base: 'm', sub: 'xm', kind: 'm', sign: 1, k: [63.3, 52.2, 46.1, 39.8, 35.5, 31.5, 28.5, 25.8, 23.7, 22.0, 20.4, 19.0, 17.9, 16.9, 16.0, 15.2, 14.6, 13.9, 13.4, 12.9, 12.5] },
+    { key: 'myerm', base: 'm', sub: 'yerm', kind: 'm', sign: -1, k: [14.3, 13.4, 12.7, 12.0, 11.5, 11.1, 10.7, 10.3, 10.0, 9.75, 9.5, 9.3, 9.2, 9.05, 8.9, 8.8, 8.7, 8.6, 8.5, 8.4, 8.4] },
+    { key: 'mymax', base: 'm', sub: 'ymax', kind: 'm', sign: 1, k: [35.1, 33.7, 32.9, 32.2, 31.7, 31.3, 31.2, 31.2, 31.4, 31.7, 32.1, 32.7, 33.3, 34.0, 34.9, 35.9, 37.1, 38.3, 39.7, 41.1, 42.4] }
+  ],
+  '4': [
+    { key: 'mxermin', base: 'm', sub: 'xermin', kind: 'm', sign: -1, k: [14.3, 13.3, 12.7, 12.0, 11.5, 11.1, 10.7, 10.3, 10.0, 9.8, 9.6, 9.4, 9.2, 9.1, 8.9, 8.8, 8.7, 8.6, 8.5, 8.4, 8.4] },
+    { key: 'mxm', base: 'm', sub: 'xm', kind: 'm', sign: 1, k: [42.7, 38.0, 35.1, 32.2, 30.0, 28.0, 26.5, 25.2, 24.1, 23.1, 22.2, 21.6, 21.0, 20.4, 19.9, 19.5, 19.1, 18.7, 18.4, 18.1, 17.9] },
+    { key: 'myermin', base: 'm', sub: 'yermin', kind: 'm', sign: -1, k: [14.3, 13.8, 13.6, 13.3, 13.1, 12.9, 12.8, 12.7, 12.6, 12.5, 12.4, 12.3, 12.3, 12.2, 12.2, 12.2, 12.2, 12.2, 12.2, 12.2, 12.2] },
+    { key: 'mymax', base: 'm', sub: 'ymax', kind: 'm', sign: 1, k: [40.2, 41.0, 42.0, 42.9, 44.0, 45.6, 47.6, 49.6, 51.0, 52.1, 53.0, 54.1, 54.8, 55.6, 56.3, 57.0, 57.7, 58.3, 59.0, 59.6, 60.2] }
+  ],
+  '5a': [
+    { key: 'mxermin', base: 'm', sub: 'xermin', kind: 'm', sign: -1, k: [16.2, 15.3, 14.8, 14.2, 13.9, 13.5, 13.2, 12.9, 12.7, 12.6, 12.5, 12.4, 12.3, 12.2, 12.2, 12.1, 12.1, 12.0, 12.0, 12.0, 12.0] },
+    { key: 'mxm', base: 'm', sub: 'xm', kind: 'm', sign: 1, k: [44.1, 40.5, 37.9, 35.5, 33.8, 32.3, 31.0, 29.9, 29.0, 28.2, 27.6, 27.0, 26.5, 26.1, 25.7, 25.3, 25.1, 24.9, 24.7, 24.6, 24.5] },
+    { key: 'myerm', base: 'm', sub: 'yerm', kind: 'm', sign: -1, k: [18.3, 17.9, 17.7, 17.6, 17.5, 17.5, 17.5, 17.5, 17.5, 17.5, 17.5, 17.5, 17.5, 17.5, 17.5, 17.5, 17.5, 17.5, 17.5, 17.5, 17.5] },
+    { key: 'mymax', base: 'm', sub: 'ymax', kind: 'm', sign: 1, k: [55.9, 57.5, 60.3, 64.2, 66.2, 67.7, 69.0, 70.5, 72.0, 73.4, 75.2, 76.9, 78.7, 80.5, 82.5, 84.6, 86.8, 89.2, 91.7, 94.3, 97.0] }
+  ],
+  '5b': [
+    { key: 'mxerm', base: 'm', sub: 'xerm', kind: 'm', sign: -1, k: [18.3, 16.6, 15.4, 14.4, 13.5, 12.7, 12.2, 11.6, 11.2, 10.9, 10.6, 10.3, 10.1, 9.9, 9.7, 9.5, 9.4, 9.2, 9.0, 8.9, 8.8] },
+    { key: 'mxm', base: 'm', sub: 'xm', kind: 'm', sign: 1, k: [59.5, 51.6, 46.1, 41.4, 37.5, 34.2, 31.8, 29.6, 28.0, 26.4, 25.2, 24.2, 23.3, 22.5, 21.7, 21.1, 20.5, 20.0, 19.5, 19.1, 18.7] },
+    { key: 'myermin', base: 'm', sub: 'yermin', kind: 'm', sign: -1, k: [16.2, 15.4, 14.8, 14.3, 13.9, 13.5, 13.3, 13.1, 13.0, 12.8, 12.7, 12.6, 12.6, 12.5, 12.5, 12.4, 12.4, 12.3, 12.3, 12.3, 12.3] },
+    { key: 'mym', base: 'm', sub: 'ym', kind: 'm', sign: 1, k: [44.1, 43.6, 43.7, 44.2, 44.8, 45.8, 46.9, 48.6, 50.3, 52.3, 55.0, 58.2, 61.6, 65.6, 70.4, 75.0, 79.6, 84.7, 89.8, 95.4, 101.0] }
+  ],
+  '6': [
+    { key: 'mxerm', base: 'm', sub: 'xerm', kind: 'm', sign: -1, k: [19.4, 18.2, 17.1, 16.3, 15.5, 14.9, 14.5, 14.0, 13.7, 13.4, 13.2, 13.0, 12.8, 12.7, 12.5, 12.4, 12.3, 12.2, 12.1, 12.0, 12.0] },
+    { key: 'mxm', base: 'm', sub: 'xm', kind: 'm', sign: 1, k: [56.8, 50.6, 46.1, 42.4, 39.4, 37.0, 34.8, 33.3, 31.9, 30.6, 29.6, 28.8, 28.1, 27.5, 26.9, 26.4, 26.0, 25.7, 25.4, 25.2, 25.0] },
+    { key: 'myerm', base: 'm', sub: 'yerm', kind: 'm', sign: -1, k: [19.4, 18.8, 18.4, 18.1, 17.9, 17.7, 17.6, 17.5, 17.5, 17.5, 17.5, 17.5, 17.5, 17.5, 17.5, 17.5, 17.5, 17.5, 17.5, 17.5, 17.5] },
+    { key: 'mymax', base: 'm', sub: 'ymax', kind: 'm', sign: 1, k: [56.8, 58.2, 60.3, 62.6, 65.8, 69.4, 73.6, 78.4, 83.4, 89.4, 93.5, 96.1, 98.1, 99.9, 101.3, 102.4, 103.3, 104.0, 104.6, 104.9, 105.0] }
+  ]
+};
+
+// (1) State
+
+const state = {
+  lx: 4.0,
+  ly: 6.0,
+  h: 15,
+  g: 2.0,
+  q: 5.0,
+  classIndex: 2,
+  acc: 0.85,
+  sup: { L: 'C', R: 'S', B: 'C', T: 'S' },
+  cutX: 0.5,
+  cutY: 0.5,
+  scales: { m: null, v: null, w: null },
+  lang: 'en',
+  theme: 'slate'
+};
+
+// (2) Pure solver : Kirchhoff plate with ν = 0 under a uniform load (no DOM access).
+// Dimensionless : l_x = 1, l_y = r, p = 1, D = 1. Edges L (x = 0), R (x = 1), B (y = 0), T (y = r), each 'S' (simply supported) or 'C' (fixed).
+// Finite differences on two grids, h and h/2, combined by Richardson extrapolation
+
+function solveGrid(r, nx, ny, sup) {
+
+  const hx = 1 / nx;
+  const hy = r / ny;
+  const mx = nx - 1;
+  const n = mx * (ny - 1);
+  const bw = 2 * mx;
+  const W = bw + 1;
+  const A = new Float64Array(n * W);
+  const idx = (i, j) => (j - 1) * mx + (i - 1);
+  const mirror = { L: sup.L === 'C' ? 1 : -1, R: sup.R === 'C' ? 1 : -1, B: sup.B === 'C' ? 1 : -1, T: sup.T === 'C' ? 1 : -1 };
+  const ax = 1 / hx ** 4;
+  const ay = 1 / hy ** 4;
+  const axy = 2 / (hx * hx * hy * hy);
+
+  // A point outside the plate is the mirror of the point inside : odd at a simple support, even at a fixed edge
+
+  const reflect = (i, j) => {
+
+    let s = 1;
+
+    if (i < 0) { s *= mirror.L; i = -i; }
+    if (i > nx) { s *= mirror.R; i = 2 * nx - i; }
+    if (j < 0) { s *= mirror.B; j = -j; }
+    if (j > ny) { s *= mirror.T; j = 2 * ny - j; }
+
+    return { i, j, s };
+  };
+
+  const add = (row, i, j, c) => {
+
+    const p = reflect(i, j);
+
+    if (p.i === 0 || p.i === nx || p.j === 0 || p.j === ny) return;
+
+    const col = idx(p.i, p.j);
+
+    if (col >= row) A[row * W + (col - row)] += p.s * c;
+  };
+
+  for (let j = 1; j < ny; j++) {
+    for (let i = 1; i < nx; i++) {
+      const row = idx(i, j);
+      add(row, i, j, 6 * ax + 6 * ay + 4 * axy);
+      add(row, i - 1, j, -4 * ax - 2 * axy);
+      add(row, i + 1, j, -4 * ax - 2 * axy);
+      add(row, i, j - 1, -4 * ay - 2 * axy);
+      add(row, i, j + 1, -4 * ay - 2 * axy);
+      add(row, i - 2, j, ax);
+      add(row, i + 2, j, ax);
+      add(row, i, j - 2, ay);
+      add(row, i, j + 2, ay);
+      add(row, i - 1, j - 1, axy);
+      add(row, i + 1, j - 1, axy);
+      add(row, i - 1, j + 1, axy);
+      add(row, i + 1, j + 1, axy);
+    }
+  }
+
+  // Banded Cholesky factorisation and the two substitutions
+
+  for (let k = 0; k < n; k++) {
+    const dk = Math.sqrt(A[k * W]);
+    const kmax = Math.min(n - 1, k + bw);
+    A[k * W] = dk;
+
+    for (let c = k + 1; c <= kmax; c++) A[k * W + (c - k)] /= dk;
+
+    for (let a = k + 1; a <= kmax; a++) {
+      const lak = A[k * W + (a - k)];
+
+      if (lak === 0) continue;
+
+      for (let c = a; c <= kmax; c++) A[a * W + (c - a)] -= lak * A[k * W + (c - k)];
+    }
+  }
+
+  const x = new Float64Array(n).fill(1);
+
+  for (let k = 0; k < n; k++) {
+    const kmax = Math.min(n - 1, k + bw);
+    x[k] /= A[k * W];
+
+    for (let c = k + 1; c <= kmax; c++) x[c] -= A[k * W + (c - k)] * x[k];
+  }
+
+  for (let k = n - 1; k >= 0; k--) {
+    const kmax = Math.min(n - 1, k + bw);
+
+    for (let c = k + 1; c <= kmax; c++) x[k] -= A[k * W + (c - k)] * x[c];
+
+    x[k] /= A[k * W];
+  }
+
+  // Deflections with the mirrored points, then moments and shear forces at every node, edges included
+
+  const wAt = (i, j) => {
+
+    const p = reflect(i, j);
+
+    if (p.i === 0 || p.i === nx || p.j === 0 || p.j === ny) return 0;
+
+    return p.s * x[idx(p.i, p.j)];
+  };
+
+  const N1 = (nx + 1) * (ny + 1);
+  const k = (i, j) => j * (nx + 1) + i;
+  const F = { w: new Float64Array(N1), mx: new Float64Array(N1), my: new Float64Array(N1), mxy: new Float64Array(N1), vx: new Float64Array(N1), vy: new Float64Array(N1) };
+  const slope = new Float64Array(N1);
+  const dx = (f, i, j) => {
+
+    if (i === 0) return (-3 * f[k(0, j)] + 4 * f[k(1, j)] - f[k(2, j)]) / (2 * hx);
+    if (i === nx) return (3 * f[k(nx, j)] - 4 * f[k(nx - 1, j)] + f[k(nx - 2, j)]) / (2 * hx);
+
+    return (f[k(i + 1, j)] - f[k(i - 1, j)]) / (2 * hx);
+  };
+  const dy = (f, i, j) => {
+
+    if (j === 0) return (-3 * f[k(i, 0)] + 4 * f[k(i, 1)] - f[k(i, 2)]) / (2 * hy);
+    if (j === ny) return (3 * f[k(i, ny)] - 4 * f[k(i, ny - 1)] + f[k(i, ny - 2)]) / (2 * hy);
+
+    return (f[k(i, j + 1)] - f[k(i, j - 1)]) / (2 * hy);
+  };
+
+  for (let j = 0; j <= ny; j++) {
+    for (let i = 0; i <= nx; i++) {
+      F.w[k(i, j)] = wAt(i, j);
+      F.mx[k(i, j)] = -(wAt(i - 1, j) - 2 * wAt(i, j) + wAt(i + 1, j)) / (hx * hx);
+      F.my[k(i, j)] = -(wAt(i, j - 1) - 2 * wAt(i, j) + wAt(i, j + 1)) / (hy * hy);
+      slope[k(i, j)] = (wAt(i + 1, j) - wAt(i - 1, j)) / (2 * hx);
+    }
+  }
+
+  // Twisting moment m_xy = -w_xy, zero along fixed edges
+
+  for (let j = 0; j <= ny; j++) {
+    for (let i = 0; i <= nx; i++) {
+      const fixed = (i === 0 && sup.L === 'C') || (i === nx && sup.R === 'C') || (j === 0 && sup.B === 'C') || (j === ny && sup.T === 'C');
+      F.mxy[k(i, j)] = fixed ? 0 : -dy(slope, i, j);
+    }
+  }
+
+  for (let j = 0; j <= ny; j++) {
+    for (let i = 0; i <= nx; i++) {
+      F.vx[k(i, j)] = dx(F.mx, i, j) + dy(F.mxy, i, j);
+      F.vy[k(i, j)] = dy(F.my, i, j) + dx(F.mxy, i, j);
+    }
+  }
+
+  return F;
+}
+
+// Finite elements for slabs with a free or a unilateral side : the conforming rectangle of Bogner, Fox and Schmit,
+// 16 degrees of freedom (w, w_x, w_y, w_xy at each corner), as in rectangular-plates.html.
+// Dimensionless as the finite differences : l_x = 1, l_y = r, p = 1, D = 1, ν = 0.
+// Edges 'S' simply supported, 'C' fixed, 'F' free, 'U' unilateral : a support that only pushes, so that the slab may
+// lift off it (Papanikolaou and Doudoumis 2001). The contact is found by an active set : a node that pulls is let go,
+// a node that sinks below its support is held again, until nothing changes. The response is linear in p, so the
+// contact pattern depends only on r and the sides
+
+const FE_N = 20;
+const FE_GAUSS = {
+  s: [0.0694318442029737, 0.3300094782075719, 0.6699905217924281, 0.9305681557970263],
+  w: [0.1739274225687269, 0.3260725774312731, 0.3260725774312731, 0.1739274225687269]
+};
+
+function feHermite(L, s) {
+
+  const s2 = s * s;
+  const s3 = s2 * s;
+  return {
+    N: [1 - 3 * s2 + 2 * s3, L * (s - 2 * s2 + s3), 3 * s2 - 2 * s3, L * (s3 - s2)],
+    d1: [(6 * s2 - 6 * s) / L, 1 - 4 * s + 3 * s2, (6 * s - 6 * s2) / L, 3 * s2 - 2 * s],
+    d2: [(12 * s - 6) / (L * L), (6 * s - 4) / L, (6 - 12 * s) / (L * L), (6 * s - 2) / L],
+    d3: [12 / (L * L * L), 6 / (L * L), -12 / (L * L * L), 6 / (L * L)]
+  };
+}
+
+// The 16 shape functions at (s, t) of an element hx × hy, with the derivatives up to the third.
+// Local order : corners (0,0), (1,0), (1,1), (0,1), at each w, w_x, w_y, w_xy
+
+function feShape(hx, hy, s, t) {
+
+  const X = feHermite(hx, s);
+  const Y = feHermite(hy, t);
+  const names = ['N', 'x', 'y', 'xx', 'yy', 'xy', 'xxx', 'xyy', 'xxy', 'yyy'];
+  const f = {};
+  names.forEach(n => { f[n] = new Float64Array(16); });
+  [[0, 0], [1, 0], [1, 1], [0, 1]].forEach(([ix, iy], c) => {
+
+    const ax = ix ? 2 : 0;
+    const bx = ix ? 3 : 1;
+    const ay = iy ? 2 : 0;
+    const by = iy ? 3 : 1;
+    [[ax, ay], [bx, ay], [ax, by], [bx, by]].forEach(([p, q], k) => {
+
+      const i = 4 * c + k;
+      f.N[i] = X.N[p] * Y.N[q];
+      f.x[i] = X.d1[p] * Y.N[q];
+      f.y[i] = X.N[p] * Y.d1[q];
+      f.xx[i] = X.d2[p] * Y.N[q];
+      f.yy[i] = X.N[p] * Y.d2[q];
+      f.xy[i] = X.d1[p] * Y.d1[q];
+      f.xxx[i] = X.d3[p] * Y.N[q];
+      f.xyy[i] = X.d1[p] * Y.d2[q];
+      f.xxy[i] = X.d2[p] * Y.d1[q];
+      f.yyy[i] = X.N[p] * Y.d3[q];
+    });
+  });
+  return f;
+}
+
+// Element stiffness of w_xx² + w_yy² + 2·w_xy² (ν = 0, D = 1) and the load vector of p = 1
+
+function feElement(hx, hy) {
+
+  const K = new Float64Array(256);
+  const f = new Float64Array(16);
+
+  for (let i = 0; i < 4; i++) {
+    for (let j = 0; j < 4; j++) {
+      const sh = feShape(hx, hy, FE_GAUSS.s[i], FE_GAUSS.s[j]);
+      const wt = FE_GAUSS.w[i] * FE_GAUSS.w[j] * hx * hy;
+
+      for (let p = 0; p < 16; p++) {
+        f[p] += wt * sh.N[p];
+
+        for (let q = 0; q < 16; q++) K[p * 16 + q] += wt * (sh.xx[p] * sh.xx[q] + sh.yy[p] * sh.yy[q] + 2 * sh.xy[p] * sh.xy[q]);
+      }
+    }
+  }
+
+  return { K, f };
+}
+
+// Nodes along each edge, from its start (left or bottom end) to its end
+
+function feEdgeNodes(nx, ny, edge) {
+
+  const node = (i, j) => j * (nx + 1) + i;
+
+  if (edge === 'L') return Array.from({ length: ny + 1 }, (_, j) => node(0, j));
+  if (edge === 'R') return Array.from({ length: ny + 1 }, (_, j) => node(nx, j));
+  if (edge === 'B') return Array.from({ length: nx + 1 }, (_, i) => node(i, 0));
+
+  return Array.from({ length: nx + 1 }, (_, i) => node(i, ny));
+}
+
+function solveFE(r, sup) {
+
+  const nx = FE_N;
+  const ny = Math.max(2, Math.round(FE_N * r));
+  const hx = 1 / nx;
+  const hy = r / ny;
+  const nn = (nx + 1) * (ny + 1);
+  const N = 4 * nn;
+  const hb = 4 * nx + 15;
+  const W = hb + 1;
+  const el = feElement(hx, hy);
+  const dofs = (ex, ey) => {
+
+    const id = [ey * (nx + 1) + ex, ey * (nx + 1) + ex + 1, (ey + 1) * (nx + 1) + ex + 1, (ey + 1) * (nx + 1) + ex];
+    const d = [];
+    id.forEach(nd => { for (let k = 0; k < 4; k++) d.push(4 * nd + k); });
+    return d;
+  };
+  const F = new Float64Array(N);
+
+  for (let ey = 0; ey < ny; ey++) for (let ex = 0; ex < nx; ex++) dofs(ex, ey).forEach((d, p) => { F[d] += el.f[p]; });
+
+  // Bilateral restraints : a simple support holds w and the slope along the edge, a fixed edge all four
+
+  const along = { L: 2, R: 2, B: 1, T: 1 };
+  const base = new Set();
+  const held = new Set();
+  ['L', 'R', 'B', 'T'].forEach(edge => {
+
+    const kind = sup[edge];
+    feEdgeNodes(nx, ny, edge).forEach(nd => {
+
+      if (kind === 'C') { for (let k = 0; k < 4; k++) base.add(4 * nd + k); held.add(nd); }
+      if (kind === 'S') { base.add(4 * nd); base.add(4 * nd + along[edge]); held.add(nd); }
+    });
+  });
+
+  // Unilateral nodes : those of a unilateral edge that no bilateral support holds. All in contact at the start
+
+  const uniEdges = ['L', 'R', 'B', 'T'].filter(e => sup[e] === 'U');
+  const uniNodes = new Set();
+  uniEdges.forEach(edge => feEdgeNodes(nx, ny, edge).forEach(nd => { if (!held.has(nd)) uniNodes.add(nd); }));
+  const contact = new Set(uniNodes);
+
+  const restraints = () => {
+
+    const fixed = new Set(base);
+    uniEdges.forEach(edge => {
+
+      const list = feEdgeNodes(nx, ny, edge);
+      const on = nd => held.has(nd) || contact.has(nd);
+      list.forEach((nd, t) => {
+
+        if (!contact.has(nd)) return;
+
+        fixed.add(4 * nd);
+        const prev = t === 0 || on(list[t - 1]);
+        const next = t === list.length - 1 || on(list[t + 1]);
+
+        if (prev && next) fixed.add(4 * nd + along[edge]);
+      });
+    });
+    return fixed;
+  };
+
+  const solveWith = fixed => {
+
+    const A = new Float64Array(N * W);
+
+    for (let ey = 0; ey < ny; ey++) {
+      for (let ex = 0; ex < nx; ex++) {
+        const d = dofs(ex, ey);
+
+        for (let p = 0; p < 16; p++) {
+          for (let q = 0; q < 16; q++) {
+            const i = d[p];
+            const j = d[q];
+
+            if (j >= i) A[i * W + j - i] += el.K[p * 16 + q];
+          }
+        }
+      }
+    }
+
+    fixed.forEach(i => {
+
+      for (let k = 1; k < W; k++) {
+        if (i + k < N) A[i * W + k] = 0;
+        if (i - k >= 0) A[(i - k) * W + k] = 0;
+      }
+
+      A[i * W] = 1;
+    });
+
+    for (let i = 0; i < N; i++) {
+      const orig = A[i * W];
+      let d = orig;
+      const k0 = Math.max(0, i - hb);
+
+      for (let k = k0; k < i; k++) { const u = A[k * W + i - k]; d -= u * u; }
+
+      if (!(d > 1e-9 * orig)) return null;
+
+      const piv = Math.sqrt(d);
+      A[i * W] = piv;
+      const jmax = Math.min(N - 1, i + hb);
+
+      for (let j = i + 1; j <= jmax; j++) {
+        let s = A[i * W + j - i];
+
+        for (let k = Math.max(k0, j - hb); k < i; k++) s -= A[k * W + i - k] * A[k * W + j - k];
+
+        A[i * W + j - i] = s / piv;
+      }
+    }
+
+    const y = Float64Array.from(F);
+    fixed.forEach(i => { y[i] = 0; });
+
+    for (let i = 0; i < N; i++) {
+      let s = y[i];
+
+      for (let k = Math.max(0, i - hb); k < i; k++) s -= A[k * W + i - k] * y[k];
+
+      y[i] = s / A[i * W];
+    }
+
+    for (let i = N - 1; i >= 0; i--) {
+      let s = y[i];
+
+      for (let k = i + 1; k <= Math.min(N - 1, i + hb); k++) s -= A[i * W + k - i] * y[k];
+
+      y[i] = s / A[i * W];
+    }
+
+    return y;
+  };
+
+  // Reaction at the w of a node : K·u - f, negative when the support pushes the slab up
+
+  const reactions = u => {
+
+    const R = new Float64Array(N);
+
+    for (let ey = 0; ey < ny; ey++) {
+      for (let ex = 0; ex < nx; ex++) {
+        const d = dofs(ex, ey);
+
+        for (let p = 0; p < 16; p++) {
+          let s = -el.f[p];
+
+          for (let q = 0; q < 16; q++) s += el.K[p * 16 + q] * u[d[q]];
+
+          R[d[p]] += s;
+        }
+      }
+    }
+
+    return R;
+  };
+
+  let u = null;
+
+  for (let iter = 0; iter < 60; iter++) {
+    u = solveWith(restraints());
+
+    if (!u) return null;
+    if (!uniNodes.size) break;
+
+    const R = reactions(u);
+    const scaleR = Math.max(1e-30, ...[...uniNodes].map(nd => Math.abs(R[4 * nd])));
+    const scaleW = Math.max(1e-30, ...Array.from({ length: nn }, (_, nd) => Math.abs(u[4 * nd])));
+    let changed = false;
+
+    uniNodes.forEach(nd => {
+
+      if (contact.has(nd) && R[4 * nd] > 1e-7 * scaleR) { contact.delete(nd); changed = true; }
+      else if (!contact.has(nd) && u[4 * nd] > 1e-7 * scaleW) { contact.add(nd); changed = true; }
+    });
+
+    if (!changed) break;
+  }
+
+  // Fields on the grid of the finite differences (twice as fine) : each element is sampled at its corners, the
+  // middles of its sides and its centre, and values shared by elements are averaged
+
+  const NX = 2 * nx;
+  const NY = 2 * ny;
+  const M = (NX + 1) * (NY + 1);
+  const names = ['w', 'mx', 'my', 'mxy', 'vx', 'vy'];
+  const sum = {};
+  names.forEach(n => { sum[n] = new Float64Array(M); });
+  const count = new Float64Array(M);
+  const shapes = {};
+  [0, 0.5, 1].forEach(s => [0, 0.5, 1].forEach(t => { shapes[s + ',' + t] = feShape(hx, hy, s, t); }));
+
+  for (let ey = 0; ey < ny; ey++) {
+    for (let ex = 0; ex < nx; ex++) {
+      const d = dofs(ex, ey);
+      [0, 0.5, 1].forEach(s => [0, 0.5, 1].forEach(t => {
+
+        const sh = shapes[s + ',' + t];
+        const v = n => { let a = 0; for (let p = 0; p < 16; p++) a += sh[n][p] * u[d[p]]; return a; };
+        const k = (2 * ey + 2 * t) * (NX + 1) + 2 * ex + 2 * s;
+        sum.w[k] += v('N');
+        sum.mx[k] -= v('xx');
+        sum.my[k] -= v('yy');
+        sum.mxy[k] -= v('xy');
+        sum.vx[k] -= v('xxx') + v('xyy');
+        sum.vy[k] -= v('yyy') + v('xxy');
+        count[k] += 1;
+      }));
+    }
+  }
+
+  const out = {};
+  names.forEach(n => { out[n] = sum[n].map((a, k) => a / count[k]); });
+
+  // Contact along each unilateral edge, on the fine grid : true where the slab rests on its support
+
+  const lifted = {};
+  uniEdges.forEach(edge => {
+
+    const list = feEdgeNodes(nx, ny, edge);
+    const on = list.map(nd => held.has(nd) || contact.has(nd));
+    lifted[edge] = Array.from({ length: 2 * (list.length - 1) + 1 }, (_, i) => !(i % 2 === 0 ? on[i / 2] : on[(i - 1) / 2] && on[(i + 1) / 2]));
+  });
+
+  // Support forces along every held side from the nodal reactions (the force of a node over its share of the side),
+  // zero where a unilateral side has lifted off. The two end nodes carry the corner forces too, so they take the
+  // value of their neighbour
+
+  const Rn = reactions(u);
+  const edgeForce = {};
+  ['L', 'R', 'B', 'T'].forEach(edge => {
+
+    if (sup[edge] === 'F') return;
+
+    const list = feEdgeNodes(nx, ny, edge);
+    const h = (edge === 'L' || edge === 'R') ? hy : hx;
+    const n = list.length - 1;
+    const nodal = list.map(nd => -Rn[4 * nd] / h);
+    nodal[0] = nodal[1];
+    nodal[n] = nodal[n - 1];
+    edgeForce[edge] = Array.from({ length: 2 * n + 1 }, (_, i) => (i % 2 === 0 ? nodal[i / 2] : (nodal[(i - 1) / 2] + nodal[(i + 1) / 2]) / 2));
+  });
+
+  return { F: out, nx: NX, ny: NY, lifted, edgeForce };
+}
+
+
+const solutionCache = new Map();
+
+function solutionKey(r, sup) {
+
+  return r.toFixed(4) + sup.L + sup.R + sup.B + sup.T;
+}
+
+// A free or unilateral side that is not in the cache yet takes a noticeable time (finite elements)
+
+function isSlow(input) {
+
+  return hasSpecialSide(input.sup) && !solutionCache.has(solutionKey(input.ly / input.lx, input.sup));
+}
+
+function solvePlate(r, sup) {
+
+  const key = solutionKey(r, sup);
+
+  if (solutionCache.has(key)) return solutionCache.get(key);
+
+  if (hasSpecialSide(sup)) {
+    const fe = solveFE(r, sup);
+    const special = fe
+      ? { r, sup: Object.assign({}, sup), nx: fe.nx, ny: fe.ny, hx: 1 / fe.nx, hy: r / fe.ny, F: fe.F, lifted: fe.lifted, edgeForce: fe.edgeForce, fe: true }
+      : { r, sup: Object.assign({}, sup), unstable: true, lifted: {} };
+
+    if (solutionCache.size > 60) solutionCache.clear();
+
+    solutionCache.set(key, special);
+    return special;
+  }
+
+  const nx = GRID_N;
+  const ny = Math.max(GRID_N, 2 * Math.round(GRID_N * r / 2));
+  const coarse = solveGrid(r, nx, ny, sup);
+  const fine = solveGrid(r, 2 * nx, 2 * ny, sup);
+  const NX = 2 * nx;
+  const NY = 2 * ny;
+  const F = {};
+
+  // The fine grid corrected by the Richardson difference, interpolated between the coarse nodes
+
+  for (const name of Object.keys(fine)) {
+    const corr = (i, j) => (fine[name][(2 * j) * (NX + 1) + 2 * i] - coarse[name][j * (nx + 1) + i]) / 3;
+    const out = new Float64Array((NX + 1) * (NY + 1));
+
+    for (let J = 0; J <= NY; J++) {
+      for (let I = 0; I <= NX; I++) {
+        const i0 = Math.floor(I / 2);
+        const j0 = Math.floor(J / 2);
+        const i1 = Math.min(nx, i0 + (I % 2));
+        const j1 = Math.min(ny, j0 + (J % 2));
+        const c = (corr(i0, j0) + corr(i1, j0) + corr(i0, j1) + corr(i1, j1)) / 4;
+        out[J * (NX + 1) + I] = fine[name][J * (NX + 1) + I] + c;
+      }
+    }
+
+    F[name] = out;
+  }
+
+  const sol = { r, sup: Object.assign({}, sup), nx: NX, ny: NY, hx: 1 / NX, hy: r / NY, F };
+
+  if (solutionCache.size > 60) solutionCache.clear();
+
+  solutionCache.set(key, sol);
+  return sol;
+}
+
+// Value of a field at (x, y), x in [0, 1], y in [0, r], by bilinear interpolation
+
+function sample(sol, name, x, y) {
+
+  const fx = Math.min(sol.nx - 1e-9, Math.max(0, x / sol.hx));
+  const fy = Math.min(sol.ny - 1e-9, Math.max(0, y / sol.hy));
+  const i = Math.floor(fx);
+  const j = Math.floor(fy);
+  const a = fx - i;
+  const b = fy - j;
+  const f = sol.F[name];
+  const k = (ii, jj) => jj * (sol.nx + 1) + ii;
+  return (1 - a) * (1 - b) * f[k(i, j)] + a * (1 - b) * f[k(i + 1, j)] + (1 - a) * b * f[k(i, j + 1)] + a * b * f[k(i + 1, j + 1)];
+}
+
+// Extreme of a list of values (sign 1 : maximum, -1 : minimum), refined by a parabola through three points
+
+function peak(values, sign) {
+
+  let best = 0;
+
+  values.forEach((v, i) => { if (sign * v > sign * values[best]) best = i; });
+
+  if (best === 0 || best === values.length - 1) return { value: values[best], at: best };
+
+  const a = values[best - 1];
+  const b = values[best];
+  const c = values[best + 1];
+  const den = a - 2 * b + c;
+
+  if (Math.abs(den) < 1e-14) return { value: b, at: best };
+
+  const d = 0.5 * (a - c) / den;
+  return { value: b - 0.25 * (a - c) * d, at: best + d };
+}
+
+// Values along a line of nodes : a column i (x fixed) or a row j (y fixed)
+
+function column(sol, name, i) {
+
+  return Array.from({ length: sol.ny + 1 }, (_, j) => sol.F[name][j * (sol.nx + 1) + i]);
+}
+
+function row(sol, name, j) {
+
+  return Array.from({ length: sol.nx + 1 }, (_, i) => sol.F[name][j * (sol.nx + 1) + i]);
+}
+
+// Along an edge : the bending moment, the shear force and the support force (shear force plus the change of m_xy along the edge).
+// Shear and support forces are given as reactions, positive when the support pushes the slab up
+
+function edgeData(sol, edge) {
+
+  const { nx, ny, hx, hy } = sol;
+  const vertical = edge === 'L' || edge === 'R';
+  const at = vertical ? (edge === 'L' ? 0 : nx) : (edge === 'B' ? 0 : ny);
+  const moment = vertical ? column(sol, 'mx', at) : row(sol, 'my', at);
+  const shear = vertical ? column(sol, 'vx', at) : row(sol, 'vy', at);
+  const twist = vertical ? column(sol, 'mxy', at) : row(sol, 'mxy', at);
+  const step = vertical ? hy : hx;
+  const sign = (edge === 'L' || edge === 'B') ? 1 : -1;
+  const n = twist.length;
+  const dTwist = twist.map((_, i) => {
+
+    if (i === 0) return (-3 * twist[0] + 4 * twist[1] - twist[2]) / (2 * step);
+    if (i === n - 1) return (3 * twist[n - 1] - 4 * twist[n - 2] + twist[n - 3]) / (2 * step);
+
+    return (twist[i + 1] - twist[i - 1]) / (2 * step);
+  });
+
+  const lift = (sol.lifted && sol.lifted[edge]) || [];
+  const held = i => !lift[i];
+  const force = sol.edgeForce && sol.edgeForce[edge];
+  return {
+    s: Array.from({ length: n }, (_, i) => i / (n - 1)),
+    m: moment,
+    v: shear.map((v, i) => (held(i) ? sign * v : 0)),
+    vbar: force ? force.slice() : shear.map((v, i) => sign * (v + dTwist[i]))
+  };
+}
+
+// A free ('F') or unilateral ('U') side : no Czerny table and no design
+
+function hasSpecialSide(sup) {
+
+  return ['L', 'R', 'B', 'T'].some(e => sup[e] === 'F' || sup[e] === 'U');
+}
+
+// Type of the slab in the Czerny tables, from the fixed long edges (L, R) and short edges (B, T)
+
+function czernyType(sup) {
+
+  const a = (sup.L === 'C') + (sup.R === 'C');
+  const b = (sup.B === 'C') + (sup.T === 'C');
+  return { '0,0': '1', '1,0': '2a', '0,1': '2b', '2,0': '3a', '0,2': '3b', '1,1': '4', '2,1': '5a', '1,2': '5b', '2,2': '6' }[a + ',' + b];
+}
+
+// Dimensionless characteristic values with the definitions of the tables
+
+function characteristic(sol, key) {
+
+  const { nx, ny, F, sup } = sol;
+  const k = (i, j) => j * (nx + 1) + i;
+  const ic = nx / 2;
+  const jc = ny / 2;
+  const longEdge = sup.L === 'C' ? 0 : nx;
+  const shortEdge = sup.B === 'C' ? 0 : ny;
+
+  switch (key) {
+    case 'mxm': return F.mx[k(ic, jc)];
+    case 'mym': return F.my[k(ic, jc)];
+    case 'mymax': return peak(column(sol, 'my', ic), 1).value;
+    case 'mxerm': return F.mx[k(longEdge, jc)];
+    case 'mxermin': return peak(column(sol, 'mx', longEdge), -1).value;
+    case 'myerm': return F.my[k(ic, shortEdge)];
+    case 'myermin': return peak(row(sol, 'my', shortEdge), -1).value;
+    case 'mxye': return Math.abs(F.mxy[k(0, 0)]);
+    case 'Re': return 2 * Math.abs(F.mxy[k(0, 0)]);
+    case 'vxrm': return Math.abs(F.vx[k(0, jc)]);
+    case 'vyrm': return Math.abs(F.vy[k(ic, 0)]);
+    case 'wm': return F.w[k(ic, jc)];
+    default: return NaN;
+  }
+}
+
+// Linear interpolation in a table row at the ratio r
+
+function tableValue(row, r) {
+
+  const f = Math.min(RATIOS.length - 1, Math.max(0, (r - 1) / 0.05));
+  const i = Math.min(RATIOS.length - 2, Math.floor(f + 1e-9));
+  const a = f - i;
+  return row.k[i] * (1 - a) + row.k[i + 1] * a;
+}
+
+// Reinforcement : bars of 8, 10 or 12 mm at a spacing from the list, the largest spacing that gives the area.
+// The smallest diameter that can be spaced at 150 mm or more, otherwise the smallest diameter that works at all
+
+function chooseBars(asReq, sMax, spacings) {
+
+  const options = BAR_DIAMETERS.map(dia => {
+
+    const barArea = Math.PI * dia * dia / 4 / 100;
+    const fitting = spacings.filter(s => s <= sMax + 1e-9 && barArea * 1000 / s >= asReq - 1e-9);
+
+    if (!fitting.length) return null;
+
+    const s = Math.max(...fitting);
+    return { dia, s, area: barArea * 1000 / s };
+  }).filter(Boolean);
+
+  return options.find(o => o.s >= 150) || options[0] || null;
+}
+
+function designMoment(m, d, fcd, fyd) {
+
+  const mu = m / (d * d * fcd);
+
+  if (mu > MU_LIM) return { mu, omega: NaN, as: NaN, ok: false };
+
+  const xi = (0.8 - Math.sqrt(Math.max(0, 0.64 - 1.28 * mu))) / 0.64;
+  const omega = 0.8 * xi;
+  return { mu, omega, as: omega * d * fcd / fyd * 1e4, ok: true };
+}
+
+function designSlab(input, sol, mScale) {
+
+  const { h, fck, fctm, acc } = input;
+  const fcd = acc * fck / GAMMA_C * 1000;
+  const fyd = FYK / GAMMA_S * 1000;
+  const d1 = h - COVER_AXIS;
+  const sMax = Math.min(2 * h * 1000, 250);
+  const asMinRatio = Math.max(0.26 * fctm / FYK, 0.0013);
+  const mxSpan = Math.max(0, ...sol.F.mx) * mScale;
+  const mySpan = Math.max(0, ...sol.F.my) * mScale;
+  const mainIsX = mxSpan >= mySpan;
+  const rows = [];
+
+  // Span : the direction of the larger moment in the bottom layer, the other one a bar diameter higher
+
+  const spanRow = (dir, m, d) => {
+
+    const des = designMoment(m, d, fcd, fyd);
+    const asMin = asMinRatio * d * 1e4;
+    const asDes = Math.max(des.ok ? des.as : 0, asMin);
+    const bars = des.ok ? chooseBars(asDes, sMax, SPACINGS) : null;
+    return Object.assign({ key: dir === 'x' ? 'posSpanX' : 'posSpanY', dir, m, d, asMin, asDes, bars }, des);
+  };
+
+  const first = spanRow(mainIsX ? 'x' : 'y', mainIsX ? mxSpan : mySpan, d1);
+  const d2 = d1 - (first.bars ? first.bars.dia : 8) / 1000;
+  const second = spanRow(mainIsX ? 'y' : 'x', mainIsX ? mySpan : mxSpan, d2);
+  const spanX = mainIsX ? first : second;
+  const spanY = mainIsX ? second : first;
+  rows.push(spanX, spanY);
+
+  // Fixed edges : half of the span bars are bent up over the support, extra top bars cover what is missing.
+  // The top bars together keep A_s,min and the spacing s_max; the extra bars run past the point where the bent bars
+  // alone suffice by d (shift of the moment curve) and the anchorage length l_bd, at least 0.25 l
+
+  const capacity = (as, d) => {
+
+    const xi = Math.min(XI_LIM, as * 1e-4 * fyd / (d * fcd) / 0.8);
+    return 0.8 * xi * (1 - 0.4 * xi) * d * d * fcd;
+  };
+  const fbd = 2.25 * (h <= 0.25 ? 1 : 0.7) * 0.7 * fctm / GAMMA_C;
+
+  ['L', 'R', 'B', 'T'].forEach(edge => {
+
+    if (input.sup[edge] !== 'C') return;
+
+    const vertical = edge === 'L' || edge === 'R';
+    const e = edgeData(sol, edge);
+    const pk = peak(e.m, -1);
+    const m = SUPPORT_FACE * Math.max(0, -pk.value * mScale);
+    const des = designMoment(m, d1, fcd, fyd);
+    const asMin = asMinRatio * d1 * 1e4;
+    const asNeed = des.ok ? Math.max(des.as, asMin) : NaN;
+    const span = vertical ? spanX : spanY;
+    const bent = span.bars ? { dia: span.bars.dia, s: 2 * span.bars.s, area: span.bars.area / 2 } : null;
+    const missing = des.ok ? asNeed - (bent ? bent.area : 0) : 0;
+    const sExtraMax = bent && bent.s > sMax ? 1 / (1 / sMax - 1 / bent.s) : Infinity;
+    const needExtra = des.ok && (missing > 1e-9 || sExtraMax < Infinity);
+    const extra = needExtra ? chooseBars(Math.max(missing, 1e-6), sExtraMax, EXTRA_SPACINGS) : null;
+    let extraLen = 0;
+
+    if (extra) {
+      const lSpan = vertical ? input.lx : input.ly;
+      const at = Math.round(pk.at);
+      let prof = vertical ? row(sol, 'mx', at) : column(sol, 'my', at);
+
+      if (edge === 'R' || edge === 'T') prof = prof.slice().reverse();
+
+      const step = (vertical ? sol.hx : sol.hy) * input.lx;
+      const capBent = bent ? capacity(bent.area, d1) : 0;
+      let xNeed = 0;
+
+      for (let k = 1; k < prof.length; k++) {
+        const a = -prof[k - 1] * mScale;
+        const b = -prof[k] * mScale;
+
+        if (a > capBent && b <= capBent) { xNeed = (k - 1 + (a - capBent) / (a - b)) * step; break; }
+      }
+
+      const lbd = extra.dia / 4 * (fyd / 1000) / fbd / 1000;
+      extraLen = Math.min(lSpan, Math.ceil(Math.max(0.25 * lSpan, xNeed + d1 + lbd) / 0.05 - 1e-9) * 0.05);
+    }
+
+    const failed = !des.ok || !bent || (needExtra && !extra);
+    rows.push(Object.assign({ key: { L: 'posLeft', R: 'posRight', B: 'posBottom', T: 'posTop' }[edge], edge, dir: vertical ? 'x' : 'y', m, d: d1, asMin, asDes: asNeed, bent, extra, extraLen, failed }, des));
+  });
+
+  return { rows, fcd, fyd, sMax, mainIsX, d1, d2, fbd };
+}
+
+// The whole problem : load, plate solution, Czerny comparison, values at the sections and reinforcement
+
+function solveSlab(input) {
+
+  const { lx, ly, h, g, q, fck, fctm, acc, sup } = input;
+  const r = ly / lx;
+  const g0 = GAMMA_CONCRETE * h;
+  const p = 1.35 * (g0 + g) + 1.5 * q;
+  const E = 22 * Math.pow((fck + 8) / 10, 0.3) * 1e6;
+  const D = E * h * h * h / 12;
+  const sol = solvePlate(r, sup);
+  const scale = { m: p * lx * lx, v: p * lx, R: p * lx * lx, w: p * lx ** 4 / D * 1000 };
+  const special = hasSpecialSide(sup);
+
+  if (sol.unstable) {
+    return {
+      status: 'unstable', type: null, special, load: { g0, g, q, p }, geometry: { lx, ly, h, r },
+      material: { fck, E, D, fcd: acc * fck / GAMMA_C, fyd: FYK / GAMMA_S }, sup: Object.assign({}, sup), sol, scale, checks: [], messages: []
+    };
+  }
+
+  const type = special ? null : czernyType(sup);
+
+  // Without a table : the exact values at the points of the tables, the table columns left blank
+
+  const generic = [['mxm', 'xm', 'm'], ['mym', 'ym', 'm'], ['mymax', 'ymax', 'm']];
+
+  if (sup.L === 'C' || sup.R === 'C') generic.push(['mxerm', 'xerm', 'm'], ['mxermin', 'xermin', 'm']);
+  if (sup.B === 'C' || sup.T === 'C') generic.push(['myerm', 'yerm', 'm'], ['myermin', 'yermin', 'm']);
+
+  generic.push(['wm', 'm', 'w']);
+  const blankRows = generic.map(([key, sub, kind]) => {
+
+    const exactDim = characteristic(sol, key);
+    return { key, base: kind === 'w' ? 'w' : 'm', sub, kind, signed: false, coef: NaN, table: NaN, exact: exactDim * (kind === 'w' ? scale.w : scale.m), diff: NaN, blank: true };
+  });
+  const czerny = special ? blankRows : CZERNY[type].map(row => {
+
+    const coef = tableValue(row, r);
+    const exactDim = characteristic(sol, row.key);
+    let table;
+    let exact;
+
+    if (row.kind === 'w') {
+      table = coef * p * lx ** 4 / (E * h * h * h) * 1000;
+      exact = exactDim * scale.w;
+    } else {
+      table = scale[row.kind] / coef;
+      exact = Math.abs(exactDim) * scale[row.kind];
+    }
+
+    const sign = row.sign === -1 ? -1 : 1;
+    return { key: row.key, base: row.base, sub: row.sub, kind: row.kind, signed: row.sign === 0, coef, table: sign * table, exact: sign * exact, diff: (exact - table) / table * 100 };
+  });
+
+  // Extra rows, not in the tables : the largest span moment over the whole slab, after the table value it exceeds
+
+  const addExtra = (name, keys, sub) => {
+
+    const refs = czerny.filter(c => keys.includes(c.key));
+    const value = Math.max(...sol.F[name]) * scale.m;
+
+    if (!refs.length || value <= 0) return;
+
+    const refValue = Math.max(...refs.map(c => c.exact));
+
+    if (value - refValue <= 0.01 * value) return;
+
+    czerny.splice(czerny.indexOf(refs[refs.length - 1]) + 1, 0, { key: name + 'Slab', base: 'm', sub, kind: 'm', extra: true, exact: value });
+  };
+  addExtra('mx', ['mxm'], 'xmax');
+
+  // In y the row the table leaves out : m_ym at the middle where the table gives m_ymax, the largest m_y where it gives m_ym
+  const hasMym = czerny.some(c => c.key === 'mym');
+  const rowMymax = czerny.find(c => c.key === 'mymax');
+
+  if (hasMym && !rowMymax) addExtra('my', ['mym'], 'ymax');
+
+  if (rowMymax && !hasMym) {
+    const mid = characteristic(sol, 'mym') * scale.m;
+
+    if (Math.abs(mid - rowMymax.exact) > 0.01 * Math.abs(rowMymax.exact)) czerny.splice(czerny.indexOf(rowMymax), 0, { key: 'mymMid', base: 'm', sub: 'ym', kind: 'm', extra: true, exact: mid });
+  }
+
+  const cx = input.cutX;
+  const cy = input.cutY * r;
+  const cut = {
+    x: input.cutX * lx,
+    y: input.cutY * ly,
+    mx: sample(sol, 'mx', cx, cy) * scale.m,
+    my: sample(sol, 'my', cx, cy) * scale.m,
+    mxy: sample(sol, 'mxy', cx, cy) * scale.m,
+    vx: sample(sol, 'vx', cx, cy) * scale.v,
+    vy: sample(sol, 'vy', cx, cy) * scale.v,
+    w: sample(sol, 'w', cx, cy) * scale.w
+  };
+
+  if (special) {
+    const fcdS = acc * fck / GAMMA_C;
+    return {
+      status: 'special', type, special, load: { g0, g, q, p }, geometry: { lx, ly, h, r },
+      material: { fck, E, D, fcd: fcdS, fyd: FYK / GAMMA_S }, sup: Object.assign({}, sup), sol, scale, czerny, cut, reinf: null, deflection: null,
+      checks: [{ key: 'noDesign', status: 'na' }], messages: []
+    };
+  }
+
+  const reinf = designSlab(input, sol, scale.m);
+  const muOk = reinf.rows.every(rw => rw.ok);
+  const barsOk = muOk && reinf.rows.every(rw => (rw.edge ? !rw.failed : !!rw.bars));
+
+  // Span to depth ratio of the short span (EC2 7.4.2, as in the course) : K by the supports of the strip along x,
+  // ρ from the steel the span moment needs
+
+  const spanXRow = reinf.rows.find(rw => rw.key === 'posSpanX');
+  const nFixedX = (sup.L === 'C' ? 1 : 0) + (sup.R === 'C' ? 1 : 0);
+  const K = [1.0, 1.3, 1.5][nFixedX];
+  const rho = Math.max(1e-6, (spanXRow.ok ? spanXRow.as : 0) * 1e-4 / spanXRow.d);
+  const rho0 = Math.sqrt(fck) * 1e-3;
+  const cDefl = rho <= rho0
+    ? 11 + 1.5 * Math.sqrt(fck) * rho0 / rho + 3.2 * Math.sqrt(fck) * Math.pow(rho0 / rho - 1, 1.5)
+    : 11 + 1.5 * Math.sqrt(fck) * rho0 / rho;
+  const deflection = { K, rho, rho0, c: cDefl, ld: lx / spanXRow.d, limit: K * cDefl * (lx > 7 ? 7 / lx : 1) };
+  const deflOk = deflection.ld <= deflection.limit;
+  const checks = [
+    { key: muOk ? 'chkMu' : 'chkMuFail', status: muOk ? 'ok' : 'fail' },
+    { key: barsOk ? 'chkBars' : 'chkBarsFail', status: barsOk ? 'ok' : (muOk ? 'fail' : 'na') },
+    { key: deflOk ? 'chkDefl' : 'chkDeflFail', status: deflOk ? 'ok' : 'fail', vals: { ld: fmt(deflection.ld, 1), lim: fmt(deflection.limit, 1), K: fmt(K, 1) } }
+  ];
+
+  return {
+    status: 'design',
+    type,
+    load: { g0, g, q, p },
+    geometry: { lx, ly, h, r },
+    material: { fck, E, D, fcd: reinf.fcd / 1000, fyd: reinf.fyd / 1000 },
+    sup: Object.assign({}, sup),
+    sol,
+    scale,
+    czerny,
+    cut,
+    reinf,
+    deflection,
+    checks,
+    messages: []
+  };
+}
+
+// Formatting helpers
+
+function fmt(value, decimals) {
+
+  if (value === null || value === undefined || !isFinite(value)) return '-';
+
+  let s = value.toFixed(decimals);
+
+  if (parseFloat(s) === 0) s = (0).toFixed(decimals);
+
+  return s;
+}
+
+function fmtSigned(value, decimals) {
+
+  const s = fmt(value, decimals);
+  return value > 0 && parseFloat(s) !== 0 ? '+' + s : s;
+}
+
+function t(key) {
+
+  return I18N[state.lang][key] || I18N.en[key] || key;
+}
+
+function hs(base, sub) {
+
+  return `${base}<sub>${sub}</sub>`;
+}
+
+function ss(base, sub) {
+
+  return `${base}<tspan baseline-shift="sub" font-size="72%">${sub}</tspan>`;
+}
+
+function barText(b) {
+
+  return b ? `Ø${b.dia}/${b.s}` : '-';
+}
+
+// (3) Drawing : four upright slabs side by side, moments, shear forces, deflections and reinforcement
+
+const VB_W = 1500;
+const COL_W = 375;
+const PW = 225;
+const Y0 = 116;
+const CAPTION_Y = 24;
+const FULL = 52;
+const VALUE_SIZE = 14;
+const COLOR = {
+  ink: 'var(--ink)',
+  brick: 'var(--brick)',
+  head: 'var(--head)',
+  steel: 'var(--steel)',
+  concrete: 'var(--concrete)',
+  comp: 'var(--comp)',
+  guide: 'var(--guide)',
+  dim: 'var(--dim)',
+  member: 'var(--member)',
+  muted: 'var(--muted)',
+  fill: 'color-mix(in srgb, var(--brick) 20%, transparent)'
+};
+
+const labelBoxes = [];
+const drawExtent = { top: Infinity };   // the highest point drawn, so that the captions sit right above it
+
+function plainLength(content) {
+
+  const subChars = (content.match(/<tspan[^>]*>([^<]*)<\/tspan>/g) || []).map(s => s.replace(/<[^>]*>/g, '').length).reduce((a, n) => a + n, 0);
+  const plain = content.replace(/<[^>]*>/g, '').replace(/&[a-z]+;/g, 'x');
+  return plain.length - 0.28 * subChars;
+}
+
+function svgText(out, x, y, content, opt = {}) {
+
+  const size = opt.size || 15;
+  const anchor = opt.anchor || 'start';
+  const cls = 'lbl' + (opt.cls ? ' ' + opt.cls : '');
+  const width = plainLength(content) * size * 0.56;
+  const x1 = anchor === 'start' ? x : anchor === 'middle' ? x - width / 2 : x - width;
+  labelBoxes.push({ x1, x2: x1 + width, y1: y - 0.76 * size, y2: y + 0.22 * size, text: content.replace(/<[^>]*>/g, '') });
+  drawExtent.top = Math.min(drawExtent.top, y - 0.8 * size);
+  const weight = opt.bold ? ' font-weight="700"' : '';
+  out.push(`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-size="${size}" text-anchor="${anchor}" class="${cls}"${weight}>${content}</text>`);
+}
+
+function svgLine(out, x1, y1, x2, y2, stroke, width = 1, extra = '') {
+
+  drawExtent.top = Math.min(drawExtent.top, y1 - width, y2 - width);
+  out.push(`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${stroke}" stroke-width="${width}"${extra}/>`);
+}
+
+function svgRect(out, x, y, w, h, fill, extra = '') {
+
+  drawExtent.top = Math.min(drawExtent.top, y);
+  out.push(`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${Math.max(0, w).toFixed(1)}" height="${Math.max(0, h).toFixed(1)}" fill="${fill}"${extra}/>`);
+}
+
+function svgPoly(out, points, fill, stroke, width = 1, extra = '') {
+
+  points.forEach(q => { drawExtent.top = Math.min(drawExtent.top, q[1]); });
+  const p = points.map(q => q[0].toFixed(1) + ',' + q[1].toFixed(1)).join(' ');
+  out.push(`<polygon points="${p}" fill="${fill}" stroke="${stroke}" stroke-width="${width}"${extra}/>`);
+}
+
+function svgPolyline(out, points, stroke, width = 1, extra = '') {
+
+  points.forEach(q => { drawExtent.top = Math.min(drawExtent.top, q[1] - width); });
+  const p = points.map(q => q[0].toFixed(1) + ',' + q[1].toFixed(1)).join(' ');
+  out.push(`<polyline points="${p}" fill="none" stroke="${stroke}" stroke-width="${width}"${extra}/>`);
+}
+
+function dimTick(out, x, y) {
+
+  svgLine(out, x - 4, y + 4, x + 4, y - 4, COLOR.dim, 1.2);
+}
+
+function dimVertical(out, x, ya, yb) {
+
+  svgLine(out, x, ya, x, yb, COLOR.dim, 1);
+  dimTick(out, x, ya);
+  dimTick(out, x, yb);
+}
+
+function dimHorizontal(out, xa, xb, y) {
+
+  svgLine(out, xa, y, xb, y, COLOR.dim, 1);
+  dimTick(out, xa, y);
+  dimTick(out, xb, y);
+}
+
+function svgDefs() {
+
+  const head = (id, color, size) => `<marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="${size}" markerHeight="${size}" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="${color}"/></marker>`;
+  return '<defs>' +
+    head('ahDark', COLOR.ink, 11) +
+    `<pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="${COLOR.member}" stroke-width="1.4"/></pattern>` +
+    '</defs>';
+}
+
+// Frame of one slab : position, scale and mapping from the slab (x in [0, 1], y in [0, 1] upwards) to the drawing
+
+function makeFrame(col, r) {
+
+  const x0 = col * COL_W + (COL_W - PW) / 2;
+  const ph = PW * r;
+  return {
+    x0, x1: x0 + PW, y0: Y0, y1: Y0 + ph, ph,
+    X: x => x0 + x * PW,
+    Y: y => Y0 + ph * (1 - y)
+  };
+}
+
+// The slab with its supports : a thick line on every edge, hatching outside a fixed edge
+
+function drawSlab(out, f, sup, lifted = {}) {
+
+  svgRect(out, f.x0, f.y0, PW, f.ph, COLOR.concrete);
+  const band = 9;
+  const edges = {
+    L: [f.x0, f.y0, f.x0, f.y1, f.x0 - band, f.y0, band, f.ph],
+    R: [f.x1, f.y0, f.x1, f.y1, f.x1, f.y0, band, f.ph],
+    B: [f.x0, f.y1, f.x1, f.y1, f.x0 - (sup.L === 'C' ? band : 0), f.y1, PW + (sup.L === 'C' ? band : 0) + (sup.R === 'C' ? band : 0), band],
+    T: [f.x0, f.y0, f.x1, f.y0, f.x0 - (sup.L === 'C' ? band : 0), f.y0 - band, PW + (sup.L === 'C' ? band : 0) + (sup.R === 'C' ? band : 0), band]
+  };
+
+  Object.entries(edges).forEach(([edge, e]) => {
+
+    if (sup[edge] === 'C') svgRect(out, e[4], e[5], e[6], e[7], 'url(#hatch)');
+  });
+
+  Object.entries(edges).forEach(([edge, e]) => {
+
+    if (sup[edge] === 'F') { svgLine(out, e[0], e[1], e[2], e[3], 'var(--muted)', 1); return; }   // a free side : a thin grey line on the edge
+    if (sup[edge] !== 'U') { svgLine(out, e[0], e[1], e[2], e[3], COLOR.member, 3.5, ' stroke-linecap="square"'); return; }
+
+    // Unilateral : the line of a support where the slab rests on it, dots only where it lifts off
+    const flags = lifted[edge] || [false, false];
+    const n = flags.length - 1;
+    const at = s => [e[0] + (e[2] - e[0]) * s, e[1] + (e[3] - e[1]) * s];
+    const vertical = edge === 'L' || edge === 'R';
+    let start = 0;
+
+    for (let i = 1; i <= n; i++) {
+      const up = flags[i - 1] && flags[i];
+      const nextUp = i < n ? (flags[i] && flags[i + 1]) : !up;
+
+      if (nextUp === up) continue;
+
+      // the edge runs from its start point (the top for L and R), the flags from the bottom for L and R
+      const [x0, y0] = at(vertical ? 1 - start / n : start / n);
+      const [x1, y1] = at(vertical ? 1 - i / n : i / n);
+
+      if (up) svgLine(out, x0, y0, x1, y1, COLOR.member, 3.5, ' stroke-dasharray="0.1 7" stroke-linecap="round"');
+      else svgLine(out, x0, y0, x1, y1, COLOR.member, 3.5, ' stroke-linecap="square"');
+
+      start = i;
+    }
+  });
+}
+
+// A diagram along a line of the slab : base points and the direction in which positive values are drawn
+
+function drawProfile(out, base, values, dir, scale, opt = {}) {
+
+  const tips = base.map((p, i) => [p[0] + dir[0] * values[i] * scale, p[1] + dir[1] * values[i] * scale]);
+
+  if (opt.dashed) {
+    svgPolyline(out, tips, opt.stroke || COLOR.brick, 1.4, ' stroke-dasharray="5 3"');
+    return tips;
+  }
+
+  svgPoly(out, base.concat(tips.slice().reverse()), opt.fill || COLOR.fill, 'none', 0);
+  svgPolyline(out, tips, opt.stroke || COLOR.brick, 1.8);
+  return tips;
+}
+
+// A label that would fall on an earlier one is left out
+
+function textFits(x, y, content, size, anchor) {
+
+  const width = plainLength(content) * size * 0.56;
+  const x1 = anchor === 'start' ? x : anchor === 'middle' ? x - width / 2 : x - width;
+  const box = { x1: x1 - 2, x2: x1 + width + 2, y1: y - 0.76 * size - 1, y2: y + 0.22 * size + 1 };
+  return !labelBoxes.some(b => box.x1 < b.x2 && box.x2 > b.x1 && box.y1 < b.y2 && box.y2 > b.y1);
+}
+
+// Labels of the extremes of a diagram, past the tip of the curve
+
+function labelExtremes(out, base, values, dir, scale, decimals, opt = {}) {
+
+  const maxAbs = Math.max(...values.map(Math.abs));
+
+  if (maxAbs < 1e-9) return;
+
+  const marks = [];
+  const iMax = values.indexOf(Math.max(...values));
+  const iMin = values.indexOf(Math.min(...values));
+  const inside = i => !opt.skipEnds || (i > 0 && i < values.length - 1);
+
+  if (values[iMax] > 0.06 * maxAbs && inside(iMax)) marks.push(iMax);
+  if (values[iMin] < -0.06 * maxAbs && Math.abs(iMin - iMax) > 1 && inside(iMin)) marks.push(iMin);
+
+  marks.forEach(i => {
+
+    const v = values[i];
+    const s = Math.sign(v) || 1;
+    const tx = base[i][0] + dir[0] * (v * scale + s * 10);
+    const ty = base[i][1] + dir[1] * (v * scale + s * 10);
+    const horizontal = Math.abs(dir[0]) > 0.5;
+    const anchor = horizontal ? (dir[0] * s > 0 ? 'start' : 'end') : 'middle';
+    const dy = horizontal ? 5 : (dir[1] * s > 0 ? 13 : -3);
+    const text = fmt(v, decimals);
+
+    if (textFits(tx, ty + dy, text, VALUE_SIZE, anchor)) svgText(out, tx, ty + dy, text, { size: VALUE_SIZE, anchor, cls: opt.cls });
+  });
+}
+
+// Fixed scales : half of the full size when fitted, smaller only when a diagram would grow past the full size
+
+function useScale(kind, maxAbs) {
+
+  if (maxAbs < 1e-12) return state.scales[kind] || 1;
+
+  if (!state.scales[kind]) state.scales[kind] = 0.5 * FULL / maxAbs;
+
+  if (maxAbs * state.scales[kind] > FULL) state.scales[kind] = FULL / maxAbs;
+
+  return state.scales[kind];
+}
+
+function drawCuts(out, f, cx, cy) {
+
+  svgLine(out, f.x0, f.Y(cy), f.x1, f.Y(cy), COLOR.head, 1.2, ' stroke-dasharray="10 3 2 3"');
+  svgLine(out, f.X(cx), f.y0, f.X(cx), f.y1, COLOR.head, 1.2, ' stroke-dasharray="10 3 2 3"');
+}
+
+// Diagrams of one quantity : along the two sections and, for moments and shear forces, along the edges
+
+function lineAlongX(sol, name, cy) {
+
+  const y = cy * sol.r;
+  return Array.from({ length: sol.nx + 1 }, (_, i) => sample(sol, name, i * sol.hx, y));
+}
+
+function lineAlongY(sol, name, cx) {
+
+  return Array.from({ length: sol.ny + 1 }, (_, j) => sample(sol, name, cx, j * sol.hy));
+}
+
+function drawQuantityColumn(out, col, r, kind) {
+
+  const f = makeFrame(col, r.geometry.r);
+  const sol = r.sol;
+  const cx = state.cutX;
+  const cy = state.cutY;
+  const names = { m: ['mx', 'my'], v: ['vx', 'vy'], w: ['w', 'w'] }[kind];
+  const factor = kind === 'm' ? r.scale.m : kind === 'v' ? r.scale.v : r.scale.w;
+  const decimals = kind === 'w' ? 2 : 1;
+  const alongX = lineAlongX(sol, names[0], cy).map(v => v * factor);
+  const alongY = lineAlongY(sol, names[1], cx).map(v => v * factor);
+  const baseX = alongX.map((_, i) => [f.X(i / sol.nx), f.Y(cy)]);
+  const baseY = alongY.map((_, j) => [f.X(cx), f.Y(j / sol.ny)]);
+  const dirX = kind === 'w' ? [0, 1] : [0, -1];
+  const dirY = [1, 0];
+
+  // Edge diagrams : support moments drawn outwards (negative values), support forces outwards (positive values)
+
+  const edges = [];
+
+  if (kind === 'w') {
+    ['L', 'R', 'B', 'T'].forEach(edge => {
+
+      if (r.sup[edge] !== 'F' && r.sup[edge] !== 'U') return;
+
+      const vertical = edge === 'L' || edge === 'R';
+      const at = { L: 0, R: sol.nx, B: 0, T: sol.ny }[edge];
+      const raw = vertical ? column(sol, 'w', at) : row(sol, 'w', at);
+      const n = raw.length - 1;
+      const base = raw.map((_, i) => vertical ? [edge === 'L' ? f.x0 : f.x1, f.Y(i / n)] : [f.X(i / n), edge === 'B' ? f.y1 : f.y0]);
+      const outward = { L: [-1, 0], R: [1, 0], B: [0, 1], T: [0, -1] }[edge];
+      // a free side : its deflection outwards ; a unilateral side : its uplift outwards, as in Papanikolaou and Doudoumis (2001)
+      const dir = r.sup[edge] === 'F' ? outward : [-outward[0], -outward[1]];
+      edges.push({ edge, base, values: raw.map(v => v * factor), dir, dashed: null });
+    });
+  }
+
+  if (kind !== 'w') {
+    ['L', 'R', 'B', 'T'].forEach(edge => {
+
+      if (kind === 'm' && r.sup[edge] !== 'C') return;
+      if (kind === 'v' && r.sup[edge] === 'F') return;
+
+      const e = edgeData(sol, edge);
+      const vertical = edge === 'L' || edge === 'R';
+      const outward = { L: [-1, 0], R: [1, 0], B: [0, 1], T: [0, -1] }[edge];
+      const dir = kind === 'm' ? [-outward[0], -outward[1]] : outward;
+      const base = e.s.map(s => vertical ? [edge === 'L' ? f.x0 : f.x1, f.Y(s)] : [f.X(s), edge === 'B' ? f.y1 : f.y0]);
+      const values = (kind === 'm' ? e.m : e.v).map(v => v * factor);
+      const dashed = null;
+      edges.push({ edge, base, values, dir, dashed });
+    });
+  }
+
+  const all = alongX.concat(alongY).concat(...edges.map(e => e.values));
+  const scale = useScale(kind, Math.max(...all.map(Math.abs)));
+
+  drawSlab(out, f, r.sup, r.sol.lifted);
+
+  // Deflections of two sides that meet at a corner : the end of each curve moves to the corner point, where both
+  // offsets add up, so that the outline runs through the deflection of the corner without a break
+
+  if (kind === 'w') {
+    edges.forEach(e => { e.tips = e.base.map((b, i) => [b[0] + e.dir[0] * e.values[i] * scale, b[1] + e.dir[1] * e.values[i] * scale]); });
+    const byName = name => edges.find(e => e.edge === name);
+    [['L', 0, 'B', 0], ['R', 0, 'B', -1], ['L', -1, 'T', 0], ['R', -1, 'T', -1]].forEach(([a, ia, b, ib]) => {
+
+      const ea = byName(a);
+      const eb = byName(b);
+
+      if (!ea || !eb) return;
+
+      const ka = ia < 0 ? ea.tips.length - 1 : 0;
+      const kb = ib < 0 ? eb.tips.length - 1 : 0;
+      const corner = ea.base[ka];
+      const point = [ea.tips[ka][0] + eb.tips[kb][0] - corner[0], ea.tips[ka][1] + eb.tips[kb][1] - corner[1]];
+      ea.tips[ka] = point;
+      eb.tips[kb] = point;
+    });
+  }
+
+  edges.forEach(e => {
+
+    if (e.tips) {
+      svgPoly(out, e.base.concat(e.tips.slice().reverse()), COLOR.fill, 'none', 0);
+      svgPolyline(out, e.tips, COLOR.brick, 1.8);
+      return;
+    }
+
+    drawProfile(out, e.base, e.values, e.dir, scale);
+
+    if (e.dashed) drawProfile(out, e.base, e.dashed, e.dir, scale, { dashed: true });
+  });
+
+  drawProfile(out, baseX, alongX, dirX, scale);
+  drawProfile(out, baseY, alongY, dirY, scale);
+  drawCuts(out, f, cx, cy);
+  out.push(`<circle cx="${f.X(cx).toFixed(1)}" cy="${f.Y(cy).toFixed(1)}" r="3.2" fill="${COLOR.head}"/>`);
+
+  // Names of the two section diagrams, at the start of each section
+
+  const symX = kind === 'm' ? ss('m', 'x') : kind === 'v' ? ss('v', 'x') : 'w';
+  const symY = kind === 'm' ? ss('m', 'y') : kind === 'v' ? ss('v', 'y') : 'w';
+  const xSymY = f.X(cx) < f.x0 + 30 ? f.X(cx) + 6 : f.X(cx) - 6;
+  const ySymX = f.Y(cy) > f.y1 - 24 ? f.Y(cy) - 7 : f.Y(cy) + (kind === 'w' ? -7 : 17);
+  svgText(out, f.x0 + 6, ySymX, symX, { size: 15, cls: 'head' });
+  svgText(out, xSymY, f.y0 + 18, symY, { size: 15, anchor: xSymY > f.X(cx) ? 'start' : 'end', cls: 'head' });
+
+
+  // Corner forces where two simply supported edges meet
+
+  if (kind === 'v') {
+    const corners = [['L', 'B', 0, 0], ['R', 'B', 1, 0], ['L', 'T', 0, 1], ['R', 'T', 1, 1]];
+    corners.forEach(([a, b, x, y]) => {
+
+      if (r.sup[a] !== 'S' || r.sup[b] !== 'S') return;
+
+      const k = Math.round(y * sol.ny) * (sol.nx + 1) + Math.round(x * sol.nx);
+      const R = 2 * Math.abs(sol.F.mxy[k]) * r.scale.R;
+      const px = f.X(x);
+      const py = f.Y(y);
+      const ux = x === 0 ? -1 : 1;
+      const uy = y === 0 ? 1 : -1;
+      svgLine(out, px + ux * 6, py + uy * 6, px + ux * 30, py + uy * 30, COLOR.ink, 1.6, ' marker-end="url(#ahDark)"');
+      svgText(out, px + ux * 33, py + uy * 33 + (uy > 0 ? 13 : -3), 'R = ' + fmt(R, 1), { size: VALUE_SIZE, anchor: ux > 0 ? 'start' : 'end' });
+    });
+  }
+
+  // Moments at the ends of a section are the support moments, already labelled on the edge
+
+  edges.forEach(e => labelExtremes(out, e.base, e.values, e.dir, scale, decimals));
+  labelExtremes(out, baseX, alongX, dirX, scale, decimals, { skipEnds: kind === 'm' });
+  labelExtremes(out, baseY, alongY, dirY, scale, decimals, { skipEnds: kind === 'm' });
+
+  // Invisible area that answers to the pointer : clicking or dragging moves the sections
+
+  out.push(`<rect class="hit" data-col="${col}" x="${f.x0.toFixed(1)}" y="${f.y0.toFixed(1)}" width="${PW}" height="${f.ph.toFixed(1)}" fill="transparent"/>`);
+  return f;
+}
+
+// Reinforcement : one bar of each kind drawn through the middle, as in a slab drawing
+
+function drawReinforcementColumn(out, col, r) {
+
+  const f = makeFrame(col, r.geometry.r);
+  drawSlab(out, f, r.sup, r.sol.lifted);
+  const rows = r.reinf ? r.reinf.rows : [];
+
+
+  const spanX = rows.find(rw => rw.key === 'posSpanX');
+  const spanY = rows.find(rw => rw.key === 'posSpanY');
+  const lift = 7;
+  const crank = 6;
+
+  const vText = (x, y, content) => out.push(`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-size="${VALUE_SIZE}" text-anchor="middle" class="lbl red" transform="rotate(-90 ${x.toFixed(1)} ${y.toFixed(1)})">${content}</text>`);
+  const ym = f.y0 + f.ph * 0.5;
+  const xm = f.x0 + PW * 0.5;
+
+  // Bars of the x direction in the lower middle : bent up at 0.2 l_x, and straight below them
+
+  const yBent = ym + 26;
+  const yStraight = ym + 38;
+  const xIn = f.x0 + 4;
+  const xOut = f.x1 - 4;
+
+  if (spanX && spanX.bars) {
+    const half = { dia: spanX.bars.dia, s: 2 * spanX.bars.s };
+    const a = f.X(0.2);
+    const b = f.X(0.8);
+    svgPolyline(out, [[xIn, yStraight - 5], [xIn, yStraight], [xOut, yStraight], [xOut, yStraight - 5]], COLOR.steel, 2.2);
+    svgPolyline(out, [[xIn, yBent - lift - 5], [xIn, yBent - lift], [a - crank, yBent - lift], [a + crank, yBent], [b - crank, yBent], [b + crank, yBent - lift], [xOut, yBent - lift], [xOut, yBent - lift - 5]], COLOR.steel, 2.2);
+    svgText(out, f.X(0.3), yBent - lift - 6, barText(half), { size: VALUE_SIZE, anchor: 'middle', cls: 'red' });
+    svgText(out, f.X(0.3), yStraight + 16, barText(half), { size: VALUE_SIZE, anchor: 'middle', cls: 'red' });
+  }
+
+  // Bars of the y direction right of the middle, the mirror of those of x : bent up towards the left, straight right of them
+
+  const xBent = xm + 26;
+  const xStraight = xm + 38;
+  const yIn = f.y0 + 4;
+  const yOut = f.y1 - 4;
+
+  if (spanY && spanY.bars) {
+    const half = { dia: spanY.bars.dia, s: 2 * spanY.bars.s };
+    const a = f.Y(0.8);
+    const b = f.Y(0.2);
+    svgPolyline(out, [[xStraight - 5, yIn], [xStraight, yIn], [xStraight, yOut], [xStraight - 5, yOut]], COLOR.steel, 2.2);
+    svgPolyline(out, [[xBent - lift - 5, yIn], [xBent - lift, yIn], [xBent - lift, a - crank], [xBent, a + crank], [xBent, b - crank], [xBent - lift, b + crank], [xBent - lift, yOut], [xBent - lift - 5, yOut]], COLOR.steel, 2.2);
+    vText(xBent - lift - 6, f.Y(0.62), barText(half));
+    vText(xStraight + 17, f.Y(0.62), barText(half));
+  }
+
+  // Extra top bars over the fixed edges, as long as the design asks : those of the x direction high up, those of the y direction left of the middle
+
+  rows.filter(rw => rw.edge && rw.extra).forEach(rw => {
+
+    const len = Math.min(0.95, rw.extraLen / ((rw.edge === 'L' || rw.edge === 'R') ? r.geometry.lx : r.geometry.ly));
+
+    if (rw.edge === 'L' || rw.edge === 'R') {
+      const y = f.Y(0.78);
+      const xa = rw.edge === 'L' ? f.x0 - 9 : f.X(1 - len);
+      const xb = rw.edge === 'L' ? f.X(len) : f.x1 + 9;
+      svgPolyline(out, [[xa, y + 5], [xa, y], [xb, y], [xb, y + 5]], COLOR.steel, 2.2);
+      svgText(out, (xa + xb) / 2, y - 5, barText(rw.extra), { size: VALUE_SIZE, anchor: 'middle', cls: 'red' });
+    } else {
+      const x = xm - 36;
+      const ya = rw.edge === 'T' ? f.y0 - 9 : f.Y(len);
+      const yb = rw.edge === 'T' ? f.Y(1 - len) : f.y1 + 9;
+      svgPolyline(out, [[x + 5, ya], [x, ya], [x, yb], [x + 5, yb]], COLOR.steel, 2.2);
+      vText(x - 6, (ya + yb) / 2, barText(rw.extra));
+    }
+  });
+
+  // Spans
+
+  dimHorizontal(out, f.x0, f.x1, f.y1 + 34);
+  svgText(out, f.X(0.5), f.y1 + 52, ss('l', 'x') + ' = ' + fmt(r.geometry.lx, 1) + ' m', { size: 14, anchor: 'middle' });
+  dimVertical(out, f.x1 + 30, f.y0, f.y1);
+  out.push(`<text x="${(f.x1 + 48).toFixed(1)}" y="${f.Y(0.5).toFixed(1)}" font-size="14" text-anchor="middle" class="lbl" transform="rotate(-90 ${(f.x1 + 48).toFixed(1)} ${f.Y(0.5).toFixed(1)})">${ss('l', 'y')} = ${fmt(r.geometry.ly, 1)} m</text>`);
+  return f;
+}
+
+function drawCaptions(out, y, columns) {
+
+  ['capM', 'capV', 'capW', 'capR'].slice(0, columns).forEach((key, col) => {
+
+    svgText(out, col * COL_W + COL_W / 2, y, t(key), { size: 17, anchor: 'middle', cls: 'head' });
+  });
+}
+
+// The drawing ends a little under the slabs ; the captions sit a little over the highest item and the view starts above them
+
+function finishSvg(out, bottom, columns = 4) {
+
+  const capY = Math.min(CAPTION_Y + 60, drawExtent.top - 12);
+  drawCaptions(out, capY, columns);
+  const top = capY - 24;
+  const left = -(4 - columns) * COL_W / 2;
+  return `<svg viewBox="${left.toFixed(0)} ${top.toFixed(0)} ${VB_W} ${(bottom - top).toFixed(0)}" xmlns="http://www.w3.org/2000/svg" role="img">${out.join('')}</svg>`;
+}
+
+function render(r) {
+
+  labelBoxes.length = 0;
+  drawExtent.top = Infinity;
+  const out = [svgDefs()];
+
+  if (r.status === 'unstable') {
+    let last = null;
+
+    for (let col = 0; col < 3; col++) {
+      last = makeFrame(col, r.geometry.r);
+      drawSlab(out, last, r.sup);
+    }
+
+    return finishSvg(out, last.y1 + 96, 3);
+  }
+
+  drawQuantityColumn(out, 0, r, 'm');
+  drawQuantityColumn(out, 1, r, 'v');
+  const fw = drawQuantityColumn(out, 2, r, 'w');
+
+  if (!r.reinf) return finishSvg(out, fw.y1 + 96, 3);
+
+  const f = drawReinforcementColumn(out, 3, r);
+  return finishSvg(out, f.y1 + 96);
+}
+
+// Numbers under the drawing
+
+function renderNumbers(r) {
+
+  const L = r.load;
+  const G = r.geometry;
+  const M = r.material;
+  const C = r.cut || {};
+  const groups = [
+    { title: 'cardLoad', rows: [
+      [hs('g', '0'), fmt(L.g0, 2), 'kN/m²'],
+      ['g', fmt(L.g, 2), 'kN/m²'],
+      ['q', fmt(L.q, 2), 'kN/m²'],
+      ['p', fmt(L.p, 2), 'kN/m²', true]
+    ] },
+    { title: 'cardSlab', rows: [
+      [hs('l', 'y') + '/' + hs('l', 'x'), fmt(G.r, 2), ''],
+      ['h', fmt(G.h * 100, 1), 'cm'],
+      [hs('E', 'cm'), fmt(M.E / 1e6, 1), 'GPa'],
+      ['D = ' + hs('E', 'cm') + '·h³/12', fmt(M.D, 0), 'kNm'],
+      [hs('f', 'cd'), fmt(M.fcd, 2), 'MPa'],
+      [hs('f', 'yd'), fmt(M.fyd, 1), 'MPa']
+    ] },
+    { title: 'cardCut', rows: [
+      ['x', fmt(C.x, 2), 'm'],
+      ['y', fmt(C.y, 2), 'm'],
+      [hs('m', 'x'), fmt(C.mx, 1), 'kNm/m'],
+      [hs('m', 'y'), fmt(C.my, 1), 'kNm/m'],
+      [hs('m', 'xy'), fmt(C.mxy, 1), 'kNm/m'],
+      [hs('v', 'x'), fmt(C.vx, 1), 'kN/m'],
+      [hs('v', 'y'), fmt(C.vy, 1), 'kN/m'],
+      ['w', fmt(C.w, 2), 'mm']
+    ] }
+  ];
+
+  const rowHtml = rw => `<tr${rw[3] ? ' class="hl"' : ''}><td class="sym">${rw[0]}</td><td class="val">${rw[1]}</td><td class="unit">${rw[2]}</td></tr>`;
+  const shown = r.status === 'unstable' ? groups.slice(0, 2) : groups;
+  let html = shown.map(gr => `<div class="card"><h3>${t(gr.title)}</h3><table>${gr.rows.map(rowHtml).join('')}</table></div>`).join('');
+
+  if (r.status === 'unstable') return html;
+
+  // Czerny tables against the exact solution
+
+  const unit = { m: 'kNm/m', R: 'kN', v: 'kN/m', w: 'mm' };
+  const coefText = c => {
+
+    if (c.kind === 'w') return `${fmt(c.coef, 4)}·p·${hs('l', 'x')}⁴/(E·h³)`;
+    if (c.kind === 'v') return `p·${hs('l', 'x')}/${fmt(c.coef, 2)}`;
+
+    return `p·${hs('l', 'x')}²/${fmt(c.coef, c.coef < 10 ? 2 : 1)}`;
+  };
+  const dec = c => (c.kind === 'w' ? 2 : 1);
+  const czRows = r.czerny.map(c => {
+
+    if (c.extra) return `<tr class="extra"><td>${hs(c.base, c.sub)}</td><td></td><td></td><td class="strong">${fmt(c.exact, dec(c))}</td><td class="unitcell">${unit[c.kind]}</td><td></td></tr>`;
+    if (c.blank) return `<tr><td>${hs(c.base, c.sub)}</td><td>-</td><td>-</td><td class="strong">${fmt(c.exact, dec(c))}</td><td class="unitcell">${unit[c.kind]}</td><td></td></tr>`;
+
+    const pm = c.signed ? '±' : '';
+    const devClass = Math.abs(c.diff) > 2 ? ' dev' : '';
+    return `<tr><td>${hs(c.base, c.sub)}</td><td>${coefText(c)}</td><td>${pm}${fmt(c.table, dec(c))}</td><td class="strong">${pm}${fmt(c.exact, dec(c))}</td><td class="unitcell">${unit[c.kind]}</td><td class="${devClass.trim()}">${fmtSigned(c.diff, 1)} %</td></tr>`;
+  }).join('');
+  const czTitle = r.type ? `${t('cardCzerny')} ${typeName(r.type)}` : t('cardExact');
+  const czNote = r.type ? t('czernyNote') : t('noDesign');
+  const czNoteAll = czNote;
+  html += `<div class="card side"><h3>${czTitle}</h3><table class="grid-table"><tr><th>${t('colQty')}</th><th>${t('colCoef')}</th><th>${t('colTable')}</th><th>${t('colExact')}</th><th></th><th>${t('colDiff')}</th></tr>${czRows}</table><div class="table-note">${czNoteAll}</div></div>`;
+
+  // Reinforcement per metre
+
+  if (!r.reinf) return html + `<div class="card full"><h3>${t('cardChecks')}</h3>${r.checks.map(c => `<div class="check ${c.status}">${t(c.key)}</div>`).join('')}</div>`;
+
+  const reinfRows = r.reinf.rows.map(rw => {
+
+    const mu = rw.ok ? fmt(rw.mu, 3) : `<span class="fail">${fmt(rw.mu, 3)}</span>`;
+    let bars;
+    let provided;
+
+    if (rw.edge) {
+      bars = rw.bent ? `${barText(rw.bent)} ${t('bent')}` : '-';
+
+      if (rw.extra) bars += ` + ${barText(rw.extra)} ${t('extra')}, ${fmt(rw.extraLen, 2)} m`;
+
+      provided = (rw.bent ? rw.bent.area : 0) + (rw.extra ? rw.extra.area : 0);
+    } else {
+      bars = rw.bars ? `${barText(rw.bars)} = ${barText({ dia: rw.bars.dia, s: 2 * rw.bars.s })} + ${barText({ dia: rw.bars.dia, s: 2 * rw.bars.s })} ${t('bent')}` : '-';
+      provided = rw.bars ? rw.bars.area : NaN;
+    }
+
+    const asCell = rw.edge ? fmt(rw.asDes, 2) : `${fmt(rw.asDes, 2)}`;
+    return `<tr><td>${t(rw.key)}</td><td>${fmt(rw.m, 1)}</td><td>${fmt(rw.d * 100, 1)}</td><td>${mu}</td><td>${rw.ok ? fmt(rw.omega, 3) : '-'}</td><td>${fmt(rw.asMin, 2)}</td><td class="strong">${rw.ok ? asCell : '-'}</td><td>${fmt(provided, 2)}</td><td style="text-align:left">${rw.ok ? bars : '-'}</td></tr>`;
+  }).join('');
+  html += `<div class="card full"><h3>${t('cardReinf')}</h3><table class="grid-table"><tr><th>${t('colPos')}</th><th>${hs('m', 'Ed')} (kNm/m)</th><th>d (cm)</th><th>μ</th><th>ω</th><th>${hs('A', 's,min')} (cm²/m)</th><th>${hs('A', 's,req')} (cm²/m)</th><th>${hs('A', 's,prov')} (cm²/m)</th><th style="text-align:left">${t('colBars')}</th></tr>${reinfRows}</table><div class="table-note">${t('reinfNote')}</div></div>`;
+
+  // Checks
+
+  html += `<div class="card full"><h3>${t('cardChecks')}</h3>${r.checks.map(c => `<div class="check ${c.status}">${Object.entries(c.vals || {}).reduce((txt, [k, v]) => txt.split('{' + k + '}').join(v), t(c.key))}</div>`).join('')}</div>`;
+  return html;
+}
+
+function typeName(type) {
+
+  return state.lang === 'el' ? type.replace('a', 'α').replace('b', 'β') : type;
+}
+
+function renderStatus(r) {
+
+  const sideName = e => t({ L: 'edgeLeft', R: 'edgeRight', B: 'edgeBottom', T: 'edgeTop' }[e]).toLowerCase();
+  const lists = ['C', 'U', 'F'].map(kind => {
+
+    const sides = ['L', 'R', 'B', 'T'].filter(e => r.sup[e] === kind);
+    return sides.length ? `${t('bc' + kind)} : ${sides.map(sideName).join(', ')}` : '';
+  }).filter(Boolean);
+  let html = `<span class="badge">${t('typeBadge')} ${r.type ? typeName(r.type) : '-'}</span>`;
+  html += `<span class="sense">${hs('l', 'y')}/${hs('l', 'x')} = ${fmt(r.geometry.r, 2)}</span>`;
+  html += `<span class="msg info">${lists.length ? lists.join(' · ') : t('fixedNone')}</span>`;
+
+  if (r.status === 'unstable') html += `<span class="msg fail">${t('msgUnstable')}</span>`;
+
+  return html;
+}
+
+// (4) User interface wiring
+
+function buildInput() {
+
+  const cls = CONCRETE_CLASSES[state.classIndex];
+  return { lx: state.lx, ly: state.ly, h: state.h / 100, g: state.g, q: state.q, fck: cls.fck, fctm: cls.fctm, acc: state.acc, sup: state.sup, cutX: state.cutX, cutY: state.cutY };
+}
+
+function computeAll() {
+
+  return solveSlab(buildInput());
+}
+
+if (typeof document !== 'undefined') {
+  const $ = id => document.getElementById(id);
+  const el = {
+    lxRange: $('lxRange'), lyRange: $('lyRange'), hRange: $('hRange'), lxOut: $('lxOut'), lyOut: $('lyOut'), hOut: $('hOut'),
+    lyMinOut: $('lyMinOut'), lyMaxOut: $('lyMaxOut'), g0Out: $('g0Out'),
+    gRange: $('gRange'), gBox: $('gBox'), qRange: $('qRange'), qBox: $('qBox'),
+    edgeRows: $('edgeRows'), clsButtons: $('clsButtons'), accButtons: $('accButtons'),
+    scaleFit: $('scaleFit'), cutCentre: $('cutCentre'),
+    statusBar: $('statusBar'), drawing: $('drawing'), numbers: $('numbers'),
+    langButtons: Array.from(document.querySelectorAll('.lang-switch button')), themeButtons: $('themeButtons')
+  };
+
+  const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+  const round1 = v => Math.round(v * 10) / 10;
+
+  let busyTimer = null;
+
+  const update = () => {
+
+    if (busyTimer) return;
+
+    if (isSlow(buildInput())) {
+      el.drawing.classList.add('busy');
+      busyTimer = setTimeout(() => {
+
+        busyTimer = null;
+        refresh();
+        el.drawing.classList.remove('busy');
+      }, 40);
+      return;
+    }
+
+    refresh();
+  };
+
+  const refresh = () => {
+
+    const r = computeAll();
+    el.drawing.innerHTML = render(r);
+    el.numbers.innerHTML = renderNumbers(r);
+    el.statusBar.innerHTML = renderStatus(r);
+    el.lxOut.textContent = `${fmt(state.lx, 1)} m`;
+    el.lyOut.textContent = `${fmt(state.ly, 1)} m`;
+    el.hOut.textContent = `${state.h} cm`;
+    el.g0Out.textContent = `${fmt(GAMMA_CONCRETE * state.h / 100, 2)} kN/m²`;
+    el.edgeRows.querySelectorAll('.edge-row').forEach(rowEl => rowEl.querySelectorAll('button').forEach(btn => btn.classList.toggle('active', state.sup[rowEl.dataset.edge] === btn.dataset.k)));
+    Array.from(el.clsButtons.children).forEach((btn, i) => btn.classList.toggle('active', i === state.classIndex));
+    Array.from(el.accButtons.children).forEach(btn => btn.classList.toggle('active', +btn.dataset.acc === state.acc));
+  };
+
+  // The long side stays between l_x and 2 l_x, the range of the tables
+
+  const applyRanges = () => {
+
+    state.ly = clamp(round1(state.ly), state.lx, round1(2 * state.lx));
+    el.lyRange.min = state.lx;
+    el.lyRange.max = round1(2 * state.lx);
+    el.lyRange.value = state.ly;
+    el.lyMinOut.textContent = `${fmt(state.lx, 1)} m`;
+    el.lyMaxOut.textContent = `${fmt(round1(2 * state.lx), 1)} m`;
+  };
+
+  const applyLanguage = () => {
+
+    document.documentElement.lang = HTML_LANG[state.lang] || state.lang;
+    document.querySelectorAll('[data-i18n]').forEach(node => { node.innerHTML = t(node.dataset.i18n); });
+    document.title = t('title');
+    el.langButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.lang === state.lang));
+
+    // Theme names in the tooltips of the colour dots
+    Array.from(el.themeButtons.children).forEach(btn => {
+
+      const name = t('theme' + btn.dataset.theme.charAt(0).toUpperCase() + btn.dataset.theme.slice(1));
+      btn.title = name;
+      btn.setAttribute('aria-label', name);
+    });
+  };
+
+  const setLanguage = lang => {
+
+    state.lang = lang;
+
+    try { localStorage.setItem('structuralPlayground.lang', lang); } catch (e) { /* storage unavailable */ }
+
+    applyLanguage();
+    update();
+  };
+
+  CONCRETE_CLASSES.forEach((cls, i) => {
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.textContent = cls.name;
+    btn.addEventListener('click', () => { state.classIndex = i; update(); });
+    el.clsButtons.appendChild(btn);
+  });
+
+  Array.from(el.accButtons.children).forEach(btn => btn.addEventListener('click', () => { state.acc = +btn.dataset.acc; update(); }));
+  el.edgeRows.querySelectorAll('.edge-row').forEach(rowEl => rowEl.querySelectorAll('button').forEach(btn => btn.addEventListener('click', () => {
+
+    state.sup[rowEl.dataset.edge] = btn.dataset.k;
+    update();
+  })));
+
+  el.lxRange.value = state.lx;
+  el.hRange.value = state.h;
+  el.lxRange.addEventListener('input', () => {
+
+    const ratio = state.ly / state.lx;
+    state.lx = +el.lxRange.value;
+    state.ly = state.lx * ratio;
+    applyRanges();
+    update();
+  });
+  el.lyRange.addEventListener('input', () => { state.ly = +el.lyRange.value; update(); });
+  el.hRange.addEventListener('input', () => { state.h = +el.hRange.value; update(); });
+
+  // Loads : slider and number box kept together
+
+  const bindLoad = (key, range, box, lo, hi) => {
+
+    range.value = state[key];
+    box.value = state[key];
+    range.addEventListener('input', () => { state[key] = +range.value; box.value = state[key]; update(); });
+    box.addEventListener('input', () => {
+
+      const v = parseFloat(box.value);
+
+      if (!isFinite(v)) return;
+
+      state[key] = clamp(v, lo, hi);
+      range.value = state[key];
+      update();
+    });
+    box.addEventListener('change', () => { box.value = state[key]; });
+  };
+
+  bindLoad('g', el.gRange, el.gBox, 0, 10);
+  bindLoad('q', el.qRange, el.qBox, 0, 20);
+
+  el.scaleFit.addEventListener('click', () => { state.scales = { m: null, v: null, w: null }; update(); });
+  el.cutCentre.addEventListener('click', () => { state.cutX = 0.5; state.cutY = 0.5; update(); });
+
+  // Sections : a click or a drag on one of the three slabs with diagrams moves both sections there
+
+  let dragging = false;
+
+  const moveCut = event => {
+
+    const svg = el.drawing.querySelector('svg');
+
+    if (!svg) return;
+
+    const pt = svg.createSVGPoint();
+    pt.x = event.clientX;
+    pt.y = event.clientY;
+    const p = pt.matrixTransform(svg.getScreenCTM().inverse());
+    const col = clamp(Math.floor(p.x / COL_W), 0, 2);
+    const f = makeFrame(col, state.ly / state.lx);
+    state.cutX = clamp((p.x - f.x0) / PW, 0, 1);
+    state.cutY = clamp(1 - (p.y - f.y0) / f.ph, 0, 1);
+    update();
+  };
+
+  el.drawing.addEventListener('pointerdown', event => {
+
+    if (!event.target.classList || !event.target.classList.contains('hit')) return;
+
+    dragging = true;
+    el.drawing.setPointerCapture(event.pointerId);
+    moveCut(event);
+  });
+  el.drawing.addEventListener('pointermove', event => { if (dragging) moveCut(event); });
+  el.drawing.addEventListener('pointerup', () => { dragging = false; });
+  el.drawing.addEventListener('pointercancel', () => { dragging = false; });
+
+  el.langButtons.forEach(btn => btn.addEventListener('click', () => setLanguage(btn.dataset.lang)));
+
+  // Colour theme : the drawing reads the same CSS variables, so no redraw is needed
+
+  const THEMES = ['slate', 'brick', 'dark', 'blueprint'];
+
+  const applyTheme = () => {
+
+    document.documentElement.dataset.theme = state.theme;
+    Array.from(el.themeButtons.children).forEach(btn => btn.classList.toggle('active', btn.dataset.theme === state.theme));
+  };
+
+  Array.from(el.themeButtons.children).forEach(btn => btn.addEventListener('click', () => {
+
+    state.theme = btn.dataset.theme;
+
+    try { localStorage.setItem('structuralPlayground.theme', state.theme); } catch (e) { /* storage unavailable */ }
+
+    applyTheme();
+  }));
+
+  try {
+    const savedTheme = localStorage.getItem('structuralPlayground.theme');
+
+    if (THEMES.includes(savedTheme)) state.theme = savedTheme;
+  } catch (e) {
+    state.theme = 'slate';
+  }
+
+  applyTheme();
+
+  try {
+    const saved = localStorage.getItem('structuralPlayground.lang');
+
+    if (LANGS.includes(saved)) state.lang = saved;
+  } catch (e) {
+    state.lang = 'en';
+  }
+
+  applyRanges();
+  applyLanguage();
+  update();
+}
+
+// Suite-wide : a language or theme chosen in another open Structural Playground app is applied here too
+window.addEventListener('storage', event => {
+  if (!event.newValue) return;
+  const selector = event.key === 'structuralPlayground.lang' ? '.lang-switch [data-lang="' + event.newValue + '"]'
+    : event.key === 'structuralPlayground.theme' ? '#themeButtons [data-theme="' + event.newValue + '"]' : null;
+  const button = selector && document.querySelector(selector);
+  if (button && !button.classList.contains('active')) button.click();
+});
+</script>
+</body>
+</html>
